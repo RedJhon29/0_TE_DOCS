@@ -223,20 +223,8 @@ function fallback(text, done) {
 # Sin conexion, el navegador muestra el texto DSL dentro de <pre class="mermaid">,
 # que es exactamente lo que necesita un agente para leerlo.
 MERMAID_JS = """
-<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-mermaid.initialize({
-  startOnLoad: true,
-  securityLevel: 'loose',
-  theme: 'dark',
-  fontFamily: 'Segoe UI, system-ui, sans-serif',
-  themeVariables: {
-    background: '#040d19', primaryColor: '#102540', primaryTextColor: '#e8f0fc',
-    primaryBorderColor: '#2b5b97', lineColor: '#60a5fa', secondaryColor: '#0b1a2d',
-    tertiaryColor: '#0b1a2d', fontSize: '13px'
-  }
-});
-</script>
+<script src="js/mermaid.min.js"></script>
+<script src="js/mermaid-init.js"></script>
 """
 
 
