@@ -4,164 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Especificación de nivel empresarial de la etapa 06: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizad">
-<meta name="generator" content="Thimpson Docs Engine v2.3.2">
+<meta name="generator" content="Thimpson Docs Engine v2.4.0">
 <title>Etapa 06 · Panel de negocios Laravel: núcleo multi-tenant · Servicio Express Thimpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050a12; --bg-2:#08111f; --panel:#0d1828; --panel-2:#101f33;
-  --line:#1e3350; --line-soft:#16283f;
-  --text:#e8f0fc; --muted:#9ab0cd; --dim:#6f88a8;
-  --accent:#3b82f6; --accent-2:#60a5fa; --accent-ink:#0b1a30;
-  --ok:#22c55e; --ok-bg:#082016; --warn:#f59e0b; --warn-bg:#241805;
-  --bad:#ef4444; --bad-bg:#250d0d; --info:#38bdf8;
-  --radius:16px; --radius-sm:10px;
-  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --navy:#000a2d; --navy-2:#0b1a3d; --blue:#3589f1; --blue-dark:#2171d3;
+  --orange:#ff3500; --orange-2:#ff872d; --orange-dark:#e66e13;
+  --bg:#ffffff; --surface:#f7f9fc; --panel:#ffffff; --panel-2:#f8fbff;
+  --line:#e7ecf5; --line-soft:#eff3f9;
+  --text:#5b6477; --muted:#7a8290; --dim:#98a0ad;
+  --ok:#15803d; --ok-bg:#f1fbf5; --warn:#b45309; --warn-bg:#fff9ec;
+  --bad:#c02626; --bad-bg:#fef4f4; --info:#3589f1; --info-bg:#f2f7ff;
+  --radius:8px; --radius-sm:5px;
+  --font:'Poppins','Rubik','Segoe UI',system-ui,-apple-system,sans-serif;
   --mono:'Cascadia Code','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
-  --shadow:0 18px 48px rgba(0,0,0,.45);
+  --shadow:0 14px 34px rgba(0,10,45,.07);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:
-    radial-gradient(1100px 620px at 78% -10%,rgba(59,130,246,.16),transparent 62%),
-    radial-gradient(900px 500px at 0% 0%,rgba(14,116,144,.12),transparent 55%),
-    linear-gradient(180deg,var(--bg),var(--bg-2) 40%,#061020 100%);
-  background-attachment:fixed;color:var(--text);font-family:var(--font);
-  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
-}
-a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid rgba(96,165,250,.25)}
-a:hover{color:#fff;border-bottom-color:#fff}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:99}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none;transition:color .25s ease}
+a:hover{color:var(--orange)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:10px 16px;z-index:99}
 .skip:focus{left:12px;top:12px}
 /* ---------- cabecera ---------- */
-.topbar{
-  position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
-  background:rgba(5,10,18,.82);border-bottom:1px solid var(--line-soft);
-}
-.topbar-in{max-width:1420px;margin:0 auto;padding:10px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;color:#fff;border:0}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
-.crumbs{color:var(--dim);font-size:.82rem}
-.crumbs a{color:var(--muted);border:0}
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;min-height:78px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;letter-spacing:.3px;
+  color:var(--navy);text-transform:uppercase}
+.brand .dot{width:34px;height:34px;border-radius:6px;background:var(--navy);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.5px}
+.crumbs{color:var(--dim);font-size:.8rem}
+.crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
-.topbar .v{font-size:.75rem;color:var(--dim);font-family:var(--mono)}
+.topmenu{display:flex;gap:20px;align-items:center;font-size:.87rem;font-weight:500}
+.topmenu a{color:var(--navy);padding:6px 0;border-bottom:2px solid transparent}
+.topmenu a:hover{border-bottom-color:var(--orange);color:var(--navy)}
+.topbar .v{font-size:.72rem;color:var(--dim);font-family:var(--mono);letter-spacing:.02em}
 /* ---------- portada ---------- */
-header.hero{
-  border-bottom:1px solid var(--line-soft);padding:52px 22px 38px;
-  background:radial-gradient(760px 300px at 82% 0%,rgba(59,130,246,.22),transparent 68%);
-}
-.hero-in{max-width:1420px;margin:0 auto}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:14px}
-h1{margin:0 0 12px;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.18;letter-spacing:-.6px;color:#fff}
-.lead{color:var(--muted);max-width:92ch;font-size:1.03rem;margin:0 0 20px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.badge{background:#0f2036;border:1px solid var(--line);color:#cfe0ff;border-radius:999px;
-  padding:5px 12px;font-size:.78rem;white-space:nowrap}
-.badge.ok{background:var(--ok-bg);border-color:#14532d;color:#a7f3d0}
-.badge.warn{background:var(--warn-bg);border-color:#57410c;color:#fde68a}
-.badge.bad{background:var(--bad-bg);border-color:#5b1b1b;color:#fecaca}
-.badge.info{background:#062432;border-color:#0e4a63;color:#a5f3fc}
+header.hero{border-bottom:1px solid var(--line);padding:64px 24px 58px;
+  background:
+    radial-gradient(900px 320px at 88% -30%,rgba(53,137,241,.12),transparent 70%),
+    radial-gradient(700px 280px at 4% 120%,rgba(255,135,45,.10),transparent 70%),
+    var(--surface)}
+.hero-in{max-width:1300px;margin:0 auto}
+.kicker{display:inline-block;font-size:.82rem;letter-spacing:.06em;color:var(--blue);
+  font-weight:600;margin-bottom:16px}
+h1{margin:0 0 16px;font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.24;
+  letter-spacing:-.4px;color:var(--navy);font-weight:700}
+.lead{color:var(--muted);max-width:88ch;font-size:1.02rem;margin:0 0 24px}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.badge{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:4px;
+  padding:5px 13px;font-size:.78rem;font-weight:500;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);border-color:#cdebd8;color:var(--ok)}
+.badge.warn{background:var(--warn-bg);border-color:#f3e2bf;color:var(--warn)}
+.badge.bad{background:var(--bad-bg);border-color:#f3d3d3;color:var(--bad)}
+.badge.info{background:var(--info-bg);border-color:#d6e6fd;color:var(--blue-dark)}
 /* ---------- estructura ---------- */
-.layout{max-width:1420px;margin:0 auto;padding:26px 22px 100px;display:grid;
-  grid-template-columns:minmax(0,1fr) 286px;gap:34px;align-items:start}
+.layout{max-width:1300px;margin:0 auto;padding:48px 24px 96px;display:grid;
+  grid-template-columns:minmax(0,1fr) 292px;gap:40px;align-items:start}
 .layout.solo{grid-template-columns:minmax(0,1fr)}
 main{min-width:0}
-nav.toc{position:sticky;top:74px;background:rgba(13,24,40,.9);border:1px solid var(--line);
-  border-radius:var(--radius);padding:18px 16px;font-size:.85rem;max-height:calc(100vh - 100px);overflow:auto}
-nav.toc h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
-  margin:0 0 12px;border:0;padding:0}
+nav.toc{position:sticky;top:96px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 20px;font-size:.86rem;max-height:calc(100vh - 120px);overflow:auto;
+  box-shadow:var(--shadow)}
+nav.toc h2{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  margin:0 0 14px;border:0;padding:0;font-weight:700}
 nav.toc ol{margin:0;padding-left:18px;color:var(--muted)}
-nav.toc li{margin:5px 0}
-nav.toc a{color:#b9cbe6;border:0;display:inline-block;padding:1px 0}
-nav.toc a:hover{color:#fff}
+nav.toc li{margin:7px 0}
+nav.toc a{color:var(--navy);display:inline-block;padding:1px 0}
+nav.toc a:hover{color:var(--blue)}
 /* ---------- secciones ---------- */
-section.block{background:linear-gradient(180deg,rgba(16,31,51,.94),rgba(11,22,38,.94));
-  border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin:0 0 20px;
-  box-shadow:0 10px 28px rgba(0,0,0,.22);scroll-margin-top:82px}
-section.block.hi{border-color:#2b5b97;background:linear-gradient(180deg,rgba(18,38,64,.97),rgba(10,22,38,.97))}
+section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 36px;margin:0 0 26px;box-shadow:var(--shadow);scroll-margin-top:100px}
+section.block.hi{border-color:#cfe0fb;background:linear-gradient(180deg,#fbfdff,#f5f9ff)}
 section.block.warn{border-left:4px solid var(--warn)}
 section.block.danger{border-left:4px solid var(--bad)}
 section.block.ok{border-left:4px solid var(--ok)}
-section.block h2{margin:0 0 14px;font-size:1.32rem;color:#fff;letter-spacing:-.25px;display:flex;gap:12px;align-items:baseline}
-section.block h2 .n{font-family:var(--mono);font-size:.85rem;color:var(--accent-2);
-  background:#0a1b31;border:1px solid var(--line);border-radius:6px;padding:2px 8px;flex:none}
-h3{margin:22px 0 8px;font-size:1.05rem;color:#d6e6ff}
-h4{margin:16px 0 6px;font-size:.94rem;color:#a9c7ff;text-transform:uppercase;letter-spacing:.06em}
-p{margin:10px 0;color:#dbe7f8}
+section.block h2{margin:0 0 18px;font-size:1.45rem;color:var(--navy);letter-spacing:-.2px;
+  display:flex;gap:12px;align-items:baseline;font-weight:700}
+section.block h2 .n{font-family:var(--mono);font-size:.78rem;color:var(--blue);
+  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:2px 8px;flex:none}
+h3{margin:26px 0 8px;font-size:1.12rem;color:var(--navy);font-weight:600}
+h4{margin:18px 0 6px;font-size:.82rem;color:var(--blue-dark);text-transform:uppercase;
+  letter-spacing:.1em;font-weight:600}
+p{margin:11px 0;color:var(--text)}
 small,.small{font-size:.84rem;color:var(--muted)}
-ul,ol{padding-left:22px;margin:8px 0}
-li{margin:6px 0;color:#d5e2f4}
-li>strong{color:#fff}
-.table-wrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px;margin:14px 0}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:7px 0;color:var(--text)}
+li>strong{color:var(--navy)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:18px 0}
 table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
-th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
-th{background:#102540;color:#bfd7f8;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;
-  position:sticky;top:0;font-weight:700}
-tbody tr:nth-child(even){background:rgba(255,255,255,.016)}
-tbody tr:hover{background:rgba(59,130,246,.07)}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+th{background:#f4f7fd;color:var(--navy);font-size:.74rem;text-transform:uppercase;
+  letter-spacing:.08em;position:sticky;top:0;font-weight:600}
+tbody tr:nth-child(even){background:#fbfcfe}
+tbody tr:hover{background:var(--info-bg)}
 td code,li code,p code{white-space:nowrap}
-code{font-family:var(--mono);font-size:.86em;background:#04101f;border:1px solid var(--line-soft);
-  border-radius:6px;padding:1px 6px;color:#bfe0ff}
-pre{font-family:var(--mono);font-size:.83rem;line-height:1.62;background:#030b15;
-  border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;
-  white-space:pre-wrap;word-break:break-word;color:#d6e8ff;margin:12px 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;color:#16406e}
+pre{font-family:var(--mono);font-size:.83rem;line-height:1.65;background:#0b1416;
+  border:1px solid #12232b;border-radius:var(--radius);padding:18px 20px;overflow:auto;
+  white-space:pre-wrap;word-break:break-word;color:#d7e6f5;margin:14px 0}
 /* ---------- tarjetas ---------- */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
-.card{background:#0b1a2d;border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,10,45,.09)}
 .card h4{margin-top:0}
-.callout{border-radius:12px;padding:14px 18px;margin:14px 0;border-left:4px solid var(--info);
-  background:#071b26;color:#cfe9f5;font-size:.94rem}
-.callout b{color:#fff}
-.callout.rule{border-left-color:var(--accent);background:#0a1a2f;color:#d7e6ff}
-.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#ccf5dd}
-.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#ffe6b3}
-.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#ffd0d0}
-.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
-.kpi .box{background:#08192c;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.kpi .v{font-family:var(--mono);font-size:1.35rem;color:#fff;font-weight:700}
-.kpi .l{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.callout{border-radius:var(--radius);padding:16px 20px;margin:18px 0;border-left:4px solid var(--blue);
+  background:var(--info-bg);color:#33506f;font-size:.94rem}
+.callout b{color:var(--navy)}
+.callout.rule{border-left-color:var(--blue);background:#f5f9ff;color:#33506f}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#1c6b41}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#8a5a12}
+.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#8f2b2b}
+.kpi{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:18px 0}
+.kpi .box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.kpi .v{font-family:var(--font);font-size:1.7rem;color:var(--navy);font-weight:700;line-height:1.2}
+.kpi .l{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-top:4px}
 /* ---------- prompts ---------- */
-.prompt{background:#04140d;border:1px solid #14532d;border-radius:14px;margin:16px 0;overflow:hidden}
-.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 16px;
-  background:#062315;border-bottom:1px solid #14532d}
-.prompt .ph .id{font-family:var(--mono);font-size:.76rem;background:#0b3a22;color:#a7f3d0;
-  border:1px solid #1d6b41;border-radius:6px;padding:1px 7px}
-.prompt .ph .name{font-weight:700;color:#e8fff1;font-size:.94rem}
-.prompt .ph .when{color:#8fc9a8;font-size:.78rem}
+.prompt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0;overflow:hidden;
+  box-shadow:var(--shadow)}
+.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;
+  background:#f7f9fc;border-bottom:1px solid var(--line)}
+.prompt .ph .id{font-family:var(--mono);font-size:.74rem;background:var(--navy);color:#fff;
+  border-radius:4px;padding:2px 8px}
+.prompt .ph .name{font-weight:600;color:var(--navy);font-size:.95rem}
+.prompt .ph .when{color:var(--muted);font-size:.78rem}
 .prompt .ph .spacer{flex:1}
-.prompt .ph button{cursor:pointer;background:#0d3a24;color:#b9f8d3;border:1px solid #1d6b41;
-  border-radius:8px;padding:4px 10px;font-size:.75rem;font-family:var(--font)}
-.prompt .ph button:hover{background:#14532d;color:#fff}
-.prompt pre{margin:0;border:0;border-radius:0;background:#03100a;color:#d8ffe8}
+.prompt .ph button{cursor:pointer;background:#fff;color:var(--navy);border:1px solid var(--line);
+  border-radius:4px;padding:5px 12px;font-size:.75rem;font-family:var(--font);font-weight:500;
+  transition:background .2s ease,color .2s ease,border-color .2s ease}
+.prompt .ph button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.prompt pre{margin:0;border:0;border-radius:0;background:#0b1416;color:#d9e8f6}
 /* ---------- varios ---------- */
-.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:999px;
-  padding:2px 9px;border:1px solid var(--line);color:#cfe0ff;background:#102540}
-.pill.p0{background:#1e293b;color:#e2e8f0}.pill.p1{background:#172554;color:#bfdbfe}
-.pill.p2{background:#052e16;color:#bbf7d0}.pill.p3{background:#3b1d05;color:#fed7aa}
-.pill.p4{background:#2e1065;color:#ddd6fe}.pill.p5{background:#4a0519;color:#fecdd3}
-.pill.p6{background:#083344;color:#a5f3fc}.pill.p7{background:#3f2d05;color:#fde68a}
-.pill.p8{background:#1f2937;color:#d1d5db}.pill.tr{background:#0b3a4a;color:#a5f3fc}
-.tag-ok{color:#86efac}.tag-warn{color:#fcd34d}.tag-bad{color:#fca5a5}
-hr{border:0;border-top:1px solid var(--line-soft);margin:26px 0}
-footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18px;color:var(--dim);font-size:.82rem}
-.toTop{position:fixed;right:20px;bottom:20px;background:#102540;border:1px solid var(--line);
-  color:#cfe0ff;border-radius:999px;padding:10px 15px;font-size:.8rem;box-shadow:var(--shadow);z-index:50}
-.toTop:hover{background:var(--accent);color:#fff}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.03em;border-radius:4px;
+  padding:2px 9px;border:1px solid var(--line);color:var(--navy);background:var(--surface)}
+.pill.p0{background:#eef1f6;color:#33415a}.pill.p1{background:#eaf2fe;color:#1b4f96}
+.pill.p2{background:#eafaf0;color:#17693c}.pill.p3{background:#fff4e6;color:#96500c}
+.pill.p4{background:#f1ecfd;color:#4c2a9b}.pill.p5{background:#fdeef2;color:#9c2444}
+.pill.p6{background:#e9f8fd;color:#12657d}.pill.p7{background:#fdf7e3;color:#8a6100}
+.pill.p8{background:#eff1f5;color:#3c4655}.pill.tr{background:#eaf7fd;color:#12657d}
+.tag-ok{color:var(--ok)}.tag-warn{color:var(--warn)}.tag-bad{color:var(--bad)}
+hr{border:0;border-top:1px solid var(--line-soft);margin:30px 0}
+footer.doc{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;color:var(--dim);font-size:.82rem}
+.toTop{position:fixed;right:22px;bottom:22px;background:var(--navy);border:1px solid var(--navy);
+  color:#fff;border-radius:6px;padding:11px 16px;font-size:.8rem;box-shadow:var(--shadow);z-index:50;
+  transition:background .25s ease}
+.toTop:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 /* ---------- diagramas legibles por maquina (Mermaid) ---------- */
-.diagram{background:#040d19;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
-  margin:14px 0;overflow:auto;text-align:center}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  margin:18px 0;overflow:auto;text-align:center}
+.diagram svg{max-width:100%;height:auto}
 .diagram pre.mermaid{margin:0;background:transparent;border:0;padding:0;text-align:left;
-  white-space:pre;color:#cfe4ff;font-family:var(--mono);font-size:.82rem;line-height:1.7}
-.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:10px;text-align:left}
-.diagram-source{margin:10px 0 0}
+  white-space:pre;color:var(--navy);font-family:var(--mono);font-size:.82rem;line-height:1.7}
+.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:12px;text-align:left}
+.diagram-source{margin:12px 0 0}
 .diagram-source summary{cursor:pointer;font-size:.76rem;color:var(--muted);letter-spacing:.04em}
 .diagram-source pre{margin:8px 0 0;font-size:.78rem}
 /* ---------- arbol (mapas mentales) ---------- */
-.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:#040d19;
-  border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;white-space:pre;color:#cfe4ff}
-.tree b{color:#fff}
-.tree i{color:#7dd3fc;font-style:normal}
+.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;white-space:pre;
+  color:#1b3a5e}
+.tree b{color:var(--navy)}
+.tree i{color:var(--blue);font-style:normal}
+/* ---------- enlaces del indice ---------- */
+.linklist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.linklist a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;color:var(--navy);font-size:.92rem;transition:border-color .25s ease,box-shadow .25s ease}
+.linklist a:hover{border-color:var(--blue);box-shadow:var(--shadow);color:var(--navy)}
+.linklist .num{font-family:var(--mono);font-size:.76rem;color:var(--blue);margin-right:9px;
+  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:1px 6px}
+/* ---------- pie ---------- */
+footer.doc{color:var(--muted)}
 /* ---------- impresion ---------- */
 @media print{
   body{background:#fff;color:#111}
@@ -176,16 +196,18 @@ footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18p
 @media (max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
   nav.toc{position:static;max-height:none;order:-1}
+  .topmenu{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="topbar"><div class="topbar-in">
-  <a class="brand" href="index.html"><span class="dot"></span>THIMPSON EXPRESS</a>
+  <a class="brand" href="index.html"><span class="dot">TE</span>Thimpson Express</a>
   <span class="crumbs"><a href="index.html">Índice</a> / <a href="index.html#etapas">Etapas</a> / E06</span>
   <span class="spacer"></span>
-  <span class="v">docs v2.3.2 · 2026-12-08</span>
+  <nav class="topmenu"><a href="index.html">Inicio</a><a href="E01_Base_Datos_PostgreSQL.html">Datos</a><a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a><a href="R02_Contratos_API.html">Contratos</a><a href="R06_Playbook_Prompts.html">Prompts</a></nav>
+  <span class="v">v2.4.0 · 2026-12-13</span>
 </div></div>
 <header class="hero"><div class="hero-in">
   <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
@@ -206,8 +228,31 @@ footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18p
 El negocio afiliado es un cliente del ecosistema con obligaciones y derechos: publica su catálogo, recibe pedidos que se entregan obligatoriamente con la flota de Thimpson, gestiona su stock y su equipo, y paga un plan si quiere funciones avanzadas. El panel es su centro de trabajo. Esta etapa construye el esqueleto completo sobre AdminLTE: alta y onboarding del negocio, gestión de usuarios y roles internos, catálogo base, pedidos recibidos y perfil público. La afiliación sigue un flujo con aprobación administrativa, documentos y aceptación de términos, y cada paso queda registrado para auditoría.
 <h3>Diagrama de flujo de la etapa</h3>
 <figure class="diagram"><pre class="mermaid">flowchart TD
-  D["Web pública --> solicitud de afiliación<br/>                        |<br/>                   [documentos + términos]<br/>                        |<br/>                   revisión administrativa (E04)<br/>                        |<br/>              aprobado --> credenciales + enlace al panel<br/>                        |<br/>        +---------------+----------------+<br/>        | Catálogo | Pedidos | Perfil | Equipo |<br/>        +---------------+----------------+<br/>                        |<br/>                  [API E02] --> PostgreSQL (inquilino del negocio)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
-
+  T1("1. Modelar el flujo de afiliación&lt;br/&gt;como máquina de estados.")
+  T2("2. Implementar formulario público de&lt;br/&gt;solicitud y carga de…")
+  T1 --&gt; T2
+  T3("3. Implementar revisión y aprobación&lt;br/&gt;en el panel administrativo.")
+  T2 --&gt; T3
+  T4("4. Implementar autenticación de&lt;br/&gt;negocio y roles internos.")
+  T3 --&gt; T4
+  T5("5. Implementar layout AdminLTE y&lt;br/&gt;navegación por plan.")
+  T4 --&gt; T5
+  T6("6. Implementar catálogo con imágenes&lt;br/&gt;y variantes.")
+  T5 --&gt; T6</pre><figcaption>Orden de ejecución de la etapa: cada nodo es una tarea del plan.</figcaption></figure>
+<details class="diagram-source"><summary>Mapa de dependencias entre tablas (texto plano)</summary>
+<pre>Web pública --&gt; solicitud de afiliación
+                        |
+                   [documentos + términos]
+                        |
+                   revisión administrativa (E04)
+                        |
+              aprobado --&gt; credenciales + enlace al panel
+                        |
+        +---------------+----------------+
+        | Catálogo | Pedidos | Perfil | Equipo |
+        +---------------+----------------+
+                        |
+                  [API E02] --&gt; PostgreSQL (inquilino del negocio)</pre></details>
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
 <p><strong>Objetivo específico.</strong> Construir el panel de negocios multi-tenant con onboarding aprobado, usuarios internos, catálogo, pedidos y perfil público, garantizando aislamiento total entre negocios y continuidad visual con AdminLTE.</p>
@@ -326,7 +371,7 @@ El relleno narrativo es lo primero que sobra.</li>
 <li><strong>Prohibido pegar el documento completo.</strong> Se pasan identificadores, rutas y
 contratos; nunca las 15 secciones del documento.</li>
 <li><strong>Vocabulario estable.</strong> Usa los mismos nombres que el modelo de datos
-(<code>orders</code>, <code>order_stops</code>, <code>dispatch_offers</code>). La ambigüedad de
+(<code>orders</code>, <code>orders.paradas_pedido</code>, <code>dispatch_offers</code>). La ambigüedad de
 nombres cuesta tokens en correcciones.</li>
 <li><strong>Presupuesto declarado.</strong> Fija un techo (por ejemplo, "no más de 400 líneas
 netas nuevas"). Los límites explícitos reducen la sobreproducción.</li>
@@ -642,7 +687,7 @@ documentación va después, no va.</p>
 <h3>Bitácora de avance</h3>
 <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cambio</th><th>Responsable</th><th>Evidencia (commit / artefacto)</th><th>Estado</th></tr></thead><tbody><tr><td>2026-12-05</td><td>Reescritura de élite del documento E06 (v2.0.0).</td><td>Equipo Thimpson Express</td><td>Commit documental</td><td>Vigente</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
 </section><section class="block" id="s16"><h2><span class="n">16</span>Navegación y continuidad</h2><div class="table-wrap"><table><thead><tr><th>Siguiente paso</th><th>Documento</th></tr></thead><tbody><tr><td>E07 · Módulos avanzados</td><td>E07_Panel_Negocios_Modulos_Avanzados.html</td></tr><tr><td>E09 · Marketplace</td><td>E09_App_Web_Publica_Marketplace.html</td></tr><tr><td>E19 · Planes</td><td>E19_Planes_Suscripciones_Facturacion.html</td></tr></tbody></table></div><div class="callout ok">Al cerrar esta etapa, actualiza <code>R07_Memoria_Contexto.html</code> y <code>R01_Matriz_Trazabilidad.html</code>. Ese es el mecanismo que permite que otra persona —o tú en tres meses— retome el proyecto sin reconstruir el contexto desde cero.</div></section>
-<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.4.0 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-13.</footer>
 </main>
 <nav class="toc" aria-label="Índice del documento"><h2>En este documento</h2><ol><li><a href="#s00">Ficha de control</a></li><li><a href="#s01">Frontera de responsabilidad</a></li><li><a href="#s02">Resumen ejecutivo</a></li><li><a href="#s03">Objetivos y KR</a></li><li><a href="#s04">Arquitectura</a></li><li><a href="#s05">Modelo de datos</a></li><li><a href="#s06">Contratos de API</a></li><li><a href="#s07">Reglas y casos límite</a></li><li><a href="#s08">Plan de ejecución</a></li><li><a href="#s09">Prompts OpenCode</a></li><li><a href="#s10">Pruebas y aceptación</a></li><li><a href="#s11">Seguridad</a></li><li><a href="#s12">Observabilidad</a></li><li><a href="#s13">Riesgos</a></li><li><a href="#s14">Definición de Terminado</a></li><li><a href="#s15">Artefactos y bitácora</a></li><li><a href="#s16">Navegación</a></li></ol></nav>
 </div>

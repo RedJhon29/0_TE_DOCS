@@ -39,7 +39,7 @@ El relleno narrativo es lo primero que sobra.</li>
 <li><strong>Prohibido pegar el documento completo.</strong> Se pasan identificadores, rutas y
 contratos; nunca las 15 secciones del documento.</li>
 <li><strong>Vocabulario estable.</strong> Usa los mismos nombres que el modelo de datos
-(<code>orders</code>, <code>order_stops</code>, <code>dispatch_offers</code>). La ambigüedad de
+(<code>orders</code>, <code>orders.paradas_pedido</code>, <code>dispatch_offers</code>). La ambigüedad de
 nombres cuesta tokens en correcciones.</li>
 <li><strong>Presupuesto declarado.</strong> Fija un techo (por ejemplo, "no más de 400 líneas
 netas nuevas"). Los límites explícitos reducen la sobreproducción.</li>
@@ -200,11 +200,11 @@ USER_TABLE_COMPATIBILITY = """
 <h3>Compatibilidad con la tabla <code>users</code> existente</h3>
 <ul>
 <li><strong>Regla:</strong> no se renombra ni se elimina la tabla <code>users</code> existente; se migra por
- adición de columnas (additive migration) y se conserva el ID original como <code>legacy_user_id</code>
+ adición de columnas (additive migration) y se conserva el ID original como <code>usuario_heredado_id</code>
  cuando difiera del nuevo UUID.</li>
 <li><strong>Columnas a agregar (si no existen):</strong> <code>uuid</code> (UUID v7, único),
- <code>tenant_id</code> (FK), <code>phone_e164</code>, <code>locale</code>, <code>timezone</code>,
- <code>status</code> (enum), <code>last_login_at</code>, <code>deleted_at</code>, <code>created_at</code>,
+ <code>tenant_id</code> (FK), <code>telefono</code>, <code>idioma_local</code>, <code>zona_horaria</code>,
+ <code>estado</code> (enum), <code>ultimo_acceso_at</code>, <code>deleted_at</code>, <code>created_at</code>,
  <code>updated_at</code>.</li>
 <li><strong>Mapeo de roles:</strong> los roles existentes se migran a Spatie Permission; se mantiene una tabla
  de mapeo <code>user_role_mappings</code> para auditoría de la migración.</li>
@@ -268,11 +268,11 @@ DB_TABLE_NAMING = """
 <ul>
 <li><strong>Esquema por dominio</strong> (core, geo, business, catalog, orders, fleet, auction, cms, chat,
  billing, notifications, dispatch, analytics, support, ops).</li>
-<li><strong>Tablas:</strong> plural, snake_case (<code>order_stops</code>, <code>rider_locations</code>).</li>
+<li><strong>Tablas:</strong> plural, snake_case (<code>orders.paradas_pedido</code>, <code>fleet.ubicaciones_conductor</code>).</li>
 <li><strong>PK:</strong> <code>id</code> bigint interno; <code>uuid</code> UUID v7 público.</li>
 <li><strong>FK:</strong> <code>{tabla_singular}_id</code>.</li>
 <li><strong>Tenant:</strong> <code>tenant_id</code> UUID NOT NULL + RLS.</li>
-<li><strong>Dinero:</strong> <code>{concepto}_cents</code> bigint.</li>
+<li><strong>Dinero:</strong> <code>{concepto}_centavos</code> bigint.</li>
 <li><strong>Estados:</strong> enum nativo PG snake_case.</li>
 <li><strong>Fechas:</strong> created_at, updated_at, deleted_at, published_at, expires_at (timestamptz).</li>
 <li><strong>Geo:</strong> <code>geom geography(Point,4326)</code> + GiST.</li>

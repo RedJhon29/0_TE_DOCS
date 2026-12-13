@@ -9,10 +9,15 @@
   - Ejemplo: `PedidoRepository`, `ClienteService`
 - **Interfaz y documentación**: también en español de Nicaragua
 
-### Excepción (Legado)
-- Tablas y columnas ya publicadas en `schema/model.yaml` permanecen en **inglés snake_case**
-- Nuevas tablas y columnas se crean directamente en **español**
-- Migración aditiva: se añaden columnas nuevas en español sin tocar las legacy
+### Excepción (base del framework)
+- Todas las tablas y columnas del modelo están en **español snake_case**; las tablas en plural.
+- Solo quedan en inglés las columnas base: `id`, `uuid`, `tenant_id`, `created_at`,
+  `updated_at`, `deleted_at`, más identificadores técnicos sin traducción útil:
+  `slug`, `sku`, `ip`, `url`, `geom`, `token`, `version`, `commit_sha`, `guard_name`,
+  `tokenable_id`, `tokenable_type`, `socket_id`, `runbook_id`, `wa_id`,
+  `wa_message_id`, `p95_ms`, `stock`, `suite`, `ruc`.
+- Dinero: sufijo `_centavos` (bigint). Tiempo: sufijo `_at`.
+- La tabla `users` publicada no se renombra: se migra de forma aditiva con `usuario_heredado_id`.
 
 ## Términos del Ecosistema
 
@@ -35,11 +40,11 @@
 
 | Concepto | Convención |
 |----------|------------|
-| **Dinero** | `{concepto}_cents` bigint (ejemplo: `price_cents`) |
+| **Dinero** | `{concepto}_centavos` bigint (ejemplo: `precio_centavos`) |
 | **Estados** | enum nativo PG snake_case (ejemplo: `order_status: [draft, quoted, pending, ...]`) |
 | **Fechas** | `created_at`, `updated_at`, `deleted_at` timestamptz |
 | **Geo** | `geom geography(Point,4326)` + índice GiST |
-| **Auditoría** | `created_by`, `updated_by` (uuid FK a tabla de users) |
+| **Auditoría** | `creado_por`, `updated_by` (uuid FK a tabla de users) |
 | **Índices** | `idx_{tabla}_{columnas}`; únicos `uq_{tabla}_{columnas}` |
 
 ## Convenciones de API
@@ -100,6 +105,6 @@
 ## Notas Importantes
 
 1. **Spanish First**: Cuando haya duda, usar español de Nicaragua antes que inglés.
-2. **Legacy Compatibility**: Tablas/publicadas en `model.yaml` en inglés no se tocan; nuevas van en español.
+2. **Compatibilidad**: el modelo ya está en español; solo la tabla `users` publicada se conserva y se migra de forma aditiva.
 3. **Consistencia**: Nombres idénticos en API, web, móvil y base de datos.
 4. **Sin Silencio**: Cambios arquitectónicos deben documentarse en ADR nuevos, nunca editando en silencio.

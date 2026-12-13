@@ -325,129 +325,6 @@ billing.planes (1) ──< billing.suscripciones (N) ──> core.inquilinos (1)
    └──< billing.facturas (N) ──< billing.lineas_factura (N) ──> catalog.productos (1)
 
 chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)""",
-    "er_mermaid": """erDiagram
-  TENANTS ||--o{ USERS : "1:N"
-  TENANTS ||--o{ BUSINESSES : "1:N"
-  TENANTS ||--o{ AUCTIONS : "1:N"
-  TENANTS ||--o{ SUBSCRIPTIONS : "1:N"
-  BUSINESSES ||--o{ PRODUCTS : "1:N"
-  PRODUCTS ||--o{ PRODUCT_VARIANTS : "1:N"
-  USERS ||--o{ ORDERS : "1:N"
-  ORDERS ||--o{ ORDER_STOPS : "1:N"
-  ORDERS ||--o{ ORDER_ITEMS : "1:N"
-  PRODUCTS ||--o{ ORDER_ITEMS : "1:N"
-  ORDERS ||--o{ PAYMENTS : "1:N"
-  USERS ||--o| RIDER_PROFILES : "1:1"
-  RIDER_PROFILES ||--o{ RIDER_LOCATIONS : "1:N"
-  ORDERS ||--o{ ORDER_ASSIGNMENTS : "1:N"
-  RIDER_PROFILES ||--o{ ORDER_ASSIGNMENTS : "1:N"
-  AUCTIONS ||--o{ AUCTION_BIDS : "1:N"
-  USERS ||--o{ AUCTION_BIDS : "1:N"
-  PLANS ||--o{ SUBSCRIPTIONS : "1:N"
-  SUBSCRIPTIONS ||--o{ INVOICES : "1:N"
-  USERS ||--o{ CHAT_SESSIONS : "1:N"
-  CHAT_SESSIONS ||--o{ CHAT_MESSAGES : "1:N"
-
-  TENANTS {
-    bigint id PK
-    uuid uuid UK
-    string slug
-    string name
-    string status
-  }
-  USERS {
-    bigint id PK
-    uuid uuid UK
-    bigint tenant_id FK
-    string email UK
-    string phone_e164
-    string password_hash
-    string status
-    bigint legacy_user_id
-  }
-  BUSINESSES {
-    bigint id PK
-    bigint tenant_id FK
-    bigint owner_user_id FK
-    string name
-    string ruc
-    bigint plan_id FK
-  }
-  PRODUCTS {
-    bigint id PK
-    bigint tenant_id FK
-    bigint business_id FK
-    bigint category_id FK
-    string name
-    bigint price_cents
-    int stock
-  }
-  ORDERS {
-    bigint id PK
-    uuid uuid UK
-    bigint tenant_id FK
-    bigint customer_id FK
-    string service_type
-    string status
-    bigint price_cents
-    timestamptz created_at
-  }
-  ORDER_STOPS {
-    bigint id PK
-    bigint order_id FK
-    int seq
-    geography geom
-  }
-  PAYMENTS {
-    bigint id PK
-    bigint order_id FK
-    bigint amount_cents
-    string method
-    string status
-  }
-  RIDER_PROFILES {
-    bigint id PK
-    bigint user_id FK
-    string vehicle_type
-    string status
-    numeric rating
-  }
-  RIDER_LOCATIONS {
-    bigint id PK
-    bigint rider_id FK
-    bigint order_id FK
-    geography geom
-    timestamptz recorded_at
-  }
-  AUCTIONS {
-    bigint id PK
-    bigint tenant_id FK
-    string status
-    timestamptz starts_at
-    timestamptz ends_at
-  }
-  AUCTION_BIDS {
-    bigint id PK
-    bigint auction_id FK
-    bigint bidder_id FK
-    bigint amount_cents
-  }
-  INVOICES {
-    bigint id PK
-    bigint tenant_id FK
-    bigint subscription_id FK
-    string number UK
-    bigint total_cents
-    string status
-  }""",
-    "er_normalization": [
-        "<strong>1NF:</strong> todos los atributos son atómicos; no hay grupos repetitivos (paradas, ítems y variantes en tablas aparte).",
-        "<strong>2NF:</strong> toda columna no clave depende de la PK completa; tablas puente para M:N (business_members, role_permissions).",
-        "<strong>3NF:</strong> sin dependencias transitivas: datos de negocio en <code>businesses</code>, no duplicados en <code>products</code>; precios en <code>service_prices</code> separados de <code>services</code>.",
-        "<strong>BCNF:</strong> en <code>auction_bids</code> y <code>inventory_movements</code> cada determinante es clave candidata.",
-        "<strong>Integridad referencial:</strong> FK con ON DELETE RESTRICT en entidades con valor legal/contable; CASCADE solo en dependencias débiles.",
-        "<strong>Multi-tenant:</strong> <code>tenant_id</code> en toda tabla de negocio; RLS fuerza aislamiento a nivel de motor.",
-    ],
     "arch": [
         ["PostgreSQL 16", "Motor relacional único", "—", "Extensiones: postgis, pg_trgm, pgcrypto, unaccent"],
         ["PgBouncer", "Pool de conexiones en modo transaction", "—", "Evita agotar conexiones con 8 servicios"],
@@ -461,23 +338,23 @@ chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)"
         "<strong>Dinero en <code>bigint</code> de centavos.</strong> Cero errores de redondeo.",
         "<strong>Estados como enums nativos de PostgreSQL.</strong> Validación en el motor, no solo en PHP.",
         "<strong>Borrado lógico solo donde hay valor legal o contable.</strong> El resto se borra de verdad para no arrastrar basura.",
-        "<strong>Historial inmutable</strong> en <code>order_status_history</code> y <code>auction_bids</code>: solo INSERT, nunca UPDATE.",
+        "<strong>Historial inmutable</strong> en <code>orders.historial_estado_pedido</code> y <code>auction.pujas_subasta</code>: solo INSERT, nunca UPDATE.",
     ],
     "tables": [
         ["<code>core.inquilinos</code>", "Inquilino raíz del ecosistema", "PK uuid; <code>slug</code> único; estado; plan vigente"],
-        ["<code>core.usuarios</code>", "Identidad única para clientes, riders, negocios y staff", "Columnas: id, uuid, tenant_id, email, phone_e164, password_hash, status, locale, timezone, legacy_user_id, last_login_at, created_at, updated_at, deleted_at. Índice único en <code>lower(email)</code>; teléfono E.164"],
+        ["<code>core.usuarios</code>", "Identidad única para clientes, riders, negocios y staff", "Columnas: id, uuid, tenant_id, correo, telefono, hash_contrasena, estado, idioma_local, zona_horaria, usuario_heredado_id, ultimo_acceso_at, created_at, updated_at, deleted_at. Índice único en <code>lower(email)</code>; teléfono E.164"],
         ["<code>core.roles</code> / <code>core.permisos</code>", "Autorización RBAC", "Spatie Permission; roles por tenant con scope"],
         ["<code>core.registros_auditoria</code>", "Trazabilidad de acciones", "Particionada por mes; índice (tenant_id, created_at)"],
         ["<code>core.eventos_salida</code>", "Eventos pendientes de publicar", "Particionada; índice parcial <code>WHERE published_at IS NULL</code>"],
         ["<code>business.negocios</code>", "Negocio afiliado", "Estado de aprobación; <code>plan_id</code>; unicidad de RUC"],
         ["<code>catalog.categorias</code>", "Árbol de categorías", "parent_id self-FK; slug único por tenant"],
-        ["<code>catalog.productos</code>", "Producto del marketplace", "FK negocio; <code>stock</code> con CHECK &gt;= 0; <code>search_vector</code>"],
+        ["<code>catalog.productos</code>", "Producto del marketplace", "FK negocio; <code>stock</code> con CHECK &gt;= 0; <code>vector_busqueda</code>"],
         ["<code>catalog.movimientos_inventario</code>", "Kardex de inventario", "Solo INSERT; tipo entrada/salida/ajuste"],
-        ["<code>orders.pedidos</code>", "Solicitud de servicio o pedido", "Columnas: id, uuid, tenant_id, customer_id, service_type, status, origin_address_id, destination_address_id, vehicle_type, passengers, notes, price_cents, tip_cents, currency, scheduled_at, accepted_at, picked_up_at, delivered_at, cancelled_at, cancellation_reason, rating, created_at, updated_at. Particionada por created_at; estado enum; totales en centavos"],
+        ["<code>orders.pedidos</code>", "Solicitud de servicio o pedido", "Columnas: id, uuid, tenant_id, cliente_id, tipo_servicio, estado, direccion_origen_id, direccion_destino_id, tipo_vehiculo, pasajeros, notas, precio_centavos, propina_centavos, moneda, programado_at, aceptado_at, recogido_at, entregado_at, cancelado_at, motivo_cancelacion, calificacion, created_at, updated_at. Particionada por created_at; estado enum; totales en centavos"],
         ["<code>orders.paradas_pedido</code>", "Paradas origen/destino", "Orden secuencial único por orden; <code>geom geography(Point,4326)</code>"],
         ["<code>orders.historial_estado_pedido</code>", "Historial inmutable de estados", "Solo INSERT; from/to/actor"],
-        ["<code>fleet.ubicaciones_conductor</code>", "Última posición y traza del rider", "Columnas: id, rider_id, order_id, lat, lng, geom geography(Point,4326), accuracy_m, speed_mps, heading_deg, battery_pct, recorded_at. Particionada por día; índice GiST; retención 90 días"],
-        ["<code>auction.pujas_subasta</code>", "Pujas inmutables", "Columnas: id, uuid, auction_id, bidder_id, amount_cents, currency, placed_at, withdrawn_at, withdraw_reason. Índice (auction_id, amount_cents DESC); CHECK monto &gt; base; inmutable (solo INSERT)"],
+        ["<code>fleet.ubicaciones_conductor</code>", "Última posición y traza del rider", "Columnas: id, conductor_id, pedido_id, latitud, longitud, geom geography(Point,4326), precision_m, velocidad_mps, rumbo_deg, bateria_pct, registrado_at. Particionada por día; índice GiST; retención 90 días"],
+        ["<code>auction.pujas_subasta</code>", "Pujas inmutables", "Columnas: id, uuid, subasta_id, postor_id, monto_centavos, moneda, realizado_at, retirado_at, motivo_retiro. Índice (subasta_id, monto_centavos DESC); CHECK monto &gt; base; inmutable (solo INSERT)"],
         ["<code>cms.programaciones_cms</code>", "Programación de contenido por fechas", "EXCLUDE para evitar solapamientos por bloque"],
         ["<code>billing.facturas</code>", "Documento fiscal", "Serie + correlativo único por tenant; estado; totales en centavos"],
     ],

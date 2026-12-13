@@ -99,7 +99,7 @@ E10 = {
     "tables": [
         ["<code>auction.subastas</code>", "Subasta y su estado", "Índice (status, ends_at); precio base en centavos"],
         ["<code>auction.lotes_subasta</code>", "Artículo y evidencia", "Fotos, categoría, condición"],
-        ["<code>auction.pujas_subasta</code>", "Pujas inmutables", "Índice (auction_id, amount_cents DESC); sin UPDATE"],
+        ["<code>auction.pujas_subasta</code>", "Pujas inmutables", "Índice (subasta_id, monto_centavos DESC); sin UPDATE"],
         ["<code>auction.cierres_subasta</code>", "Resultado del cierre", "Único por subasta; idempotente"],
         ["<code>auction.republicaciones_subasta</code>", "Republicaciones", "Máximo 2; guarda precio base original"],
         ["<code>auction.acciones_moderacion</code>", "Aprobaciones y rechazos", "Motivo obligatorio"],

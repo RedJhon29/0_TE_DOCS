@@ -7,6 +7,8 @@ tiempo (fue exactamente el fallo de la versión 1: documentos que parecian compl
 pero no tenian modelo de datos, contratos ni criterios verificables).
 """
 
+import re
+
 from ds import (e, ul, ol, table, callout, cards, kpis, section, prompt_card, page,
                 mermaid, DOC_VERSION, DOC_DATE)
 from stage_common import (PROMPT_PROTOCOL, TOKEN_RULES, TEST_STRATEGY, EVIDENCE_RULES,
@@ -21,6 +23,48 @@ def mermaid_label(text):
                 .replace('"', "#quot;")
                 .replace('\n', '<br/>')
                 .replace('\r', ''))
+
+
+def _recortar(texto, limite=76):
+    """Primera frase del texto, recortada por palabra, para una etiqueta de nodo."""
+    limpio = re.sub(r"<[^>]+>", "", str(texto)).strip()
+    limpio = limpio.split(". ")[0]
+    if len(limpio) <= limite:
+        return limpio
+    corte = limpio[:limite].rsplit(" ", 1)[0]
+    return corte + "…"
+
+
+def flujo_mermaid(st, limite=6):
+    """Diagrama real de la etapa: cada tarea del plan es un nodo encadenado.
+
+    Antes la etapa mostraba el mapa ASCII dentro de un solo nodo, que se veia
+    como una caja de texto. Ahora el flujo es un flowchart de verdad y el mapa
+    ASCII queda como detalle plegable para no perder informacion.
+    """
+    tareas = [_recortar(t[0], 62) for t in st.get("tasks", []) if str(t[0]).strip()][:limite]
+    if not tareas:
+        return mermaid(st.get("diagram", ""))
+    lineas = ["flowchart TD"]
+    for i, tarea in enumerate(tareas, 1):
+        lineas.append(f'  T{i}("{i}. {mermaid_label(_envolver(tarea))}")')
+        if i > 1:
+            lineas.append(f"  T{i - 1} --> T{i}")
+    return "\n".join(lineas)
+
+
+def _envolver(texto, ancho=34):
+    """Corta la etiqueta en lineas parejas para que el nodo no quede estrecho."""
+    palabras, lineas, actual = str(texto).split(), [], ""
+    for palabra in palabras:
+        if actual and len(actual) + len(palabra) + 1 > ancho:
+            lineas.append(actual)
+            actual = palabra
+        else:
+            actual = f"{actual} {palabra}".strip()
+    if actual:
+        lineas.append(actual)
+    return "<br/>".join(lineas)
 
 
 # Base de lectura y reglas heredadas que todo prompt de etapa recibe sin repetirlas
@@ -224,9 +268,9 @@ def render(st):
     sec2 = section("02", "Resumen ejecutivo", f"""
 {st["exec"]}
 <h3>Diagrama de flujo de la etapa</h3>
-<figure class="diagram"><pre class="mermaid">flowchart TD
-  D["{mermaid_label(st['diagram'])}"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
-{('<h4>Versión Mermaid del mismo flujo (legible por maquina)</h4>' + mermaid(st['mermaid'])) if st.get('mermaid') else ''}
+{mermaid(flujo_mermaid(st), "Orden de ejecución de la etapa: cada nodo es una tarea del plan.")}
+<details class="diagram-source"><summary>Mapa de dependencias entre tablas (texto plano)</summary>
+<pre>{e(st['diagram'])}</pre></details>
 {callout(st.get("why_now", "Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y "
          "su costo de corrección crece de forma no lineal si se pospone."), "rule", "Por qué ahora")}
 """)
@@ -256,7 +300,11 @@ def render(st):
     # --- 5. datos -----------------------------------------------------------
     # --- bloque de modelo ER (solo si la etapa lo trae) ---
     er_block = ""
-    if st.get("er_diagram"):
+    if st.get("er_flow"):
+        er_block += ("<h3>Mapa del modelo</h3>\n"
+                     + mermaid(st["er_flow"],
+                               "Cada nodo es un esquema de la base y el numero de tablas que contiene.") + "\n")
+    elif st.get("er_diagram"):
         er_block += ("<h3>Diagrama entidad-relación (ER) simplificado</h3>\n"
                      "<figure class=\"diagram\"><pre class=\"mermaid\">flowchart TD\n  E[\"" + mermaid_label(st["er_diagram"]) + "\"]</pre>"
                      "<figcaption>Mapa del modelo, en Mermaid.</figcaption></figure>\n")
@@ -273,9 +321,9 @@ def render(st):
                     + mermaid(st["er_mermaid"],
                               "Mismo modelo que el ER de arriba, en DSL Mermaid: editable, versionable y "
                               "legible por OpenCode sin interpretar imagenes.") + "\n")
-    for title, dsl in st.get("er_mermaids", []):
-        er_block += (f"<h3>Diagrama ER · {e(title)} (Mermaid)</h3>\n"
-                    + mermaid(dsl, f"Subconjunto del modelo: {title}.") + "\n")
+    for titulo, dsl in st.get("er_mermaids", []):
+        er_block += (f"<h3>Diagrama ER · {e(titulo)} (Mermaid)</h3>\n"
+                    + mermaid(dsl, f"Subconjunto del modelo: {titulo}.") + "\n")
 
     sec5 = section("05", "Modelo de datos involucrado", f"""
 {table(["Tabla / entidad", "Propósito", "Reglas e índices relevantes"], st["tables"])}

@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
   title: Servicio Express Thimpson · API v1
-  version: 2.3.2
+  version: 2.4.0
   description: Contrato unico del ecosistema. Generado desde schema/model.yaml y los endpoints de las 24 etapas. No editar
     a mano.
-  x-generated: '2026-12-08'
+  x-generated: '2026-12-13'
 servers:
 - url: https://api.thimpson.example/api/v1
   description: Produccion (Ocotal)
@@ -70,17 +70,17 @@ components:
   schemas:
     Carrito:
       type: object
-      description: Carrito de compra del marketplace
+      description: ''
       x-table: orders.carritos
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - user_id
-      - session_token
-      - business_id
-      - expires_at
+      - usuario_id
+      - token_sesion
+      - negocio_id
+      - expira_at
       properties:
         id:
           type: integer
@@ -99,33 +99,33 @@ components:
           type: string
           format: date-time
           default: now()
-        user_id:
+        usuario_id:
           type: integer
           format: int64
-        session_token:
+        token_sesion:
           type: string
-        business_id:
+        negocio_id:
           type: integer
           format: int64
-        expires_at:
+        expira_at:
           type: string
           format: date-time
     Direccione:
       type: object
-      description: Direcciones guardadas del cliente
+      description: ''
       x-table: orders.direcciones
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - user_id
-      - label
-      - line1
-      - reference
-      - municipality_id
-      - lat
-      - lng
+      - usuario_id
+      - etiqueta
+      - linea1
+      - referencia
+      - municipio_id
+      - latitud
+      - longitud
       - geom
       properties:
         id:
@@ -145,39 +145,39 @@ components:
           type: string
           format: date-time
           default: now()
-        user_id:
+        usuario_id:
           type: integer
           format: int64
-        label:
+        etiqueta:
           type: string
-        line1:
+        linea1:
           type: string
-        reference:
+        referencia:
           type: string
-        municipality_id:
+        municipio_id:
           type: integer
           format: int64
-        lat:
+        latitud:
           type: string
-        lng:
+        longitud:
           type: string
         geom:
           type: object
           description: GeoJSON Point (SRID 4326)
     EnviosFormulario:
       type: object
-      description: Envios de formularios
+      description: ''
       x-table: cms.envios_formulario
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - template_id
-      - status
-      - source
-      - ip_hash
-      - assigned_to
+      - plantilla_id
+      - estado
+      - origen
+      - hash_ip
+      - asignado_a
       properties:
         id:
           type: integer
@@ -196,17 +196,17 @@ components:
           type: string
           format: date-time
           default: now()
-        template_id:
+        plantilla_id:
           type: integer
           format: int64
-        status:
+        estado:
           type: string
-          default: received
-        source:
+          default: recibida
+        origen:
           type: string
-        ip_hash:
+        hash_ip:
           type: string
-        assigned_to:
+        asignado_a:
           type: integer
           format: int64
     ErrorEnvelope:
@@ -240,7 +240,7 @@ components:
               type: string
     Factura:
       type: object
-      description: Documento fiscal
+      description: ''
       x-table: billing.facturas
       required:
       - uuid
@@ -248,16 +248,16 @@ components:
       - created_at
       - updated_at
       - deleted_at
-      - business_id
-      - series
-      - number
-      - status
-      - subtotal_cents
-      - tax_cents
-      - total_cents
-      - issued_at
-      - due_at
-      - paid_at
+      - negocio_id
+      - serie
+      - numero
+      - estado
+      - subtotal_centavos
+      - impuesto_centavos
+      - total_centavos
+      - emitido_at
+      - vence_at
+      - pagado_at
       properties:
         id:
           type: integer
@@ -279,55 +279,55 @@ components:
         deleted_at:
           type: string
           format: date-time
-        business_id:
+        negocio_id:
           type: integer
           format: int64
-        series:
+        serie:
           type: string
-        number:
+        numero:
           type: string
-        status:
+        estado:
           type: string
           enum:
-          - draft
-          - issued
-          - paid
-          - void
-          - overdue
-        subtotal_cents:
+          - borrador
+          - emitida
+          - pagada
+          - anulada
+          - vencida
+        subtotal_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        tax_cents:
+        impuesto_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        total_cents:
+        total_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        issued_at:
+        emitido_at:
           type: string
           format: date-time
-        due_at:
+        vence_at:
           type: string
           format: date-time
-        paid_at:
+        pagado_at:
           type: string
           format: date-time
     ItemsCarrito:
       type: object
-      description: Lineas del carrito
+      description: ''
       x-table: orders.items_carrito
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - cart_id
-      - variant_id
-      - quantity
-      - unit_price_cents
+      - carrito_id
+      - variante_id
+      - cantidad
+      - precio_unitario_centavos
       properties:
         id:
           type: integer
@@ -346,35 +346,35 @@ components:
           type: string
           format: date-time
           default: now()
-        cart_id:
+        carrito_id:
           type: integer
           format: int64
-        variant_id:
+        variante_id:
           type: integer
           format: int64
-        quantity:
+        cantidad:
           type: integer
           format: int32
           default: 1
-        unit_price_cents:
+        precio_unitario_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
     ItemsPedido:
       type: object
-      description: Lineas del pedido con precio congelado
+      description: ''
       x-table: orders.items_pedido
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - order_id
-      - variant_id
-      - name
-      - quantity
-      - unit_price_cents
-      - total_cents
+      - pedido_id
+      - variante_id
+      - nombre
+      - cantidad
+      - precio_unitario_centavos
+      - total_centavos
       properties:
         id:
           type: integer
@@ -393,40 +393,40 @@ components:
           type: string
           format: date-time
           default: now()
-        order_id:
+        pedido_id:
           type: integer
           format: int64
-        variant_id:
+        variante_id:
           type: integer
           format: int64
-        name:
+        nombre:
           type: string
-        quantity:
+        cantidad:
           type: integer
           format: int32
-        unit_price_cents:
+        precio_unitario_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        total_cents:
+        total_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
     LotesSubasta:
       type: object
-      description: Articulo subastado y su evidencia
+      description: ''
       x-table: auction.lotes_subasta
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - seller_id
-      - title
-      - description
-      - category
-      - condition
-      - photos
+      - vendedor_id
+      - titulo
+      - descripcion
+      - categoria
+      - condicion
+      - fotos
       properties:
         id:
           type: integer
@@ -445,35 +445,35 @@ components:
           type: string
           format: date-time
           default: now()
-        seller_id:
+        vendedor_id:
           type: integer
           format: int64
-        title:
+        titulo:
           type: string
-        description:
+        descripcion:
           type: string
-        category:
+        categoria:
           type: string
-        condition:
+        condicion:
           type: string
-        photos:
+        fotos:
           type: object
           default: '[]'
     MensajesChat:
       type: object
-      description: Mensajes y metadatos de la conversacion
+      description: ''
       x-table: chat.mensajes_chat
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - session_id
-      - role
-      - content
-      - tokens_in
-      - tokens_out
-      - tool_used
+      - sesion_id
+      - rol
+      - contenido
+      - tokens_entrada
+      - tokens_salida
+      - herramienta_usada
       properties:
         id:
           type: integer
@@ -492,41 +492,41 @@ components:
           type: string
           format: date-time
           default: now()
-        session_id:
+        sesion_id:
           type: integer
           format: int64
-        role:
+        rol:
           type: string
-        content:
+        contenido:
           type: string
-        tokens_in:
+        tokens_entrada:
           type: integer
           format: int32
-        tokens_out:
+        tokens_salida:
           type: integer
           format: int32
-        tool_used:
+        herramienta_usada:
           type: string
     Negocio:
       type: object
-      description: Negocio afiliado
+      description: ''
       x-table: business.negocios
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - legal_name
-      - trade_name
+      - razon_social
+      - nombre_comercial
       - ruc
       - slug
-      - status
+      - estado
       - plan_id
-      - email
-      - phone_e164
-      - logo_path
-      - rating_avg
-      - approved_at
+      - correo
+      - telefono
+      - ruta_logo
+      - promedio_calificacion
+      - aprobado_at
       properties:
         id:
           type: integer
@@ -545,53 +545,53 @@ components:
           type: string
           format: date-time
           default: now()
-        legal_name:
+        razon_social:
           type: string
-        trade_name:
+        nombre_comercial:
           type: string
         ruc:
           type: string
         slug:
           type: string
-        status:
+        estado:
           type: string
           enum:
-          - draft
-          - submitted
-          - in_review
-          - approved
-          - rejected
-          - suspended
+          - borrador
+          - enviado
+          - en_revision
+          - aprobado
+          - rechazado
+          - suspendido
         plan_id:
           type: integer
           format: int64
-        email:
+        correo:
           type: string
-        phone_e164:
+        telefono:
           type: string
-        logo_path:
+        ruta_logo:
           type: string
-        rating_avg:
+        promedio_calificacion:
           type: string
           default: 0
-        approved_at:
+        aprobado_at:
           type: string
           format: date-time
     Notificacione:
       type: object
-      description: Notificaciones generadas
+      description: ''
       x-table: notifications.notificaciones
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - user_id
-      - type
-      - channel
-      - status
-      - payload
-      - read_at
+      - usuario_id
+      - tipo
+      - canal
+      - estado
+      - carga_util
+      - leido_at
       properties:
         id:
           type: integer
@@ -610,43 +610,43 @@ components:
           type: string
           format: date-time
           default: now()
-        user_id:
+        usuario_id:
           type: integer
           format: int64
-        type:
+        tipo:
           type: string
-        channel:
+        canal:
           type: string
-        status:
+        estado:
           type: string
           enum:
-          - queued
-          - sent
-          - delivered
-          - failed
-          - read
-        payload:
+          - en_cola
+          - enviada
+          - entregado
+          - fallido
+          - leida
+        carga_util:
           type: object
           default: '{}'
-        read_at:
+        leido_at:
           type: string
           format: date-time
     OfertasDespacho:
       type: object
-      description: Ofertas emitidas al rider
+      description: ''
       x-table: dispatch.ofertas_despacho
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - order_id
-      - rider_id
-      - status
-      - score
-      - offered_at
-      - expires_at
-      - responded_at
+      - pedido_id
+      - conductor_id
+      - estado
+      - puntaje
+      - ofrecido_at
+      - expira_at
+      - respondido_at
       properties:
         id:
           type: integer
@@ -665,35 +665,35 @@ components:
           type: string
           format: date-time
           default: now()
-        order_id:
+        pedido_id:
           type: integer
           format: int64
-        rider_id:
+        conductor_id:
           type: integer
           format: int64
-        status:
+        estado:
           type: string
           enum:
-          - offered
-          - accepted
-          - rejected
-          - expired
-          - cancelled
-        score:
+          - ofrecida
+          - aceptado
+          - rechazado
+          - expirada
+          - cancelado
+        puntaje:
           type: string
-        offered_at:
+        ofrecido_at:
           type: string
           format: date-time
           default: now()
-        expires_at:
+        expira_at:
           type: string
           format: date-time
-        responded_at:
+        respondido_at:
           type: string
           format: date-time
     PaginasCm:
       type: object
-      description: Paginas y metadatos SEO
+      description: ''
       x-table: cms.paginas_cms
       required:
       - uuid
@@ -701,10 +701,10 @@ components:
       - created_at
       - updated_at
       - slug
-      - title
-      - meta_description
-      - status
-      - published_at
+      - titulo
+      - meta_descripcion
+      - estado
+      - publicado_at
       properties:
         id:
           type: integer
@@ -725,36 +725,36 @@ components:
           default: now()
         slug:
           type: string
-        title:
+        titulo:
           type: string
-        meta_description:
+        meta_descripcion:
           type: string
-        status:
+        estado:
           type: string
           enum: &id001
-          - draft
-          - scheduled
-          - published
-          - archived
-        published_at:
+          - borrador
+          - programada
+          - publicado
+          - archivado
+        publicado_at:
           type: string
           format: date-time
     Pago:
       type: object
-      description: Pagos y estados del pedido
+      description: ''
       x-table: orders.pagos
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - order_id
-      - provider
-      - external_reference
-      - status
-      - amount_cents
-      - currency
-      - captured_at
+      - pedido_id
+      - proveedor
+      - referencia_externa
+      - estado
+      - monto_centavos
+      - moneda
+      - capturado_at
       properties:
         id:
           type: integer
@@ -773,48 +773,48 @@ components:
           type: string
           format: date-time
           default: now()
-        order_id:
+        pedido_id:
           type: integer
           format: int64
-        provider:
+        proveedor:
           type: string
-        external_reference:
+        referencia_externa:
           type: string
-        status:
+        estado:
           type: string
           enum:
-          - pending
-          - authorized
-          - captured
-          - failed
-          - refunded
-          - chargeback
-        amount_cents:
+          - pendiente
+          - autorizado
+          - capturado
+          - fallido
+          - reembolsado
+          - contracargo
+        monto_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        currency:
+        moneda:
           type: string
           default: NIO
-        captured_at:
+        capturado_at:
           type: string
           format: date-time
     ParadasPedido:
       type: object
-      description: Paradas origen/destino de la orden
+      description: ''
       x-table: orders.paradas_pedido
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - order_id
-      - sequence
-      - kind
-      - address_id
+      - pedido_id
+      - secuencia
+      - clase
+      - direccion_id
       - geom
-      - notes
-      - completed_at
+      - notas
+      - completado_at
       properties:
         id:
           type: integer
@@ -833,53 +833,53 @@ components:
           type: string
           format: date-time
           default: now()
-        order_id:
+        pedido_id:
           type: integer
           format: int64
-        sequence:
+        secuencia:
           type: integer
           format: int32
-        kind:
+        clase:
           type: string
-        address_id:
+        direccion_id:
           type: integer
           format: int64
         geom:
           type: object
           description: GeoJSON Point (SRID 4326)
-        notes:
+        notas:
           type: string
-        completed_at:
+        completado_at:
           type: string
           format: date-time
     Pedido:
       type: object
-      description: Solicitud de servicio o pedido
+      description: ''
       x-table: orders.pedidos
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - customer_id
-      - business_id
-      - service_type
-      - status
-      - origin_address_id
-      - destination_address_id
-      - vehicle_type
-      - passengers
-      - notes
-      - price_cents
-      - tip_cents
-      - currency
-      - scheduled_at
-      - accepted_at
-      - picked_up_at
-      - delivered_at
-      - cancelled_at
-      - cancellation_reason
-      - rating
+      - cliente_id
+      - negocio_id
+      - tipo_servicio
+      - estado
+      - direccion_origen_id
+      - direccion_destino_id
+      - tipo_vehiculo
+      - pasajeros
+      - notas
+      - precio_centavos
+      - propina_centavos
+      - moneda
+      - programado_at
+      - aceptado_at
+      - recogido_at
+      - entregado_at
+      - cancelado_at
+      - motivo_cancelacion
+      - calificacion
       properties:
         id:
           type: integer
@@ -898,43 +898,43 @@ components:
           type: string
           format: date-time
           default: now()
-        customer_id:
+        cliente_id:
           type: integer
           format: int64
-        business_id:
+        negocio_id:
           type: integer
           format: int64
-        service_type:
+        tipo_servicio:
           type: string
           enum:
           - mandado
-          - delivery
+          - entrega
           - encomienda
           - viaje_expreso
           - transporte
           - acarreo
           - mudanza
-        status:
+        estado:
           type: string
           enum:
-          - draft
-          - quoted
-          - pending
-          - assigned
-          - accepted
-          - picked_up
-          - in_transit
-          - delivered
-          - cancelled
-          - failed
-          - refunded
-        origin_address_id:
+          - borrador
+          - cotizado
+          - pendiente
+          - asignado
+          - aceptado
+          - recogido
+          - en_transito
+          - entregado
+          - cancelado
+          - fallido
+          - reembolsado
+        direccion_origen_id:
           type: integer
           format: int64
-        destination_address_id:
+        direccion_destino_id:
           type: integer
           format: int64
-        vehicle_type:
+        tipo_vehiculo:
           type: string
           enum:
           - moto
@@ -942,58 +942,58 @@ components:
           - camioneta
           - camion
           - furgon
-        passengers:
+        pasajeros:
           type: integer
           format: int32
-        notes:
+        notas:
           type: string
-        price_cents:
+        precio_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
           default: 0
-        tip_cents:
+        propina_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
           default: 0
-        currency:
+        moneda:
           type: string
           default: NIO
-        scheduled_at:
+        programado_at:
           type: string
           format: date-time
-        accepted_at:
+        aceptado_at:
           type: string
           format: date-time
-        picked_up_at:
+        recogido_at:
           type: string
           format: date-time
-        delivered_at:
+        entregado_at:
           type: string
           format: date-time
-        cancelled_at:
+        cancelado_at:
           type: string
           format: date-time
-        cancellation_reason:
+        motivo_cancelacion:
           type: string
-        rating:
+        calificacion:
           type: integer
           format: int32
     Plane:
       type: object
-      description: Planes Free, Pro, Premium y Gold
+      description: ''
       x-table: billing.planes
       required:
       - uuid
       - created_at
       - updated_at
-      - code
-      - name
-      - price_cents
-      - currency
-      - interval
-      - active
+      - codigo
+      - nombre
+      - precio_centavos
+      - moneda
+      - intervalo
+      - activo
       properties:
         id:
           type: integer
@@ -1009,27 +1009,27 @@ components:
           type: string
           format: date-time
           default: now()
-        code:
+        codigo:
           type: string
-        name:
+        nombre:
           type: string
-        price_cents:
+        precio_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
           default: 0
-        currency:
+        moneda:
           type: string
           default: NIO
-        interval:
+        intervalo:
           type: string
           default: monthly
-        active:
+        activo:
           type: boolean
           default: true
     PlantillasFormulario:
       type: object
-      description: Plantilla de formulario
+      description: ''
       x-table: cms.plantillas_formulario
       required:
       - uuid
@@ -1037,9 +1037,9 @@ components:
       - created_at
       - updated_at
       - slug
-      - name
+      - nombre
       - version
-      - status
+      - estado
       properties:
         id:
           type: integer
@@ -1060,36 +1060,36 @@ components:
           default: now()
         slug:
           type: string
-        name:
+        nombre:
           type: string
         version:
           type: integer
           format: int32
           default: 1
-        status:
+        estado:
           type: string
           enum: *id001
     Producto:
       type: object
-      description: Producto del marketplace
+      description: ''
       x-table: catalog.productos
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - business_id
-      - category_id
-      - name
+      - negocio_id
+      - categoria_id
+      - nombre
       - slug
       - sku
-      - description
-      - price_cents
-      - currency
+      - descripcion
+      - precio_centavos
+      - moneda
       - stock
-      - status
-      - images
-      - search_vector
+      - estado
+      - imagenes
+      - vector_busqueda
       properties:
         id:
           type: integer
@@ -1108,56 +1108,56 @@ components:
           type: string
           format: date-time
           default: now()
-        business_id:
+        negocio_id:
           type: integer
           format: int64
-        category_id:
+        categoria_id:
           type: integer
           format: int64
-        name:
+        nombre:
           type: string
         slug:
           type: string
         sku:
           type: string
-        description:
+        descripcion:
           type: string
-        price_cents:
+        precio_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        currency:
+        moneda:
           type: string
           default: NIO
         stock:
           type: integer
           format: int32
           default: 0
-        status:
+        estado:
           type: string
-          default: active
-        images:
+          default: activo
+        imagenes:
           type: object
           default: '[]'
-        search_vector:
+        vector_busqueda:
           type: string
     PujasSubasta:
       type: object
-      description: Pujas inmutables
+      description: ''
       x-table: auction.pujas_subasta
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - auction_id
-      - bidder_id
-      - amount_cents
-      - currency
-      - status
-      - placed_at
-      - withdrawn_at
-      - withdraw_reason
+      - subasta_id
+      - postor_id
+      - monto_centavos
+      - moneda
+      - estado
+      - realizado_at
+      - retirado_at
+      - motivo_retiro
       properties:
         id:
           type: integer
@@ -1176,51 +1176,51 @@ components:
           type: string
           format: date-time
           default: now()
-        auction_id:
+        subasta_id:
           type: integer
           format: int64
-        bidder_id:
+        postor_id:
           type: integer
           format: int64
-        amount_cents:
+        monto_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        currency:
+        moneda:
           type: string
           default: NIO
-        status:
+        estado:
           type: string
           enum:
-          - active
-          - winning
-          - outbid
-          - withdrawn
-          - rejected
-        placed_at:
+          - activo
+          - ganadora
+          - superada
+          - retirada
+          - rechazado
+        realizado_at:
           type: string
           format: date-time
           default: now()
-        withdrawn_at:
+        retirado_at:
           type: string
           format: date-time
-        withdraw_reason:
+        motivo_retiro:
           type: string
     Resena:
       type: object
-      description: Resenas verificadas
+      description: ''
       x-table: orders.resenas
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - order_id
-      - author_id
-      - subject_id
-      - rating
-      - comment
-      - status
+      - pedido_id
+      - autor_id
+      - sujeto_id
+      - calificacion
+      - comentario
+      - estado
       properties:
         id:
           type: integer
@@ -1239,38 +1239,38 @@ components:
           type: string
           format: date-time
           default: now()
-        order_id:
+        pedido_id:
           type: integer
           format: int64
-        author_id:
+        autor_id:
           type: integer
           format: int64
-        subject_id:
+        sujeto_id:
           type: integer
           format: int64
-        rating:
+        calificacion:
           type: integer
           format: int32
-        comment:
+        comentario:
           type: string
-        status:
+        estado:
           type: string
-          default: published
+          default: publicado
     SesionesChat:
       type: object
-      description: Sesion de conversacion por canal
+      description: ''
       x-table: chat.sesiones_chat
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - channel
-      - user_id
-      - external_id
-      - status
-      - assigned_to
-      - closed_at
+      - canal
+      - usuario_id
+      - id_externo
+      - estado
+      - asignado_a
+      - cerrado_at
       properties:
         id:
           type: integer
@@ -1289,38 +1289,38 @@ components:
           type: string
           format: date-time
           default: now()
-        channel:
+        canal:
           type: string
-        user_id:
+        usuario_id:
           type: integer
           format: int64
-        external_id:
+        id_externo:
           type: string
-        status:
+        estado:
           type: string
-          default: open
-        assigned_to:
+          default: abierto
+        asignado_a:
           type: integer
           format: int64
-        closed_at:
+        cerrado_at:
           type: string
           format: date-time
     Subasta:
       type: object
-      description: Subasta y su estado
+      description: ''
       x-table: auction.subastas
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - lot_id
-      - status
-      - base_cents
-      - min_increment_cents
-      - starts_at
-      - ends_at
-      - currency
+      - lote_id
+      - estado
+      - base_centavos
+      - incremento_minimo_centavos
+      - inicia_at
+      - termina_at
+      - moneda
       properties:
         id:
           type: integer
@@ -1339,35 +1339,35 @@ components:
           type: string
           format: date-time
           default: now()
-        lot_id:
+        lote_id:
           type: integer
           format: int64
-        status:
+        estado:
           type: string
           enum:
-          - draft
-          - scheduled
-          - active
-          - closed
-          - settled
-          - cancelled
-          - rejected
-        base_cents:
+          - borrador
+          - programada
+          - activo
+          - cerrado
+          - liquidada
+          - cancelado
+          - rechazado
+        base_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        min_increment_cents:
+        incremento_minimo_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
           default: 1000
-        starts_at:
+        inicia_at:
           type: string
           format: date-time
-        ends_at:
+        termina_at:
           type: string
           format: date-time
-        currency:
+        moneda:
           type: string
           default: NIO
     SuccessEnvelope:
@@ -1404,19 +1404,19 @@ components:
           example: req_01J8Z8Q9K2
     Suscripcione:
       type: object
-      description: Suscripcion del negocio
+      description: ''
       x-table: billing.suscripciones
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - business_id
+      - negocio_id
       - plan_id
-      - status
-      - current_period_start
-      - current_period_end
-      - cancelled_at
+      - estado
+      - inicio_periodo_actual
+      - fin_periodo_actual
+      - cancelado_at
       properties:
         id:
           type: integer
@@ -1435,48 +1435,48 @@ components:
           type: string
           format: date-time
           default: now()
-        business_id:
+        negocio_id:
           type: integer
           format: int64
         plan_id:
           type: integer
           format: int64
-        status:
+        estado:
           type: string
           enum:
-          - trialing
-          - active
-          - past_due
-          - cancelled
-          - suspended
-        current_period_start:
+          - en_prueba
+          - activo
+          - vencida_suscripcion
+          - cancelado
+          - suspendido
+        inicio_periodo_actual:
           type: string
           format: date-time
-        current_period_end:
+        fin_periodo_actual:
           type: string
           format: date-time
-        cancelled_at:
+        cancelado_at:
           type: string
           format: date-time
     UbicacionesConductor:
       type: object
-      description: Ultima posicion y traza del rider
+      description: ''
       x-table: fleet.ubicaciones_conductor
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - rider_id
-      - order_id
-      - lat
-      - lng
+      - conductor_id
+      - pedido_id
+      - latitud
+      - longitud
       - geom
-      - accuracy_m
-      - speed_mps
-      - heading_deg
-      - battery_pct
-      - recorded_at
+      - precision_m
+      - velocidad_mps
+      - rumbo_deg
+      - bateria_pct
+      - registrado_at
       properties:
         id:
           type: integer
@@ -1495,36 +1495,36 @@ components:
           type: string
           format: date-time
           default: now()
-        rider_id:
+        conductor_id:
           type: integer
           format: int64
-        order_id:
+        pedido_id:
           type: integer
           format: int64
-        lat:
+        latitud:
           type: string
-        lng:
+        longitud:
           type: string
         geom:
           type: object
           description: GeoJSON Point (SRID 4326)
-        accuracy_m:
+        precision_m:
           type: string
-        speed_mps:
+        velocidad_mps:
           type: string
-        heading_deg:
+        rumbo_deg:
           type: integer
           format: int32
-        battery_pct:
+        bateria_pct:
           type: integer
           format: int32
-        recorded_at:
+        registrado_at:
           type: string
           format: date-time
           default: now()
     Usuario:
       type: object
-      description: Identidad unica para clientes, riders, negocios y staff
+      description: ''
       x-table: core.usuarios
       required:
       - uuid
@@ -1532,16 +1532,16 @@ components:
       - created_at
       - updated_at
       - deleted_at
-      - email
-      - phone_e164
-      - password_hash
-      - status
-      - locale
-      - timezone
-      - legacy_user_id
-      - email_verified_at
-      - phone_verified_at
-      - last_login_at
+      - correo
+      - telefono
+      - hash_contrasena
+      - estado
+      - idioma_local
+      - zona_horaria
+      - usuario_heredado_id
+      - correo_verificado_at
+      - telefono_verificado_at
+      - ultimo_acceso_at
       properties:
         id:
           type: integer
@@ -1563,52 +1563,52 @@ components:
         deleted_at:
           type: string
           format: date-time
-        email:
+        correo:
           type: string
-        phone_e164:
+        telefono:
           type: string
-        password_hash:
+        hash_contrasena:
           type: string
-        status:
+        estado:
           type: string
           enum:
-          - pending
-          - active
-          - suspended
-          - blocked
-          - deleted
-        locale:
+          - pendiente
+          - activo
+          - suspendido
+          - bloqueado
+          - eliminado
+        idioma_local:
           type: string
           default: es-NI
-        timezone:
+        zona_horaria:
           type: string
           default: America/Managua
-        legacy_user_id:
+        usuario_heredado_id:
           type: integer
           format: int64
-        email_verified_at:
+        correo_verificado_at:
           type: string
           format: date-time
-        phone_verified_at:
+        telefono_verificado_at:
           type: string
           format: date-time
-        last_login_at:
+        ultimo_acceso_at:
           type: string
           format: date-time
     VariantesProducto:
       type: object
-      description: Variantes y precios
+      description: ''
       x-table: catalog.variantes_producto
       required:
       - uuid
       - tenant_id
       - created_at
       - updated_at
-      - product_id
+      - producto_id
       - sku
-      - name
-      - price_cents
-      - attributes
+      - nombre
+      - precio_centavos
+      - atributos
       properties:
         id:
           type: integer
@@ -1627,18 +1627,18 @@ components:
           type: string
           format: date-time
           default: now()
-        product_id:
+        producto_id:
           type: integer
           format: int64
         sku:
           type: string
-        name:
+        nombre:
           type: string
-        price_cents:
+        precio_centavos:
           type: integer
           format: int64
           description: Monto en centavos de NIO
-        attributes:
+        atributos:
           type: object
           default: '{}'
 paths:

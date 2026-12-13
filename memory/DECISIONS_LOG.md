@@ -26,3 +26,4 @@
 | 2026-12-08 | Modelo de datos centralizado en schema/model.yaml como fuente unica | Arquitecto | ADR-022 | Elimina contradicciones entre R03, ER de E01 y OpenAPI; todo se regenera |
 | 2026-12-08 | Auditoria critica: modelo como fuente de verdad, config para registros, verificador blindado | Arquitecto | ADR-023 | Evita promesas de tablas inexistentes y detecta regresiones estructurales |
 | 2026-12-08 | Convención de idioma: código, BD, tablas, variables, funciones, métodos y clases en español (camelCase); interfaz y docs en español | Arquitecto | ADR-024 | Alinea el código con el dominio nicaragüense y con el equipo; migración aditiva de nombres ingleses existentes |
+| 2026-12-13 | Estructura oficial de la base en español: 291 columnas de dominio traducidas, enums y valores en español, dinero con sufijo `_centavos` | Arquitecto | ADR-024 | Cierra la migración aditiva de ADR-024; solo quedan en inglés las columnas base y los identificadores técnicos |

@@ -4,164 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Estructura canónica, reglas de dependencia, puntos de extensión, NFR medibles y playbook para crecer sin romper la plataforma.">
-<meta name="generator" content="Thimpson Docs Engine v2.3.2">
+<meta name="generator" content="Thimpson Docs Engine v2.4.0">
 <title>R11 · Blueprint de ingenieria y extensibilidad · Servicio Express Thimpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050a12; --bg-2:#08111f; --panel:#0d1828; --panel-2:#101f33;
-  --line:#1e3350; --line-soft:#16283f;
-  --text:#e8f0fc; --muted:#9ab0cd; --dim:#6f88a8;
-  --accent:#3b82f6; --accent-2:#60a5fa; --accent-ink:#0b1a30;
-  --ok:#22c55e; --ok-bg:#082016; --warn:#f59e0b; --warn-bg:#241805;
-  --bad:#ef4444; --bad-bg:#250d0d; --info:#38bdf8;
-  --radius:16px; --radius-sm:10px;
-  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --navy:#000a2d; --navy-2:#0b1a3d; --blue:#3589f1; --blue-dark:#2171d3;
+  --orange:#ff3500; --orange-2:#ff872d; --orange-dark:#e66e13;
+  --bg:#ffffff; --surface:#f7f9fc; --panel:#ffffff; --panel-2:#f8fbff;
+  --line:#e7ecf5; --line-soft:#eff3f9;
+  --text:#5b6477; --muted:#7a8290; --dim:#98a0ad;
+  --ok:#15803d; --ok-bg:#f1fbf5; --warn:#b45309; --warn-bg:#fff9ec;
+  --bad:#c02626; --bad-bg:#fef4f4; --info:#3589f1; --info-bg:#f2f7ff;
+  --radius:8px; --radius-sm:5px;
+  --font:'Poppins','Rubik','Segoe UI',system-ui,-apple-system,sans-serif;
   --mono:'Cascadia Code','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
-  --shadow:0 18px 48px rgba(0,0,0,.45);
+  --shadow:0 14px 34px rgba(0,10,45,.07);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:
-    radial-gradient(1100px 620px at 78% -10%,rgba(59,130,246,.16),transparent 62%),
-    radial-gradient(900px 500px at 0% 0%,rgba(14,116,144,.12),transparent 55%),
-    linear-gradient(180deg,var(--bg),var(--bg-2) 40%,#061020 100%);
-  background-attachment:fixed;color:var(--text);font-family:var(--font);
-  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
-}
-a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid rgba(96,165,250,.25)}
-a:hover{color:#fff;border-bottom-color:#fff}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:99}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none;transition:color .25s ease}
+a:hover{color:var(--orange)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:10px 16px;z-index:99}
 .skip:focus{left:12px;top:12px}
 /* ---------- cabecera ---------- */
-.topbar{
-  position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
-  background:rgba(5,10,18,.82);border-bottom:1px solid var(--line-soft);
-}
-.topbar-in{max-width:1420px;margin:0 auto;padding:10px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;color:#fff;border:0}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
-.crumbs{color:var(--dim);font-size:.82rem}
-.crumbs a{color:var(--muted);border:0}
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;min-height:78px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;letter-spacing:.3px;
+  color:var(--navy);text-transform:uppercase}
+.brand .dot{width:34px;height:34px;border-radius:6px;background:var(--navy);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.5px}
+.crumbs{color:var(--dim);font-size:.8rem}
+.crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
-.topbar .v{font-size:.75rem;color:var(--dim);font-family:var(--mono)}
+.topmenu{display:flex;gap:20px;align-items:center;font-size:.87rem;font-weight:500}
+.topmenu a{color:var(--navy);padding:6px 0;border-bottom:2px solid transparent}
+.topmenu a:hover{border-bottom-color:var(--orange);color:var(--navy)}
+.topbar .v{font-size:.72rem;color:var(--dim);font-family:var(--mono);letter-spacing:.02em}
 /* ---------- portada ---------- */
-header.hero{
-  border-bottom:1px solid var(--line-soft);padding:52px 22px 38px;
-  background:radial-gradient(760px 300px at 82% 0%,rgba(59,130,246,.22),transparent 68%);
-}
-.hero-in{max-width:1420px;margin:0 auto}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:14px}
-h1{margin:0 0 12px;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.18;letter-spacing:-.6px;color:#fff}
-.lead{color:var(--muted);max-width:92ch;font-size:1.03rem;margin:0 0 20px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.badge{background:#0f2036;border:1px solid var(--line);color:#cfe0ff;border-radius:999px;
-  padding:5px 12px;font-size:.78rem;white-space:nowrap}
-.badge.ok{background:var(--ok-bg);border-color:#14532d;color:#a7f3d0}
-.badge.warn{background:var(--warn-bg);border-color:#57410c;color:#fde68a}
-.badge.bad{background:var(--bad-bg);border-color:#5b1b1b;color:#fecaca}
-.badge.info{background:#062432;border-color:#0e4a63;color:#a5f3fc}
+header.hero{border-bottom:1px solid var(--line);padding:64px 24px 58px;
+  background:
+    radial-gradient(900px 320px at 88% -30%,rgba(53,137,241,.12),transparent 70%),
+    radial-gradient(700px 280px at 4% 120%,rgba(255,135,45,.10),transparent 70%),
+    var(--surface)}
+.hero-in{max-width:1300px;margin:0 auto}
+.kicker{display:inline-block;font-size:.82rem;letter-spacing:.06em;color:var(--blue);
+  font-weight:600;margin-bottom:16px}
+h1{margin:0 0 16px;font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.24;
+  letter-spacing:-.4px;color:var(--navy);font-weight:700}
+.lead{color:var(--muted);max-width:88ch;font-size:1.02rem;margin:0 0 24px}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.badge{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:4px;
+  padding:5px 13px;font-size:.78rem;font-weight:500;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);border-color:#cdebd8;color:var(--ok)}
+.badge.warn{background:var(--warn-bg);border-color:#f3e2bf;color:var(--warn)}
+.badge.bad{background:var(--bad-bg);border-color:#f3d3d3;color:var(--bad)}
+.badge.info{background:var(--info-bg);border-color:#d6e6fd;color:var(--blue-dark)}
 /* ---------- estructura ---------- */
-.layout{max-width:1420px;margin:0 auto;padding:26px 22px 100px;display:grid;
-  grid-template-columns:minmax(0,1fr) 286px;gap:34px;align-items:start}
+.layout{max-width:1300px;margin:0 auto;padding:48px 24px 96px;display:grid;
+  grid-template-columns:minmax(0,1fr) 292px;gap:40px;align-items:start}
 .layout.solo{grid-template-columns:minmax(0,1fr)}
 main{min-width:0}
-nav.toc{position:sticky;top:74px;background:rgba(13,24,40,.9);border:1px solid var(--line);
-  border-radius:var(--radius);padding:18px 16px;font-size:.85rem;max-height:calc(100vh - 100px);overflow:auto}
-nav.toc h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
-  margin:0 0 12px;border:0;padding:0}
+nav.toc{position:sticky;top:96px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 20px;font-size:.86rem;max-height:calc(100vh - 120px);overflow:auto;
+  box-shadow:var(--shadow)}
+nav.toc h2{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  margin:0 0 14px;border:0;padding:0;font-weight:700}
 nav.toc ol{margin:0;padding-left:18px;color:var(--muted)}
-nav.toc li{margin:5px 0}
-nav.toc a{color:#b9cbe6;border:0;display:inline-block;padding:1px 0}
-nav.toc a:hover{color:#fff}
+nav.toc li{margin:7px 0}
+nav.toc a{color:var(--navy);display:inline-block;padding:1px 0}
+nav.toc a:hover{color:var(--blue)}
 /* ---------- secciones ---------- */
-section.block{background:linear-gradient(180deg,rgba(16,31,51,.94),rgba(11,22,38,.94));
-  border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin:0 0 20px;
-  box-shadow:0 10px 28px rgba(0,0,0,.22);scroll-margin-top:82px}
-section.block.hi{border-color:#2b5b97;background:linear-gradient(180deg,rgba(18,38,64,.97),rgba(10,22,38,.97))}
+section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 36px;margin:0 0 26px;box-shadow:var(--shadow);scroll-margin-top:100px}
+section.block.hi{border-color:#cfe0fb;background:linear-gradient(180deg,#fbfdff,#f5f9ff)}
 section.block.warn{border-left:4px solid var(--warn)}
 section.block.danger{border-left:4px solid var(--bad)}
 section.block.ok{border-left:4px solid var(--ok)}
-section.block h2{margin:0 0 14px;font-size:1.32rem;color:#fff;letter-spacing:-.25px;display:flex;gap:12px;align-items:baseline}
-section.block h2 .n{font-family:var(--mono);font-size:.85rem;color:var(--accent-2);
-  background:#0a1b31;border:1px solid var(--line);border-radius:6px;padding:2px 8px;flex:none}
-h3{margin:22px 0 8px;font-size:1.05rem;color:#d6e6ff}
-h4{margin:16px 0 6px;font-size:.94rem;color:#a9c7ff;text-transform:uppercase;letter-spacing:.06em}
-p{margin:10px 0;color:#dbe7f8}
+section.block h2{margin:0 0 18px;font-size:1.45rem;color:var(--navy);letter-spacing:-.2px;
+  display:flex;gap:12px;align-items:baseline;font-weight:700}
+section.block h2 .n{font-family:var(--mono);font-size:.78rem;color:var(--blue);
+  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:2px 8px;flex:none}
+h3{margin:26px 0 8px;font-size:1.12rem;color:var(--navy);font-weight:600}
+h4{margin:18px 0 6px;font-size:.82rem;color:var(--blue-dark);text-transform:uppercase;
+  letter-spacing:.1em;font-weight:600}
+p{margin:11px 0;color:var(--text)}
 small,.small{font-size:.84rem;color:var(--muted)}
-ul,ol{padding-left:22px;margin:8px 0}
-li{margin:6px 0;color:#d5e2f4}
-li>strong{color:#fff}
-.table-wrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px;margin:14px 0}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:7px 0;color:var(--text)}
+li>strong{color:var(--navy)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:18px 0}
 table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
-th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
-th{background:#102540;color:#bfd7f8;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;
-  position:sticky;top:0;font-weight:700}
-tbody tr:nth-child(even){background:rgba(255,255,255,.016)}
-tbody tr:hover{background:rgba(59,130,246,.07)}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+th{background:#f4f7fd;color:var(--navy);font-size:.74rem;text-transform:uppercase;
+  letter-spacing:.08em;position:sticky;top:0;font-weight:600}
+tbody tr:nth-child(even){background:#fbfcfe}
+tbody tr:hover{background:var(--info-bg)}
 td code,li code,p code{white-space:nowrap}
-code{font-family:var(--mono);font-size:.86em;background:#04101f;border:1px solid var(--line-soft);
-  border-radius:6px;padding:1px 6px;color:#bfe0ff}
-pre{font-family:var(--mono);font-size:.83rem;line-height:1.62;background:#030b15;
-  border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;
-  white-space:pre-wrap;word-break:break-word;color:#d6e8ff;margin:12px 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;color:#16406e}
+pre{font-family:var(--mono);font-size:.83rem;line-height:1.65;background:#0b1416;
+  border:1px solid #12232b;border-radius:var(--radius);padding:18px 20px;overflow:auto;
+  white-space:pre-wrap;word-break:break-word;color:#d7e6f5;margin:14px 0}
 /* ---------- tarjetas ---------- */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
-.card{background:#0b1a2d;border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,10,45,.09)}
 .card h4{margin-top:0}
-.callout{border-radius:12px;padding:14px 18px;margin:14px 0;border-left:4px solid var(--info);
-  background:#071b26;color:#cfe9f5;font-size:.94rem}
-.callout b{color:#fff}
-.callout.rule{border-left-color:var(--accent);background:#0a1a2f;color:#d7e6ff}
-.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#ccf5dd}
-.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#ffe6b3}
-.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#ffd0d0}
-.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
-.kpi .box{background:#08192c;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.kpi .v{font-family:var(--mono);font-size:1.35rem;color:#fff;font-weight:700}
-.kpi .l{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.callout{border-radius:var(--radius);padding:16px 20px;margin:18px 0;border-left:4px solid var(--blue);
+  background:var(--info-bg);color:#33506f;font-size:.94rem}
+.callout b{color:var(--navy)}
+.callout.rule{border-left-color:var(--blue);background:#f5f9ff;color:#33506f}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#1c6b41}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#8a5a12}
+.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#8f2b2b}
+.kpi{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:18px 0}
+.kpi .box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.kpi .v{font-family:var(--font);font-size:1.7rem;color:var(--navy);font-weight:700;line-height:1.2}
+.kpi .l{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-top:4px}
 /* ---------- prompts ---------- */
-.prompt{background:#04140d;border:1px solid #14532d;border-radius:14px;margin:16px 0;overflow:hidden}
-.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 16px;
-  background:#062315;border-bottom:1px solid #14532d}
-.prompt .ph .id{font-family:var(--mono);font-size:.76rem;background:#0b3a22;color:#a7f3d0;
-  border:1px solid #1d6b41;border-radius:6px;padding:1px 7px}
-.prompt .ph .name{font-weight:700;color:#e8fff1;font-size:.94rem}
-.prompt .ph .when{color:#8fc9a8;font-size:.78rem}
+.prompt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0;overflow:hidden;
+  box-shadow:var(--shadow)}
+.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;
+  background:#f7f9fc;border-bottom:1px solid var(--line)}
+.prompt .ph .id{font-family:var(--mono);font-size:.74rem;background:var(--navy);color:#fff;
+  border-radius:4px;padding:2px 8px}
+.prompt .ph .name{font-weight:600;color:var(--navy);font-size:.95rem}
+.prompt .ph .when{color:var(--muted);font-size:.78rem}
 .prompt .ph .spacer{flex:1}
-.prompt .ph button{cursor:pointer;background:#0d3a24;color:#b9f8d3;border:1px solid #1d6b41;
-  border-radius:8px;padding:4px 10px;font-size:.75rem;font-family:var(--font)}
-.prompt .ph button:hover{background:#14532d;color:#fff}
-.prompt pre{margin:0;border:0;border-radius:0;background:#03100a;color:#d8ffe8}
+.prompt .ph button{cursor:pointer;background:#fff;color:var(--navy);border:1px solid var(--line);
+  border-radius:4px;padding:5px 12px;font-size:.75rem;font-family:var(--font);font-weight:500;
+  transition:background .2s ease,color .2s ease,border-color .2s ease}
+.prompt .ph button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.prompt pre{margin:0;border:0;border-radius:0;background:#0b1416;color:#d9e8f6}
 /* ---------- varios ---------- */
-.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:999px;
-  padding:2px 9px;border:1px solid var(--line);color:#cfe0ff;background:#102540}
-.pill.p0{background:#1e293b;color:#e2e8f0}.pill.p1{background:#172554;color:#bfdbfe}
-.pill.p2{background:#052e16;color:#bbf7d0}.pill.p3{background:#3b1d05;color:#fed7aa}
-.pill.p4{background:#2e1065;color:#ddd6fe}.pill.p5{background:#4a0519;color:#fecdd3}
-.pill.p6{background:#083344;color:#a5f3fc}.pill.p7{background:#3f2d05;color:#fde68a}
-.pill.p8{background:#1f2937;color:#d1d5db}.pill.tr{background:#0b3a4a;color:#a5f3fc}
-.tag-ok{color:#86efac}.tag-warn{color:#fcd34d}.tag-bad{color:#fca5a5}
-hr{border:0;border-top:1px solid var(--line-soft);margin:26px 0}
-footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18px;color:var(--dim);font-size:.82rem}
-.toTop{position:fixed;right:20px;bottom:20px;background:#102540;border:1px solid var(--line);
-  color:#cfe0ff;border-radius:999px;padding:10px 15px;font-size:.8rem;box-shadow:var(--shadow);z-index:50}
-.toTop:hover{background:var(--accent);color:#fff}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.03em;border-radius:4px;
+  padding:2px 9px;border:1px solid var(--line);color:var(--navy);background:var(--surface)}
+.pill.p0{background:#eef1f6;color:#33415a}.pill.p1{background:#eaf2fe;color:#1b4f96}
+.pill.p2{background:#eafaf0;color:#17693c}.pill.p3{background:#fff4e6;color:#96500c}
+.pill.p4{background:#f1ecfd;color:#4c2a9b}.pill.p5{background:#fdeef2;color:#9c2444}
+.pill.p6{background:#e9f8fd;color:#12657d}.pill.p7{background:#fdf7e3;color:#8a6100}
+.pill.p8{background:#eff1f5;color:#3c4655}.pill.tr{background:#eaf7fd;color:#12657d}
+.tag-ok{color:var(--ok)}.tag-warn{color:var(--warn)}.tag-bad{color:var(--bad)}
+hr{border:0;border-top:1px solid var(--line-soft);margin:30px 0}
+footer.doc{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;color:var(--dim);font-size:.82rem}
+.toTop{position:fixed;right:22px;bottom:22px;background:var(--navy);border:1px solid var(--navy);
+  color:#fff;border-radius:6px;padding:11px 16px;font-size:.8rem;box-shadow:var(--shadow);z-index:50;
+  transition:background .25s ease}
+.toTop:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 /* ---------- diagramas legibles por maquina (Mermaid) ---------- */
-.diagram{background:#040d19;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
-  margin:14px 0;overflow:auto;text-align:center}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  margin:18px 0;overflow:auto;text-align:center}
+.diagram svg{max-width:100%;height:auto}
 .diagram pre.mermaid{margin:0;background:transparent;border:0;padding:0;text-align:left;
-  white-space:pre;color:#cfe4ff;font-family:var(--mono);font-size:.82rem;line-height:1.7}
-.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:10px;text-align:left}
-.diagram-source{margin:10px 0 0}
+  white-space:pre;color:var(--navy);font-family:var(--mono);font-size:.82rem;line-height:1.7}
+.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:12px;text-align:left}
+.diagram-source{margin:12px 0 0}
 .diagram-source summary{cursor:pointer;font-size:.76rem;color:var(--muted);letter-spacing:.04em}
 .diagram-source pre{margin:8px 0 0;font-size:.78rem}
 /* ---------- arbol (mapas mentales) ---------- */
-.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:#040d19;
-  border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;white-space:pre;color:#cfe4ff}
-.tree b{color:#fff}
-.tree i{color:#7dd3fc;font-style:normal}
+.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;white-space:pre;
+  color:#1b3a5e}
+.tree b{color:var(--navy)}
+.tree i{color:var(--blue);font-style:normal}
+/* ---------- enlaces del indice ---------- */
+.linklist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.linklist a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;color:var(--navy);font-size:.92rem;transition:border-color .25s ease,box-shadow .25s ease}
+.linklist a:hover{border-color:var(--blue);box-shadow:var(--shadow);color:var(--navy)}
+.linklist .num{font-family:var(--mono);font-size:.76rem;color:var(--blue);margin-right:9px;
+  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:1px 6px}
+/* ---------- pie ---------- */
+footer.doc{color:var(--muted)}
 /* ---------- impresion ---------- */
 @media print{
   body{background:#fff;color:#111}
@@ -176,16 +196,18 @@ footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18p
 @media (max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
   nav.toc{position:static;max-height:none;order:-1}
+  .topmenu{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="topbar"><div class="topbar-in">
-  <a class="brand" href="index.html"><span class="dot"></span>THIMPSON EXPRESS</a>
+  <a class="brand" href="index.html"><span class="dot">TE</span>Thimpson Express</a>
   <span class="crumbs"><a href="index.html">Índice</a> / Referencias / R11</span>
   <span class="spacer"></span>
-  <span class="v">docs v2.3.2 · 2026-12-08</span>
+  <nav class="topmenu"><a href="index.html">Inicio</a><a href="E01_Base_Datos_PostgreSQL.html">Datos</a><a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a><a href="R02_Contratos_API.html">Contratos</a><a href="R06_Playbook_Prompts.html">Prompts</a></nav>
+  <span class="v">v2.4.0 · 2026-12-13</span>
 </div></div>
 <header class="hero"><div class="hero-in">
   <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
@@ -301,10 +323,10 @@ núcleo. Cada punto tiene una <strong>prueba de contrato</strong> que toda imple
 <div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Ninguna ruptura silenciosa: todo cambio incompatible tiene plan, plazo y verificación.</caption><thead><tr><th>Frente</th><th>Regla de cambio</th><th>Ventana / plazo</th><th>Verificación en CI</th></tr></thead><tbody><tr><td>API</td><td>Aditivo en /api/v1: campos opcionales y rutas nuevas. Ruptura = /api/v2</td><td>Coexistencia minima 90 dias; header Sunset</td><td>oasdiff breaking-change sobre OpenAPI</td></tr><tr><td>Esquema</td><td>Expand/contract en dos despliegues; renombrar = agregar + backfill + deprecar</td><td>Contract en release posterior, con respaldo</td><td>migrate --pretend + prueba de rollback</td></tr><tr><td>Eventos</td><td>event_type con sufijo de versión; consumidores ignoran campos desconocidos</td><td>Dos versiones activas mientras haya consumidores</td><td>Test de contrato de evento</td></tr><tr><td>Jobs y webhooks</td><td>Idempotencia por clave; reintento con backoff; dead letter revisado</td><td>Permanente</td><td>Prueba de doble ejecución</td></tr><tr><td>Feature flags</td><td>Todo lo incompleto se despliega apagado; kill switch por flag</td><td>Flag se retira al estabilizar (max 2 releases)</td><td>Test de flag apagado = comportamiento anterior</td></tr><tr><td>Dependencias</td><td>Actualizacion por PR dedicado, con changelog leido y pruebas</td><td>Mensual, no en el mismo PR de funcionalidad</td><td>composer audit / npm audit</td></tr></tbody></table></div>
 <h3>Secuencia expand/contract (obligatoria)</h3>
 <ol><li>Expand: crear columna/tabla nueva nullable, índices y backfill idempotente por lotes.</li><li>Dual write: el código escribe en ambos lados y lee del nuevo con fallback.</li><li>Verificar con trafico real una ventana completa antes de continuar.</li><li>Contract: en un release posterior, eliminar el lado viejo con respaldo y rollback probado.</li></ol>
-</section><section class="block" id="s07"><h2><span class="n">07</span>Contratos transversales</h2><div class="table-wrap"><table><thead><tr><th>Contrato</th><th>Regla única</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Envelope de exito</td><td>data, meta, request_id</td><td>{"data": {...}, "meta": {...}, "request_id": "req_..."}</td></tr><tr><td>Envelope de error</td><td>code, message, details, request_id</td><td>{"error": {"code": "ORDER_STATE_INVALID", ...}}</td></tr><tr><td>Paginacion</td><td>Cursor, no offset, en colecciones grandes</td><td>?cursor=...&limit=50</td></tr><tr><td>Idempotencia</td><td>Idempotency-Key en POST que crea dinero, orden o puja</td><td>Header obligatorio; 409 si se repite con payload distinto</td></tr><tr><td>Dinero</td><td>bigint en centavos + currency ISO</td><td>total_cents=45000, currency=NIO</td></tr><tr><td>Tiempo</td><td>timestamptz en UTC; presentacion America/Managua</td><td>created_at 2026-12-08T14:00:00Z → 08:00 en Ocotal</td></tr><tr><td>Identificadores</td><td>bigint interno, UUID v7 público</td><td>id=42, uuid=0190f3...</td></tr><tr><td>Eventos</td><td>event_id, event_type versionado, occurred_at, payload, tenant_id</td><td>orders.order.created.v1</td></tr><tr><td>Archivos</td><td>Storage S3 compatible con URL firmada; nunca binario en la DB</td><td>proof_url expira en 15 min</td></tr><tr><td>Logs</td><td>JSON con request_id, tenant_id, resultado; sin datos personales</td><td>{"level":"info","request_id":"..."}</td></tr></tbody></table></div></section><section class="block" id="s08"><h2><span class="n">08</span>NFR y presupuestos medibles</h2>
+</section><section class="block" id="s07"><h2><span class="n">07</span>Contratos transversales</h2><div class="table-wrap"><table><thead><tr><th>Contrato</th><th>Regla única</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Envelope de exito</td><td>data, meta, request_id</td><td>{"data": {...}, "meta": {...}, "request_id": "req_..."}</td></tr><tr><td>Envelope de error</td><td>code, message, details, request_id</td><td>{"error": {"code": "ORDER_STATE_INVALID", ...}}</td></tr><tr><td>Paginacion</td><td>Cursor, no offset, en colecciones grandes</td><td>?cursor=...&limit=50</td></tr><tr><td>Idempotencia</td><td>Idempotency-Key en POST que crea dinero, orden o puja</td><td>Header obligatorio; 409 si se repite con payload distinto</td></tr><tr><td>Dinero</td><td>bigint en centavos + currency ISO</td><td>total_centavos=45000, currency=NIO</td></tr><tr><td>Tiempo</td><td>timestamptz en UTC; presentacion America/Managua</td><td>created_at 2026-12-08T14:00:00Z → 08:00 en Ocotal</td></tr><tr><td>Identificadores</td><td>bigint interno, UUID v7 público</td><td>id=42, uuid=0190f3...</td></tr><tr><td>Eventos</td><td>event_id, event_type versionado, occurred_at, payload, tenant_id</td><td>orders.order.created.v1</td></tr><tr><td>Archivos</td><td>Storage S3 compatible con URL firmada; nunca binario en la DB</td><td>proof_url expira en 15 min</td></tr><tr><td>Logs</td><td>JSON con request_id, tenant_id, resultado; sin datos personales</td><td>{"level":"info","request_id":"..."}</td></tr></tbody></table></div></section><section class="block" id="s08"><h2><span class="n">08</span>NFR y presupuestos medibles</h2>
 <p>Un NFR sin número no es un requisito. Estos son los presupuestos de la versión piloto y del primer
 año; se miden con las métricas de E21 y se revisan al cerrar cada fase.</p>
-<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Presupuesto, no promesa: si no se mide, se reporta NO VERIFICADO.</caption><thead><tr><th>Dimension</th><th>Piloto Ocotal</th><th>Año 1</th><th>Como se mide</th></tr></thead><tbody><tr><td>Usuarios concurrentes</td><td>200</td><td>2 000</td><td>k6 en staging + métricas de producción</td></tr><tr><td>API p95 (lecturas)</td><td>< 300 ms</td><td>< 200 ms</td><td>Histograma por ruta en Prometheus</td></tr><tr><td>Creacion de orden p95</td><td>< 800 ms</td><td>< 500 ms</td><td>Traza OTel del caso de uso</td></tr><tr><td>Oferta de despacho p95</td><td>< 2 s</td><td>< 1 s</td><td>Tiempo entre created_at y offer.sent</td></tr><tr><td>Disponibilidad</td><td>99.5% mensual</td><td>99.9% mensual</td><td>Sonda externa cada minuto</td></tr><tr><td>Tasa de error 5xx</td><td>< 1%</td><td>< 0.1%</td><td>Conteo por request_id</td></tr><tr><td>Ordenes por dia</td><td>500</td><td>10 000</td><td>Métrica de negocio diaria</td></tr><tr><td>Ingesta GPS</td><td>20 riders cada 5 s</td><td>500 riders cada 5 s</td><td>Filas/s en rider_locations</td></tr><tr><td>Tamano de base</td><td>< 20 GB</td><td>< 200 GB</td><td>pg_database_size</td></tr><tr><td>RTO / RPO</td><td>2 h / 15 min</td><td>1 h / 5 min</td><td>Simulacro trimestral de restauracion</td></tr><tr><td>Entrega de notificación</td><td>< 30 s</td><td>< 15 s</td><td>Marca de tiempo de envio vs recepcion</td></tr></tbody></table></div>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Presupuesto, no promesa: si no se mide, se reporta NO VERIFICADO.</caption><thead><tr><th>Dimension</th><th>Piloto Ocotal</th><th>Año 1</th><th>Como se mide</th></tr></thead><tbody><tr><td>Usuarios concurrentes</td><td>200</td><td>2 000</td><td>k6 en staging + métricas de producción</td></tr><tr><td>API p95 (lecturas)</td><td>< 300 ms</td><td>< 200 ms</td><td>Histograma por ruta en Prometheus</td></tr><tr><td>Creacion de orden p95</td><td>< 800 ms</td><td>< 500 ms</td><td>Traza OTel del caso de uso</td></tr><tr><td>Oferta de despacho p95</td><td>< 2 s</td><td>< 1 s</td><td>Tiempo entre created_at y offer.sent</td></tr><tr><td>Disponibilidad</td><td>99.5% mensual</td><td>99.9% mensual</td><td>Sonda externa cada minuto</td></tr><tr><td>Tasa de error 5xx</td><td>< 1%</td><td>< 0.1%</td><td>Conteo por request_id</td></tr><tr><td>Ordenes por dia</td><td>500</td><td>10 000</td><td>Métrica de negocio diaria</td></tr><tr><td>Ingesta GPS</td><td>20 riders cada 5 s</td><td>500 riders cada 5 s</td><td>Filas/s en fleet.ubicaciones_conductor</td></tr><tr><td>Tamano de base</td><td>< 20 GB</td><td>< 200 GB</td><td>pg_database_size</td></tr><tr><td>RTO / RPO</td><td>2 h / 15 min</td><td>1 h / 5 min</td><td>Simulacro trimestral de restauracion</td></tr><tr><td>Entrega de notificación</td><td>< 30 s</td><td>< 15 s</td><td>Marca de tiempo de envio vs recepcion</td></tr></tbody></table></div>
 <div class="callout warn">Regla de capacidad: se escala cuando la señal de la sección 13 lo indica, con medicion anexada. Escalar antes de medir es gasto; escalar después del incidente es dano.</div>
 </section><section class="block" id="s09"><h2><span class="n">09</span>Infraestructura, entornos y continuidad</h2>
 <figure class="diagram"><pre class="mermaid">flowchart TB
@@ -333,74 +355,76 @@ año; se miden con las métricas de E21 y se revisan al cerrar cada fase.</p>
 de retención vive en <code>R03_Diccionario_Datos.html</code>; aquí esta la forma que un agente necesita
 para razonar sobre relaciones sin interpretar una imagen.</p>
 <figure class="diagram"><pre class="mermaid">erDiagram
-  TENANTS ||--o{ USERS : "1:N"
-  TENANTS ||--o{ BUSINESSES : "1:N"
-  TENANTS ||--o{ SUBSCRIPTIONS : "1:N"
-  BUSINESSES ||--o{ PRODUCTS : "1:N"
-  PRODUCTS ||--o{ PRODUCT_VARIANTS : "1:N"
-  USERS ||--o{ ORDERS : "solicita"
-  ORDERS ||--o{ ORDER_STOPS : "1:N"
-  ORDERS ||--o{ ORDER_ITEMS : "1:N"
-  PRODUCTS ||--o{ ORDER_ITEMS : "1:N"
-  ORDERS ||--o{ PAYMENTS : "1:N"
-  USERS ||--o| RIDER_PROFILES : "1:1"
-  RIDER_PROFILES ||--o{ RIDER_LOCATIONS : "1:N"
-  ORDERS ||--o{ DISPATCH_OFFERS : "1:N"
-  RIDER_PROFILES ||--o{ DISPATCH_OFFERS : "1:N"
-  TENANTS ||--o{ AUCTIONS : "1:N"
-  AUCTIONS ||--o{ AUCTION_LOTS : "1:N"
-  AUCTION_LOTS ||--o{ AUCTION_BIDS : "1:N"
-  USERS ||--o{ AUCTION_BIDS : "1:N"
-  PLANS ||--o{ SUBSCRIPTIONS : "1:N"
-  SUBSCRIPTIONS ||--o{ INVOICES : "1:N"
-  ORDERS ||--o{ OUTBOX_EVENTS : "1:N"
+  core_inquilinos ||--o{ core_usuarios : "1:N"
+  core_inquilinos ||--o{ business_negocios : "1:N"
+  core_inquilinos ||--o{ billing_suscripciones : "1:N"
+  business_negocios ||--o{ catalog_productos : "1:N"
+  catalog_productos ||--o{ catalog_variantes_producto : "1:N"
+  core_usuarios ||--o{ orders_pedidos : "solicita"
+  orders_pedidos ||--o{ orders_paradas_pedido : "1:N"
+  orders_pedidos ||--o{ orders_items_pedido : "1:N"
+  catalog_productos ||--o{ orders_items_pedido : "1:N"
+  orders_pedidos ||--o{ orders_pagos : "1:N"
+  core_usuarios ||--o| fleet_turnos_conductor : "1:1"
+  fleet_turnos_conductor ||--o{ fleet_ubicaciones_conductor : "1:N"
+  orders_pedidos ||--o{ dispatch_ofertas_despacho : "1:N"
+  fleet_turnos_conductor ||--o{ dispatch_ofertas_despacho : "1:N"
+  core_inquilinos ||--o{ auction_subastas : "1:N"
+  auction_subastas ||--o{ auction_lotes_subasta : "1:N"
+  auction_lotes_subasta ||--o{ auction_pujas_subasta : "1:N"
+  core_usuarios ||--o{ auction_pujas_subasta : "1:N"
+  billing_planes ||--o{ billing_suscripciones : "1:N"
+  billing_suscripciones ||--o{ billing_facturas : "1:N"
+  orders_pedidos ||--o{ core_eventos_salida : "1:N"
 
-  TENANTS {
+  core_inquilinos {
     bigint id PK
     uuid uuid UK
     string slug
-    string status
+    string nombre
+    string estado
   }
-  USERS {
+  core_usuarios {
     bigint id PK
     uuid uuid UK
     bigint tenant_id FK
-    string phone_e164
-    string status
-    bigint legacy_user_id
+    string telefono
+    string hash_contrasena
+    string estado
+    bigint usuario_heredado_id
   }
-  ORDERS {
+  orders_pedidos {
     bigint id PK
     uuid uuid UK
     bigint tenant_id FK
-    bigint customer_id FK
-    string service_type
-    string status
-    bigint total_cents
+    bigint cliente_id FK
+    string tipo_servicio
+    string estado
+    bigint total_centavos
     timestamptz created_at
   }
-  DISPATCH_OFFERS {
+  dispatch_ofertas_despacho {
     bigint id PK
     uuid uuid UK
-    bigint order_id FK
-    bigint rider_id FK
-    int score
-    string status
-    timestamptz expires_at
+    bigint pedido_id FK
+    bigint conductor_id FK
+    int puntaje
+    string estado
+    timestamptz expira_at
   }
-  OUTBOX_EVENTS {
+  core_eventos_salida {
     bigint id PK
-    uuid event_id UK
-    string event_type
-    jsonb payload
-    string status
-    timestamptz published_at
+    uuid uuid UK
+    string tipo_evento
+    jsonb carga_util
+    string estado
+    timestamptz publicado_at
   }</pre><figcaption>Agregados raiz y relaciones. Toda tabla de negocio lleva tenant_id con RLS.</figcaption></figure>
-<ul><li><strong>Fuente de nombres:</strong> R03. Si un nombre no esta en R03, no se crea la tabla.</li><li><strong>Propietario:</strong> cada tabla pertenece a un solo módulo (sección 04).</li><li><strong>Inmutables:</strong> pujas, movimientos_inventario, historial_estado_pedido, registros_auditoria, eventos_salida.</li><li><strong>Particionadas:</strong> ubicaciones_conductor (mensual), eventos_salida (mensual), registros_auditoria (mensual).</li><li><strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>legacy_user_id</code>.</li></ul>
+<ul><li><strong>Fuente de nombres:</strong> R03. Si un nombre no esta en R03, no se crea la tabla.</li><li><strong>Propietario:</strong> cada tabla pertenece a un solo módulo (sección 04).</li><li><strong>Inmutables:</strong> pujas, movimientos_inventario, historial_estado_pedido, registros_auditoria, eventos_salida.</li><li><strong>Particionadas:</strong> ubicaciones_conductor (mensual), eventos_salida (mensual), registros_auditoria (mensual).</li><li><strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>usuario_heredado_id</code>.</li></ul>
 </section><section class="block" id="s11"><h2><span class="n">11</span>Playbook: agregar funcionalidad después de la v1</h2>
 <p>Este es el procedimiento obligatorio para cualquier funcionalidad nueva una vez lanzada la v1. Existe
 para que crecer no rompa lo que ya funciona.</p>
-<ol><li><strong>Requisito:</strong> escribe la funcionalidad como resultado observable y criterio de aceptación. Si no cabe, se parte.</li><li><strong>Clasifica:</strong> decide si es (a) nueva variante de un punto de extensión, (b) nuevo caso de uso en un módulo existente, o (c) módulo nuevo. La opcion (c) requiere ADR.</li><li><strong>Impacto:</strong> lista tablas, endpoints, permisos, eventos, pantallas y reportes afectados. Si toca más de 3 módulos, replantea.</li><li><strong>Contrato:</strong> define DTO, ruta, evento y errores antes de código. Nunca inventes nombres fuera de R03.</li><li><strong>Datos:</strong> migración aditiva con índices y constraints nombrados; sin rename ni drop en el mismo cambio.</li><li><strong>Dominio:</strong> implementa la regla con prueba unitaria propia; sin lógica en controlador ni job.</li><li><strong>Aplicación:</strong> caso de uso transaccional, idempotente y observable.</li><li><strong>Presentacion:</strong> ruta con FormRequest, Policy y Resource; sin exponer modelos.</li><li><strong>Eventos:</strong> pública por outbox con <code>event_type</code> versionado dentro de la transacción.</li><li><strong>UI:</strong> si hay pantalla nueva, usa el componente compartido; un solo mapa por vista operativa.</li><li><strong>Flags:</strong> despliega apagado; documenta el flag y su condicion de retiro.</li><li><strong>Pruebas:</strong> unidad, integración con PostgreSQL real, concurrencia en lo que mueve dinero o estado.</li><li><strong>Documentacion:</strong> actualiza R01, R02/R03 si cambio el contrato, memoria y bitácora en el mismo commit.</li><li><strong>Observabilidad:</strong> agrega SLI, alerta con runbook y panel si aplica.</li><li><strong>Cierre:</strong> auditoria tipo PB-06; sin bloqueantes abiertos no hay cierre.</li></ol>
+<ol><li><strong>Requisito:</strong> escribe la funcionalidad como resultado observable y criterio de aceptación. Si no cabe, se parte.</li><li><strong>Clasifica:</strong> decide si es (a) nueva variante de un punto de extensión, (b) nuevo caso de uso en un módulo existente, o (c) módulo nuevo. La opcion (c) requiere ADR.</li><li><strong>Impacto:</strong> lista tablas, endpoints, permisos, eventos, pantallas y reportes afectados. Si toca más de 3 módulos, replantea.</li><li><strong>Contrato:</strong> define DTO, ruta, evento y errores antes de código. Nunca inventes nombres fuera de R03.</li><li><strong>Datos:</strong> migración aditiva con índices y constraints nombrados; sin rename ni drop en el mismo cambio.</li><li><strong>Dominio:</strong> implementa la regla con prueba unitaria propia; sin lógica en controlador ni job.</li><li><strong>Aplicación:</strong> caso de uso transaccional, idempotente y observable.</li><li><strong>Presentacion:</strong> ruta con FormRequest, Policy y Resource; sin exponer modelos.</li><li><strong>Eventos:</strong> pública por outbox con <code>tipo_evento</code> versionado dentro de la transacción.</li><li><strong>UI:</strong> si hay pantalla nueva, usa el componente compartido; un solo mapa por vista operativa.</li><li><strong>Flags:</strong> despliega apagado; documenta el flag y su condicion de retiro.</li><li><strong>Pruebas:</strong> unidad, integración con PostgreSQL real, concurrencia en lo que mueve dinero o estado.</li><li><strong>Documentacion:</strong> actualiza R01, R02/R03 si cambio el contrato, memoria y bitácora en el mismo commit.</li><li><strong>Observabilidad:</strong> agrega SLI, alerta con runbook y panel si aplica.</li><li><strong>Cierre:</strong> auditoria tipo PB-06; sin bloqueantes abiertos no hay cierre.</li></ol>
 <h3>Checklist de impacto (se pega en el PR)</h3>
 <div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Si alguna respuesta deja un artefacto sin actualizar, el PR no se fusiona.</caption><thead><tr><th>Pregunta</th><th>Si la respuesta es si</th></tr></thead><tbody><tr><td>Crea una tabla o columna</td><td>Migración aditiva + R03 actualizado</td></tr><tr><td>Expone o cambia un endpoint</td><td>R02 actualizado + prueba de contrato + versión revisada</td></tr><tr><td>Pública o consume un evento</td><td>event_type versionado + prueba de contrato</td></tr><tr><td>Mueve dinero o inventario</td><td>Idempotencia + transacción + prueba de concurrencia</td></tr><tr><td>Muestra datos de otra persona o tenant</td><td>Policy + prueba con dos tenants</td></tr><tr><td>Agrega una pantalla operativa</td><td>Un solo mapa + estado vacio + estado de error</td></tr><tr><td>Agrega una dependencia externa</td><td>ADR + justificacion de peso + plan de fallo</td></tr><tr><td>Toca más de 3 módulos</td><td>Replantear el diseño antes de codificar</td></tr></tbody></table></div>
 </section><section class="block" id="s12"><h2><span class="n">12</span>Definition of Ready y Definition of Done de funcionalidad</h2>
@@ -409,7 +433,7 @@ para que crecer no rompa lo que ya funciona.</p>
 <h3>Definition of Done (para cerrar)</h3>
 <ul><li>Prueba que falla si se rompe la regla de negocio, y suite completa en verde.</li><li>PHPStan nivel 8 y Pint sin hallazgos; ESLint/TS estricto en web y móvil.</li><li>Contrato de API y diccionario de datos actualizados en el mismo commit.</li><li>Migración aditiva probada en staging con rollback documentado.</li><li>Flag apagado verificado: el sistema se comporta igual que antes.</li><li>Observabilidad: log con request_id, SLI y alerta con runbook si aplica.</li><li>R01, memoria y bitácora actualizados; sin TODOs en rutas críticas.</li></ul>
 <div class="callout ok">Una funcionalidad 'casi lista' no se despliega encendida. Se despliega apagada, y se enciende cuando cumple el DoD completo. Esa es la diferencia entre crecer y romperse.</div>
-</section><section class="block" id="s13"><h2><span class="n">13</span>Escalabilidad: señales, umbrales y acciones</h2><div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Escalar por señal, no por miedo ni por incidente.</caption><thead><tr><th>Señal medible</th><th>Umbral</th><th>Accion inmediata</th><th>Accion estructural</th></tr></thead><tbody><tr><td>Profundidad de cola Horizon</td><td>> 1 000 durante 5 min</td><td>Escalar workers</td><td>Separar colas por dominio (dispatch, notify, media)</td></tr><tr><td>p95 de consulta de catálogo</td><td>> 150 ms</td><td>Revisar plan y cache</td><td>Índice compuesto + réplica de lectura</td></tr><tr><td>Ofertas de despacho sin aceptar</td><td>> 3 min en zona con riders</td><td>Ampliar radio con aprobacion</td><td>Revisar estrategia y turnos</td></tr><tr><td>Filas en rider_locations</td><td>> 50 M por particion anual</td><td>Verificar retención</td><td>Particion mensual + agregados</td></tr><tr><td>Tasa de 5xx</td><td>> 1% durante 5 min</td><td>Rollback del ultimo despliegue</td><td>Prueba de carga en CI y limite de conexiones</td></tr><tr><td>Latencia de Reverb</td><td>> 2 s en eventos</td><td>Resincronizar clientes por polling</td><td>Segunda instancia y canales por zona</td></tr><tr><td>Uso de disco de base</td><td>> 75%</td><td>Rotar y archivar</td><td>Ampliar volumen y politica de retención</td></tr><tr><td>Lag de réplica</td><td>> 5 s</td><td>Enviar lecturas al primario</td><td>Revisar escritura por lote y red</td></tr><tr><td>Costo de WhatsApp</td><td>> presupuesto mensual</td><td>Bajar plantillas no críticas</td><td>Priorizar push y correo como fallback</td></tr></tbody></table></div></section><section class="block" id="s14"><h2><span class="n">14</span>Cómo consumir este corpus con OpenCode</h2>
+</section><section class="block" id="s13"><h2><span class="n">13</span>Escalabilidad: señales, umbrales y acciones</h2><div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Escalar por señal, no por miedo ni por incidente.</caption><thead><tr><th>Señal medible</th><th>Umbral</th><th>Accion inmediata</th><th>Accion estructural</th></tr></thead><tbody><tr><td>Profundidad de cola Horizon</td><td>> 1 000 durante 5 min</td><td>Escalar workers</td><td>Separar colas por dominio (dispatch, notify, media)</td></tr><tr><td>p95 de consulta de catálogo</td><td>> 150 ms</td><td>Revisar plan y cache</td><td>Índice compuesto + réplica de lectura</td></tr><tr><td>Ofertas de despacho sin aceptar</td><td>> 3 min en zona con riders</td><td>Ampliar radio con aprobacion</td><td>Revisar estrategia y turnos</td></tr><tr><td>Filas en fleet.ubicaciones_conductor</td><td>> 50 M por particion anual</td><td>Verificar retención</td><td>Particion mensual + agregados</td></tr><tr><td>Tasa de 5xx</td><td>> 1% durante 5 min</td><td>Rollback del ultimo despliegue</td><td>Prueba de carga en CI y limite de conexiones</td></tr><tr><td>Latencia de Reverb</td><td>> 2 s en eventos</td><td>Resincronizar clientes por polling</td><td>Segunda instancia y canales por zona</td></tr><tr><td>Uso de disco de base</td><td>> 75%</td><td>Rotar y archivar</td><td>Ampliar volumen y politica de retención</td></tr><tr><td>Lag de réplica</td><td>> 5 s</td><td>Enviar lecturas al primario</td><td>Revisar escritura por lote y red</td></tr><tr><td>Costo de WhatsApp</td><td>> presupuesto mensual</td><td>Bajar plantillas no críticas</td><td>Priorizar push y correo como fallback</td></tr></tbody></table></div></section><section class="block" id="s14"><h2><span class="n">14</span>Cómo consumir este corpus con OpenCode</h2>
 <p>No se lee todo: se lee lo que la tarea necesita. Esta tabla evita cargar contexto innecesario.</p>
 <div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Contexto por referencia: la ruta basta, no se pega el documento.</caption><thead><tr><th>Tipo de tarea</th><th>Documentos obligatorios</th><th>Documento auxiliar</th></tr></thead><tbody><tr><td>Scaffold o estructura</td><td>AGENTS.md, R11 (02–03), R05</td><td>E00</td></tr><tr><td>Modelo de datos</td><td>R03, R11 (10), E01</td><td>R02</td></tr><tr><td>Endpoint nuevo</td><td>R02, R03, R06 (PB-02), R11 (07)</td><td>E02/E03</td></tr><tr><td>Variante de negocio</td><td>R11 (05), R06 (PB-03)</td><td>Etapa del dominio</td></tr><tr><td>Cambio de esquema</td><td>R03, R11 (06), R06 (PB-04)</td><td>R08</td></tr><tr><td>Bug en producción</td><td>R08, R06 (PB-05)</td><td>E21</td></tr><tr><td>Cierre de etapa</td><td>R06 (PB-06), R01, R11 (12)</td><td>Bitácora de la etapa</td></tr><tr><td>Infraestructura</td><td>R11 (08–09), E21, R08</td><td>E22</td></tr></tbody></table></div>
 <div class="callout info">El corpus esta disenado para leerse por secciones y por referencias. Un agente que recibe rutas concretas trabaja mejor y cuesta menos que uno que recibe 34 documentos completos.</div>
@@ -426,7 +450,7 @@ para que crecer no rompa lo que ya funciona.</p>
 <ol><li>Cumple el DoR legal.</li><li>Cada dato tiene clasificación declarada.</li><li>La política RLS del tenant está definida y probada.</li><li>Hay responsable nombrado para una eventual brecha.</li><li>El runbook de fuga de datos de R08 está enlazado.</li></ol>
 <div class="callout warn"><b>Regla.</b> Lo incompleto que toca requisitos legales se despliega apagado con <code>config/flags.php</code> y se activa por escrito después de la revisión legal.</div>
 </section>
-<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.4.0 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-13.</footer>
 </main>
 <nav class="toc" aria-label="Índice del documento"><h2>En este documento</h2><ol><li><a href="#s00">Diagnóstico del escaneo</a></li><li><a href="#s01">Principios y reglas duras</a></li><li><a href="#s02">Estructura de repositorios</a></li><li><a href="#s03">Dependencias y fronteras</a></li><li><a href="#s04">Contextos delimitados</a></li><li><a href="#s05">Puntos de extensión</a></li><li><a href="#s06">Evolución sin ruptura</a></li><li><a href="#s07">Contratos transversales</a></li><li><a href="#s08">NFR y presupuestos</a></li><li><a href="#s09">Infraestructura y continuidad</a></li><li><a href="#s10">Modelo canónico</a></li><li><a href="#s11">Playbook post-v1</a></li><li><a href="#s12">DoR y DoD</a></li><li><a href="#s13">Escalabilidad</a></li><li><a href="#s14">Consumo con OpenCode</a></li><li><a href="#s15">Gate legal del DoD</a></li></ol></nav>
 </div>

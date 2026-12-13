@@ -284,7 +284,7 @@ ADRS = [
     ("ADR-016", "Compatibilidad aditiva con la tabla users existente", "Aceptado",
      "Ya existe una base de datos en producción con usuarios; no se puede romper.",
      "Se evaluó reemplazar la tabla users. Se descarta por pérdida de datos y fricción; se migra por "
-     "adición de columnas conservando legacy_user_id y forzando reset si el hash es débil.",
+     "adición de columnas conservando usuario_heredado_id y forzando reset si el hash es débil.",
      "Migración segura y reversible. Costo: una migración dedicada con ventana de mantenimiento."),
     ("ADR-017", "Web pública renderizada en servidor (Blade/Livewire) por SEO y rendimiento", "Aceptado",
      "El público objetivo usa gama media/baja en Nicaragua; el SEO real es crítico para captación.",
@@ -427,10 +427,10 @@ def build_R05():
         "<code>catalog</code>, <code>orders</code>, <code>fleet</code>, <code>auction</code>, "
         "<code>cms</code>, <code>chat</code>, <code>billing</code>, <code>notifications</code>, "
         "<code>dispatch</code>, <code>analytics</code>, <code>support</code>.",
-        "Tablas en plural y snake_case: <code>order_stops</code>, <code>rider_locations</code>.",
+        "Tablas en plural y snake_case: <code>orders.paradas_pedido</code>, <code>fleet.ubicaciones_conductor</code>.",
         "Claves foráneas: <code>{tabla_singular}_id</code>.",
         "Timestamps: <code>created_at</code>, <code>updated_at</code>, <code>deleted_at</code> (si aplica).",
-        "Dinero: <code>{concepto}_cents</code> en bigint.",
+        "Dinero: <code>{concepto}_centavos</code> en bigint.",
         "Estados: enum nativo de PostgreSQL con valores en snake_case.",
     ]))
     body += section("04", "Estándares PHP modernos", PHP_MODERN_STANDARDS)
@@ -504,7 +504,7 @@ distinto para que el cliente pueda distinguirlos:</p>
     ))
     body += section("05", "Canales de tiempo real (Reverb)", ul([
         "<code>private-tenant.{tenant_id}</code>: eventos globales del tenant.",
-        "<code>private-order.{order_id}</code>: estado, posición del rider y ETA para cliente y admin.",
+        "<code>private-order.{pedido_id}</code>: estado, posición del rider y ETA para cliente y admin.",
         "<code>private-rider.{rider_id}</code>: ofertas de despacho y mensajes.",
         "<code>presence-dispatch.{tenant_id}</code>: riders en línea para el panel de despacho.",
         "Eventos: <code>order.status.changed</code>, <code>rider.location.updated</code>, <code>dispatch.offer.created</code>, <code>incident.raised</code>.",

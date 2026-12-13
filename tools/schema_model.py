@@ -198,8 +198,9 @@ def er_relationships(model=None):
         for col, target in foreign_keys(table).items():
             col_def = next(c for c in table["columns"] if c["name"] == col)
             required = not col_def.get("null", True)
+            es_linea = table["name"].split(".")[1].startswith(("items_", "lineas_", "paradas_"))
             on_delete = col_def.get("on_delete") or (
-                "CASCADE" if col.endswith("_id") and table["name"].split(".")[1].endswith("_items") else "RESTRICT")
+                "CASCADE" if col.endswith("_id") and es_linea else "RESTRICT")
             rows.append((f"{table['name']}.{col} → {target}",
                          "N:1 obligatoria" if required else "N:1 opcional",
                          on_delete))
@@ -213,6 +214,38 @@ def relations_count(model=None):
 # ---------------------------------------------------------------------------
 # Aplicacion a la etapa E01
 # ---------------------------------------------------------------------------
+def _flow_mapa(conteo, total, esquemas):
+    """Mapa del modelo como flowchart real, no como texto dentro de un nodo."""
+    def nodo(esquema, glosa):
+        n = conteo.get(esquema, 0)
+        return f'  {esquema.upper()}(["{esquema} · {n} tablas<br/>{glosa}"])'
+
+    lineas = ["flowchart TD",
+              f'  INQ[["{total} tablas · {esquemas} esquemas<br/>RLS por tenant_id"]]',
+              nodo("core", "identidad, auditoria"),
+              nodo("business", "negocios y sucursales"),
+              nodo("catalog", "productos y stock"),
+              nodo("orders", "pedidos y pagos"),
+              nodo("dispatch", "reglas y ofertas"),
+              nodo("fleet", "conductores y turnos"),
+              nodo("auction", "subastas y pujas"),
+              nodo("chat", "conversaciones y WhatsApp"),
+              nodo("billing", "planes y facturas"),
+              nodo("notifications", "avisos y push"),
+              nodo("cms", "paginas y formularios"),
+              f'  AUX([{"analytics · support · ops · qa<br/>" + str(conteo.get("analytics", 0) + conteo.get("support", 0) + conteo.get("ops", 0) + conteo.get("qa", 0)) + " tablas de soporte"}])',
+              "  INQ --> CORE",
+              "  CORE --> BUSINESS --> CATALOG --> ORDERS",
+              "  ORDERS --> DISPATCH --> FLEET",
+              "  ORDERS --> AUCTION",
+              "  CORE --> CHAT",
+              "  CORE --> BILLING",
+              "  CORE --> NOTIFICATIONS",
+              "  CORE --> CMS",
+              "  CORE --> AUX"]
+    return "\n".join(lineas)
+
+
 def apply_to_stage(stage, model=None):
     """Inyecta en E01 los artefactos derivados del modelo.
 
@@ -222,21 +255,28 @@ def apply_to_stage(stage, model=None):
         return stage
     model = model or load()
     diagrams = er_diagrams(model)
+    total = len(model["tables"])
+    esquemas = len(model["schemas"])
+    conteo = {}
+    for tabla in model["tables"]:
+        esquema = tabla["name"].split(".")[0]
+        conteo[esquema] = conteo.get(esquema, 0) + 1
+    stage["er_flow"] = _flow_mapa(conteo, total, esquemas)
     stage["er_diagram"] = "\n".join([
-        "MAPA DEL MODELO (105 tablas, 16 esquemas)",
+        f"MAPA DEL MODELO ({total} tablas, {esquemas} esquemas)",
         "",
         "  core ── inquilinos, usuarios, roles, permisos, registros_auditoria, eventos_salida",
-        "   ├─ business ── negocios, miembros, documentos, horarios, sucursales",
-        "   ├─ catalog ── productos, variantes, niveles_stock, movimientos, promociones",
-        "   ├─ orders ── pedidos, paradas, items, carritos, pagos, pruebas",
-        "   ├─ fleet ── ubicaciones_conductor, turnos, ganancias, penalizaciones",
-        "   ├─ auction ── auctions, lots, bids, closures, relistings",
-        "   ├─ chat ── sessions, messages, intents, handoffs, wa_*",
-        "   ├─ dispatch ── rules, candidates, offers, events",
-        "   ├─ billing ── plans, subscriptions, invoices, payments, tax_rates",
-        "   ├─ notifications ── notifications, preferences, push_tokens, deliveries",
-        "   ├─ analytics / support / ops / qa ── agregados y operacion",
-        "   └─ geo ── departamentos, municipios, zonas, direcciones",
+        "   ├─ business ── negocios, miembros_negocio, documentos_negocio, horarios_negocio, sucursales",
+        "   ├─ catalog ── categorias, productos, variantes_producto, niveles_stock, movimientos_inventario, promociones",
+        "   ├─ orders ── pedidos, paradas_pedido, items_pedido, items_carrito, carritos, pagos, resenas",
+        "   ├─ fleet ── ubicaciones_conductor, turnos_conductor, ganancias_conductor, penalizaciones_conductor",
+        "   ├─ auction ── subastas, lotes_subasta, pujas_subasta, cierres_subasta, republicaciones_subasta",
+        "   ├─ chat ── sesiones_chat, mensajes_chat, intenciones_chat, transferencias_chat, plantillas_wa",
+        "   ├─ dispatch ── reglas_despacho, candidatos_despacho, ofertas_despacho, eventos_despacho",
+        "   ├─ billing ── planes, caracteristicas_plan, suscripciones, facturas, lineas_factura, pagos, tasas_impuesto",
+        "   ├─ notifications ── notificaciones, preferencias_notificacion, tokens_push, entregas_notificacion",
+        "   ├─ analytics / support / ops / qa ── agregados, tiquetes, despliegues, pruebas",
+        "   └─ geo ── espacios_geograficos, zonas, direcciones",
         "",
         "Toda relacion se cruza por FK con indice; ninguna tabla de negocio",
         "existe sin tenant_id, salvo los catalogos globales (planes, impuestos).",
@@ -296,7 +336,7 @@ def _json_schema(col):
     schema = {"type": kind}
     if fmt:
         schema["format"] = fmt
-    if kind == "integer" and "cents" in col["name"]:
+    if kind == "integer" and "_centavos" in col["name"]:
         schema["description"] = "Monto en centavos de NIO"
     if col.get("default") not in (None, ""):
         schema["default"] = col["default"]

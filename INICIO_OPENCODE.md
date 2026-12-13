@@ -33,7 +33,7 @@ El corpus documental (24 etapas, 12 referencias, 107 tablas, 156 endpoints, 72 p
 ### 2.2 Convención de idioma (CAMBIO v2.3.2)
 - **Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua**, con notación **camelCase** (PascalCase para clases).
 - La interfaz y la documentación también en español de Nicaragua.
-- **Excepción de compatibilidad:** los nombres ya publicados en `schema/model.yaml` y en el corpus v2.3.1 permanecen en inglés hasta que la etapa E01 los migre a español de forma aditiva (expand/contract). Las tablas y columnas **NUEVAS** se crean directamente en español.
+- **Idioma de la base:** tablas, columnas de dominio, enums y valores en español. Solo quedan en inglés las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`.
 - Ejemplo: `riders` → `conductores`; `orders` → `pedidos`; `users` → `usuarios`.
 
 ### 2.3 Prohibiciones
@@ -49,7 +49,7 @@ El corpus documental (24 etapas, 12 referencias, 107 tablas, 156 endpoints, 72 p
 ### 2.4 Multi-tenancy y datos
 - Monolito modular. Multi-tenancy con `tenant_id` + RLS.
 - Una sola API (`/api/v1`) para todas las plataformas.
-- No renombrar/eliminar la tabla `users` existente; migración aditiva con `legacy_user_id`.
+- No renombrar/eliminar la tabla `users` existente; migración aditiva con `usuario_heredado_id`.
 - Seguir la convención de nombres de tablas/campos (R05/R03).
 
 ### 2.5 Mapas y tiempo real
@@ -65,7 +65,7 @@ El corpus documental (24 etapas, 12 referencias, 107 tablas, 156 endpoints, 72 p
 - Acciones requeridas:
   1. Conectarse y listar tablas/esquemas existentes (`\dt`, `information_schema`).
   2. Verificar columnas, tipos y constraints de `usuarios`.
-  3. Crear migración Laravel aditiva que registre la tabla existente (`legacy_user_id`) y agregue columnas faltantes sin romper datos.
+  3. Crear migración Laravel aditiva que registre la tabla existente (`usuario_heredado_id`) y agregue columnas faltantes sin romper datos.
   4. No ejecutar `DROP` ni `TRUNCATE` sobre tablas existentes.
 
 ---

@@ -238,17 +238,6 @@ OpenCode). Los diagramas son texto Mermaid: se leen, se versionan y se editan si
         "<code>tools/verify_links.py</code> — verifica enlaces y numeración.",
         "<code>_archivo/v1_documentacion_html.zip</code> — archivo de la versión 1.",
     ]))
-    # Add CSS for linklist
-    extra_css = """
-.linklist{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.linklist a{display:block;background:#0b1a2d;border:1px solid var(--line-soft);border-radius:10px;
-  padding:10px 14px;color:#cfe0ff;border-bottom:0;font-size:.9rem}
-.linklist a:hover{background:#102540;color:#fff}
-.linklist .num{font-family:var(--mono);font-size:.78rem;color:var(--accent-2);margin-right:8px;
-  background:#0a1b31;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-"""
-    # inject via style tag in body? page doesn't support. Append style in body.
-    body = f'<style>{extra_css}</style>' + body
     toc = [("s00","Cómo usar"),("s01","Etapas"),("s02","Referencias"),("s03","Memoria"),("s04","Herramientas")]
     return page("Índice del corpus documental", "Puerta de entrada al corpus documental del ecosistema "
                 "Servicio Express Thimpson: etapas, referencias, memoria y herramientas.", body, toc,

@@ -4,164 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Anatomía obligatoria, plantillas ejecutables, condiciones de parada y economía de tokens para que OpenCode implemente bien a la primera.">
-<meta name="generator" content="Thimpson Docs Engine v2.3.2">
+<meta name="generator" content="Thimpson Docs Engine v2.4.0">
 <title>R06 · Playbook de prompts para OpenCode · Servicio Express Thimpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050a12; --bg-2:#08111f; --panel:#0d1828; --panel-2:#101f33;
-  --line:#1e3350; --line-soft:#16283f;
-  --text:#e8f0fc; --muted:#9ab0cd; --dim:#6f88a8;
-  --accent:#3b82f6; --accent-2:#60a5fa; --accent-ink:#0b1a30;
-  --ok:#22c55e; --ok-bg:#082016; --warn:#f59e0b; --warn-bg:#241805;
-  --bad:#ef4444; --bad-bg:#250d0d; --info:#38bdf8;
-  --radius:16px; --radius-sm:10px;
-  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --navy:#000a2d; --navy-2:#0b1a3d; --blue:#3589f1; --blue-dark:#2171d3;
+  --orange:#ff3500; --orange-2:#ff872d; --orange-dark:#e66e13;
+  --bg:#ffffff; --surface:#f7f9fc; --panel:#ffffff; --panel-2:#f8fbff;
+  --line:#e7ecf5; --line-soft:#eff3f9;
+  --text:#5b6477; --muted:#7a8290; --dim:#98a0ad;
+  --ok:#15803d; --ok-bg:#f1fbf5; --warn:#b45309; --warn-bg:#fff9ec;
+  --bad:#c02626; --bad-bg:#fef4f4; --info:#3589f1; --info-bg:#f2f7ff;
+  --radius:8px; --radius-sm:5px;
+  --font:'Poppins','Rubik','Segoe UI',system-ui,-apple-system,sans-serif;
   --mono:'Cascadia Code','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
-  --shadow:0 18px 48px rgba(0,0,0,.45);
+  --shadow:0 14px 34px rgba(0,10,45,.07);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:
-    radial-gradient(1100px 620px at 78% -10%,rgba(59,130,246,.16),transparent 62%),
-    radial-gradient(900px 500px at 0% 0%,rgba(14,116,144,.12),transparent 55%),
-    linear-gradient(180deg,var(--bg),var(--bg-2) 40%,#061020 100%);
-  background-attachment:fixed;color:var(--text);font-family:var(--font);
-  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
-}
-a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid rgba(96,165,250,.25)}
-a:hover{color:#fff;border-bottom-color:#fff}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:99}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none;transition:color .25s ease}
+a:hover{color:var(--orange)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:10px 16px;z-index:99}
 .skip:focus{left:12px;top:12px}
 /* ---------- cabecera ---------- */
-.topbar{
-  position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
-  background:rgba(5,10,18,.82);border-bottom:1px solid var(--line-soft);
-}
-.topbar-in{max-width:1420px;margin:0 auto;padding:10px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;color:#fff;border:0}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
-.crumbs{color:var(--dim);font-size:.82rem}
-.crumbs a{color:var(--muted);border:0}
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;min-height:78px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;letter-spacing:.3px;
+  color:var(--navy);text-transform:uppercase}
+.brand .dot{width:34px;height:34px;border-radius:6px;background:var(--navy);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.5px}
+.crumbs{color:var(--dim);font-size:.8rem}
+.crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
-.topbar .v{font-size:.75rem;color:var(--dim);font-family:var(--mono)}
+.topmenu{display:flex;gap:20px;align-items:center;font-size:.87rem;font-weight:500}
+.topmenu a{color:var(--navy);padding:6px 0;border-bottom:2px solid transparent}
+.topmenu a:hover{border-bottom-color:var(--orange);color:var(--navy)}
+.topbar .v{font-size:.72rem;color:var(--dim);font-family:var(--mono);letter-spacing:.02em}
 /* ---------- portada ---------- */
-header.hero{
-  border-bottom:1px solid var(--line-soft);padding:52px 22px 38px;
-  background:radial-gradient(760px 300px at 82% 0%,rgba(59,130,246,.22),transparent 68%);
-}
-.hero-in{max-width:1420px;margin:0 auto}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:14px}
-h1{margin:0 0 12px;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.18;letter-spacing:-.6px;color:#fff}
-.lead{color:var(--muted);max-width:92ch;font-size:1.03rem;margin:0 0 20px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.badge{background:#0f2036;border:1px solid var(--line);color:#cfe0ff;border-radius:999px;
-  padding:5px 12px;font-size:.78rem;white-space:nowrap}
-.badge.ok{background:var(--ok-bg);border-color:#14532d;color:#a7f3d0}
-.badge.warn{background:var(--warn-bg);border-color:#57410c;color:#fde68a}
-.badge.bad{background:var(--bad-bg);border-color:#5b1b1b;color:#fecaca}
-.badge.info{background:#062432;border-color:#0e4a63;color:#a5f3fc}
+header.hero{border-bottom:1px solid var(--line);padding:64px 24px 58px;
+  background:
+    radial-gradient(900px 320px at 88% -30%,rgba(53,137,241,.12),transparent 70%),
+    radial-gradient(700px 280px at 4% 120%,rgba(255,135,45,.10),transparent 70%),
+    var(--surface)}
+.hero-in{max-width:1300px;margin:0 auto}
+.kicker{display:inline-block;font-size:.82rem;letter-spacing:.06em;color:var(--blue);
+  font-weight:600;margin-bottom:16px}
+h1{margin:0 0 16px;font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.24;
+  letter-spacing:-.4px;color:var(--navy);font-weight:700}
+.lead{color:var(--muted);max-width:88ch;font-size:1.02rem;margin:0 0 24px}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.badge{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:4px;
+  padding:5px 13px;font-size:.78rem;font-weight:500;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);border-color:#cdebd8;color:var(--ok)}
+.badge.warn{background:var(--warn-bg);border-color:#f3e2bf;color:var(--warn)}
+.badge.bad{background:var(--bad-bg);border-color:#f3d3d3;color:var(--bad)}
+.badge.info{background:var(--info-bg);border-color:#d6e6fd;color:var(--blue-dark)}
 /* ---------- estructura ---------- */
-.layout{max-width:1420px;margin:0 auto;padding:26px 22px 100px;display:grid;
-  grid-template-columns:minmax(0,1fr) 286px;gap:34px;align-items:start}
+.layout{max-width:1300px;margin:0 auto;padding:48px 24px 96px;display:grid;
+  grid-template-columns:minmax(0,1fr) 292px;gap:40px;align-items:start}
 .layout.solo{grid-template-columns:minmax(0,1fr)}
 main{min-width:0}
-nav.toc{position:sticky;top:74px;background:rgba(13,24,40,.9);border:1px solid var(--line);
-  border-radius:var(--radius);padding:18px 16px;font-size:.85rem;max-height:calc(100vh - 100px);overflow:auto}
-nav.toc h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
-  margin:0 0 12px;border:0;padding:0}
+nav.toc{position:sticky;top:96px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 20px;font-size:.86rem;max-height:calc(100vh - 120px);overflow:auto;
+  box-shadow:var(--shadow)}
+nav.toc h2{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  margin:0 0 14px;border:0;padding:0;font-weight:700}
 nav.toc ol{margin:0;padding-left:18px;color:var(--muted)}
-nav.toc li{margin:5px 0}
-nav.toc a{color:#b9cbe6;border:0;display:inline-block;padding:1px 0}
-nav.toc a:hover{color:#fff}
+nav.toc li{margin:7px 0}
+nav.toc a{color:var(--navy);display:inline-block;padding:1px 0}
+nav.toc a:hover{color:var(--blue)}
 /* ---------- secciones ---------- */
-section.block{background:linear-gradient(180deg,rgba(16,31,51,.94),rgba(11,22,38,.94));
-  border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin:0 0 20px;
-  box-shadow:0 10px 28px rgba(0,0,0,.22);scroll-margin-top:82px}
-section.block.hi{border-color:#2b5b97;background:linear-gradient(180deg,rgba(18,38,64,.97),rgba(10,22,38,.97))}
+section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 36px;margin:0 0 26px;box-shadow:var(--shadow);scroll-margin-top:100px}
+section.block.hi{border-color:#cfe0fb;background:linear-gradient(180deg,#fbfdff,#f5f9ff)}
 section.block.warn{border-left:4px solid var(--warn)}
 section.block.danger{border-left:4px solid var(--bad)}
 section.block.ok{border-left:4px solid var(--ok)}
-section.block h2{margin:0 0 14px;font-size:1.32rem;color:#fff;letter-spacing:-.25px;display:flex;gap:12px;align-items:baseline}
-section.block h2 .n{font-family:var(--mono);font-size:.85rem;color:var(--accent-2);
-  background:#0a1b31;border:1px solid var(--line);border-radius:6px;padding:2px 8px;flex:none}
-h3{margin:22px 0 8px;font-size:1.05rem;color:#d6e6ff}
-h4{margin:16px 0 6px;font-size:.94rem;color:#a9c7ff;text-transform:uppercase;letter-spacing:.06em}
-p{margin:10px 0;color:#dbe7f8}
+section.block h2{margin:0 0 18px;font-size:1.45rem;color:var(--navy);letter-spacing:-.2px;
+  display:flex;gap:12px;align-items:baseline;font-weight:700}
+section.block h2 .n{font-family:var(--mono);font-size:.78rem;color:var(--blue);
+  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:2px 8px;flex:none}
+h3{margin:26px 0 8px;font-size:1.12rem;color:var(--navy);font-weight:600}
+h4{margin:18px 0 6px;font-size:.82rem;color:var(--blue-dark);text-transform:uppercase;
+  letter-spacing:.1em;font-weight:600}
+p{margin:11px 0;color:var(--text)}
 small,.small{font-size:.84rem;color:var(--muted)}
-ul,ol{padding-left:22px;margin:8px 0}
-li{margin:6px 0;color:#d5e2f4}
-li>strong{color:#fff}
-.table-wrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px;margin:14px 0}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:7px 0;color:var(--text)}
+li>strong{color:var(--navy)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:18px 0}
 table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
-th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
-th{background:#102540;color:#bfd7f8;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;
-  position:sticky;top:0;font-weight:700}
-tbody tr:nth-child(even){background:rgba(255,255,255,.016)}
-tbody tr:hover{background:rgba(59,130,246,.07)}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+th{background:#f4f7fd;color:var(--navy);font-size:.74rem;text-transform:uppercase;
+  letter-spacing:.08em;position:sticky;top:0;font-weight:600}
+tbody tr:nth-child(even){background:#fbfcfe}
+tbody tr:hover{background:var(--info-bg)}
 td code,li code,p code{white-space:nowrap}
-code{font-family:var(--mono);font-size:.86em;background:#04101f;border:1px solid var(--line-soft);
-  border-radius:6px;padding:1px 6px;color:#bfe0ff}
-pre{font-family:var(--mono);font-size:.83rem;line-height:1.62;background:#030b15;
-  border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;
-  white-space:pre-wrap;word-break:break-word;color:#d6e8ff;margin:12px 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;color:#16406e}
+pre{font-family:var(--mono);font-size:.83rem;line-height:1.65;background:#0b1416;
+  border:1px solid #12232b;border-radius:var(--radius);padding:18px 20px;overflow:auto;
+  white-space:pre-wrap;word-break:break-word;color:#d7e6f5;margin:14px 0}
 /* ---------- tarjetas ---------- */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
-.card{background:#0b1a2d;border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,10,45,.09)}
 .card h4{margin-top:0}
-.callout{border-radius:12px;padding:14px 18px;margin:14px 0;border-left:4px solid var(--info);
-  background:#071b26;color:#cfe9f5;font-size:.94rem}
-.callout b{color:#fff}
-.callout.rule{border-left-color:var(--accent);background:#0a1a2f;color:#d7e6ff}
-.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#ccf5dd}
-.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#ffe6b3}
-.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#ffd0d0}
-.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
-.kpi .box{background:#08192c;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.kpi .v{font-family:var(--mono);font-size:1.35rem;color:#fff;font-weight:700}
-.kpi .l{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.callout{border-radius:var(--radius);padding:16px 20px;margin:18px 0;border-left:4px solid var(--blue);
+  background:var(--info-bg);color:#33506f;font-size:.94rem}
+.callout b{color:var(--navy)}
+.callout.rule{border-left-color:var(--blue);background:#f5f9ff;color:#33506f}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#1c6b41}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#8a5a12}
+.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#8f2b2b}
+.kpi{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:18px 0}
+.kpi .box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.kpi .v{font-family:var(--font);font-size:1.7rem;color:var(--navy);font-weight:700;line-height:1.2}
+.kpi .l{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-top:4px}
 /* ---------- prompts ---------- */
-.prompt{background:#04140d;border:1px solid #14532d;border-radius:14px;margin:16px 0;overflow:hidden}
-.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 16px;
-  background:#062315;border-bottom:1px solid #14532d}
-.prompt .ph .id{font-family:var(--mono);font-size:.76rem;background:#0b3a22;color:#a7f3d0;
-  border:1px solid #1d6b41;border-radius:6px;padding:1px 7px}
-.prompt .ph .name{font-weight:700;color:#e8fff1;font-size:.94rem}
-.prompt .ph .when{color:#8fc9a8;font-size:.78rem}
+.prompt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0;overflow:hidden;
+  box-shadow:var(--shadow)}
+.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;
+  background:#f7f9fc;border-bottom:1px solid var(--line)}
+.prompt .ph .id{font-family:var(--mono);font-size:.74rem;background:var(--navy);color:#fff;
+  border-radius:4px;padding:2px 8px}
+.prompt .ph .name{font-weight:600;color:var(--navy);font-size:.95rem}
+.prompt .ph .when{color:var(--muted);font-size:.78rem}
 .prompt .ph .spacer{flex:1}
-.prompt .ph button{cursor:pointer;background:#0d3a24;color:#b9f8d3;border:1px solid #1d6b41;
-  border-radius:8px;padding:4px 10px;font-size:.75rem;font-family:var(--font)}
-.prompt .ph button:hover{background:#14532d;color:#fff}
-.prompt pre{margin:0;border:0;border-radius:0;background:#03100a;color:#d8ffe8}
+.prompt .ph button{cursor:pointer;background:#fff;color:var(--navy);border:1px solid var(--line);
+  border-radius:4px;padding:5px 12px;font-size:.75rem;font-family:var(--font);font-weight:500;
+  transition:background .2s ease,color .2s ease,border-color .2s ease}
+.prompt .ph button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.prompt pre{margin:0;border:0;border-radius:0;background:#0b1416;color:#d9e8f6}
 /* ---------- varios ---------- */
-.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:999px;
-  padding:2px 9px;border:1px solid var(--line);color:#cfe0ff;background:#102540}
-.pill.p0{background:#1e293b;color:#e2e8f0}.pill.p1{background:#172554;color:#bfdbfe}
-.pill.p2{background:#052e16;color:#bbf7d0}.pill.p3{background:#3b1d05;color:#fed7aa}
-.pill.p4{background:#2e1065;color:#ddd6fe}.pill.p5{background:#4a0519;color:#fecdd3}
-.pill.p6{background:#083344;color:#a5f3fc}.pill.p7{background:#3f2d05;color:#fde68a}
-.pill.p8{background:#1f2937;color:#d1d5db}.pill.tr{background:#0b3a4a;color:#a5f3fc}
-.tag-ok{color:#86efac}.tag-warn{color:#fcd34d}.tag-bad{color:#fca5a5}
-hr{border:0;border-top:1px solid var(--line-soft);margin:26px 0}
-footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18px;color:var(--dim);font-size:.82rem}
-.toTop{position:fixed;right:20px;bottom:20px;background:#102540;border:1px solid var(--line);
-  color:#cfe0ff;border-radius:999px;padding:10px 15px;font-size:.8rem;box-shadow:var(--shadow);z-index:50}
-.toTop:hover{background:var(--accent);color:#fff}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.03em;border-radius:4px;
+  padding:2px 9px;border:1px solid var(--line);color:var(--navy);background:var(--surface)}
+.pill.p0{background:#eef1f6;color:#33415a}.pill.p1{background:#eaf2fe;color:#1b4f96}
+.pill.p2{background:#eafaf0;color:#17693c}.pill.p3{background:#fff4e6;color:#96500c}
+.pill.p4{background:#f1ecfd;color:#4c2a9b}.pill.p5{background:#fdeef2;color:#9c2444}
+.pill.p6{background:#e9f8fd;color:#12657d}.pill.p7{background:#fdf7e3;color:#8a6100}
+.pill.p8{background:#eff1f5;color:#3c4655}.pill.tr{background:#eaf7fd;color:#12657d}
+.tag-ok{color:var(--ok)}.tag-warn{color:var(--warn)}.tag-bad{color:var(--bad)}
+hr{border:0;border-top:1px solid var(--line-soft);margin:30px 0}
+footer.doc{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;color:var(--dim);font-size:.82rem}
+.toTop{position:fixed;right:22px;bottom:22px;background:var(--navy);border:1px solid var(--navy);
+  color:#fff;border-radius:6px;padding:11px 16px;font-size:.8rem;box-shadow:var(--shadow);z-index:50;
+  transition:background .25s ease}
+.toTop:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 /* ---------- diagramas legibles por maquina (Mermaid) ---------- */
-.diagram{background:#040d19;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
-  margin:14px 0;overflow:auto;text-align:center}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  margin:18px 0;overflow:auto;text-align:center}
+.diagram svg{max-width:100%;height:auto}
 .diagram pre.mermaid{margin:0;background:transparent;border:0;padding:0;text-align:left;
-  white-space:pre;color:#cfe4ff;font-family:var(--mono);font-size:.82rem;line-height:1.7}
-.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:10px;text-align:left}
-.diagram-source{margin:10px 0 0}
+  white-space:pre;color:var(--navy);font-family:var(--mono);font-size:.82rem;line-height:1.7}
+.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:12px;text-align:left}
+.diagram-source{margin:12px 0 0}
 .diagram-source summary{cursor:pointer;font-size:.76rem;color:var(--muted);letter-spacing:.04em}
 .diagram-source pre{margin:8px 0 0;font-size:.78rem}
 /* ---------- arbol (mapas mentales) ---------- */
-.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:#040d19;
-  border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;white-space:pre;color:#cfe4ff}
-.tree b{color:#fff}
-.tree i{color:#7dd3fc;font-style:normal}
+.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;white-space:pre;
+  color:#1b3a5e}
+.tree b{color:var(--navy)}
+.tree i{color:var(--blue);font-style:normal}
+/* ---------- enlaces del indice ---------- */
+.linklist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.linklist a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;color:var(--navy);font-size:.92rem;transition:border-color .25s ease,box-shadow .25s ease}
+.linklist a:hover{border-color:var(--blue);box-shadow:var(--shadow);color:var(--navy)}
+.linklist .num{font-family:var(--mono);font-size:.76rem;color:var(--blue);margin-right:9px;
+  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:1px 6px}
+/* ---------- pie ---------- */
+footer.doc{color:var(--muted)}
 /* ---------- impresion ---------- */
 @media print{
   body{background:#fff;color:#111}
@@ -176,16 +196,18 @@ footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18p
 @media (max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
   nav.toc{position:static;max-height:none;order:-1}
+  .topmenu{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="topbar"><div class="topbar-in">
-  <a class="brand" href="index.html"><span class="dot"></span>THIMPSON EXPRESS</a>
+  <a class="brand" href="index.html"><span class="dot">TE</span>Thimpson Express</a>
   <span class="crumbs"><a href="index.html">Índice</a> / Referencias / R06</span>
   <span class="spacer"></span>
-  <span class="v">docs v2.3.2 · 2026-12-08</span>
+  <nav class="topmenu"><a href="index.html">Inicio</a><a href="E01_Base_Datos_PostgreSQL.html">Datos</a><a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a><a href="R02_Contratos_API.html">Contratos</a><a href="R06_Playbook_Prompts.html">Prompts</a></nav>
+  <span class="v">v2.4.0 · 2026-12-13</span>
 </div></div>
 <header class="hero"><div class="hero-in">
   <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
@@ -211,7 +233,7 @@ base de lectura abren, y las condiciones de parada y la post-tarea cierran.</p>
 <p>La diferencia entre un prompt que produce código util y uno que produce deuda no es el largo: es la
 cantidad de decisiones que el agente ya no tiene que tomar.</p>
 <div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Sustituciones que se aplican al redactar cualquier prompt.</caption><thead><tr><th>Instrucción vaga</th><th>Instrucción verificable</th><th>Por qué funciona</th></tr></thead><tbody><tr><td>"Implementa las subastas"</td><td>"Implementa el cierre de subasta vencida en <code>CloseExpiredAuction</code>; prueba que dos ejecuciones simultaneas producen una sola adjudicacion"</td><td>Alcance único + condicion binaria</td></tr><tr><td>"Agrega validaciones"</td><td>"Agrega FormRequest a POST /api/v1/orders con reglas de R03 y prueba de 422 por cada campo"</td><td>Superficie exacta y evidencia</td></tr><tr><td>"Mejora el rendimiento"</td><td>"Reduce p95 de GET /catalog/products de 210 ms a < 80 ms con índice compuesto; anexa EXPLAIN antes y después"</td><td>Métrica y prueba de medicion</td></tr><tr><td>"Hazlo escalable"</td><td>"La consulta debe usar índice; la prueba de estres con 500 usuarios concurrentes debe mantener error < 1%"</td><td>Traduce un adjetivo a umbral</td></tr><tr><td>"Cuida la seguridad"</td><td>"Verifica que ningun endpoint filtre datos de otro tenant; agrega prueba con dos tenants que debe devolver 404"</td><td>Define el fallo observable</td></tr></tbody></table></div>
-</section><section class="block" id="s03"><h2><span class="n">03</span>Economía de tokens</h2><ul><li>Regla 60/40: 60% restricciones y contratos, 40% contexto. El relleno narrativo es lo primero que sobra.</li><li>Contexto por referencia (<code>@ruta</code>), nunca pegado: pegar duplica y desactualiza.</li><li>Vocabulario estable: los mismos nombres de R03 (<code>orders</code>, <code>order_stops</code>, <code>dispatch_offers</code>).</li><li>Un prompt, un objetivo. Si necesitas dos cosas, son dos sesiones.</li><li>Presupuesto declarado: techo de archivos y líneas netas reduce la sobreproduccion.</li><li>Salida acotada: diff y resumen, no reimpresion de archivos completos.</li><li>Las reglas globales viven en <code>AGENTS.md</code>; el prompt solo cita las que esta tarea necesita.</li></ul></section><section class="block" id="s04"><h2><span class="n">04</span>Anti-patrones y su corrección</h2><div class="table-wrap"><table><thead><tr><th>Anti-patron</th><th>Consecuencia</th><th>Corrección</th></tr></thead><tbody><tr><td>Pegar el documento completo de la etapa</td><td>Contexto inflado, reglas diluidas</td><td>Citar la ruta y los IDs de regla</td></tr><tr><td>Mezclar implementar y refactorizar</td><td>Diff inrevisable</td><td>Dos prompts, dos sesiones</td></tr><tr><td>No declarar archivos autorizados</td><td>El agente toca lo que quiere</td><td>Lista exacta de rutas</td></tr><tr><td>Omitir verificación</td><td>Exito declarado sin evidencia</td><td>Comandos exactos obligatorios</td></tr><tr><td>Corregir con diez mensajes</td><td>Deriva y costo</td><td>Cerrar sesión y relanzar mas estrecho</td></tr><tr><td>Aceptar 'deberia funcionar'</td><td>Deuda silenciosa</td><td>Exigir salida o marcar NO VERIFICADO</td></tr></tbody></table></div></section><section class="block" id="s05"><h2><span class="n">05</span>Protocolo de sesión con OpenCode</h2><ol><li>Abre una sesión nueva por prompt; el historial largo degrada precision y multiplica costo.</li><li>Exige un plan de máximo 10 líneas y la lista de archivos antes de editar.</li><li>Revisa el diff completo, archivo por archivo, antes de aceptar.</li><li>Ejecuta tu mismo la verificación obligatoria; no confies en el resumen del agente.</li><li>Si se desvia, cierra y relanza con alcance mas estrecho; no corrijas sobre la marcha.</li><li>Actualiza la bitácora y la memoria en el mismo commit; si van después, no van.</li></ol></section><section class="block hi" id="s06"><h2><span class="n">06</span>Plantillas canónicas (copiar y adaptar)</h2>
+</section><section class="block" id="s03"><h2><span class="n">03</span>Economía de tokens</h2><ul><li>Regla 60/40: 60% restricciones y contratos, 40% contexto. El relleno narrativo es lo primero que sobra.</li><li>Contexto por referencia (<code>@ruta</code>), nunca pegado: pegar duplica y desactualiza.</li><li>Vocabulario estable: los mismos nombres de R03 (<code>orders</code>, <code>orders.paradas_pedido</code>, <code>dispatch_offers</code>).</li><li>Un prompt, un objetivo. Si necesitas dos cosas, son dos sesiones.</li><li>Presupuesto declarado: techo de archivos y líneas netas reduce la sobreproduccion.</li><li>Salida acotada: diff y resumen, no reimpresion de archivos completos.</li><li>Las reglas globales viven en <code>AGENTS.md</code>; el prompt solo cita las que esta tarea necesita.</li></ul></section><section class="block" id="s04"><h2><span class="n">04</span>Anti-patrones y su corrección</h2><div class="table-wrap"><table><thead><tr><th>Anti-patron</th><th>Consecuencia</th><th>Corrección</th></tr></thead><tbody><tr><td>Pegar el documento completo de la etapa</td><td>Contexto inflado, reglas diluidas</td><td>Citar la ruta y los IDs de regla</td></tr><tr><td>Mezclar implementar y refactorizar</td><td>Diff inrevisable</td><td>Dos prompts, dos sesiones</td></tr><tr><td>No declarar archivos autorizados</td><td>El agente toca lo que quiere</td><td>Lista exacta de rutas</td></tr><tr><td>Omitir verificación</td><td>Exito declarado sin evidencia</td><td>Comandos exactos obligatorios</td></tr><tr><td>Corregir con diez mensajes</td><td>Deriva y costo</td><td>Cerrar sesión y relanzar mas estrecho</td></tr><tr><td>Aceptar 'deberia funcionar'</td><td>Deuda silenciosa</td><td>Exigir salida o marcar NO VERIFICADO</td></tr></tbody></table></div></section><section class="block" id="s05"><h2><span class="n">05</span>Protocolo de sesión con OpenCode</h2><ol><li>Abre una sesión nueva por prompt; el historial largo degrada precision y multiplica costo.</li><li>Exige un plan de máximo 10 líneas y la lista de archivos antes de editar.</li><li>Revisa el diff completo, archivo por archivo, antes de aceptar.</li><li>Ejecuta tu mismo la verificación obligatoria; no confies en el resumen del agente.</li><li>Si se desvia, cierra y relanza con alcance mas estrecho; no corrijas sobre la marcha.</li><li>Actualiza la bitácora y la memoria en el mismo commit; si van después, no van.</li></ol></section><section class="block hi" id="s06"><h2><span class="n">06</span>Plantillas canónicas (copiar y adaptar)</h2>
 <p>Seis plantillas cubren el 90% del trabajo real. Cada una ya trae los 14 bloques; solo cambia
 OBJETIVO, ALCANCE, PASOS y los comandos de verificación del repositorio concreto.</p>
 <div class="prompt"><div class="ph"><span class="id">PB-01</span><span class="name">Arranque de repositorio (scaffold verificable)</span><span class="when">primera sesión de cualquier repositorio, antes de la primera funcionalidad</span><span class="spacer"></span><button type="button" data-copy="pre-PB-01">Copiar</button></div><pre id="pre-PB-01">## ROL
@@ -680,7 +702,7 @@ Máximo 12 archivos y 400 líneas netas. Si se excede, divide la tarea y pide co
 ## CIERRE
 Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div>
 </section><section class="block" id="s07"><h2><span class="n">07</span>Checklist antes de enviar un prompt</h2><ul><li>El objetivo cabe en una frase y tiene un resultado observable.</li><li>La lista de archivos autorizados es exacta y no incluye rutas de otros módulos.</li><li>Los nombres de tablas, campos y rutas coinciden con R03 y R02.</li><li>Hay al menos un comando de verificación por criterio de aceptación.</li><li>Están escritas las condiciones de parada (que hacer si falla, si falta algo o si crece).</li><li>El presupuesto de archivos y líneas esta declarado.</li><li>La post-tarea indica que memoria y bitácora actualizar.</li></ul></section><section class="block" id="s08"><h2><span class="n">08</span>Índice de packs por etapa</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Etapa</th><th>Nombre</th><th>Cuando usar</th></tr></thead><tbody><tr><td><code>P-00-B</code></td><td>E00</td><td>Construir el marco de gobierno del ecosistema</td><td>primera sesión del proyecto</td></tr><tr><td><code>P-01-B</code></td><td>E01</td><td>Modelo relacional completo y migraciones</td><td>etapa 01, sesión de diseño de datos</td></tr><tr><td><code>P-02-B</code></td><td>E02</td><td>Implementar la API core por capas</td><td>etapa 02, después de E01 cerrada</td></tr><tr><td><code>P-03-B</code></td><td>E03</td><td>Construir el gateway y la autenticación completa</td><td>etapa 03, después de E02 cerrada</td></tr><tr><td><code>P-04-B</code></td><td>E04</td><td>Migrar el panel administrativo a Laravel conservando la piel</td><td>etapa 04, tras inventario del panel PHP</td></tr><tr><td><code>P-05-B</code></td><td>E05</td><td>Consola operativa, despacho y agente administrativo</td><td>etapa 05, después de E04</td></tr><tr><td><code>P-06-B</code></td><td>E06</td><td>Panel de negocios multi-tenant</td><td>etapa 06, después de E02/E03</td></tr><tr><td><code>P-07-B</code></td><td>E07</td><td>Inventario avanzado, promociones y reportes</td><td>etapa 07, después de E06</td></tr><tr><td><code>P-08-B</code></td><td>E08</td><td>Base de la web pública con SEO y accesibilidad</td><td>etapa 08</td></tr><tr><td><code>P-09-B</code></td><td>E09</td><td>Marketplace y checkout con entrega obligatoria</td><td>etapa 09, después de E06/E07/E08</td></tr><tr><td><code>P-10-B</code></td><td>E10</td><td>Subastas con concurrencia segura</td><td>etapa 10</td></tr><tr><td><code>P-11-B</code></td><td>E11</td><td>CMS programable y formularios dinámicos</td><td>etapa 11</td></tr><tr><td><code>P-12-B</code></td><td>E12</td><td>App Cliente React Native</td><td>etapa 12</td></tr><tr><td><code>P-13-B</code></td><td>E13</td><td>App Conductor offline-first</td><td>etapa 13</td></tr><tr><td><code>P-14-B</code></td><td>E14</td><td>App Negocios con paridad de panel</td><td>etapa 14, después de E06/E07</td></tr><tr><td><code>P-15-B</code></td><td>E15</td><td>Chatbot web con flujo determinista y RAG</td><td>etapa 15</td></tr><tr><td><code>P-16-B</code></td><td>E16</td><td>Integración WhatsApp Cloud API</td><td>etapa 16, después de E15</td></tr><tr><td><code>P-17-B</code></td><td>E17</td><td>Motor de asignación explicable</td><td>etapa 17</td></tr><tr><td><code>P-18-B</code></td><td>E18</td><td>Tiempo real y notificaciones resilientes</td><td>etapa 18</td></tr><tr><td><code>P-19-B</code></td><td>E19</td><td>Planes, suscripciones y facturación</td><td>etapa 19</td></tr><tr><td><code>P-20-B</code></td><td>E20</td><td>Puerta de calidad y estrés</td><td>etapa 20, en paralelo con el desarrollo</td></tr><tr><td><code>P-21-B</code></td><td>E21</td><td>CI/CD y observabilidad</td><td>etapa 21</td></tr><tr><td><code>P-22-B</code></td><td>E22</td><td>Marco de seguridad y cumplimiento</td><td>etapa 22</td></tr><tr><td><code>P-23-B</code></td><td>E23</td><td>Piloto y lanzamiento en Ocotal</td><td>etapa 23, al final del proyecto</td></tr><tr><td><code>P-00-H</code></td><td>E00</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-01-H</code></td><td>E01</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-02-H</code></td><td>E02</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-03-H</code></td><td>E03</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-04-H</code></td><td>E04</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-05-H</code></td><td>E05</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-06-H</code></td><td>E06</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-07-H</code></td><td>E07</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-08-H</code></td><td>E08</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-09-H</code></td><td>E09</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-10-H</code></td><td>E10</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-11-H</code></td><td>E11</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-12-H</code></td><td>E12</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-13-H</code></td><td>E13</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-14-H</code></td><td>E14</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-15-H</code></td><td>E15</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-16-H</code></td><td>E16</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-17-H</code></td><td>E17</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-18-H</code></td><td>E18</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-19-H</code></td><td>E19</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-20-H</code></td><td>E20</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-21-H</code></td><td>E21</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-22-H</code></td><td>E22</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-23-H</code></td><td>E23</td><td>Endurecimiento y pruebas</td><td>Después de construir</td></tr><tr><td><code>P-00-A</code></td><td>E00</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-01-A</code></td><td>E01</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-02-A</code></td><td>E02</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-03-A</code></td><td>E03</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-04-A</code></td><td>E04</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-05-A</code></td><td>E05</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-06-A</code></td><td>E06</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-07-A</code></td><td>E07</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-08-A</code></td><td>E08</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-09-A</code></td><td>E09</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-10-A</code></td><td>E10</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-11-A</code></td><td>E11</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-12-A</code></td><td>E12</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-13-A</code></td><td>E13</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-14-A</code></td><td>E14</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-15-A</code></td><td>E15</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-16-A</code></td><td>E16</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-17-A</code></td><td>E17</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-18-A</code></td><td>E18</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-19-A</code></td><td>E19</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-20-A</code></td><td>E20</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-21-A</code></td><td>E21</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-22-A</code></td><td>E22</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr><tr><td><code>P-23-A</code></td><td>E23</td><td>Auditoria de cierre</td><td>Antes de cerrar la etapa</td></tr></tbody></table></div></section>
-<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.4.0 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-13.</footer>
 </main>
 <nav class="toc" aria-label="Índice del documento"><h2>En este documento</h2><ol><li><a href="#s00">Por qué es un contrato</a></li><li><a href="#s01">Anatomía de 14 bloques</a></li><li><a href="#s02">Vago vs verificable</a></li><li><a href="#s03">Economía de tokens</a></li><li><a href="#s04">Anti-patrones</a></li><li><a href="#s05">Protocolo de sesión</a></li><li><a href="#s06">Plantillas canónicas</a></li><li><a href="#s07">Checklist</a></li><li><a href="#s08">Índice de packs</a></li></ol></nav>
 </div>

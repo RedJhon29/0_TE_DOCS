@@ -28,8 +28,8 @@ Estás en el directorio `G:\Mi unidad\0_THIMPSON_EXPRESS_DOCUMENTACION\`. Este e
 ### B. Idioma y nomenclatura
 - Código, BD, tablas, columnas, variables, funciones, métodos y clases en **español de Nicaragua**, camelCase (PascalCase para clases). Interfaz y docs también en español de Nicaragua.
 - Tablas en snake_case plural. Identificadores: bigint interno, UUID v7 público.
-- Excepción: nombres ingleses ya publicados en `schema/model.yaml` y en el corpus v2.3.1 permanecen hasta que E01 los migre de forma aditiva (expand/contract). Las tablas/columnas NUEVAS se crean directamente en español.
-- `users` existente no se renombra ni elimina; migración aditiva con `legacy_user_id`. Seguir la convención de nombres de R05/R03.
+- Idioma: tablas, columnas de dominio, enums y valores en español. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`.
+- `users` existente no se renombra ni elimina; migración aditiva con `usuario_heredado_id`. Seguir la convención de nombres de R05/R03.
 
 ### C. Multi-tenancy y datos
 - Monolito modular. Multi-tenancy con `tenant_id` + RLS activo. Una sola API `/api/v1` para todas las plataformas.
@@ -52,17 +52,17 @@ Estás en el directorio `G:\Mi unidad\0_THIMPSON_EXPRESS_DOCUMENTACION\`. Este e
 ### F. Evolución aditiva (API, esquema, eventos, flags)
 - Cambios de API, esquema y eventos son aditivos. Romper exige `/api/v2`, migración expand/contract en dos despliegues y periodo de coexistencia (mínimo 90 días para API, header Sunset).
 - Secuencia expand/contract obligatoria: (1) Expand crear columna/tabla nueva nullable + índices + backfill idempotente por lotes; (2) Dual write; (3) Verificar con tráfico real; (4) Contract en release posterior con respaldo y rollback probado.
-- Eventos con `event_type` versionado (sufijo v1); consumidores ignoran campos desconocidos. Dos versiones activas mientras haya consumidores.
+- Eventos con `tipo_evento` versionado (sufijo v1); consumidores ignoran campos desconocidos. Dos versiones activas mientras haya consumidores.
 - Lo incompleto se despliega apagado con feature flag; nunca en rama eterna. Flag se retira al estabilizar (máx. 2 releases). Kill switch por flag.
 - Idempotencia por clave en webhooks, jobs, asignaciones y pagos; prueba de doble ejecución.
 
 ### G. Contratos transversales (R11 §07)
 - Envelope de éxito: `data`, `meta`, `request_id`. Envelope de error: `code`, `message`, `details`, `request_id`.
 - Paginación por cursor (no offset) en colecciones grandes.
-- Dinero: bigint en centavos + currency ISO (`total_cents`, `currency=NIO`).
+- Dinero: bigint en centavos + currency ISO (`total_centavos`, `currency=NIO`).
 - Tiempo: `timestamptz` en UTC; presentación America/Managua.
 - Idempotencia: `Idempotency-Key` en POST que crea dinero, orden o puja (409 si se repite con payload distinto).
-- Eventos: `event_id`, `event_type` versionado, `occurred_at`, `payload`, `tenant_id`.
+- Eventos: `event_id`, `tipo_evento` versionado, `occurred_at`, `carga_util`, `tenant_id`.
 - Archivos: storage S3 compatible con URL firmada; nunca binario en la DB.
 - Logs: JSON con `request_id`, `tenant_id`, resultado; sin datos personales.
 

@@ -1,7 +1,7 @@
 # Prompts ejecutables · Servicio Express Thimpson
 
 Paquete de **72 prompts** (24 etapas × 3 packs) listos para pegar en OpenCode.
-Generado desde el corpus documental v2.3.2 (2026-12-08). No editar a mano:
+Generado desde el corpus documental v2.4.0 (2026-12-13). No editar a mano:
 se regenera con `python tools/build_docs.py`.
 
 ## Como se usa

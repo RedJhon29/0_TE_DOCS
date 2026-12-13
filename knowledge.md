@@ -46,7 +46,7 @@ Dos corridas seguidas de `build_docs.py` + `rebuild-corpus-html.js` dan el mismo
 
 ## Convenciones clave
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en **español de Nicaragua**, camelCase (PascalCase para clases). Interfaz y documentación también en español.
-- Excepción de compatibilidad: nombres ya publicados en `schema/model.yaml` y corpus v2.3.1 permanecen en inglés hasta que E01 los migre a español de forma aditiva (expand/contract). Tablas/columnas NUEVAS se crean directamente en español.
+- Idioma de la base: tablas, columnas de dominio, enums y valores en español. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`. La tabla `users` publicada se migra de forma aditiva con `usuario_heredado_id`.
 - Conventional Commits; ramas cortas desde `main`. Tipos: feat, fix, docs, style, refactor, test, chore.
 - PSR-12 + Laravel Pint + PHPStan nivel 8/9; PHP 8.5.12 con strict_types, readonly, enums.
 - ESLint estricto + Prettier para JS/TS; TypeScript strict.
@@ -61,11 +61,11 @@ Dos corridas seguidas de `build_docs.py` + `rebuild-corpus-html.js` dan el mismo
 - Este repo es **solo documentación/herramientas**: no hay `composer.json`, `package.json` ni código de app. No inventar comandos de build de aplicación.
 - Repositorios clonados ahora viven en `C:\SERVIDOR\Apache24\htdocs\` (0_TE_DOCS, 1-...8-... y `Plantillas_Referencia\`). La plantilla AdminLTE está en `Plantillas_Referencia\AdminLTE\`.
 - `schema/model.yaml` es fuente única: `R03`, el ER de E01 y `docs/openapi.yaml` se generan con `tools/build_docs.py`, nunca se editan a mano.
-- No renombrar/eliminar la tabla `users` existente; migración aditiva con `legacy_user_id`.
+- No renombrar/eliminar la tabla `users` existente; migración aditiva con `usuario_heredado_id`.
 - No recrear repositorios/directorios existentes (panel admin, app web, panel de negocios, AdminLTE 3.2.0); validar y complementar.
 - No SQL crudo sin bindings; no secretos en repo ni logs; no datos personales en logs.
 - `build_docs.py` todavía escribe el tema oscuro anterior; el tema claro lo aplica `rebuild-corpus-html.js` sobre los HTML ya generados. No regenerar sin ese paso.
 - `tools/verify_links.py` debe dar 0 hallazgos antes de declarar trabajo terminado; `python -m pytest tests/test_verify_links.py` debe dar 7/7.
 - PHP debe estar parcheado contra php2shell; Laravel y el stack deben ser compatibles y actualizados.
-- Dinero en `{concepto}_cents` bigint; fechas timestamptz; geo `geom geography(Point,4326)` + GiST; índices `idx_{tabla}_{columnas}`, únicos `uq_{tabla}_{columnas}`.
+- Dinero en `{concepto}_centavos` bigint; fechas timestamptz; geo `geom geography(Point,4326)` + GiST; índices `idx_{tabla}_{columnas}`, únicos `uq_{tabla}_{columnas}`.
 - Rama `main` siempre estable; merge squash; actualizar `memory/PROJECT_MEMORY.md` y bitácora de etapa en el mismo commit.

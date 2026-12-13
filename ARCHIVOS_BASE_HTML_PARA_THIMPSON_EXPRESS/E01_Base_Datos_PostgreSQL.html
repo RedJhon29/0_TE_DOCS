@@ -4,164 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Especificación de nivel empresarial de la etapa 01: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizad">
-<meta name="generator" content="Thimpson Docs Engine v2.3.2">
-<title>Etapa 01 · Dinero y cumplimiento · Servicio Express Thimpson</title>
+<meta name="generator" content="Thimpson Docs Engine v2.4.0">
+<title>Etapa 01 · Base de datos PostgreSQL, multi-tenancy y modelo relacional · Servicio Express Thimpson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050a12; --bg-2:#08111f; --panel:#0d1828; --panel-2:#101f33;
-  --line:#1e3350; --line-soft:#16283f;
-  --text:#e8f0fc; --muted:#9ab0cd; --dim:#6f88a8;
-  --accent:#3b82f6; --accent-2:#60a5fa; --accent-ink:#0b1a30;
-  --ok:#22c55e; --ok-bg:#082016; --warn:#f59e0b; --warn-bg:#241805;
-  --bad:#ef4444; --bad-bg:#250d0d; --info:#38bdf8;
-  --radius:16px; --radius-sm:10px;
-  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --navy:#000a2d; --navy-2:#0b1a3d; --blue:#3589f1; --blue-dark:#2171d3;
+  --orange:#ff3500; --orange-2:#ff872d; --orange-dark:#e66e13;
+  --bg:#ffffff; --surface:#f7f9fc; --panel:#ffffff; --panel-2:#f8fbff;
+  --line:#e7ecf5; --line-soft:#eff3f9;
+  --text:#5b6477; --muted:#7a8290; --dim:#98a0ad;
+  --ok:#15803d; --ok-bg:#f1fbf5; --warn:#b45309; --warn-bg:#fff9ec;
+  --bad:#c02626; --bad-bg:#fef4f4; --info:#3589f1; --info-bg:#f2f7ff;
+  --radius:8px; --radius-sm:5px;
+  --font:'Poppins','Rubik','Segoe UI',system-ui,-apple-system,sans-serif;
   --mono:'Cascadia Code','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
-  --shadow:0 18px 48px rgba(0,0,0,.45);
+  --shadow:0 14px 34px rgba(0,10,45,.07);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:
-    radial-gradient(1100px 620px at 78% -10%,rgba(59,130,246,.16),transparent 62%),
-    radial-gradient(900px 500px at 0% 0%,rgba(14,116,144,.12),transparent 55%),
-    linear-gradient(180deg,var(--bg),var(--bg-2) 40%,#061020 100%);
-  background-attachment:fixed;color:var(--text);font-family:var(--font);
-  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
-}
-a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid rgba(96,165,250,.25)}
-a:hover{color:#fff;border-bottom-color:#fff}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:99}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none;transition:color .25s ease}
+a:hover{color:var(--orange)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:10px 16px;z-index:99}
 .skip:focus{left:12px;top:12px}
 /* ---------- cabecera ---------- */
-.topbar{
-  position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
-  background:rgba(5,10,18,.82);border-bottom:1px solid var(--line-soft);
-}
-.topbar-in{max-width:1420px;margin:0 auto;padding:10px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;color:#fff;border:0}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
-.crumbs{color:var(--dim);font-size:.82rem}
-.crumbs a{color:var(--muted);border:0}
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;min-height:78px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;letter-spacing:.3px;
+  color:var(--navy);text-transform:uppercase}
+.brand .dot{width:34px;height:34px;border-radius:6px;background:var(--navy);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.5px}
+.crumbs{color:var(--dim);font-size:.8rem}
+.crumbs a{color:var(--muted)}
 .topbar .spacer{flex:1}
-.topbar .v{font-size:.75rem;color:var(--dim);font-family:var(--mono)}
+.topmenu{display:flex;gap:20px;align-items:center;font-size:.87rem;font-weight:500}
+.topmenu a{color:var(--navy);padding:6px 0;border-bottom:2px solid transparent}
+.topmenu a:hover{border-bottom-color:var(--orange);color:var(--navy)}
+.topbar .v{font-size:.72rem;color:var(--dim);font-family:var(--mono);letter-spacing:.02em}
 /* ---------- portada ---------- */
-header.hero{
-  border-bottom:1px solid var(--line-soft);padding:52px 22px 38px;
-  background:radial-gradient(760px 300px at 82% 0%,rgba(59,130,246,.22),transparent 68%);
-}
-.hero-in{max-width:1420px;margin:0 auto}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:14px}
-h1{margin:0 0 12px;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.18;letter-spacing:-.6px;color:#fff}
-.lead{color:var(--muted);max-width:92ch;font-size:1.03rem;margin:0 0 20px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.badge{background:#0f2036;border:1px solid var(--line);color:#cfe0ff;border-radius:999px;
-  padding:5px 12px;font-size:.78rem;white-space:nowrap}
-.badge.ok{background:var(--ok-bg);border-color:#14532d;color:#a7f3d0}
-.badge.warn{background:var(--warn-bg);border-color:#57410c;color:#fde68a}
-.badge.bad{background:var(--bad-bg);border-color:#5b1b1b;color:#fecaca}
-.badge.info{background:#062432;border-color:#0e4a63;color:#a5f3fc}
+header.hero{border-bottom:1px solid var(--line);padding:64px 24px 58px;
+  background:
+    radial-gradient(900px 320px at 88% -30%,rgba(53,137,241,.12),transparent 70%),
+    radial-gradient(700px 280px at 4% 120%,rgba(255,135,45,.10),transparent 70%),
+    var(--surface)}
+.hero-in{max-width:1300px;margin:0 auto}
+.kicker{display:inline-block;font-size:.82rem;letter-spacing:.06em;color:var(--blue);
+  font-weight:600;margin-bottom:16px}
+h1{margin:0 0 16px;font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.24;
+  letter-spacing:-.4px;color:var(--navy);font-weight:700}
+.lead{color:var(--muted);max-width:88ch;font-size:1.02rem;margin:0 0 24px}
+.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.badge{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:4px;
+  padding:5px 13px;font-size:.78rem;font-weight:500;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);border-color:#cdebd8;color:var(--ok)}
+.badge.warn{background:var(--warn-bg);border-color:#f3e2bf;color:var(--warn)}
+.badge.bad{background:var(--bad-bg);border-color:#f3d3d3;color:var(--bad)}
+.badge.info{background:var(--info-bg);border-color:#d6e6fd;color:var(--blue-dark)}
 /* ---------- estructura ---------- */
-.layout{max-width:1420px;margin:0 auto;padding:26px 22px 100px;display:grid;
-  grid-template-columns:minmax(0,1fr) 286px;gap:34px;align-items:start}
+.layout{max-width:1300px;margin:0 auto;padding:48px 24px 96px;display:grid;
+  grid-template-columns:minmax(0,1fr) 292px;gap:40px;align-items:start}
 .layout.solo{grid-template-columns:minmax(0,1fr)}
 main{min-width:0}
-nav.toc{position:sticky;top:74px;background:rgba(13,24,40,.9);border:1px solid var(--line);
-  border-radius:var(--radius);padding:18px 16px;font-size:.85rem;max-height:calc(100vh - 100px);overflow:auto}
-nav.toc h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
-  margin:0 0 12px;border:0;padding:0}
+nav.toc{position:sticky;top:96px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 20px;font-size:.86rem;max-height:calc(100vh - 120px);overflow:auto;
+  box-shadow:var(--shadow)}
+nav.toc h2{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  margin:0 0 14px;border:0;padding:0;font-weight:700}
 nav.toc ol{margin:0;padding-left:18px;color:var(--muted)}
-nav.toc li{margin:5px 0}
-nav.toc a{color:#b9cbe6;border:0;display:inline-block;padding:1px 0}
-nav.toc a:hover{color:#fff}
+nav.toc li{margin:7px 0}
+nav.toc a{color:var(--navy);display:inline-block;padding:1px 0}
+nav.toc a:hover{color:var(--blue)}
 /* ---------- secciones ---------- */
-section.block{background:linear-gradient(180deg,rgba(16,31,51,.94),rgba(11,22,38,.94));
-  border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin:0 0 20px;
-  box-shadow:0 10px 28px rgba(0,0,0,.22);scroll-margin-top:82px}
-section.block.hi{border-color:#2b5b97;background:linear-gradient(180deg,rgba(18,38,64,.97),rgba(10,22,38,.97))}
+section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 36px;margin:0 0 26px;box-shadow:var(--shadow);scroll-margin-top:100px}
+section.block.hi{border-color:#cfe0fb;background:linear-gradient(180deg,#fbfdff,#f5f9ff)}
 section.block.warn{border-left:4px solid var(--warn)}
 section.block.danger{border-left:4px solid var(--bad)}
 section.block.ok{border-left:4px solid var(--ok)}
-section.block h2{margin:0 0 14px;font-size:1.32rem;color:#fff;letter-spacing:-.25px;display:flex;gap:12px;align-items:baseline}
-section.block h2 .n{font-family:var(--mono);font-size:.85rem;color:var(--accent-2);
-  background:#0a1b31;border:1px solid var(--line);border-radius:6px;padding:2px 8px;flex:none}
-h3{margin:22px 0 8px;font-size:1.05rem;color:#d6e6ff}
-h4{margin:16px 0 6px;font-size:.94rem;color:#a9c7ff;text-transform:uppercase;letter-spacing:.06em}
-p{margin:10px 0;color:#dbe7f8}
+section.block h2{margin:0 0 18px;font-size:1.45rem;color:var(--navy);letter-spacing:-.2px;
+  display:flex;gap:12px;align-items:baseline;font-weight:700}
+section.block h2 .n{font-family:var(--mono);font-size:.78rem;color:var(--blue);
+  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:2px 8px;flex:none}
+h3{margin:26px 0 8px;font-size:1.12rem;color:var(--navy);font-weight:600}
+h4{margin:18px 0 6px;font-size:.82rem;color:var(--blue-dark);text-transform:uppercase;
+  letter-spacing:.1em;font-weight:600}
+p{margin:11px 0;color:var(--text)}
 small,.small{font-size:.84rem;color:var(--muted)}
-ul,ol{padding-left:22px;margin:8px 0}
-li{margin:6px 0;color:#d5e2f4}
-li>strong{color:#fff}
-.table-wrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px;margin:14px 0}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:7px 0;color:var(--text)}
+li>strong{color:var(--navy)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:18px 0}
 table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
-th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
-th{background:#102540;color:#bfd7f8;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;
-  position:sticky;top:0;font-weight:700}
-tbody tr:nth-child(even){background:rgba(255,255,255,.016)}
-tbody tr:hover{background:rgba(59,130,246,.07)}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+th{background:#f4f7fd;color:var(--navy);font-size:.74rem;text-transform:uppercase;
+  letter-spacing:.08em;position:sticky;top:0;font-weight:600}
+tbody tr:nth-child(even){background:#fbfcfe}
+tbody tr:hover{background:var(--info-bg)}
 td code,li code,p code{white-space:nowrap}
-code{font-family:var(--mono);font-size:.86em;background:#04101f;border:1px solid var(--line-soft);
-  border-radius:6px;padding:1px 6px;color:#bfe0ff}
-pre{font-family:var(--mono);font-size:.83rem;line-height:1.62;background:#030b15;
-  border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;
-  white-space:pre-wrap;word-break:break-word;color:#d6e8ff;margin:12px 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;color:#16406e}
+pre{font-family:var(--mono);font-size:.83rem;line-height:1.65;background:#0b1416;
+  border:1px solid #12232b;border-radius:var(--radius);padding:18px 20px;overflow:auto;
+  white-space:pre-wrap;word-break:break-word;color:#d7e6f5;margin:14px 0}
 /* ---------- tarjetas ---------- */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
-.card{background:#0b1a2d;border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,10,45,.09)}
 .card h4{margin-top:0}
-.callout{border-radius:12px;padding:14px 18px;margin:14px 0;border-left:4px solid var(--info);
-  background:#071b26;color:#cfe9f5;font-size:.94rem}
-.callout b{color:#fff}
-.callout.rule{border-left-color:var(--accent);background:#0a1a2f;color:#d7e6ff}
-.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#ccf5dd}
-.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#ffe6b3}
-.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#ffd0d0}
-.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
-.kpi .box{background:#08192c;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.kpi .v{font-family:var(--mono);font-size:1.35rem;color:#fff;font-weight:700}
-.kpi .l{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.callout{border-radius:var(--radius);padding:16px 20px;margin:18px 0;border-left:4px solid var(--blue);
+  background:var(--info-bg);color:#33506f;font-size:.94rem}
+.callout b{color:var(--navy)}
+.callout.rule{border-left-color:var(--blue);background:#f5f9ff;color:#33506f}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#1c6b41}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#8a5a12}
+.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#8f2b2b}
+.kpi{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:18px 0}
+.kpi .box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.kpi .v{font-family:var(--font);font-size:1.7rem;color:var(--navy);font-weight:700;line-height:1.2}
+.kpi .l{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-top:4px}
 /* ---------- prompts ---------- */
-.prompt{background:#04140d;border:1px solid #14532d;border-radius:14px;margin:16px 0;overflow:hidden}
-.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 16px;
-  background:#062315;border-bottom:1px solid #14532d}
-.prompt .ph .id{font-family:var(--mono);font-size:.76rem;background:#0b3a22;color:#a7f3d0;
-  border:1px solid #1d6b41;border-radius:6px;padding:1px 7px}
-.prompt .ph .name{font-weight:700;color:#e8fff1;font-size:.94rem}
-.prompt .ph .when{color:#8fc9a8;font-size:.78rem}
+.prompt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0;overflow:hidden;
+  box-shadow:var(--shadow)}
+.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;
+  background:#f7f9fc;border-bottom:1px solid var(--line)}
+.prompt .ph .id{font-family:var(--mono);font-size:.74rem;background:var(--navy);color:#fff;
+  border-radius:4px;padding:2px 8px}
+.prompt .ph .name{font-weight:600;color:var(--navy);font-size:.95rem}
+.prompt .ph .when{color:var(--muted);font-size:.78rem}
 .prompt .ph .spacer{flex:1}
-.prompt .ph button{cursor:pointer;background:#0d3a24;color:#b9f8d3;border:1px solid #1d6b41;
-  border-radius:8px;padding:4px 10px;font-size:.75rem;font-family:var(--font)}
-.prompt .ph button:hover{background:#14532d;color:#fff}
-.prompt pre{margin:0;border:0;border-radius:0;background:#03100a;color:#d8ffe8}
+.prompt .ph button{cursor:pointer;background:#fff;color:var(--navy);border:1px solid var(--line);
+  border-radius:4px;padding:5px 12px;font-size:.75rem;font-family:var(--font);font-weight:500;
+  transition:background .2s ease,color .2s ease,border-color .2s ease}
+.prompt .ph button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.prompt pre{margin:0;border:0;border-radius:0;background:#0b1416;color:#d9e8f6}
 /* ---------- varios ---------- */
-.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:999px;
-  padding:2px 9px;border:1px solid var(--line);color:#cfe0ff;background:#102540}
-.pill.p0{background:#1e293b;color:#e2e8f0}.pill.p1{background:#172554;color:#bfdbfe}
-.pill.p2{background:#052e16;color:#bbf7d0}.pill.p3{background:#3b1d05;color:#fed7aa}
-.pill.p4{background:#2e1065;color:#ddd6fe}.pill.p5{background:#4a0519;color:#fecdd3}
-.pill.p6{background:#083344;color:#a5f3fc}.pill.p7{background:#3f2d05;color:#fde68a}
-.pill.p8{background:#1f2937;color:#d1d5db}.pill.tr{background:#0b3a4a;color:#a5f3fc}
-.tag-ok{color:#86efac}.tag-warn{color:#fcd34d}.tag-bad{color:#fca5a5}
-hr{border:0;border-top:1px solid var(--line-soft);margin:26px 0}
-footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18px;color:var(--dim);font-size:.82rem}
-.toTop{position:fixed;right:20px;bottom:20px;background:#102540;border:1px solid var(--line);
-  color:#cfe0ff;border-radius:999px;padding:10px 15px;font-size:.8rem;box-shadow:var(--shadow);z-index:50}
-.toTop:hover{background:var(--accent);color:#fff}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.03em;border-radius:4px;
+  padding:2px 9px;border:1px solid var(--line);color:var(--navy);background:var(--surface)}
+.pill.p0{background:#eef1f6;color:#33415a}.pill.p1{background:#eaf2fe;color:#1b4f96}
+.pill.p2{background:#eafaf0;color:#17693c}.pill.p3{background:#fff4e6;color:#96500c}
+.pill.p4{background:#f1ecfd;color:#4c2a9b}.pill.p5{background:#fdeef2;color:#9c2444}
+.pill.p6{background:#e9f8fd;color:#12657d}.pill.p7{background:#fdf7e3;color:#8a6100}
+.pill.p8{background:#eff1f5;color:#3c4655}.pill.tr{background:#eaf7fd;color:#12657d}
+.tag-ok{color:var(--ok)}.tag-warn{color:var(--warn)}.tag-bad{color:var(--bad)}
+hr{border:0;border-top:1px solid var(--line-soft);margin:30px 0}
+footer.doc{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;color:var(--dim);font-size:.82rem}
+.toTop{position:fixed;right:22px;bottom:22px;background:var(--navy);border:1px solid var(--navy);
+  color:#fff;border-radius:6px;padding:11px 16px;font-size:.8rem;box-shadow:var(--shadow);z-index:50;
+  transition:background .25s ease}
+.toTop:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 /* ---------- diagramas legibles por maquina (Mermaid) ---------- */
-.diagram{background:#040d19;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
-  margin:14px 0;overflow:auto;text-align:center}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  margin:18px 0;overflow:auto;text-align:center}
+.diagram svg{max-width:100%;height:auto}
 .diagram pre.mermaid{margin:0;background:transparent;border:0;padding:0;text-align:left;
-  white-space:pre;color:#cfe4ff;font-family:var(--mono);font-size:.82rem;line-height:1.7}
-.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:10px;text-align:left}
-.diagram-source{margin:10px 0 0}
+  white-space:pre;color:var(--navy);font-family:var(--mono);font-size:.82rem;line-height:1.7}
+.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:12px;text-align:left}
+.diagram-source{margin:12px 0 0}
 .diagram-source summary{cursor:pointer;font-size:.76rem;color:var(--muted);letter-spacing:.04em}
 .diagram-source pre{margin:8px 0 0;font-size:.78rem}
 /* ---------- arbol (mapas mentales) ---------- */
-.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:#040d19;
-  border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;white-space:pre;color:#cfe4ff}
-.tree b{color:#fff}
-.tree i{color:#7dd3fc;font-style:normal}
+.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;white-space:pre;
+  color:#1b3a5e}
+.tree b{color:var(--navy)}
+.tree i{color:var(--blue);font-style:normal}
+/* ---------- enlaces del indice ---------- */
+.linklist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.linklist a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 18px;color:var(--navy);font-size:.92rem;transition:border-color .25s ease,box-shadow .25s ease}
+.linklist a:hover{border-color:var(--blue);box-shadow:var(--shadow);color:var(--navy)}
+.linklist .num{font-family:var(--mono);font-size:.76rem;color:var(--blue);margin-right:9px;
+  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:1px 6px}
+/* ---------- pie ---------- */
+footer.doc{color:var(--muted)}
 /* ---------- impresion ---------- */
 @media print{
   body{background:#fff;color:#111}
@@ -176,20 +196,22 @@ footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18p
 @media (max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
   nav.toc{position:static;max-height:none;order:-1}
+  .topmenu{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="topbar"><div class="topbar-in">
-  <a class="brand" href="index.html"><span class="dot"></span>THIMPSON EXPRESS</a>
+  <a class="brand" href="index.html"><span class="dot">TE</span>Thimpson Express</a>
   <span class="crumbs"><a href="index.html">Índice</a> / <a href="index.html#etapas">Etapas</a> / E01</span>
   <span class="spacer"></span>
-  <span class="v">docs v2.3.2 · 2026-12-08</span>
+  <nav class="topmenu"><a href="index.html">Inicio</a><a href="E01_Base_Datos_PostgreSQL.html">Datos</a><a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a><a href="R02_Contratos_API.html">Contratos</a><a href="R06_Playbook_Prompts.html">Prompts</a></nav>
+  <span class="v">v2.4.0 · 2026-12-13</span>
 </div></div>
 <header class="hero"><div class="hero-in">
   <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
-  <h1>Etapa 01 · Dinero y cumplimiento</h1>
+  <h1>Etapa 01 · Base de datos PostgreSQL, multi-tenancy y modelo relacional</h1>
   <p class="lead">Especificación de nivel empresarial de la etapa 01: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizados para OpenCode. Plataforma: Plataforma 1 · Base de Datos.</p>
   <div class="badges"><span class="badge">Etapa 01</span><span class="badge info">Plataforma 1 · Base de Datos</span><span class="badge">1-ThimpsonExpressDB</span><span class="badge warn">Crítica · un error aquí cuesta meses</span><span class="badge ok">Documento vivo</span></div>
 </div></header>
@@ -206,8 +228,32 @@ footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18p
 El esquema es el activo más caro de cambiar del proyecto. Un <code>tenant_id</code> olvidado o un índice ausente se descubren con el sistema en producción y con clientes reales. Esta etapa construye el modelo por dominios (identidad, geografía, negocios, catálogo, órdenes, flota, subastas, contenido, conversaciones, facturación, auditoría), aplica RLS, particiona las tablas que crecen sin límite y deja un diccionario de datos que cualquiera puede leer sin abrir PostgreSQL. Se incluye el diseño de concurrencia para pujas y asignación, que es donde el sistema puede perder dinero si se hace mal.
 <h3>Diagrama de flujo de la etapa</h3>
 <figure class="diagram"><pre class="mermaid">flowchart TD
-  D["core (inquilinos, usuarios, roles)<br/>  |<br/>  +--> negocio ---> catalogo ---> pedidos ---> flota<br/>  |                    |            |           |<br/>  |                    |            +--> pagos / facturas<br/>  |                    +--> lotes_subasta --> pujas_subasta<br/>  |                                          |<br/>  +--> cms (paginas, bloques, programaciones)         +--> cierres_subasta<br/>  |<br/>  +--> chat (sesiones, mensajes) --> eventos_webhook_wa<br/>  |<br/>  +--> billing (planes, suscripciones, facturas)<br/>  |<br/>  +--> auditoría: registros_auditoria + eventos_salida (particionados)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
-
+  T1("1. Crear la estructura de esquemas y&lt;br/&gt;extensiones (postgis,…")
+  T2("2. Modelar identidad: tenants, users,&lt;br/&gt;roles, permissions,…")
+  T1 --&gt; T2
+  T3("3. Modelar geografía y direcciones&lt;br/&gt;con PostGIS.")
+  T2 --&gt; T3
+  T4("4. Modelar negocios, miembros y&lt;br/&gt;documentos.")
+  T3 --&gt; T4
+  T5("5. Modelar catálogo, variantes e&lt;br/&gt;inventario con kardex.")
+  T4 --&gt; T5
+  T6("6. Modelar órdenes, paradas, ítems,&lt;br/&gt;historial y pruebas de…")
+  T5 --&gt; T6</pre><figcaption>Orden de ejecución de la etapa: cada nodo es una tarea del plan.</figcaption></figure>
+<details class="diagram-source"><summary>Mapa de dependencias entre tablas (texto plano)</summary>
+<pre>core (inquilinos, usuarios, roles)
+  |
+  +--&gt; negocio ---&gt; catalogo ---&gt; pedidos ---&gt; flota
+  |                    |            |           |
+  |                    |            +--&gt; pagos / facturas
+  |                    +--&gt; lotes_subasta --&gt; pujas_subasta
+  |                                          |
+  +--&gt; cms (paginas, bloques, programaciones)         +--&gt; cierres_subasta
+  |
+  +--&gt; chat (sesiones, mensajes) --&gt; eventos_webhook_wa
+  |
+  +--&gt; billing (planes, suscripciones, facturas)
+  |
+  +--&gt; auditoría: registros_auditoria + eventos_salida (particionados)</pre></details>
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
 <p><strong>Objetivo específico.</strong> Construir el esquema PostgreSQL normalizado, multi-tenant, particionado e indexado que soporte las 8 plataformas con integridad total, consultas rápidas y capacidad de crecer diez veces sin rediseño.</p>
@@ -217,7 +263,7 @@ El esquema es el activo más caro de cambiar del proyecto. Un <code>tenant_id</c
 útil. Se registra como idea en el backlog del proyecto para no contaminar el alcance.</p>
 </section><section class="block" id="s04"><h2><span class="n">04</span>Arquitectura de la etapa</h2>
 <div class="table-wrap"><table><thead><tr><th>Componente</th><th>Responsabilidad única</th><th>Tecnología</th><th>Notas de diseño</th></tr></thead><tbody><tr><td>PostgreSQL 16</td><td>Motor relacional único</td><td>—</td><td>Extensiones: postgis, pg_trgm, pgcrypto, unaccent</td></tr><tr><td>PgBouncer</td><td>Pool de conexiones en modo transaction</td><td>—</td><td>Evita agotar conexiones con 8 servicios</td></tr><tr><td>Migraciones Laravel</td><td>Versionado del esquema</td><td>Artisan</td><td>Una migración por cambio lógico; nunca editar una migración ya aplicada en staging</td></tr><tr><td>RLS</td><td>Aislamiento por tenant a nivel de motor</td><td>Políticas SQL</td><td>Segunda línea de defensa tras la política de aplicación</td></tr><tr><td>Particiones</td><td>Control del crecimiento</td><td>PARTITION BY RANGE</td><td>Mantenimiento mensual automatizado</td></tr><tr><td>Outbox</td><td>Publicación confiable de eventos</td><td>Tabla + worker</td><td>Evita eventos perdidos entre transacción y cola</td></tr></tbody></table></div>
-<h3>Decisiones que condicionan la implementación</h3><ul><li><strong>UUID v7 como clave pública.</strong> Ordenable por tiempo, sin filtrar volumen de negocio.</li><li><strong>Dinero en <code>bigint</code> de centavos.</strong> Cero errores de redondeo.</li><li><strong>Estados como enums nativos de PostgreSQL.</strong> Validación en el motor, no solo en PHP.</li><li><strong>Borrado lógico solo donde hay valor legal o contable.</strong> El resto se borra de verdad para no arrastrar basura.</li><li><strong>Historial inmutable</strong> en <code>order_status_history</code> y <code>auction_bids</code>: solo INSERT, nunca UPDATE.</li></ul>
+<h3>Decisiones que condicionan la implementación</h3><ul><li><strong>UUID v7 como clave pública.</strong> Ordenable por tiempo, sin filtrar volumen de negocio.</li><li><strong>Dinero en <code>bigint</code> de centavos.</strong> Cero errores de redondeo.</li><li><strong>Estados como enums nativos de PostgreSQL.</strong> Validación en el motor, no solo en PHP.</li><li><strong>Borrado lógico solo donde hay valor legal o contable.</strong> El resto se borra de verdad para no arrastrar basura.</li><li><strong>Historial inmutable</strong> en <code>orders.historial_estado_pedido</code> y <code>auction.pujas_subasta</code>: solo INSERT, nunca UPDATE.</li></ul>
 <div class="callout rule"><b>Sesgo arquitectónico.</b> Preferimos monolito modular sobre microservicios en esta fase: un solo despliegue por repositorio, límites por módulo y contratos internos explícitos. La extracción a servicios solo se justifica cuando exista una medición que demuestre el cuello de botella.</div>
 
 <h3>Reglas de extensibilidad (obligatorias en toda etapa)</h3>
@@ -251,17 +297,17 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
 
 
 </section><section class="block" id="s05"><h2><span class="n">05</span>Modelo de datos involucrado</h2>
-<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>core.inquilinos</code></td><td>Inquilino raíz del ecosistema</td><td>PK uuid; <code>slug</code> único; estado; plan vigente</td></tr><tr><td><code>core.usuarios</code></td><td>Identidad única para clientes, riders, negocios y staff</td><td>Columnas: id, uuid, tenant_id, email, phone_e164, password_hash, status, locale, timezone, legacy_user_id, last_login_at, created_at, updated_at, deleted_at. Índice único en <code>lower(email)</code>; teléfono E.164</td></tr><tr><td><code>core.roles</code> / <code>core.permisos</code></td><td>Autorización RBAC</td><td>Spatie Permission; roles por tenant con scope</td></tr><tr><td><code>core.registros_auditoria</code></td><td>Trazabilidad de acciones</td><td>Particionada por mes; índice (tenant_id, created_at)</td></tr><tr><td><code>core.eventos_salida</code></td><td>Eventos pendientes de publicar</td><td>Particionada; índice parcial <code>WHERE published_at IS NULL</code></td></tr><tr><td><code>business.negocios</code></td><td>Negocio afiliado</td><td>Estado de aprobación; <code>plan_id</code>; unicidad de RUC</td></tr><tr><td><code>catalog.categorias</code></td><td>Árbol de categorías</td><td>parent_id self-FK; slug único por tenant</td></tr><tr><td><code>catalog.productos</code></td><td>Producto del marketplace</td><td>FK negocio; <code>stock</code> con CHECK &gt;= 0; <code>search_vector</code></td></tr><tr><td><code>catalog.movimientos_inventario</code></td><td>Kardex de inventario</td><td>Solo INSERT; tipo entrada/salida/ajuste</td></tr><tr><td><code>orders.pedidos</code></td><td>Solicitud de servicio o pedido</td><td>Columnas: id, uuid, tenant_id, customer_id, service_type, status, origin_address_id, destination_address_id, vehicle_type, passengers, notes, price_cents, tip_cents, currency, scheduled_at, accepted_at, picked_up_at, delivered_at, cancelled_at, cancellation_reason, rating, created_at, updated_at. Particionada por created_at; estado enum; totales en centavos</td></tr><tr><td><code>orders.paradas_pedido</code></td><td>Paradas origen/destino</td><td>Orden secuencial único por orden; <code>geom geography(Point,4326)</code></td></tr><tr><td><code>orders.historial_estado_pedido</code></td><td>Historial inmutable de estados</td><td>Solo INSERT; from/to/actor</td></tr><tr><td><code>fleet.ubicaciones_conductor</code></td><td>Última posición y traza del rider</td><td>Columnas: id, rider_id, order_id, lat, lng, geom geography(Point,4326), accuracy_m, speed_mps, heading_deg, battery_pct, recorded_at. Particionada por día; índice GiST; retención 90 días</td></tr><tr><td><code>auction.pujas_subasta</code></td><td>Pujas inmutables</td><td>Columnas: id, uuid, auction_id, bidder_id, amount_cents, currency, placed_at, withdrawn_at, withdraw_reason. Índice (auction_id, amount_cents DESC); CHECK monto &gt; base; inmutable (solo INSERT)</td></tr><tr><td><code>cms.programaciones_cms</code></td><td>Programación de contenido por fechas</td><td>EXCLUDE para evitar solapamientos por bloque</td></tr><tr><td><code>billing.facturas</code></td><td>Documento fiscal</td><td>Serie + correlativo único por tenant; estado; totales en centavos</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>core.inquilinos</code></td><td>Inquilino raíz del ecosistema</td><td>PK uuid; <code>slug</code> único; estado; plan vigente</td></tr><tr><td><code>core.usuarios</code></td><td>Identidad única para clientes, riders, negocios y staff</td><td>Columnas: id, uuid, tenant_id, correo, telefono, hash_contrasena, estado, idioma_local, zona_horaria, usuario_heredado_id, ultimo_acceso_at, created_at, updated_at, deleted_at. Índice único en <code>lower(email)</code>; teléfono E.164</td></tr><tr><td><code>core.roles</code> / <code>core.permisos</code></td><td>Autorización RBAC</td><td>Spatie Permission; roles por tenant con scope</td></tr><tr><td><code>core.registros_auditoria</code></td><td>Trazabilidad de acciones</td><td>Particionada por mes; índice (tenant_id, created_at)</td></tr><tr><td><code>core.eventos_salida</code></td><td>Eventos pendientes de publicar</td><td>Particionada; índice parcial <code>WHERE published_at IS NULL</code></td></tr><tr><td><code>business.negocios</code></td><td>Negocio afiliado</td><td>Estado de aprobación; <code>plan_id</code>; unicidad de RUC</td></tr><tr><td><code>catalog.categorias</code></td><td>Árbol de categorías</td><td>parent_id self-FK; slug único por tenant</td></tr><tr><td><code>catalog.productos</code></td><td>Producto del marketplace</td><td>FK negocio; <code>stock</code> con CHECK &gt;= 0; <code>vector_busqueda</code></td></tr><tr><td><code>catalog.movimientos_inventario</code></td><td>Kardex de inventario</td><td>Solo INSERT; tipo entrada/salida/ajuste</td></tr><tr><td><code>orders.pedidos</code></td><td>Solicitud de servicio o pedido</td><td>Columnas: id, uuid, tenant_id, cliente_id, tipo_servicio, estado, direccion_origen_id, direccion_destino_id, tipo_vehiculo, pasajeros, notas, precio_centavos, propina_centavos, moneda, programado_at, aceptado_at, recogido_at, entregado_at, cancelado_at, motivo_cancelacion, calificacion, created_at, updated_at. Particionada por created_at; estado enum; totales en centavos</td></tr><tr><td><code>orders.paradas_pedido</code></td><td>Paradas origen/destino</td><td>Orden secuencial único por orden; <code>geom geography(Point,4326)</code></td></tr><tr><td><code>orders.historial_estado_pedido</code></td><td>Historial inmutable de estados</td><td>Solo INSERT; from/to/actor</td></tr><tr><td><code>fleet.ubicaciones_conductor</code></td><td>Última posición y traza del rider</td><td>Columnas: id, conductor_id, pedido_id, latitud, longitud, geom geography(Point,4326), precision_m, velocidad_mps, rumbo_deg, bateria_pct, registrado_at. Particionada por día; índice GiST; retención 90 días</td></tr><tr><td><code>auction.pujas_subasta</code></td><td>Pujas inmutables</td><td>Columnas: id, uuid, subasta_id, postor_id, monto_centavos, moneda, realizado_at, retirado_at, motivo_retiro. Índice (subasta_id, monto_centavos DESC); CHECK monto &gt; base; inmutable (solo INSERT)</td></tr><tr><td><code>cms.programaciones_cms</code></td><td>Programación de contenido por fechas</td><td>EXCLUDE para evitar solapamientos por bloque</td></tr><tr><td><code>billing.facturas</code></td><td>Documento fiscal</td><td>Serie + correlativo único por tenant; estado; totales en centavos</td></tr></tbody></table></div>
 
 <h3>Convención de nombres de tablas y campos (obligatoria)</h3>
 <ul>
 <li><strong>Esquema por dominio</strong> (core, geo, business, catalog, orders, fleet, auction, cms, chat,
  billing, notifications, dispatch, analytics, support, ops).</li>
-<li><strong>Tablas:</strong> plural, snake_case (<code>order_stops</code>, <code>rider_locations</code>).</li>
+<li><strong>Tablas:</strong> plural, snake_case (<code>orders.paradas_pedido</code>, <code>fleet.ubicaciones_conductor</code>).</li>
 <li><strong>PK:</strong> <code>id</code> bigint interno; <code>uuid</code> UUID v7 público.</li>
 <li><strong>FK:</strong> <code>{tabla_singular}_id</code>.</li>
 <li><strong>Tenant:</strong> <code>tenant_id</code> UUID NOT NULL + RLS.</li>
-<li><strong>Dinero:</strong> <code>{concepto}_cents</code> bigint.</li>
+<li><strong>Dinero:</strong> <code>{concepto}_centavos</code> bigint.</li>
 <li><strong>Estados:</strong> enum nativo PG snake_case.</li>
 <li><strong>Fechas:</strong> created_at, updated_at, deleted_at, published_at, expires_at (timestamptz).</li>
 <li><strong>Geo:</strong> <code>geom geography(Point,4326)</code> + GiST.</li>
@@ -273,11 +319,11 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
 <h3>Compatibilidad con la tabla <code>users</code> existente</h3>
 <ul>
 <li><strong>Regla:</strong> no se renombra ni se elimina la tabla <code>users</code> existente; se migra por
- adición de columnas (additive migration) y se conserva el ID original como <code>legacy_user_id</code>
+ adición de columnas (additive migration) y se conserva el ID original como <code>usuario_heredado_id</code>
  cuando difiera del nuevo UUID.</li>
 <li><strong>Columnas a agregar (si no existen):</strong> <code>uuid</code> (UUID v7, único),
- <code>tenant_id</code> (FK), <code>phone_e164</code>, <code>locale</code>, <code>timezone</code>,
- <code>status</code> (enum), <code>last_login_at</code>, <code>deleted_at</code>, <code>created_at</code>,
+ <code>tenant_id</code> (FK), <code>telefono</code>, <code>idioma_local</code>, <code>zona_horaria</code>,
+ <code>estado</code> (enum), <code>ultimo_acceso_at</code>, <code>deleted_at</code>, <code>created_at</code>,
  <code>updated_at</code>.</li>
 <li><strong>Mapeo de roles:</strong> los roles existentes se migran a Spatie Permission; se mantiene una tabla
  de mapeo <code>user_role_mappings</code> para auditoría de la migración.</li>
@@ -289,13 +335,34 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
  respaldo previo y script de reversión; nunca se edita una migración ya aplicada.</li>
 </ul>
 
-<h3>Diagrama entidad-relación (ER) simplificado</h3>
+<h3>Mapa del modelo</h3>
 <figure class="diagram"><pre class="mermaid">flowchart TD
-  E["MAPA DEL MODELO (105 tablas, 16 esquemas)<br/><br/>  core ── inquilinos, usuarios, roles, permisos, registros_auditoria, eventos_salida<br/>   ├─ business ── negocios, miembros, documentos, horarios, sucursales<br/>   ├─ catalog ── productos, variantes, niveles_stock, movimientos, promociones<br/>   ├─ orders ── pedidos, paradas, items, carritos, pagos, pruebas<br/>   ├─ fleet ── ubicaciones_conductor, turnos, ganancias, penalizaciones<br/>   ├─ auction ── auctions, lots, bids, closures, relistings<br/>   ├─ chat ── sessions, messages, intents, handoffs, wa_*<br/>   ├─ dispatch ── rules, candidates, offers, events<br/>   ├─ billing ── plans, subscriptions, invoices, payments, tax_rates<br/>   ├─ notifications ── notifications, preferences, push_tokens, deliveries<br/>   ├─ analytics / support / ops / qa ── agregados y operacion<br/>   └─ geo ── departamentos, municipios, zonas, direcciones<br/><br/>Toda relacion se cruza por FK con indice; ninguna tabla de negocio<br/>existe sin tenant_id, salvo los catalogos globales (planes, impuestos)."]</pre><figcaption>Mapa del modelo, en Mermaid.</figcaption></figure>
+  INQ[["107 tablas · 15 esquemas&lt;br/&gt;RLS por tenant_id"]]
+  CORE(["core · 25 tablas&lt;br/&gt;identidad, auditoria"])
+  BUSINESS(["business · 5 tablas&lt;br/&gt;negocios y sucursales"])
+  CATALOG(["catalog · 7 tablas&lt;br/&gt;productos y stock"])
+  ORDERS(["orders · 12 tablas&lt;br/&gt;pedidos y pagos"])
+  DISPATCH(["dispatch · 4 tablas&lt;br/&gt;reglas y ofertas"])
+  FLEET(["fleet · 4 tablas&lt;br/&gt;conductores y turnos"])
+  AUCTION(["auction · 6 tablas&lt;br/&gt;subastas y pujas"])
+  CHAT(["chat · 9 tablas&lt;br/&gt;conversaciones y WhatsApp"])
+  BILLING(["billing · 9 tablas&lt;br/&gt;planes y facturas"])
+  NOTIFICATIONS(["notifications · 4 tablas&lt;br/&gt;avisos y push"])
+  CMS(["cms · 8 tablas&lt;br/&gt;paginas y formularios"])
+  AUX([analytics · support · ops · qa&lt;br/&gt;14 tablas de soporte])
+  INQ --&gt; CORE
+  CORE --&gt; BUSINESS --&gt; CATALOG --&gt; ORDERS
+  ORDERS --&gt; DISPATCH --&gt; FLEET
+  ORDERS --&gt; AUCTION
+  CORE --&gt; CHAT
+  CORE --&gt; BILLING
+  CORE --&gt; NOTIFICATIONS
+  CORE --&gt; CMS
+  CORE --&gt; AUX</pre><figcaption>Cada nodo es un esquema de la base y el numero de tablas que contiene.</figcaption></figure>
 <h3>Entidades principales</h3>
-<div class="table-wrap"><table><thead><tr><th>Entidad</th><th>Atributos clave</th><th>Notas</th></tr></thead><tbody><tr><td>core.inquilinos</td><td>id, uuid, slug, plan_id</td><td>slug unico; estado; plan vigente · retención: permanente</td></tr><tr><td>core.usuarios</td><td>id, uuid, tenant_id, email, legacy_user_id</td><td>Compatibilidad con tabla users existente; migracion aditiva · retención: 5 anos tras cierre de cuenta</td></tr><tr><td>core.roles</td><td>id, uuid, tenant_id</td><td>Spatie Permission; scope por tenant · retención: permanente</td></tr><tr><td>core.permisos</td><td>id, uuid, tenant_id</td><td>Nombre {recurso}.{accion}: orders.view, billing.audit · retención: permanente</td></tr><tr><td>core.registros_auditoria</td><td>id, uuid, tenant_id, actor_id</td><td>Particionada por mes; indice (tenant_id, created_at) · retención: 5 anos</td></tr><tr><td>core.eventos_salida</td><td>id, uuid, tenant_id</td><td>Publicacion al menos una vez; consumidores idempotentes · retención: 30 dias tras publicacion</td></tr><tr><td>core.claves_idempotencia</td><td>id, uuid, tenant_id</td><td>Unica por (tenant, key) · retención: 24 horas</td></tr><tr><td>core.tokens_acceso_personal</td><td>id, uuid, tenant_id, token_hash</td><td>Solo hash; nunca el token en claro · retención: hasta revocacion + 90 dias</td></tr><tr><td>core.endpoints_webhook</td><td>id, uuid, tenant_id</td><td>Secreto HMAC, estado, reintentos · retención: permanente</td></tr><tr><td>core.entregas_webhook</td><td>id, uuid, tenant_id, endpoint_id</td><td>Respuesta truncada; latencia medida · retención: 90 dias</td></tr><tr><td>core.trabajos_fallidos</td><td>id, uuid</td><td>Revision diaria obligatoria; alerta a R08 · retención: 30 dias</td></tr><tr><td>core.intentos_inicio_sesion</td><td>id, uuid, tenant_id</td><td>Indice (identifier, created_at); purga automatica · retención: 30 dias</td></tr><tr><td>core.codigos_otp</td><td>id, uuid, tenant_id</td><td>Solo hash del codigo; contador de intentos · retención: 24 horas</td></tr><tr><td>core.dispositivos</td><td>id, uuid, tenant_id, user_id, push_token</td><td>Unico por push_token; limpieza en error del proveedor · retención: 180 dias tras ultima actividad</td></tr><tr><td>core.registros_acceso</td><td>id, uuid, tenant_id, user_id</td><td>Particionada por dia; IP seudonimizada a los 30 dias · retención: 90 dias</td></tr><tr><td>core.identidades_bloqueadas</td><td>id, uuid, tenant_id, blocked_by</td><td>Motivo obligatorio; actor que bloqueo · retención: hasta expiracion + 30 dias</td></tr><tr><td>core.preferencias_usuario</td><td>id, uuid, tenant_id, user_id</td><td>Tema, columnas visibles, filtros guardados · retención: permanente</td></tr><tr><td>core.vistas_guardadas</td><td>id, uuid, tenant_id, user_id</td><td>Compartibles por rol · retención: permanente</td></tr><tr><td>analytics.instantaneas_kpi</td><td>id, uuid, tenant_id</td><td>Refresco programado; evita agregacion en vivo · retención: 2 anos</td></tr><tr><td>support.tiquetes</td><td>id, uuid, tenant_id, order_id, opened_by, assigned_to</td><td>Prioridad, SLA y responsable · retención: 3 anos</td></tr><tr><td>chat.sesiones_chat</td><td>id, uuid, tenant_id, user_id, assigned_to</td><td>Canal web o whatsapp; estado y agente asignado · retención: 2 anos</td></tr><tr><td>dispatch.eventos_despacho</td><td>id, uuid, tenant_id, order_id</td><td>Actor, motivo y resultado; solo INSERT · retención: 2 anos</td></tr><tr><td>business.negocios</td><td>id, uuid, tenant_id, ruc, slug, plan_id</td><td>Estado de aprobacion; unicidad de RUC; plan vigente · retención: permanente</td></tr><tr><td>business.miembros_negocio</td><td>id, uuid, tenant_id, business_id, user_id</td><td>Unico (business_id, user_id) · retención: permanente</td></tr><tr><td>business.documentos_negocio</td><td>id, uuid, tenant_id, business_id, reviewed_by</td><td>Archivo cifrado; estado de verificacion · retención: mientras dure la relacion + 5 anos</td></tr><tr><td>business.horarios_negocio</td><td>id, uuid, tenant_id, business_id</td><td>Exclusion de solapamiento por dia · retención: permanente</td></tr><tr><td>business.sucursales</td><td>id, uuid, tenant_id, business_id, address_id</td><td>Limite por plan aplicado en servicio · retención: 5 anos</td></tr><tr><td>catalog.categorias</td><td>id, uuid, tenant_id, parent_id, slug</td><td>parent_id self-FK; slug unico por tenant · retención: permanente</td></tr><tr><td>catalog.productos</td><td>id, uuid, tenant_id, business_id, category_id</td><td>stock CHECK >= 0; search_vector tsvector · retención: 5 anos</td></tr><tr><td>catalog.variantes_producto</td><td>id, uuid, tenant_id, product_id</td><td>SKU unico por negocio · retención: 5 anos</td></tr><tr><td>catalog.niveles_stock</td><td>id, uuid, tenant_id, variant_id, branch_id</td><td>CHECK >= 0; actualizacion transaccional con bloqueo · retención: 5 anos</td></tr><tr><td>catalog.movimientos_inventario</td><td>id, uuid, tenant_id, variant_id, created_by</td><td>Solo INSERT; tipo entrada/salida/ajuste · retención: 5 anos</td></tr><tr><td>catalog.promociones</td><td>id, uuid, tenant_id, business_id</td><td>Vigencia y tope de uso · retención: 3 anos</td></tr><tr><td>catalog.canjes_promocion</td><td>id, uuid, tenant_id, promotion_id, order_id</td><td>Unico por (order_id, promotion_id) · retención: 3 anos</td></tr><tr><td>analytics.ventas_diarias</td><td>id, uuid, tenant_id, business_id</td><td>Vista materializada refrescada por scheduler · retención: 3 anos</td></tr><tr><td>cms.paginas_cms</td><td>id, uuid, tenant_id, slug</td><td>Slug unico; estado; metadatos SEO · retención: permanente</td></tr><tr><td>cms.bloques_cms</td><td>id, uuid, tenant_id, page_id</td><td>Slug, tipo, payload JSON, estado · retención: permanente</td></tr><tr><td>cms.versiones_bloque_cms</td><td>id, uuid, tenant_id, block_id, created_by</td><td>Restauracion por version · retención: 2 anos</td></tr><tr><td>cms.programaciones_cms</td><td>id, uuid, tenant_id, block_id</td><td>EXCLUDE para evitar solapamientos por bloque · retención: permanente</td></tr><tr><td>cms.plantillas_formulario</td><td>id, uuid, tenant_id, slug</td><td>Slug y version de esquema · retención: permanente</td></tr><tr><td>cms.campos_formulario</td><td>id, uuid, tenant_id, template_id</td><td>Orden, condicionales y obligatoriedad · retención: permanente</td></tr><tr><td>cms.envios_formulario</td><td>id, uuid, tenant_id, template_id, assigned_to</td><td>Estado, origen y asignacion · retención: 2 anos</td></tr><tr><td>cms.valores_envio_formulario</td><td>id, uuid, tenant_id, submission_id, field_id</td><td>Una fila por campo · retención: 2 anos</td></tr><tr><td>core.consentimientos</td><td>id, uuid, tenant_id, user_id</td><td>Version de politica y fecha · retención: mientras haya base legal + 5 anos</td></tr><tr><td>orders.pedidos</td><td>id, uuid, tenant_id, customer_id, business_id, origin_address_id, destination_address_id</td><td>Particionada por created_at; estado enum; totales en centavos · retención: 5 anos</td></tr><tr><td>orders.paradas_pedido</td><td>id, uuid, tenant_id, order_id, address_id</td><td>Orden secuencial unico por orden; geom geography(Point,4326) · retención: 5 anos</td></tr><tr><td>orders.direcciones</td><td>id, uuid, tenant_id, user_id</td><td>Maximo configurable por usuario; geom para ruteo · retención: mientras la cuenta exista</td></tr><tr><td>orders.carritos</td><td>id, uuid, tenant_id, user_id, session_token, business_id</td><td>Expira a los 7 dias · retención: 7 dias tras ultima actividad</td></tr><tr><td>orders.items_carrito</td><td>id, uuid, tenant_id, cart_id, variant_id</td><td>Precio referencial; el precio se congela al confirmar · retención: 7 dias</td></tr><tr><td>orders.items_pedido</td><td>id, uuid, tenant_id, order_id, variant_id</td><td>Guarda precio unitario y total del momento de compra · retención: 5 anos</td></tr><tr><td>orders.historial_estado_pedido</td><td>id, uuid, tenant_id, order_id, actor_id</td><td>Solo INSERT; from_status/to_status/actor · retención: 5 anos</td></tr><tr><td>orders.pagos</td><td>id, uuid, tenant_id, order_id, external_reference</td><td>Idempotente por referencia externa · retención: 5 anos</td></tr><tr><td>orders.pedidos_entrega</td><td>id, uuid, tenant_id, order_id, logistics_order_id</td><td>Unico por pedido · retención: 5 anos</td></tr><tr><td>orders.resenas</td><td>id, uuid, tenant_id, order_id, author_id, subject_id</td><td>Solo tras entrega; una por pedido · retención: 5 anos</td></tr><tr><td>orders.asignaciones_pedido</td><td>id, uuid, tenant_id, order_id, rider_id</td><td>Oferta, aceptacion, rechazo y motivo · retención: 2 anos</td></tr><tr><td>orders.pruebas_pedido</td><td>id, uuid, tenant_id, order_id</td><td>Tipo, archivo y hash de integridad · retención: 5 anos</td></tr><tr><td>fleet.ubicaciones_conductor</td><td>id, uuid, tenant_id, rider_id, order_id</td><td>Particionada por dia; indice GiST; solo se comparte con el cliente mientras la orden esta activa · retención: 90 dias</td></tr><tr><td>fleet.turnos_conductor</td><td>id, uuid, tenant_id, rider_id</td><td>Inicio, fin, ubicacion y duracion · retención: 2 anos</td></tr><tr><td>fleet.ganancias_conductor</td><td>id, uuid, tenant_id, rider_id, order_id</td><td>Monto en centavos; estado de liquidacion · retención: 5 anos</td></tr><tr><td>fleet.penalizaciones_conductor</td><td>id, uuid, tenant_id, rider_id, order_id</td><td>Motivo, monto y estado de apelacion · retención: 3 anos</td></tr><tr><td>billing.comisiones</td><td>id, uuid, tenant_id, order_id, business_id</td><td>Porcentaje congelado al momento del pedido · retención: 5 anos</td></tr><tr><td>auction.subastas</td><td>id, uuid, tenant_id, lot_id</td><td>Indice (status, ends_at); precio base en centavos · retención: 5 anos</td></tr><tr><td>auction.lotes_subasta</td><td>id, uuid, tenant_id, seller_id</td><td>Fotos, categoria y condicion · retención: 5 anos</td></tr><tr><td>auction.pujas_subasta</td><td>id, uuid, tenant_id, auction_id, bidder_id</td><td>Solo INSERT; indice (auction_id, amount_cents DESC); CHECK monto > base · retención: 5 anos</td></tr><tr><td>auction.cierres_subasta</td><td>id, uuid, tenant_id, auction_id, winner_id, winning_bid_id</td><td>Unico por subasta; idempotente · retención: 5 anos</td></tr><tr><td>auction.republicaciones_subasta</td><td>id, uuid, tenant_id, auction_id</td><td>Maximo 2; guarda precio base original · retención: 5 anos</td></tr><tr><td>auction.acciones_moderacion</td><td>id, uuid, tenant_id, auction_id, moderator_id</td><td>Motivo obligatorio · retención: 5 anos</td></tr><tr><td>chat.mensajes_chat</td><td>id, uuid, tenant_id, session_id</td><td>Rol, tokens y herramienta usada; sin PII en texto de log · retención: 2 anos</td></tr><tr><td>chat.intenciones_chat</td><td>id, uuid, tenant_id, session_id</td><td>Confianza y resultado · retención: 1 ano</td></tr><tr><td>chat.transferencias_chat</td><td>id, uuid, tenant_id, session_id, agent_id</td><td>Motivo, agente y tiempos · retención: 2 anos</td></tr><tr><td>chat.metricas_conversacion</td><td>id, uuid, tenant_id, session_id</td><td>Inicio, servicio elegido y solicitud creada · retención: 1 ano</td></tr><tr><td>chat.eventos_webhook_wa</td><td>id, uuid, tenant_id, wa_message_id</td><td>Unico por id de mensaje; reintentos idempotentes · retención: 90 dias</td></tr><tr><td>chat.plantillas_wa</td><td>id, uuid, tenant_id</td><td>Estado y version de plantilla · retención: permanente</td></tr><tr><td>chat.consentimientos_wa</td><td>id, uuid, tenant_id</td><td>Fecha, origen y estado · retención: mientras exista base legal</td></tr><tr><td>chat.mensajes_salientes</td><td>id, uuid, tenant_id</td><td>Estado, intentos y error · retención: 90 dias</td></tr><tr><td>dispatch.reglas_despacho</td><td>id, uuid, tenant_id</td><td>Versionado; cambios auditados · retención: 5 anos</td></tr><tr><td>dispatch.candidatos_despacho</td><td>id, uuid, tenant_id, order_id, rider_id</td><td>Distancia, carga y puntaje por orden · retención: 90 dias</td></tr><tr><td>dispatch.ofertas_despacho</td><td>id, uuid, tenant_id, order_id, rider_id</td><td>Estado y expiracion; auditoria de asignacion · retención: 1 ano</td></tr><tr><td>notifications.notificaciones</td><td>id, uuid, tenant_id, user_id</td><td>Estado, canal e intentos · retención: 1 ano</td></tr><tr><td>notifications.preferencias_notificacion</td><td>id, uuid, tenant_id, user_id</td><td>Unico (user_id, type, channel) · retención: mientras la cuenta exista</td></tr><tr><td>notifications.tokens_push</td><td>id, uuid, tenant_id, user_id, token</td><td>Plataforma y limpieza en error · retención: 180 dias</td></tr><tr><td>notifications.entregas_notificacion</td><td>id, uuid, tenant_id, notification_id</td><td>Proveedor, codigo y latencia · retención: 90 dias</td></tr><tr><td>core.suscripciones_canal</td><td>id, uuid, tenant_id, user_id</td><td>Autorizacion de canal por usuario y conexion · retención: 30 dias</td></tr><tr><td>billing.planes</td><td>id, uuid, code</td><td>Catalogo global; precios en centavos · retención: permanente</td></tr><tr><td>billing.caracteristicas_plan</td><td>id, uuid, plan_id</td><td>Limite numerico o booleano · retención: permanente</td></tr><tr><td>billing.suscripciones</td><td>id, uuid, tenant_id, business_id, plan_id</td><td>Estado, ciclo y fechas; una activa por negocio · retención: 5 anos</td></tr><tr><td>billing.facturas</td><td>id, uuid, tenant_id, business_id</td><td>Serie + correlativo unico por tenant; totales en centavos · retención: 5 anos</td></tr><tr><td>billing.lineas_factura</td><td>id, uuid, tenant_id, invoice_id</td><td>Cantidad, precio e impuesto · retención: 5 anos</td></tr><tr><td>billing.pagos</td><td>id, uuid, tenant_id, invoice_id, external_reference</td><td>Proveedor, referencia y estado · retención: 5 anos</td></tr><tr><td>billing.metodos_pago</td><td>id, uuid, tenant_id, business_id</td><td>Solo token del proveedor; nunca datos crudos de tarjeta · retención: hasta revocacion</td></tr><tr><td>billing.tasas_impuesto</td><td>id, uuid, tenant_id</td><td>Vigencia por fecha · retención: permanente</td></tr><tr><td>qa.ejecuciones_prueba</td><td>id, uuid</td><td>Commit, resultado y duracion · retención: 1 ano</td></tr><tr><td>qa.instantaneas_cobertura</td><td>id, uuid</td><td>Por release; piso 85% · retención: 2 anos</td></tr><tr><td>qa.reportes_estres</td><td>id, uuid</td><td>Umbral y medicion real, nunca estimada · retención: 2 anos</td></tr><tr><td>qa.registro_defectos</td><td>id, uuid, code</td><td>ID, severidad y estado; enlaza la prueba de regresion · retención: 5 anos</td></tr><tr><td>ops.despliegues</td><td>id, uuid</td><td>Commit, entorno, resultado y duracion · retención: 2 anos</td></tr><tr><td>ops.respaldos</td><td>id, uuid</td><td>Tipo, fecha y verificacion de restauracion · retención: 1 ano</td></tr><tr><td>ops.incidentes</td><td>id, uuid, runbook_id</td><td>Severidad, duracion y causa raiz · retención: 5 anos</td></tr><tr><td>ops.runbooks</td><td>id, uuid, code</td><td>Toda alerta apunta a un runbook · retención: permanente</td></tr><tr><td>ops.metricas_piloto</td><td>id, uuid, tenant_id</td><td>Por dia y por zona de Ocotal · retención: 2 anos</td></tr><tr><td>ops.sesiones_capacitacion</td><td>id, uuid, tenant_id</td><td>Asistentes y material · retención: 3 anos</td></tr><tr><td>ops.lista_verificacion_lanzamiento</td><td>id, uuid, tenant_id</td><td>Item, responsable y estado · retención: 5 anos</td></tr><tr><td>core.clasificaciones_datos</td><td>id, uuid</td><td>Nivel y justificacion por columna · retención: permanente</td></tr><tr><td>core.registros_consentimiento</td><td>id, uuid, tenant_id, subject_id</td><td>Version de politica y fecha · retención: mientras exista base legal + 5 anos</td></tr><tr><td>core.solicitudes_titular_datos</td><td>id, uuid, tenant_id, subject_id</td><td>Tipo, estado y SLA de respuesta · retención: 5 anos</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Entidad</th><th>Atributos clave</th><th>Notas</th></tr></thead><tbody><tr><td>core.inquilinos</td><td>id, uuid, slug, plan_id</td><td>slug unico; estado; plan vigente · retención: permanente</td></tr><tr><td>core.usuarios</td><td>id, uuid, tenant_id, correo, usuario_heredado_id</td><td>Compatibilidad con tabla users existente; migracion aditiva · retención: 5 anos tras cierre de cuenta</td></tr><tr><td>core.roles</td><td>id, uuid, tenant_id</td><td>Spatie Permission; scope por tenant · retención: permanente</td></tr><tr><td>core.permisos</td><td>id, uuid, tenant_id</td><td>Nombre {recurso}.{accion}: orders.view, billing.audit · retención: permanente</td></tr><tr><td>core.registros_auditoria</td><td>id, uuid, tenant_id, actor_id</td><td>Particionada por mes; indice (tenant_id, created_at) · retención: 5 anos</td></tr><tr><td>core.eventos_salida</td><td>id, uuid, tenant_id</td><td>Publicacion al menos una vez; consumidores idempotentes · retención: 30 dias tras publicacion</td></tr><tr><td>core.claves_idempotencia</td><td>id, uuid, tenant_id</td><td>Unica por (tenant, clave) · retención: 24 horas</td></tr><tr><td>core.tokens_acceso_personal</td><td>id, uuid, tenant_id, hash_token</td><td>Solo hash; nunca el token en claro · retención: hasta revocacion + 90 dias</td></tr><tr><td>core.endpoints_webhook</td><td>id, uuid, tenant_id</td><td>Secreto HMAC, estado, reintentos · retención: permanente</td></tr><tr><td>core.entregas_webhook</td><td>id, uuid, tenant_id, endpoint_id</td><td>Respuesta truncada; latencia medida · retención: 90 dias</td></tr><tr><td>core.trabajos_fallidos</td><td>id, uuid</td><td>Revision diaria obligatoria; alerta a R08 · retención: 30 dias</td></tr><tr><td>core.intentos_inicio_sesion</td><td>id, uuid, tenant_id</td><td>Indice (identificador, created_at); purga automatica · retención: 30 dias</td></tr><tr><td>core.codigos_otp</td><td>id, uuid, tenant_id</td><td>Solo hash del codigo; contador de intentos · retención: 24 horas</td></tr><tr><td>core.dispositivos</td><td>id, uuid, tenant_id, usuario_id, token_push</td><td>Unico por token_push; limpieza en error del proveedor · retención: 180 dias tras ultima actividad</td></tr><tr><td>core.registros_acceso</td><td>id, uuid, tenant_id, usuario_id</td><td>Particionada por dia; IP seudonimizada a los 30 dias · retención: 90 dias</td></tr><tr><td>core.identidades_bloqueadas</td><td>id, uuid, tenant_id, bloqueado_por</td><td>Motivo obligatorio; actor que bloqueo · retención: hasta expiracion + 30 dias</td></tr><tr><td>core.preferencias_usuario</td><td>id, uuid, tenant_id, usuario_id</td><td>Tema, columnas visibles, filtros guardados · retención: permanente</td></tr><tr><td>core.vistas_guardadas</td><td>id, uuid, tenant_id, usuario_id</td><td>Compartibles por rol · retención: permanente</td></tr><tr><td>analytics.instantaneas_kpi</td><td>id, uuid, tenant_id</td><td>Refresco programado; evita agregacion en vivo · retención: 2 anos</td></tr><tr><td>support.tiquetes</td><td>id, uuid, tenant_id, pedido_id, abierto_por, asignado_a</td><td>Prioridad, SLA y responsable · retención: 3 anos</td></tr><tr><td>chat.sesiones_chat</td><td>id, uuid, tenant_id, usuario_id, asignado_a</td><td>Canal web o whatsapp; estado y agente asignado · retención: 2 anos</td></tr><tr><td>dispatch.eventos_despacho</td><td>id, uuid, tenant_id, pedido_id</td><td>Actor, motivo y resultado; solo INSERT · retención: 2 anos</td></tr><tr><td>business.negocios</td><td>id, uuid, tenant_id, ruc, slug, plan_id</td><td>Estado de aprobacion; unicidad de RUC; plan vigente · retención: permanente</td></tr><tr><td>business.miembros_negocio</td><td>id, uuid, tenant_id, negocio_id, usuario_id</td><td>Unico (negocio_id, usuario_id) · retención: permanente</td></tr><tr><td>business.documentos_negocio</td><td>id, uuid, tenant_id, negocio_id, revisado_por</td><td>Archivo cifrado; estado de verificacion · retención: mientras dure la relacion + 5 anos</td></tr><tr><td>business.horarios_negocio</td><td>id, uuid, tenant_id, negocio_id</td><td>Exclusion de solapamiento por dia · retención: permanente</td></tr><tr><td>business.sucursales</td><td>id, uuid, tenant_id, negocio_id, direccion_id</td><td>Limite por plan aplicado en servicio · retención: 5 anos</td></tr><tr><td>catalog.categorias</td><td>id, uuid, tenant_id, padre_id, slug</td><td>padre_id self-FK; slug unico por tenant · retención: permanente</td></tr><tr><td>catalog.productos</td><td>id, uuid, tenant_id, negocio_id, categoria_id</td><td>stock CHECK >= 0; vector_busqueda tsvector · retención: 5 anos</td></tr><tr><td>catalog.variantes_producto</td><td>id, uuid, tenant_id, producto_id</td><td>SKU unico por negocio · retención: 5 anos</td></tr><tr><td>catalog.niveles_stock</td><td>id, uuid, tenant_id, variante_id, sucursal_id</td><td>CHECK >= 0; actualizacion transaccional con bloqueo · retención: 5 anos</td></tr><tr><td>catalog.movimientos_inventario</td><td>id, uuid, tenant_id, variante_id, creado_por</td><td>Solo INSERT; tipo entrada/salida/ajuste · retención: 5 anos</td></tr><tr><td>catalog.promociones</td><td>id, uuid, tenant_id, negocio_id</td><td>Vigencia y tope de uso · retención: 3 anos</td></tr><tr><td>catalog.canjes_promocion</td><td>id, uuid, tenant_id, promocion_id, pedido_id</td><td>Unico por (pedido_id, promocion_id) · retención: 3 anos</td></tr><tr><td>analytics.ventas_diarias</td><td>id, uuid, tenant_id, negocio_id</td><td>Vista materializada refrescada por scheduler · retención: 3 anos</td></tr><tr><td>cms.paginas_cms</td><td>id, uuid, tenant_id, slug</td><td>Slug unico; estado; metadatos SEO · retención: permanente</td></tr><tr><td>cms.bloques_cms</td><td>id, uuid, tenant_id, pagina_id</td><td>Slug, tipo, carga_util JSON, estado · retención: permanente</td></tr><tr><td>cms.versiones_bloque_cms</td><td>id, uuid, tenant_id, bloque_id, creado_por</td><td>Restauracion por version · retención: 2 anos</td></tr><tr><td>cms.programaciones_cms</td><td>id, uuid, tenant_id, bloque_id</td><td>EXCLUDE para evitar solapamientos por bloque · retención: permanente</td></tr><tr><td>cms.plantillas_formulario</td><td>id, uuid, tenant_id, slug</td><td>Slug y version de esquema · retención: permanente</td></tr><tr><td>cms.campos_formulario</td><td>id, uuid, tenant_id, plantilla_id</td><td>Orden, condicionales y obligatoriedad · retención: permanente</td></tr><tr><td>cms.envios_formulario</td><td>id, uuid, tenant_id, plantilla_id, asignado_a</td><td>Estado, origen y asignacion · retención: 2 anos</td></tr><tr><td>cms.valores_envio_formulario</td><td>id, uuid, tenant_id, envio_id, campo_id</td><td>Una fila por campo · retención: 2 anos</td></tr><tr><td>core.consentimientos</td><td>id, uuid, tenant_id, usuario_id</td><td>Version de politica y fecha · retención: mientras haya base legal + 5 anos</td></tr><tr><td>orders.pedidos</td><td>id, uuid, tenant_id, cliente_id, negocio_id, direccion_origen_id, direccion_destino_id</td><td>Particionada por created_at; estado enum; totales en centavos · retención: 5 anos</td></tr><tr><td>orders.paradas_pedido</td><td>id, uuid, tenant_id, pedido_id, direccion_id</td><td>Orden secuencial unico por orden; geom geography(Point,4326) · retención: 5 anos</td></tr><tr><td>orders.direcciones</td><td>id, uuid, tenant_id, usuario_id</td><td>Maximo configurable por usuario; geom para ruteo · retención: mientras la cuenta exista</td></tr><tr><td>orders.carritos</td><td>id, uuid, tenant_id, usuario_id, token_sesion, negocio_id</td><td>Expira a los 7 dias · retención: 7 dias tras ultima actividad</td></tr><tr><td>orders.items_carrito</td><td>id, uuid, tenant_id, carrito_id, variante_id</td><td>Precio referencial; el precio se congela al confirmar · retención: 7 dias</td></tr><tr><td>orders.items_pedido</td><td>id, uuid, tenant_id, pedido_id, variante_id</td><td>Guarda precio unitario y total del momento de compra · retención: 5 anos</td></tr><tr><td>orders.historial_estado_pedido</td><td>id, uuid, tenant_id, pedido_id, actor_id</td><td>Solo INSERT; estado_anterior/estado_nuevo/actor · retención: 5 anos</td></tr><tr><td>orders.pagos</td><td>id, uuid, tenant_id, pedido_id, referencia_externa</td><td>Idempotente por referencia externa · retención: 5 anos</td></tr><tr><td>orders.pedidos_entrega</td><td>id, uuid, tenant_id, pedido_id, pedido_logistico_id</td><td>Unico por pedido · retención: 5 anos</td></tr><tr><td>orders.resenas</td><td>id, uuid, tenant_id, pedido_id, autor_id, sujeto_id</td><td>Solo tras entrega; una por pedido · retención: 5 anos</td></tr><tr><td>orders.asignaciones_pedido</td><td>id, uuid, tenant_id, pedido_id, conductor_id</td><td>Oferta, aceptacion, rechazo y motivo · retención: 2 anos</td></tr><tr><td>orders.pruebas_pedido</td><td>id, uuid, tenant_id, pedido_id</td><td>Tipo, archivo y hash de integridad · retención: 5 anos</td></tr><tr><td>fleet.ubicaciones_conductor</td><td>id, uuid, tenant_id, conductor_id, pedido_id</td><td>Particionada por dia; indice GiST; solo se comparte con el cliente mientras la orden esta activa · retención: 90 dias</td></tr><tr><td>fleet.turnos_conductor</td><td>id, uuid, tenant_id, conductor_id</td><td>Inicio, fin, ubicacion y duracion · retención: 2 anos</td></tr><tr><td>fleet.ganancias_conductor</td><td>id, uuid, tenant_id, conductor_id, pedido_id</td><td>Monto en centavos; estado de liquidacion · retención: 5 anos</td></tr><tr><td>fleet.penalizaciones_conductor</td><td>id, uuid, tenant_id, conductor_id, pedido_id</td><td>Motivo, monto y estado de apelacion · retención: 3 anos</td></tr><tr><td>billing.comisiones</td><td>id, uuid, tenant_id, pedido_id, negocio_id</td><td>Porcentaje congelado al momento del pedido · retención: 5 anos</td></tr><tr><td>auction.subastas</td><td>id, uuid, tenant_id, lote_id</td><td>Indice (estado, termina_at); precio base en centavos · retención: 5 anos</td></tr><tr><td>auction.lotes_subasta</td><td>id, uuid, tenant_id, vendedor_id</td><td>Fotos, categoria y condicion · retención: 5 anos</td></tr><tr><td>auction.pujas_subasta</td><td>id, uuid, tenant_id, subasta_id, postor_id</td><td>Solo INSERT; indice (subasta_id, monto_centavos DESC); CHECK monto > base · retención: 5 anos</td></tr><tr><td>auction.cierres_subasta</td><td>id, uuid, tenant_id, subasta_id, ganador_id, puja_ganadora_id</td><td>Unico por subasta; idempotente · retención: 5 anos</td></tr><tr><td>auction.republicaciones_subasta</td><td>id, uuid, tenant_id, subasta_id</td><td>Maximo 2; guarda precio base original · retención: 5 anos</td></tr><tr><td>auction.acciones_moderacion</td><td>id, uuid, tenant_id, subasta_id, moderador_id</td><td>Motivo obligatorio · retención: 5 anos</td></tr><tr><td>chat.mensajes_chat</td><td>id, uuid, tenant_id, sesion_id</td><td>Rol, tokens y herramienta usada; sin PII en texto de log · retención: 2 anos</td></tr><tr><td>chat.intenciones_chat</td><td>id, uuid, tenant_id, sesion_id</td><td>Confianza y resultado · retención: 1 ano</td></tr><tr><td>chat.transferencias_chat</td><td>id, uuid, tenant_id, sesion_id, agente_id</td><td>Motivo, agente y tiempos · retención: 2 anos</td></tr><tr><td>chat.metricas_conversacion</td><td>id, uuid, tenant_id, sesion_id</td><td>Inicio, servicio elegido y solicitud creada · retención: 1 ano</td></tr><tr><td>chat.eventos_webhook_wa</td><td>id, uuid, tenant_id, wa_message_id</td><td>Unico por id de mensaje; reintentos idempotentes · retención: 90 dias</td></tr><tr><td>chat.plantillas_wa</td><td>id, uuid, tenant_id</td><td>Estado y version de plantilla · retención: permanente</td></tr><tr><td>chat.consentimientos_wa</td><td>id, uuid, tenant_id</td><td>Fecha, origen y estado · retención: mientras exista base legal</td></tr><tr><td>chat.mensajes_salientes</td><td>id, uuid, tenant_id</td><td>Estado, intentos y error · retención: 90 dias</td></tr><tr><td>dispatch.reglas_despacho</td><td>id, uuid, tenant_id</td><td>Versionado; cambios auditados · retención: 5 anos</td></tr><tr><td>dispatch.candidatos_despacho</td><td>id, uuid, tenant_id, pedido_id, conductor_id</td><td>Distancia, carga y puntaje por orden · retención: 90 dias</td></tr><tr><td>dispatch.ofertas_despacho</td><td>id, uuid, tenant_id, pedido_id, conductor_id</td><td>Estado y expiracion; auditoria de asignacion · retención: 1 ano</td></tr><tr><td>notifications.notificaciones</td><td>id, uuid, tenant_id, usuario_id</td><td>Estado, canal e intentos · retención: 1 ano</td></tr><tr><td>notifications.preferencias_notificacion</td><td>id, uuid, tenant_id, usuario_id</td><td>Unico (usuario_id, tipo, canal) · retención: mientras la cuenta exista</td></tr><tr><td>notifications.tokens_push</td><td>id, uuid, tenant_id, usuario_id, token</td><td>Plataforma y limpieza en error · retención: 180 dias</td></tr><tr><td>notifications.entregas_notificacion</td><td>id, uuid, tenant_id, notificacion_id</td><td>Proveedor, codigo y latencia · retención: 90 dias</td></tr><tr><td>core.suscripciones_canal</td><td>id, uuid, tenant_id, usuario_id</td><td>Autorizacion de canal por usuario y conexion · retención: 30 dias</td></tr><tr><td>billing.planes</td><td>id, uuid, codigo</td><td>Catalogo global; precios en centavos · retención: permanente</td></tr><tr><td>billing.caracteristicas_plan</td><td>id, uuid, plan_id</td><td>Limite numerico o booleano · retención: permanente</td></tr><tr><td>billing.suscripciones</td><td>id, uuid, tenant_id, negocio_id, plan_id</td><td>Estado, ciclo y fechas; una activa por negocio · retención: 5 anos</td></tr><tr><td>billing.facturas</td><td>id, uuid, tenant_id, negocio_id</td><td>Serie + correlativo unico por tenant; totales en centavos · retención: 5 anos</td></tr><tr><td>billing.lineas_factura</td><td>id, uuid, tenant_id, factura_id</td><td>Cantidad, precio e impuesto · retención: 5 anos</td></tr><tr><td>billing.pagos</td><td>id, uuid, tenant_id, factura_id, referencia_externa</td><td>Proveedor, referencia y estado · retención: 5 anos</td></tr><tr><td>billing.metodos_pago</td><td>id, uuid, tenant_id, negocio_id</td><td>Solo token del proveedor; nunca datos crudos de tarjeta · retención: hasta revocacion</td></tr><tr><td>billing.tasas_impuesto</td><td>id, uuid, tenant_id</td><td>Vigencia por fecha · retención: permanente</td></tr><tr><td>qa.ejecuciones_prueba</td><td>id, uuid</td><td>Commit, resultado y duracion · retención: 1 ano</td></tr><tr><td>qa.instantaneas_cobertura</td><td>id, uuid</td><td>Por liberacion; piso 85% · retención: 2 anos</td></tr><tr><td>qa.reportes_estres</td><td>id, uuid</td><td>Umbral y medicion real, nunca estimada · retención: 2 anos</td></tr><tr><td>qa.registro_defectos</td><td>id, uuid, codigo</td><td>ID, severidad y estado; enlaza la prueba de regresion · retención: 5 anos</td></tr><tr><td>ops.despliegues</td><td>id, uuid</td><td>Commit, entorno, resultado y duracion · retención: 2 anos</td></tr><tr><td>ops.respaldos</td><td>id, uuid</td><td>Tipo, fecha y verificacion de restauracion · retención: 1 ano</td></tr><tr><td>ops.incidentes</td><td>id, uuid, runbook_id</td><td>Severidad, duracion y causa raiz · retención: 5 anos</td></tr><tr><td>ops.runbooks</td><td>id, uuid, codigo</td><td>Toda alerta apunta a un runbook · retención: permanente</td></tr><tr><td>ops.metricas_piloto</td><td>id, uuid, tenant_id</td><td>Por dia y por zona de Ocotal · retención: 2 anos</td></tr><tr><td>ops.sesiones_capacitacion</td><td>id, uuid, tenant_id</td><td>Asistentes y material · retención: 3 anos</td></tr><tr><td>ops.lista_verificacion_lanzamiento</td><td>id, uuid, tenant_id</td><td>Item, responsable y estado · retención: 5 anos</td></tr><tr><td>core.clasificaciones_datos</td><td>id, uuid</td><td>Nivel y justificacion por columna · retención: permanente</td></tr><tr><td>core.registros_consentimiento</td><td>id, uuid, tenant_id, sujeto_id</td><td>Version de politica y fecha · retención: mientras exista base legal + 5 anos</td></tr><tr><td>core.solicitudes_titular_datos</td><td>id, uuid, tenant_id, sujeto_id</td><td>Tipo, estado y SLA de respuesta · retención: 5 anos</td></tr></tbody></table></div>
 <h3>Relaciones entre entidades</h3>
-<div class="table-wrap"><table><thead><tr><th>Relación</th><th>Cardinalidad</th><th>FK / ON DELETE</th></tr></thead><tbody><tr><td>core.inquilinos.plan_id → billing.planes</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.usuarios.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.roles.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.permisos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_auditoria.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_auditoria.actor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.eventos_salida.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.claves_idempotencia.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.tokens_acceso_personal.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.endpoints_webhook.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.entregas_webhook.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.entregas_webhook.endpoint_id → core.endpoints_webhook</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.intentos_inicio_sesion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.codigos_otp.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.dispositivos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.dispositivos.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_acceso.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_acceso.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.identidades_bloqueadas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.identidades_bloqueadas.blocked_by → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.preferencias_usuario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.preferencias_usuario.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.vistas_guardadas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.vistas_guardadas.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.instantaneas_kpi.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tiquetes.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tiquetes.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tiquetes.opened_by → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tiquetes.assigned_to → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.sesiones_chat.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.sesiones_chat.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.sesiones_chat.assigned_to → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.eventos_despacho.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.eventos_despacho.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.negocios.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.negocios.plan_id → billing.planes</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.miembros_negocio.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.miembros_negocio.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.miembros_negocio.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.documentos_negocio.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.documentos_negocio.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.documentos_negocio.reviewed_by → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.horarios_negocio.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.horarios_negocio.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.sucursales.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.sucursales.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.sucursales.address_id → orders.direcciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.categorias.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.categorias.parent_id → catalog.categorias</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.productos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.productos.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.productos.category_id → catalog.categorias</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.variantes_producto.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.variantes_producto.product_id → catalog.productos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.niveles_stock.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.niveles_stock.variant_id → catalog.variantes_producto</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.niveles_stock.branch_id → business.sucursales</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.movimientos_inventario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.movimientos_inventario.variant_id → catalog.variantes_producto</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.movimientos_inventario.created_by → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promociones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promociones.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.canjes_promocion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.canjes_promocion.promotion_id → catalog.promociones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.canjes_promocion.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.ventas_diarias.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.ventas_diarias.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.paginas_cms.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.bloques_cms.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.bloques_cms.page_id → cms.paginas_cms</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.versiones_bloque_cms.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.versiones_bloque_cms.block_id → cms.bloques_cms</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.versiones_bloque_cms.created_by → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.programaciones_cms.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.programaciones_cms.block_id → cms.bloques_cms</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.plantillas_formulario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.campos_formulario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.campos_formulario.template_id → cms.plantillas_formulario</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.envios_formulario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.envios_formulario.template_id → cms.plantillas_formulario</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.envios_formulario.assigned_to → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.valores_envio_formulario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.valores_envio_formulario.submission_id → cms.envios_formulario</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.valores_envio_formulario.field_id → cms.campos_formulario</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.consentimientos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.consentimientos.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.customer_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.origin_address_id → orders.direcciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.destination_address_id → orders.direcciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.paradas_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.paradas_pedido.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.paradas_pedido.address_id → orders.direcciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.direcciones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.direcciones.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carritos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carritos.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carritos.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.items_carrito.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.items_carrito.cart_id → orders.carritos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.items_carrito.variant_id → catalog.variantes_producto</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.items_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.items_pedido.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.items_pedido.variant_id → catalog.variantes_producto</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.historial_estado_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.historial_estado_pedido.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.historial_estado_pedido.actor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pagos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pagos.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos_entrega.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos_entrega.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos_entrega.logistics_order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.resenas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.resenas.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.resenas.author_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.resenas.subject_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.asignaciones_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.asignaciones_pedido.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.asignaciones_pedido.rider_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pruebas_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pruebas_pedido.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ubicaciones_conductor.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ubicaciones_conductor.rider_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ubicaciones_conductor.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.turnos_conductor.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.turnos_conductor.rider_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ganancias_conductor.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ganancias_conductor.rider_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ganancias_conductor.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.penalizaciones_conductor.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.penalizaciones_conductor.rider_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.penalizaciones_conductor.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.comisiones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.comisiones.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.comisiones.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.subastas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.subastas.lot_id → auction.lotes_subasta</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.lotes_subasta.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.lotes_subasta.seller_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.pujas_subasta.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.pujas_subasta.auction_id → auction.subastas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.pujas_subasta.bidder_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.cierres_subasta.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.cierres_subasta.auction_id → auction.subastas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.cierres_subasta.winner_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.cierres_subasta.winning_bid_id → auction.pujas_subasta</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.republicaciones_subasta.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.republicaciones_subasta.auction_id → auction.subastas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.acciones_moderacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.acciones_moderacion.auction_id → auction.subastas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.acciones_moderacion.moderator_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.mensajes_chat.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.mensajes_chat.session_id → chat.sesiones_chat</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.intenciones_chat.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.intenciones_chat.session_id → chat.sesiones_chat</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.transferencias_chat.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.transferencias_chat.session_id → chat.sesiones_chat</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.transferencias_chat.agent_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.metricas_conversacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.metricas_conversacion.session_id → chat.sesiones_chat</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.eventos_webhook_wa.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.plantillas_wa.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.consentimientos_wa.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.mensajes_salientes.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.reglas_despacho.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.candidatos_despacho.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.candidatos_despacho.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.candidatos_despacho.rider_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.ofertas_despacho.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.ofertas_despacho.order_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.ofertas_despacho.rider_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notificaciones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notificaciones.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.preferencias_notificacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.preferencias_notificacion.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.tokens_push.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.tokens_push.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.entregas_notificacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.entregas_notificacion.notification_id → notifications.notificaciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.suscripciones_canal.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.suscripciones_canal.user_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.caracteristicas_plan.plan_id → billing.planes</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.suscripciones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.suscripciones.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.suscripciones.plan_id → billing.planes</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.facturas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.facturas.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.lineas_factura.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.lineas_factura.invoice_id → billing.facturas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.pagos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.pagos.invoice_id → billing.facturas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.metodos_pago.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.metodos_pago.business_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.tasas_impuesto.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.incidentes.runbook_id → ops.runbooks</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.metricas_piloto.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.sesiones_capacitacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.lista_verificacion_lanzamiento.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_consentimiento.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_consentimiento.subject_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.solicitudes_titular_datos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.solicitudes_titular_datos.subject_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Relación</th><th>Cardinalidad</th><th>FK / ON DELETE</th></tr></thead><tbody><tr><td>core.inquilinos.plan_id → billing.planes</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.usuarios.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.roles.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.permisos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_auditoria.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_auditoria.actor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.eventos_salida.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.claves_idempotencia.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.tokens_acceso_personal.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.endpoints_webhook.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.entregas_webhook.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.entregas_webhook.endpoint_id → core.endpoints_webhook</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.intentos_inicio_sesion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.codigos_otp.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.dispositivos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.dispositivos.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_acceso.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_acceso.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.identidades_bloqueadas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.identidades_bloqueadas.bloqueado_por → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.preferencias_usuario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.preferencias_usuario.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.vistas_guardadas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.vistas_guardadas.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.instantaneas_kpi.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tiquetes.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tiquetes.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tiquetes.abierto_por → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tiquetes.asignado_a → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.sesiones_chat.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.sesiones_chat.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.sesiones_chat.asignado_a → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.eventos_despacho.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.eventos_despacho.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.negocios.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.negocios.plan_id → billing.planes</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.miembros_negocio.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.miembros_negocio.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.miembros_negocio.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.documentos_negocio.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.documentos_negocio.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.documentos_negocio.revisado_por → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.horarios_negocio.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.horarios_negocio.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.sucursales.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.sucursales.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.sucursales.direccion_id → orders.direcciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.categorias.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.categorias.padre_id → catalog.categorias</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.productos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.productos.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.productos.categoria_id → catalog.categorias</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.variantes_producto.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.variantes_producto.producto_id → catalog.productos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.niveles_stock.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.niveles_stock.variante_id → catalog.variantes_producto</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.niveles_stock.sucursal_id → business.sucursales</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.movimientos_inventario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.movimientos_inventario.variante_id → catalog.variantes_producto</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.movimientos_inventario.creado_por → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promociones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promociones.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.canjes_promocion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.canjes_promocion.promocion_id → catalog.promociones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.canjes_promocion.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.ventas_diarias.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.ventas_diarias.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.paginas_cms.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.bloques_cms.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.bloques_cms.pagina_id → cms.paginas_cms</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.versiones_bloque_cms.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.versiones_bloque_cms.bloque_id → cms.bloques_cms</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.versiones_bloque_cms.creado_por → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.programaciones_cms.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.programaciones_cms.bloque_id → cms.bloques_cms</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.plantillas_formulario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.campos_formulario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.campos_formulario.plantilla_id → cms.plantillas_formulario</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.envios_formulario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.envios_formulario.plantilla_id → cms.plantillas_formulario</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.envios_formulario.asignado_a → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.valores_envio_formulario.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.valores_envio_formulario.envio_id → cms.envios_formulario</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.valores_envio_formulario.campo_id → cms.campos_formulario</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.consentimientos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.consentimientos.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.cliente_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.direccion_origen_id → orders.direcciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos.direccion_destino_id → orders.direcciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.paradas_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.paradas_pedido.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.paradas_pedido.direccion_id → orders.direcciones</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.direcciones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.direcciones.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carritos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carritos.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carritos.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.items_carrito.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.items_carrito.carrito_id → orders.carritos</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.items_carrito.variante_id → catalog.variantes_producto</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.items_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.items_pedido.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.items_pedido.variante_id → catalog.variantes_producto</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.historial_estado_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.historial_estado_pedido.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.historial_estado_pedido.actor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pagos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pagos.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos_entrega.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos_entrega.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pedidos_entrega.pedido_logistico_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.resenas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.resenas.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.resenas.autor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.resenas.sujeto_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.asignaciones_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.asignaciones_pedido.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.asignaciones_pedido.conductor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pruebas_pedido.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.pruebas_pedido.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ubicaciones_conductor.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ubicaciones_conductor.conductor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ubicaciones_conductor.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.turnos_conductor.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.turnos_conductor.conductor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ganancias_conductor.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ganancias_conductor.conductor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.ganancias_conductor.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.penalizaciones_conductor.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.penalizaciones_conductor.conductor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.penalizaciones_conductor.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.comisiones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.comisiones.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.comisiones.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.subastas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.subastas.lote_id → auction.lotes_subasta</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.lotes_subasta.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.lotes_subasta.vendedor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.pujas_subasta.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.pujas_subasta.subasta_id → auction.subastas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.pujas_subasta.postor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.cierres_subasta.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.cierres_subasta.subasta_id → auction.subastas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.cierres_subasta.ganador_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.cierres_subasta.puja_ganadora_id → auction.pujas_subasta</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.republicaciones_subasta.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.republicaciones_subasta.subasta_id → auction.subastas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.acciones_moderacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.acciones_moderacion.subasta_id → auction.subastas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.acciones_moderacion.moderador_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.mensajes_chat.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.mensajes_chat.sesion_id → chat.sesiones_chat</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.intenciones_chat.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.intenciones_chat.sesion_id → chat.sesiones_chat</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.transferencias_chat.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.transferencias_chat.sesion_id → chat.sesiones_chat</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.transferencias_chat.agente_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.metricas_conversacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.metricas_conversacion.sesion_id → chat.sesiones_chat</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.eventos_webhook_wa.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.plantillas_wa.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.consentimientos_wa.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.mensajes_salientes.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.reglas_despacho.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.candidatos_despacho.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.candidatos_despacho.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.candidatos_despacho.conductor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.ofertas_despacho.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.ofertas_despacho.pedido_id → orders.pedidos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.ofertas_despacho.conductor_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notificaciones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notificaciones.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.preferencias_notificacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.preferencias_notificacion.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.tokens_push.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.tokens_push.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.entregas_notificacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.entregas_notificacion.notificacion_id → notifications.notificaciones</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.suscripciones_canal.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.suscripciones_canal.usuario_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.caracteristicas_plan.plan_id → billing.planes</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.suscripciones.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.suscripciones.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.suscripciones.plan_id → billing.planes</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.facturas.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.facturas.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.lineas_factura.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>billing.lineas_factura.factura_id → billing.facturas</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>billing.pagos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.pagos.factura_id → billing.facturas</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.metodos_pago.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.metodos_pago.negocio_id → business.negocios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.tasas_impuesto.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.incidentes.runbook_id → ops.runbooks</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.metricas_piloto.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.sesiones_capacitacion.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.lista_verificacion_lanzamiento.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_consentimiento.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.registros_consentimiento.sujeto_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.solicitudes_titular_datos.tenant_id → core.inquilinos</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.solicitudes_titular_datos.sujeto_id → core.usuarios</td><td>N:1 opcional</td><td>RESTRICT</td></tr></tbody></table></div>
 <h3>Normalización aplicada</h3>
 <ul><li>Tercera forma normal en identidad, pedidos y facturacion: ningun dato repetido entre tablas.</li><li>Desnormalizacion deliberada y documentada en <code>analytics.*</code> (agregados) y en <code>orders.items_pedido</code> (precio congelado).</li><li>Estados como enum nativo de PostgreSQL: no hay tablas de catalogo de estados ni strings libres.</li><li>Dinero siempre en <code>bigint</code> de centavos: nunca <code>float</code> ni <code>numeric</code> para montos.</li><li>Historial inmutable por diseño en <code>auction.pujas_subasta</code>, <code>catalog.movimientos_inventario</code>, <code>core.registros_auditoria</code> y <code>dispatch.eventos_despacho</code>.</li></ul>
 <h3>Diagrama ER legible por maquina (Mermaid)</h3>
@@ -304,88 +371,88 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    citext email UK
-    bigint legacy_user_id UK
+    citext correo UK
+    bigint usuario_heredado_id UK
   }
   orders_pedidos {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint customer_id FK
-    bigint business_id FK
-    bigint origin_address_id FK
+    bigint cliente_id FK
+    bigint negocio_id FK
+    bigint direccion_origen_id FK
   }
   orders_paradas_pedido {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
-    bigint address_id FK
+    bigint pedido_id FK
+    bigint direccion_id FK
   }
   orders_direcciones {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint user_id FK
+    bigint usuario_id FK
   }
   orders_asignaciones_pedido {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
-    bigint rider_id FK
+    bigint pedido_id FK
+    bigint conductor_id FK
   }
   orders_pruebas_pedido {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
+    bigint pedido_id FK
   }
   fleet_turnos_conductor {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint rider_id FK
+    bigint conductor_id FK
   }
   fleet_ubicaciones_conductor {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint rider_id FK
-    bigint order_id FK
+    bigint conductor_id FK
+    bigint pedido_id FK
   }
   dispatch_ofertas_despacho {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
-    bigint rider_id FK
+    bigint pedido_id FK
+    bigint conductor_id FK
   }
   support_tiquetes {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
-    bigint opened_by FK
-    bigint assigned_to FK
+    bigint pedido_id FK
+    bigint abierto_por FK
+    bigint asignado_a FK
   }
-  core_usuarios ||--o{ orders_pedidos : "customer_id"
-  orders_direcciones ||--o{ orders_pedidos : "origin_address_id"
-  orders_direcciones ||--o{ orders_pedidos : "destination_address_id"
-  orders_pedidos ||--o{ orders_paradas_pedido : "order_id"
-  orders_direcciones ||--o{ orders_paradas_pedido : "address_id"
-  core_usuarios ||--o{ orders_direcciones : "user_id"
-  orders_pedidos ||--o{ orders_asignaciones_pedido : "order_id"
-  core_usuarios ||--o{ orders_asignaciones_pedido : "rider_id"
-  orders_pedidos ||--o{ orders_pruebas_pedido : "order_id"
-  core_usuarios ||--o{ fleet_turnos_conductor : "rider_id"
-  core_usuarios ||--o{ fleet_ubicaciones_conductor : "rider_id"
-  orders_pedidos ||--o{ fleet_ubicaciones_conductor : "order_id"
-  orders_pedidos ||--o{ dispatch_ofertas_despacho : "order_id"
-  core_usuarios ||--o{ dispatch_ofertas_despacho : "rider_id"
-  orders_pedidos ||--o{ support_tiquetes : "order_id"
-  core_usuarios ||--o{ support_tiquetes : "opened_by"
-  core_usuarios ||--o{ support_tiquetes : "assigned_to"</pre><figcaption>Mismo modelo que el ER de arriba, en DSL Mermaid: editable, versionable y legible por OpenCode sin interpretar imagenes.</figcaption></figure>
+  core_usuarios ||--o{ orders_pedidos : "cliente_id"
+  orders_direcciones ||--o{ orders_pedidos : "direccion_origen_id"
+  orders_direcciones ||--o{ orders_pedidos : "direccion_destino_id"
+  orders_pedidos ||--o{ orders_paradas_pedido : "pedido_id"
+  orders_direcciones ||--o{ orders_paradas_pedido : "direccion_id"
+  core_usuarios ||--o{ orders_direcciones : "usuario_id"
+  orders_pedidos ||--o{ orders_asignaciones_pedido : "pedido_id"
+  core_usuarios ||--o{ orders_asignaciones_pedido : "conductor_id"
+  orders_pedidos ||--o{ orders_pruebas_pedido : "pedido_id"
+  core_usuarios ||--o{ fleet_turnos_conductor : "conductor_id"
+  core_usuarios ||--o{ fleet_ubicaciones_conductor : "conductor_id"
+  orders_pedidos ||--o{ fleet_ubicaciones_conductor : "pedido_id"
+  orders_pedidos ||--o{ dispatch_ofertas_despacho : "pedido_id"
+  core_usuarios ||--o{ dispatch_ofertas_despacho : "conductor_id"
+  orders_pedidos ||--o{ support_tiquetes : "pedido_id"
+  core_usuarios ||--o{ support_tiquetes : "abierto_por"
+  core_usuarios ||--o{ support_tiquetes : "asignado_a"</pre><figcaption>Mismo modelo que el ER de arriba, en DSL Mermaid: editable, versionable y legible por OpenCode sin interpretar imagenes.</figcaption></figure>
 <h3>Diagrama ER · Comercio, catalogo y subastas (Mermaid)</h3>
 <figure class="diagram"><pre class="mermaid">erDiagram
   business_negocios {
@@ -400,104 +467,104 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint business_id FK
-    bigint user_id FK
+    bigint negocio_id FK
+    bigint usuario_id FK
   }
   catalog_productos {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint business_id FK
-    bigint category_id FK
+    bigint negocio_id FK
+    bigint categoria_id FK
   }
   catalog_variantes_producto {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint product_id FK
+    bigint producto_id FK
   }
   catalog_niveles_stock {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint variant_id FK
-    bigint branch_id FK
+    bigint variante_id FK
+    bigint sucursal_id FK
   }
   catalog_movimientos_inventario {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint variant_id FK
-    bigint created_by FK
+    bigint variante_id FK
+    bigint creado_por FK
   }
   catalog_promociones {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint business_id FK
+    bigint negocio_id FK
   }
   auction_subastas {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint lot_id FK
+    bigint lote_id FK
   }
   auction_lotes_subasta {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint seller_id FK
+    bigint vendedor_id FK
   }
   auction_pujas_subasta {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint auction_id FK
-    bigint bidder_id FK
+    bigint subasta_id FK
+    bigint postor_id FK
   }
   orders_carritos {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint user_id FK
-    text session_token UK
-    bigint business_id FK
+    bigint usuario_id FK
+    text token_sesion UK
+    bigint negocio_id FK
   }
   orders_items_carrito {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint cart_id FK
-    bigint variant_id FK
+    bigint carrito_id FK
+    bigint variante_id FK
   }
   orders_items_pedido {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
-    bigint variant_id FK
+    bigint pedido_id FK
+    bigint variante_id FK
   }
-  business_negocios ||--o{ business_miembros_negocio : "business_id"
-  business_negocios ||--o{ catalog_productos : "business_id"
-  catalog_productos ||--o{ catalog_variantes_producto : "product_id"
-  catalog_variantes_producto ||--o{ catalog_niveles_stock : "variant_id"
-  catalog_variantes_producto ||--o{ catalog_movimientos_inventario : "variant_id"
-  business_negocios ||--o{ catalog_promociones : "business_id"
-  auction_lotes_subasta ||--o{ auction_subastas : "lot_id"
-  auction_subastas ||--o{ auction_pujas_subasta : "auction_id"
-  business_negocios ||--o{ orders_carritos : "business_id"
-  orders_carritos ||--o{ orders_items_carrito : "cart_id"
-  catalog_variantes_producto ||--o{ orders_items_carrito : "variant_id"
-  catalog_variantes_producto ||--o{ orders_items_pedido : "variant_id"</pre><figcaption>Subconjunto del modelo: Comercio, catalogo y subastas.</figcaption></figure>
+  business_negocios ||--o{ business_miembros_negocio : "negocio_id"
+  business_negocios ||--o{ catalog_productos : "negocio_id"
+  catalog_productos ||--o{ catalog_variantes_producto : "producto_id"
+  catalog_variantes_producto ||--o{ catalog_niveles_stock : "variante_id"
+  catalog_variantes_producto ||--o{ catalog_movimientos_inventario : "variante_id"
+  business_negocios ||--o{ catalog_promociones : "negocio_id"
+  auction_lotes_subasta ||--o{ auction_subastas : "lote_id"
+  auction_subastas ||--o{ auction_pujas_subasta : "subasta_id"
+  business_negocios ||--o{ orders_carritos : "negocio_id"
+  orders_carritos ||--o{ orders_items_carrito : "carrito_id"
+  catalog_variantes_producto ||--o{ orders_items_carrito : "variante_id"
+  catalog_variantes_producto ||--o{ orders_items_pedido : "variante_id"</pre><figcaption>Subconjunto del modelo: Comercio, catalogo y subastas.</figcaption></figure>
 <h3>Diagrama ER · Operacion, conversacion y notificaciones (Mermaid)</h3>
 <figure class="diagram"><pre class="mermaid">erDiagram
   orders_pedidos {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint customer_id FK
-    bigint business_id FK
-    bigint origin_address_id FK
+    bigint cliente_id FK
+    bigint negocio_id FK
+    bigint direccion_origen_id FK
   }
   dispatch_reglas_despacho {
     bigint id PK
@@ -508,52 +575,52 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
-    bigint rider_id FK
+    bigint pedido_id FK
+    bigint conductor_id FK
   }
   dispatch_eventos_despacho {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
+    bigint pedido_id FK
   }
   chat_sesiones_chat {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint user_id FK
-    bigint assigned_to FK
+    bigint usuario_id FK
+    bigint asignado_a FK
   }
   chat_mensajes_chat {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint session_id FK
+    bigint sesion_id FK
   }
   chat_transferencias_chat {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint session_id FK
-    bigint agent_id FK
+    bigint sesion_id FK
+    bigint agente_id FK
   }
   notifications_notificaciones {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint user_id FK
+    bigint usuario_id FK
   }
   notifications_preferencias_notificacion {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint user_id FK
+    bigint usuario_id FK
   }
   notifications_tokens_push {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint user_id FK
+    bigint usuario_id FK
     text token UK
   }
   core_eventos_salida {
@@ -567,16 +634,16 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
     uuid tenant_id FK
     uuid actor_id FK
   }
-  orders_pedidos ||--o{ dispatch_candidatos_despacho : "order_id"
-  orders_pedidos ||--o{ dispatch_eventos_despacho : "order_id"
-  chat_sesiones_chat ||--o{ chat_mensajes_chat : "session_id"
-  chat_sesiones_chat ||--o{ chat_transferencias_chat : "session_id"</pre><figcaption>Subconjunto del modelo: Operacion, conversacion y notificaciones.</figcaption></figure>
+  orders_pedidos ||--o{ dispatch_candidatos_despacho : "pedido_id"
+  orders_pedidos ||--o{ dispatch_eventos_despacho : "pedido_id"
+  chat_sesiones_chat ||--o{ chat_mensajes_chat : "sesion_id"
+  chat_sesiones_chat ||--o{ chat_transferencias_chat : "sesion_id"</pre><figcaption>Subconjunto del modelo: Operacion, conversacion y notificaciones.</figcaption></figure>
 <h3>Diagrama ER · Dinero y cumplimiento (Mermaid)</h3>
 <figure class="diagram"><pre class="mermaid">erDiagram
   billing_planes {
     bigint id PK
     uuid uuid UK
-    text code UK
+    text codigo UK
   }
   billing_caracteristicas_plan {
     bigint id PK
@@ -587,34 +654,34 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint business_id FK
+    bigint negocio_id FK
     bigint plan_id FK
   }
   billing_facturas {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint business_id FK
+    bigint negocio_id FK
   }
   billing_lineas_factura {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint invoice_id FK
+    bigint factura_id FK
   }
   billing_pagos {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint invoice_id FK
-    text external_reference UK
+    bigint factura_id FK
+    text referencia_externa UK
   }
   billing_comisiones {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint order_id FK
-    bigint business_id FK
+    bigint pedido_id FK
+    bigint negocio_id FK
   }
   business_negocios {
     bigint id PK
@@ -628,31 +695,31 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint customer_id FK
-    bigint business_id FK
-    bigint origin_address_id FK
+    bigint cliente_id FK
+    bigint negocio_id FK
+    bigint direccion_origen_id FK
   }
   core_solicitudes_titular_datos {
     bigint id PK
     uuid uuid UK
     uuid tenant_id FK
-    bigint subject_id FK
+    bigint sujeto_id FK
   }
   core_politicas_retencion {
     bigint id PK
     uuid uuid UK
-    text data_type UK
+    text tipo_dato UK
   }
   billing_planes ||--o{ billing_caracteristicas_plan : "plan_id"
-  business_negocios ||--o{ billing_suscripciones : "business_id"
+  business_negocios ||--o{ billing_suscripciones : "negocio_id"
   billing_planes ||--o{ billing_suscripciones : "plan_id"
-  business_negocios ||--o{ billing_facturas : "business_id"
-  billing_facturas ||--o{ billing_lineas_factura : "invoice_id"
-  billing_facturas ||--o{ billing_pagos : "invoice_id"
-  orders_pedidos ||--o{ billing_comisiones : "order_id"
-  business_negocios ||--o{ billing_comisiones : "business_id"
+  business_negocios ||--o{ billing_facturas : "negocio_id"
+  billing_facturas ||--o{ billing_lineas_factura : "factura_id"
+  billing_facturas ||--o{ billing_pagos : "factura_id"
+  orders_pedidos ||--o{ billing_comisiones : "pedido_id"
+  business_negocios ||--o{ billing_comisiones : "negocio_id"
   billing_planes ||--o{ business_negocios : "plan_id"
-  business_negocios ||--o{ orders_pedidos : "business_id"</pre><figcaption>Subconjunto del modelo: Dinero y cumplimiento.</figcaption></figure>
+  business_negocios ||--o{ orders_pedidos : "negocio_id"</pre><figcaption>Subconjunto del modelo: Dinero y cumplimiento.</figcaption></figure>
 
 <h3>Invariantes de datos</h3><ul><li>Toda tabla multi-tenant tiene <code>tenant_id NOT NULL</code> y política RLS <code>USING (tenant_id = current_setting('app.tenant_id')::uuid)</code>.</li><li>Los totales de una orden son la suma de sus líneas y paradas; se recalculan en la API y se validan con trigger.</li><li>Una puja nunca se actualiza ni se borra: se inserta y, si aplica, se marca como retirada en tabla aparte.</li><li>El stock nunca baja de cero: CHECK a nivel de columna y transacción con bloqueo de fila.</li><li>Las fechas de negocio usan <code>timestamptz</code>; las fechas de calendario, <code>date</code>.</li></ul>
 <div class="callout rule">El diccionario completo de columnas, tipos y políticas de retención vive en <code>R03_Diccionario_Datos.html</code>. Este documento define solo lo que la etapa toca.</div>
@@ -707,7 +774,7 @@ El relleno narrativo es lo primero que sobra.</li>
 <li><strong>Prohibido pegar el documento completo.</strong> Se pasan identificadores, rutas y
 contratos; nunca las 15 secciones del documento.</li>
 <li><strong>Vocabulario estable.</strong> Usa los mismos nombres que el modelo de datos
-(<code>orders</code>, <code>order_stops</code>, <code>dispatch_offers</code>). La ambigüedad de
+(<code>orders</code>, <code>orders.paradas_pedido</code>, <code>dispatch_offers</code>). La ambigüedad de
 nombres cuesta tokens en correcciones.</li>
 <li><strong>Presupuesto declarado.</strong> Fija un techo (por ejemplo, "no más de 400 líneas
 netas nuevas"). Los límites explícitos reducen la sobreproducción.</li>
@@ -1023,7 +1090,7 @@ documentación va después, no va.</p>
 <h3>Bitácora de avance</h3>
 <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cambio</th><th>Responsable</th><th>Evidencia (commit / artefacto)</th><th>Estado</th></tr></thead><tbody><tr><td>2026-12-05</td><td>Reescritura de élite del documento E01 (v2.0.0).</td><td>Equipo Thimpson Express</td><td>Commit documental</td><td>Vigente</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
 </section><section class="block" id="s16"><h2><span class="n">16</span>Navegación y continuidad</h2><div class="table-wrap"><table><thead><tr><th>Siguiente paso</th><th>Documento</th></tr></thead><tbody><tr><td>E02 · API core</td><td>E02_API_REST_Core.html</td></tr><tr><td>R03 · Diccionario de datos</td><td>R03_Diccionario_Datos.html</td></tr><tr><td>E17 · Motor de asignación</td><td>E17_Motor_Asignacion_Logistica.html</td></tr></tbody></table></div><div class="callout ok">Al cerrar esta etapa, actualiza <code>R07_Memoria_Contexto.html</code> y <code>R01_Matriz_Trazabilidad.html</code>. Ese es el mecanismo que permite que otra persona —o tú en tres meses— retome el proyecto sin reconstruir el contexto desde cero.</div></section>
-<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.4.0 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-13.</footer>
 </main>
 <nav class="toc" aria-label="Índice del documento"><h2>En este documento</h2><ol><li><a href="#s00">Ficha de control</a></li><li><a href="#s01">Frontera de responsabilidad</a></li><li><a href="#s02">Resumen ejecutivo</a></li><li><a href="#s03">Objetivos y KR</a></li><li><a href="#s04">Arquitectura</a></li><li><a href="#s05">Modelo de datos</a></li><li><a href="#s06">Contratos de API</a></li><li><a href="#s07">Reglas y casos límite</a></li><li><a href="#s08">Plan de ejecución</a></li><li><a href="#s09">Prompts OpenCode</a></li><li><a href="#s10">Pruebas y aceptación</a></li><li><a href="#s11">Seguridad</a></li><li><a href="#s12">Observabilidad</a></li><li><a href="#s13">Riesgos</a></li><li><a href="#s14">Definición de Terminado</a></li><li><a href="#s15">Artefactos y bitácora</a></li><li><a href="#s16">Navegación</a></li></ol></nav>
 </div>

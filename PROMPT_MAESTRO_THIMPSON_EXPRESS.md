@@ -342,7 +342,7 @@ su dominio; o explícitamente cuando el usuario nombra la skill. Toda skill se l
    sin números mágicos (constantes o tokens), errores explícitos (nunca `@` que silencie).
 8. **Seguridad por defecto:** PDO con *prepared statements* siempre, escape de salida
    (`htmlspecialchars`) en toda vista, CSRF en formularios, sesión regenerada al autenticar,
-   contraseñas con `password_hash` (Argon2id/bcrypt), `declare(strict_types=1)` en PHP nuevo.
+   contraseñas con `hash_contrasena` (Argon2id/bcrypt), `declare(strict_types=1)` en PHP nuevo.
 9. **Accesibilidad:** HTML semántico, `label` asociado, foco visible, contraste ≥ 4.5:1,
    `prefers-reduced-motion`, navegación por teclado.
 10. **Verificación:** cada entrega termina con un comando real ejecutado y su resultado pegado.
@@ -406,7 +406,7 @@ carpetas coherente con los demás repos y **un solo lugar** donde viven los toke
 ### Reglas de código
 
 Aplicá **SOLID**, KISS, YAGNI y DRY con criterio; separá modelo, vista y controlador; PDO con
-prepared statements; escape de salida; CSRF; sesión regenerada; `password_hash`; validación en
+prepared statements; escape de salida; CSRF; sesión regenerada; `hash_contrasena`; validación en
 servidor además de cliente. Escribí código simple y legible, sin dependencias nuevas que no estén
 justificadas, y **sin código que no se haya pedido**.
 

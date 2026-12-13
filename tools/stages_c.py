@@ -285,7 +285,7 @@ E07 = {
     "diagram": """Compra / ajuste / devolución
         |
         v
-   inventory_movements (solo INSERT)
+   catalog.movimientos_inventario (solo INSERT)
         |
         +--> stock por variante y sucursal
         +--> alertas de mínimo

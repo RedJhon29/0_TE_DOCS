@@ -81,68 +81,70 @@ INFRA_DSL = """flowchart TB
   OTEL --> MON[Prometheus + Grafana + Sentry]"""
 
 ER_DSL = """erDiagram
-  TENANTS ||--o{ USERS : "1:N"
-  TENANTS ||--o{ BUSINESSES : "1:N"
-  TENANTS ||--o{ SUBSCRIPTIONS : "1:N"
-  BUSINESSES ||--o{ PRODUCTS : "1:N"
-  PRODUCTS ||--o{ PRODUCT_VARIANTS : "1:N"
-  USERS ||--o{ ORDERS : "solicita"
-  ORDERS ||--o{ ORDER_STOPS : "1:N"
-  ORDERS ||--o{ ORDER_ITEMS : "1:N"
-  PRODUCTS ||--o{ ORDER_ITEMS : "1:N"
-  ORDERS ||--o{ PAYMENTS : "1:N"
-  USERS ||--o| RIDER_PROFILES : "1:1"
-  RIDER_PROFILES ||--o{ RIDER_LOCATIONS : "1:N"
-  ORDERS ||--o{ DISPATCH_OFFERS : "1:N"
-  RIDER_PROFILES ||--o{ DISPATCH_OFFERS : "1:N"
-  TENANTS ||--o{ AUCTIONS : "1:N"
-  AUCTIONS ||--o{ AUCTION_LOTS : "1:N"
-  AUCTION_LOTS ||--o{ AUCTION_BIDS : "1:N"
-  USERS ||--o{ AUCTION_BIDS : "1:N"
-  PLANS ||--o{ SUBSCRIPTIONS : "1:N"
-  SUBSCRIPTIONS ||--o{ INVOICES : "1:N"
-  ORDERS ||--o{ OUTBOX_EVENTS : "1:N"
+  core_inquilinos ||--o{ core_usuarios : "1:N"
+  core_inquilinos ||--o{ business_negocios : "1:N"
+  core_inquilinos ||--o{ billing_suscripciones : "1:N"
+  business_negocios ||--o{ catalog_productos : "1:N"
+  catalog_productos ||--o{ catalog_variantes_producto : "1:N"
+  core_usuarios ||--o{ orders_pedidos : "solicita"
+  orders_pedidos ||--o{ orders_paradas_pedido : "1:N"
+  orders_pedidos ||--o{ orders_items_pedido : "1:N"
+  catalog_productos ||--o{ orders_items_pedido : "1:N"
+  orders_pedidos ||--o{ orders_pagos : "1:N"
+  core_usuarios ||--o| fleet_turnos_conductor : "1:1"
+  fleet_turnos_conductor ||--o{ fleet_ubicaciones_conductor : "1:N"
+  orders_pedidos ||--o{ dispatch_ofertas_despacho : "1:N"
+  fleet_turnos_conductor ||--o{ dispatch_ofertas_despacho : "1:N"
+  core_inquilinos ||--o{ auction_subastas : "1:N"
+  auction_subastas ||--o{ auction_lotes_subasta : "1:N"
+  auction_lotes_subasta ||--o{ auction_pujas_subasta : "1:N"
+  core_usuarios ||--o{ auction_pujas_subasta : "1:N"
+  billing_planes ||--o{ billing_suscripciones : "1:N"
+  billing_suscripciones ||--o{ billing_facturas : "1:N"
+  orders_pedidos ||--o{ core_eventos_salida : "1:N"
 
-  TENANTS {
+  core_inquilinos {
     bigint id PK
     uuid uuid UK
     string slug
-    string status
+    string nombre
+    string estado
   }
-  USERS {
+  core_usuarios {
     bigint id PK
     uuid uuid UK
     bigint tenant_id FK
-    string phone_e164
-    string status
-    bigint legacy_user_id
+    string telefono
+    string hash_contrasena
+    string estado
+    bigint usuario_heredado_id
   }
-  ORDERS {
+  orders_pedidos {
     bigint id PK
     uuid uuid UK
     bigint tenant_id FK
-    bigint customer_id FK
-    string service_type
-    string status
-    bigint total_cents
+    bigint cliente_id FK
+    string tipo_servicio
+    string estado
+    bigint total_centavos
     timestamptz created_at
   }
-  DISPATCH_OFFERS {
+  dispatch_ofertas_despacho {
     bigint id PK
     uuid uuid UK
-    bigint order_id FK
-    bigint rider_id FK
-    int score
-    string status
-    timestamptz expires_at
+    bigint pedido_id FK
+    bigint conductor_id FK
+    int puntaje
+    string estado
+    timestamptz expira_at
   }
-  OUTBOX_EVENTS {
+  core_eventos_salida {
     bigint id PK
-    uuid event_id UK
-    string event_type
-    jsonb payload
-    string status
-    timestamptz published_at
+    uuid uuid UK
+    string tipo_evento
+    jsonb carga_util
+    string estado
+    timestamptz publicado_at
   }"""
 
 
@@ -362,7 +364,7 @@ núcleo. Cada punto tiene una <strong>prueba de contrato</strong> que toda imple
          ["Envelope de error", "code, message, details, request_id", "{\"error\": {\"code\": \"ORDER_STATE_INVALID\", ...}}"],
          ["Paginacion", "Cursor, no offset, en colecciones grandes", "?cursor=...&limit=50"],
          ["Idempotencia", "Idempotency-Key en POST que crea dinero, orden o puja", "Header obligatorio; 409 si se repite con payload distinto"],
-         ["Dinero", "bigint en centavos + currency ISO", "total_cents=45000, currency=NIO"],
+         ["Dinero", "bigint en centavos + currency ISO", "total_centavos=45000, currency=NIO"],
          ["Tiempo", "timestamptz en UTC; presentacion America/Managua", "created_at 2026-12-08T14:00:00Z → 08:00 en Ocotal"],
          ["Identificadores", "bigint interno, UUID v7 público", "id=42, uuid=0190f3..."],
          ["Eventos", "event_id, event_type versionado, occurred_at, payload, tenant_id", "orders.order.created.v1"],
@@ -381,7 +383,7 @@ año; se miden con las métricas de E21 y se revisan al cerrar cada fase.</p>
     ["Disponibilidad", "99.5% mensual", "99.9% mensual", "Sonda externa cada minuto"],
     ["Tasa de error 5xx", "< 1%", "< 0.1%", "Conteo por request_id"],
     ["Ordenes por dia", "500", "10 000", "Métrica de negocio diaria"],
-    ["Ingesta GPS", "20 riders cada 5 s", "500 riders cada 5 s", "Filas/s en rider_locations"],
+    ["Ingesta GPS", "20 riders cada 5 s", "500 riders cada 5 s", "Filas/s en fleet.ubicaciones_conductor"],
     ["Tamano de base", "< 20 GB", "< 200 GB", "pg_database_size"],
     ["RTO / RPO", "2 h / 15 min", "1 h / 5 min", "Simulacro trimestral de restauracion"],
     ["Entrega de notificación", "< 30 s", "< 15 s", "Marca de tiempo de envio vs recepcion"],
@@ -422,7 +424,7 @@ para razonar sobre relaciones sin interpretar una imagen.</p>
     "<strong>Propietario:</strong> cada tabla pertenece a un solo módulo (sección 04).",
     "<strong>Inmutables:</strong> pujas, movimientos_inventario, historial_estado_pedido, registros_auditoria, eventos_salida.",
         "<strong>Particionadas:</strong> ubicaciones_conductor (mensual), eventos_salida (mensual), registros_auditoria (mensual).",
-    "<strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>legacy_user_id</code>.",
+    "<strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>usuario_heredado_id</code>.",
 ])}
 """)
 
@@ -438,7 +440,7 @@ para que crecer no rompa lo que ya funciona.</p>
     "<strong>Dominio:</strong> implementa la regla con prueba unitaria propia; sin lógica en controlador ni job.",
     "<strong>Aplicación:</strong> caso de uso transaccional, idempotente y observable.",
     "<strong>Presentacion:</strong> ruta con FormRequest, Policy y Resource; sin exponer modelos.",
-    "<strong>Eventos:</strong> pública por outbox con <code>event_type</code> versionado dentro de la transacción.",
+    "<strong>Eventos:</strong> pública por outbox con <code>tipo_evento</code> versionado dentro de la transacción.",
     "<strong>UI:</strong> si hay pantalla nueva, usa el componente compartido; un solo mapa por vista operativa.",
     "<strong>Flags:</strong> despliega apagado; documenta el flag y su condicion de retiro.",
     "<strong>Pruebas:</strong> unidad, integración con PostgreSQL real, concurrencia en lo que mueve dinero o estado.",
@@ -488,7 +490,7 @@ para que crecer no rompa lo que ya funciona.</p>
         [["Profundidad de cola Horizon", "> 1 000 durante 5 min", "Escalar workers", "Separar colas por dominio (dispatch, notify, media)"],
          ["p95 de consulta de catálogo", "> 150 ms", "Revisar plan y cache", "Índice compuesto + réplica de lectura"],
          ["Ofertas de despacho sin aceptar", "> 3 min en zona con riders", "Ampliar radio con aprobacion", "Revisar estrategia y turnos"],
-         ["Filas en rider_locations", "> 50 M por particion anual", "Verificar retención", "Particion mensual + agregados"],
+         ["Filas en fleet.ubicaciones_conductor", "> 50 M por particion anual", "Verificar retención", "Particion mensual + agregados"],
          ["Tasa de 5xx", "> 1% durante 5 min", "Rollback del ultimo despliegue", "Prueba de carga en CI y limite de conexiones"],
          ["Latencia de Reverb", "> 2 s en eventos", "Resincronizar clientes por polling", "Segunda instancia y canales por zona"],
          ["Uso de disco de base", "> 75%", "Rotar y archivar", "Ampliar volumen y politica de retención"],

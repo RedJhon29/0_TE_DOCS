@@ -333,7 +333,7 @@ cantidad de decisiones que el agente ya no tiene que tomar.</p>
     body += section("03", "Economía de tokens", ul([
         "Regla 60/40: 60% restricciones y contratos, 40% contexto. El relleno narrativo es lo primero que sobra.",
         "Contexto por referencia (<code>@ruta</code>), nunca pegado: pegar duplica y desactualiza.",
-        "Vocabulario estable: los mismos nombres de R03 (<code>orders</code>, <code>order_stops</code>, "
+        "Vocabulario estable: los mismos nombres de R03 (<code>orders</code>, <code>orders.paradas_pedido</code>, "
         "<code>dispatch_offers</code>).",
         "Un prompt, un objetivo. Si necesitas dos cosas, son dos sesiones.",
         "Presupuesto declarado: techo de archivos y líneas netas reduce la sobreproduccion.",

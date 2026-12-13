@@ -29,8 +29,8 @@ Vista general de los 8 repositorios que conforman el ecosistema Servicio Express
 
 ## Estándar de Datos
 - Tablas en español snake_case (nuevas).
-- Dinero: `{concepto}_cents` bigint.
+- Dinero: `{concepto}_centavos` bigint.
 - Estados: enum nativo PG snake_case.
 - Fechas: timestamptz (UTC en almacenamiento).
 - Geo: `geom geography(Point,4326)` + GiST.
-- Auditoría: `created_by`, `updated_by` (uuid).
+- Auditoría: `creado_por`, `updated_by` (uuid).

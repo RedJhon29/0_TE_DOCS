@@ -1,7 +1,7 @@
 {
   "proyecto": "Servicio Express Thimpson",
-  "version": "2.3.2",
-  "fecha": "2026-12-08",
+  "version": "2.4.0",
+  "fecha": "2026-12-13",
   "generado_por": "tools/export_corpus.py",
   "rutas": {
     "html": "ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS",
@@ -5981,7 +5981,7 @@
   "tablas": [
     {
       "nombre": "core.inquilinos",
-      "proposito": "Inquilino raiz del ecosistema",
+      "proposito": null,
       "etapas": [
         "01"
       ],
@@ -5992,7 +5992,7 @@
     },
     {
       "nombre": "core.usuarios",
-      "proposito": "Identidad unica para clientes, riders, negocios y staff",
+      "proposito": null,
       "etapas": [
         "01",
         "04",
@@ -6006,7 +6006,7 @@
     },
     {
       "nombre": "core.roles",
-      "proposito": "Roles RBAC por tenant",
+      "proposito": null,
       "etapas": [
         "01",
         "04"
@@ -6018,7 +6018,7 @@
     },
     {
       "nombre": "core.permisos",
-      "proposito": "Permisos granulares",
+      "proposito": null,
       "etapas": [
         "01"
       ],
@@ -6029,7 +6029,7 @@
     },
     {
       "nombre": "core.registros_auditoria",
-      "proposito": "Trazabilidad de acciones",
+      "proposito": null,
       "etapas": [
         "01",
         "04"
@@ -6041,7 +6041,7 @@
     },
     {
       "nombre": "core.eventos_salida",
-      "proposito": "Eventos pendientes de publicar",
+      "proposito": null,
       "etapas": [
         "01",
         "02",
@@ -6054,18 +6054,18 @@
     },
     {
       "nombre": "core.claves_idempotencia",
-      "proposito": "Registro de claves idempotentes",
+      "proposito": null,
       "etapas": [
         "02"
       ],
       "columnas": 10,
       "retencion": "24 horas",
       "tenant": true,
-      "notas": "Unica por (tenant, key)"
+      "notas": "Unica por (tenant, clave)"
     },
     {
       "nombre": "core.tokens_acceso_personal",
-      "proposito": "Tokens de apps y paneles",
+      "proposito": null,
       "etapas": [
         "02"
       ],
@@ -6076,7 +6076,7 @@
     },
     {
       "nombre": "core.endpoints_webhook",
-      "proposito": "Suscriptores externos",
+      "proposito": null,
       "etapas": [
         "02"
       ],
@@ -6087,7 +6087,7 @@
     },
     {
       "nombre": "core.entregas_webhook",
-      "proposito": "Intentos de entrega de webhooks",
+      "proposito": null,
       "etapas": [
         "02"
       ],
@@ -6098,7 +6098,7 @@
     },
     {
       "nombre": "core.trabajos_fallidos",
-      "proposito": "Trabajos de cola fallidos",
+      "proposito": null,
       "etapas": [
         "02"
       ],
@@ -6109,18 +6109,18 @@
     },
     {
       "nombre": "core.intentos_inicio_sesion",
-      "proposito": "Intentos fallidos por identificador e IP",
+      "proposito": null,
       "etapas": [
         "03"
       ],
       "columnas": 9,
       "retencion": "30 dias",
       "tenant": true,
-      "notas": "Indice (identifier, created_at); purga automatica"
+      "notas": "Indice (identificador, created_at); purga automatica"
     },
     {
       "nombre": "core.codigos_otp",
-      "proposito": "Codigos de verificacion",
+      "proposito": null,
       "etapas": [
         "03"
       ],
@@ -6131,7 +6131,7 @@
     },
     {
       "nombre": "core.dispositivos",
-      "proposito": "Dispositivos y push tokens",
+      "proposito": null,
       "etapas": [
         "03",
         "12",
@@ -6140,11 +6140,11 @@
       "columnas": 10,
       "retencion": "180 dias tras ultima actividad",
       "tenant": true,
-      "notas": "Unico por push_token; limpieza en error del proveedor"
+      "notas": "Unico por token_push; limpieza en error del proveedor"
     },
     {
       "nombre": "core.registros_acceso",
-      "proposito": "Registro de acceso sin datos personales",
+      "proposito": null,
       "etapas": [
         "03"
       ],
@@ -6155,7 +6155,7 @@
     },
     {
       "nombre": "core.identidades_bloqueadas",
-      "proposito": "Bloqueos temporales de identidad",
+      "proposito": null,
       "etapas": [
         "03"
       ],
@@ -6166,7 +6166,7 @@
     },
     {
       "nombre": "core.preferencias_usuario",
-      "proposito": "Preferencias de interfaz del staff",
+      "proposito": null,
       "etapas": [
         "04"
       ],
@@ -6177,7 +6177,7 @@
     },
     {
       "nombre": "core.vistas_guardadas",
-      "proposito": "Vistas guardadas de listados",
+      "proposito": null,
       "etapas": [
         "04"
       ],
@@ -6188,7 +6188,7 @@
     },
     {
       "nombre": "analytics.instantaneas_kpi",
-      "proposito": "Foto diaria de KPIs para dashboard rapido",
+      "proposito": null,
       "etapas": [
         "04",
         "05"
@@ -6200,7 +6200,7 @@
     },
     {
       "nombre": "support.tiquetes",
-      "proposito": "Incidencias y casos de soporte",
+      "proposito": null,
       "etapas": [
         "05"
       ],
@@ -6211,7 +6211,7 @@
     },
     {
       "nombre": "chat.sesiones_chat",
-      "proposito": "Sesion de conversacion por canal",
+      "proposito": null,
       "etapas": [
         "05",
         "15",
@@ -6224,7 +6224,7 @@
     },
     {
       "nombre": "dispatch.eventos_despacho",
-      "proposito": "Historial inmutable de decisiones de despacho",
+      "proposito": null,
       "etapas": [
         "05",
         "17"
@@ -6236,7 +6236,7 @@
     },
     {
       "nombre": "business.negocios",
-      "proposito": "Negocio afiliado",
+      "proposito": null,
       "etapas": [
         "01",
         "06"
@@ -6248,7 +6248,7 @@
     },
     {
       "nombre": "business.miembros_negocio",
-      "proposito": "Usuarios del negocio y su rol",
+      "proposito": null,
       "etapas": [
         "06",
         "14"
@@ -6256,11 +6256,11 @@
       "columnas": 10,
       "retencion": "permanente",
       "tenant": true,
-      "notas": "Unico (business_id, user_id)"
+      "notas": "Unico (negocio_id, usuario_id)"
     },
     {
       "nombre": "business.documentos_negocio",
-      "proposito": "Documentos de afiliacion",
+      "proposito": null,
       "etapas": [
         "06"
       ],
@@ -6271,7 +6271,7 @@
     },
     {
       "nombre": "business.horarios_negocio",
-      "proposito": "Horarios de atencion",
+      "proposito": null,
       "etapas": [
         "06"
       ],
@@ -6282,7 +6282,7 @@
     },
     {
       "nombre": "business.sucursales",
-      "proposito": "Sucursales del negocio",
+      "proposito": null,
       "etapas": [
         "07"
       ],
@@ -6293,18 +6293,18 @@
     },
     {
       "nombre": "catalog.categorias",
-      "proposito": "Arbol de categorias del catalogo",
+      "proposito": null,
       "etapas": [
         "01"
       ],
       "columnas": 10,
       "retencion": "permanente",
       "tenant": true,
-      "notas": "parent_id self-FK; slug unico por tenant"
+      "notas": "padre_id self-FK; slug unico por tenant"
     },
     {
       "nombre": "catalog.productos",
-      "proposito": "Producto del marketplace",
+      "proposito": null,
       "etapas": [
         "01",
         "06",
@@ -6313,11 +6313,11 @@
       "columnas": 17,
       "retencion": "5 anos",
       "tenant": true,
-      "notas": "stock CHECK >= 0; search_vector tsvector"
+      "notas": "stock CHECK >= 0; vector_busqueda tsvector"
     },
     {
       "nombre": "catalog.variantes_producto",
-      "proposito": "Variantes y precios",
+      "proposito": null,
       "etapas": [
         "06"
       ],
@@ -6328,7 +6328,7 @@
     },
     {
       "nombre": "catalog.niveles_stock",
-      "proposito": "Stock por variante y sucursal",
+      "proposito": null,
       "etapas": [
         "07",
         "14"
@@ -6340,7 +6340,7 @@
     },
     {
       "nombre": "catalog.movimientos_inventario",
-      "proposito": "Kardex de inventario inmutable",
+      "proposito": null,
       "etapas": [
         "01",
         "07"
@@ -6352,7 +6352,7 @@
     },
     {
       "nombre": "catalog.promociones",
-      "proposito": "Promociones con vigencia y tope de uso",
+      "proposito": null,
       "etapas": [
         "07"
       ],
@@ -6363,18 +6363,18 @@
     },
     {
       "nombre": "catalog.canjes_promocion",
-      "proposito": "Usos de promocion",
+      "proposito": null,
       "etapas": [
         "07"
       ],
       "columnas": 8,
       "retencion": "3 anos",
       "tenant": true,
-      "notas": "Unico por (order_id, promotion_id)"
+      "notas": "Unico por (pedido_id, promocion_id)"
     },
     {
       "nombre": "analytics.ventas_diarias",
-      "proposito": "Agregado diario de ventas",
+      "proposito": null,
       "etapas": [
         "07"
       ],
@@ -6385,7 +6385,7 @@
     },
     {
       "nombre": "cms.paginas_cms",
-      "proposito": "Paginas y metadatos SEO",
+      "proposito": null,
       "etapas": [
         "08"
       ],
@@ -6396,18 +6396,18 @@
     },
     {
       "nombre": "cms.bloques_cms",
-      "proposito": "Contenido versionado por bloque",
+      "proposito": null,
       "etapas": [
         "11"
       ],
       "columnas": 11,
       "retencion": "permanente",
       "tenant": true,
-      "notas": "Slug, tipo, payload JSON, estado"
+      "notas": "Slug, tipo, carga_util JSON, estado"
     },
     {
       "nombre": "cms.versiones_bloque_cms",
-      "proposito": "Historial de versiones de bloque",
+      "proposito": null,
       "etapas": [
         "11"
       ],
@@ -6418,7 +6418,7 @@
     },
     {
       "nombre": "cms.programaciones_cms",
-      "proposito": "Programacion de contenido por fechas",
+      "proposito": null,
       "etapas": [
         "01",
         "11"
@@ -6430,7 +6430,7 @@
     },
     {
       "nombre": "cms.plantillas_formulario",
-      "proposito": "Plantilla de formulario",
+      "proposito": null,
       "etapas": [
         "08",
         "11"
@@ -6442,7 +6442,7 @@
     },
     {
       "nombre": "cms.campos_formulario",
-      "proposito": "Campos y validaciones del formulario",
+      "proposito": null,
       "etapas": [
         "11"
       ],
@@ -6453,7 +6453,7 @@
     },
     {
       "nombre": "cms.envios_formulario",
-      "proposito": "Envios de formularios",
+      "proposito": null,
       "etapas": [
         "08",
         "11"
@@ -6465,7 +6465,7 @@
     },
     {
       "nombre": "cms.valores_envio_formulario",
-      "proposito": "Respuestas tipadas por campo",
+      "proposito": null,
       "etapas": [
         "11"
       ],
@@ -6476,7 +6476,7 @@
     },
     {
       "nombre": "core.consentimientos",
-      "proposito": "Consentimientos de politicas",
+      "proposito": null,
       "etapas": [
         "08"
       ],
@@ -6487,7 +6487,7 @@
     },
     {
       "nombre": "orders.pedidos",
-      "proposito": "Solicitud de servicio o pedido",
+      "proposito": null,
       "etapas": [
         "01",
         "05",
@@ -6503,7 +6503,7 @@
     },
     {
       "nombre": "orders.paradas_pedido",
-      "proposito": "Paradas origen/destino de la orden",
+      "proposito": null,
       "etapas": [
         "01"
       ],
@@ -6514,7 +6514,7 @@
     },
     {
       "nombre": "orders.direcciones",
-      "proposito": "Direcciones guardadas del cliente",
+      "proposito": null,
       "etapas": [
         "12"
       ],
@@ -6525,7 +6525,7 @@
     },
     {
       "nombre": "orders.carritos",
-      "proposito": "Carrito de compra del marketplace",
+      "proposito": null,
       "etapas": [
         "09"
       ],
@@ -6536,7 +6536,7 @@
     },
     {
       "nombre": "orders.items_carrito",
-      "proposito": "Lineas del carrito",
+      "proposito": null,
       "etapas": [
         "09"
       ],
@@ -6547,7 +6547,7 @@
     },
     {
       "nombre": "orders.items_pedido",
-      "proposito": "Lineas del pedido con precio congelado",
+      "proposito": null,
       "etapas": [
         "09"
       ],
@@ -6558,18 +6558,18 @@
     },
     {
       "nombre": "orders.historial_estado_pedido",
-      "proposito": "Historial inmutable de transiciones de estado",
+      "proposito": null,
       "etapas": [
         "01"
       ],
       "columnas": 10,
       "retencion": "5 anos",
       "tenant": true,
-      "notas": "Solo INSERT; from_status/to_status/actor"
+      "notas": "Solo INSERT; estado_anterior/estado_nuevo/actor"
     },
     {
       "nombre": "orders.pagos",
-      "proposito": "Pagos y estados del pedido",
+      "proposito": null,
       "etapas": [
         "09"
       ],
@@ -6580,7 +6580,7 @@
     },
     {
       "nombre": "orders.pedidos_entrega",
-      "proposito": "Vinculo entre pedido de marketplace y orden logistica",
+      "proposito": null,
       "etapas": [
         "09"
       ],
@@ -6591,7 +6591,7 @@
     },
     {
       "nombre": "orders.resenas",
-      "proposito": "Resenas verificadas",
+      "proposito": null,
       "etapas": [
         "09"
       ],
@@ -6602,7 +6602,7 @@
     },
     {
       "nombre": "orders.asignaciones_pedido",
-      "proposito": "Asignaciones, ofertas y rechazos",
+      "proposito": null,
       "etapas": [
         "13"
       ],
@@ -6613,7 +6613,7 @@
     },
     {
       "nombre": "orders.pruebas_pedido",
-      "proposito": "Evidencia de entrega",
+      "proposito": null,
       "etapas": [
         "13"
       ],
@@ -6624,7 +6624,7 @@
     },
     {
       "nombre": "fleet.ubicaciones_conductor",
-      "proposito": "Ultima posicion y traza del rider",
+      "proposito": null,
       "etapas": [
         "01",
         "05",
@@ -6638,7 +6638,7 @@
     },
     {
       "nombre": "fleet.turnos_conductor",
-      "proposito": "Turnos de trabajo del rider",
+      "proposito": null,
       "etapas": [
         "13"
       ],
@@ -6649,7 +6649,7 @@
     },
     {
       "nombre": "fleet.ganancias_conductor",
-      "proposito": "Ganancias por orden",
+      "proposito": null,
       "etapas": [
         "13"
       ],
@@ -6660,7 +6660,7 @@
     },
     {
       "nombre": "fleet.penalizaciones_conductor",
-      "proposito": "Penalizaciones y apelaciones",
+      "proposito": null,
       "etapas": [
         "13"
       ],
@@ -6671,7 +6671,7 @@
     },
     {
       "nombre": "billing.comisiones",
-      "proposito": "Comision por pedido segun plan",
+      "proposito": null,
       "etapas": [
         "09",
         "19"
@@ -6683,18 +6683,18 @@
     },
     {
       "nombre": "auction.subastas",
-      "proposito": "Subasta y su estado",
+      "proposito": null,
       "etapas": [
         "10"
       ],
       "columnas": 12,
       "retencion": "5 anos",
       "tenant": true,
-      "notas": "Indice (status, ends_at); precio base en centavos"
+      "notas": "Indice (estado, termina_at); precio base en centavos"
     },
     {
       "nombre": "auction.lotes_subasta",
-      "proposito": "Articulo subastado y su evidencia",
+      "proposito": null,
       "etapas": [
         "10"
       ],
@@ -6705,7 +6705,7 @@
     },
     {
       "nombre": "auction.pujas_subasta",
-      "proposito": "Pujas inmutables",
+      "proposito": null,
       "etapas": [
         "01",
         "10"
@@ -6713,11 +6713,11 @@
       "columnas": 13,
       "retencion": "5 anos",
       "tenant": true,
-      "notas": "Solo INSERT; indice (auction_id, amount_cents DESC); CHECK monto > base"
+      "notas": "Solo INSERT; indice (subasta_id, monto_centavos DESC); CHECK monto > base"
     },
     {
       "nombre": "auction.cierres_subasta",
-      "proposito": "Resultado del cierre",
+      "proposito": null,
       "etapas": [
         "10"
       ],
@@ -6728,7 +6728,7 @@
     },
     {
       "nombre": "auction.republicaciones_subasta",
-      "proposito": "Republicaciones con descuento",
+      "proposito": null,
       "etapas": [
         "10"
       ],
@@ -6739,7 +6739,7 @@
     },
     {
       "nombre": "auction.acciones_moderacion",
-      "proposito": "Aprobaciones y rechazos de subastas",
+      "proposito": null,
       "etapas": [
         "10"
       ],
@@ -6750,7 +6750,7 @@
     },
     {
       "nombre": "chat.mensajes_chat",
-      "proposito": "Mensajes y metadatos de la conversacion",
+      "proposito": null,
       "etapas": [
         "15"
       ],
@@ -6761,7 +6761,7 @@
     },
     {
       "nombre": "chat.intenciones_chat",
-      "proposito": "Intenciones detectadas por el modelo",
+      "proposito": null,
       "etapas": [
         "15"
       ],
@@ -6772,7 +6772,7 @@
     },
     {
       "nombre": "chat.transferencias_chat",
-      "proposito": "Escalamientos a humano",
+      "proposito": null,
       "etapas": [
         "15"
       ],
@@ -6783,7 +6783,7 @@
     },
     {
       "nombre": "chat.metricas_conversacion",
-      "proposito": "Embudo de conversion del chatbot",
+      "proposito": null,
       "etapas": [
         "15"
       ],
@@ -6794,7 +6794,7 @@
     },
     {
       "nombre": "chat.eventos_webhook_wa",
-      "proposito": "Eventos crudos de Meta",
+      "proposito": null,
       "etapas": [
         "16"
       ],
@@ -6805,7 +6805,7 @@
     },
     {
       "nombre": "chat.plantillas_wa",
-      "proposito": "Plantillas aprobadas por Meta",
+      "proposito": null,
       "etapas": [
         "16"
       ],
@@ -6816,7 +6816,7 @@
     },
     {
       "nombre": "chat.consentimientos_wa",
-      "proposito": "Consentimiento y opt-out de WhatsApp",
+      "proposito": null,
       "etapas": [
         "16"
       ],
@@ -6827,7 +6827,7 @@
     },
     {
       "nombre": "chat.mensajes_salientes",
-      "proposito": "Cola de salida hacia Meta",
+      "proposito": null,
       "etapas": [
         "16"
       ],
@@ -6838,7 +6838,7 @@
     },
     {
       "nombre": "dispatch.reglas_despacho",
-      "proposito": "Pesos y umbrales del motor",
+      "proposito": null,
       "etapas": [
         "17"
       ],
@@ -6849,7 +6849,7 @@
     },
     {
       "nombre": "dispatch.candidatos_despacho",
-      "proposito": "Candidatos evaluados por el motor",
+      "proposito": null,
       "etapas": [
         "17"
       ],
@@ -6860,7 +6860,7 @@
     },
     {
       "nombre": "dispatch.ofertas_despacho",
-      "proposito": "Ofertas emitidas al rider",
+      "proposito": null,
       "etapas": [
         "17"
       ],
@@ -6871,7 +6871,7 @@
     },
     {
       "nombre": "notifications.notificaciones",
-      "proposito": "Notificaciones generadas",
+      "proposito": null,
       "etapas": [
         "18"
       ],
@@ -6882,18 +6882,18 @@
     },
     {
       "nombre": "notifications.preferencias_notificacion",
-      "proposito": "Preferencias por usuario y tipo",
+      "proposito": null,
       "etapas": [
         "18"
       ],
       "columnas": 9,
       "retencion": "mientras la cuenta exista",
       "tenant": true,
-      "notas": "Unico (user_id, type, channel)"
+      "notas": "Unico (usuario_id, tipo, canal)"
     },
     {
       "nombre": "notifications.tokens_push",
-      "proposito": "Tokens de dispositivo para push",
+      "proposito": null,
       "etapas": [
         "18"
       ],
@@ -6904,7 +6904,7 @@
     },
     {
       "nombre": "notifications.entregas_notificacion",
-      "proposito": "Intentos de envio por proveedor",
+      "proposito": null,
       "etapas": [
         "18"
       ],
@@ -6915,7 +6915,7 @@
     },
     {
       "nombre": "core.suscripciones_canal",
-      "proposito": "Suscripciones a canales de tiempo real",
+      "proposito": null,
       "etapas": [
         "18"
       ],
@@ -6926,7 +6926,7 @@
     },
     {
       "nombre": "billing.planes",
-      "proposito": "Planes Free, Pro, Premium y Gold",
+      "proposito": null,
       "etapas": [
         "19"
       ],
@@ -6937,7 +6937,7 @@
     },
     {
       "nombre": "billing.caracteristicas_plan",
-      "proposito": "Features y limites por plan",
+      "proposito": null,
       "etapas": [
         "19"
       ],
@@ -6948,7 +6948,7 @@
     },
     {
       "nombre": "billing.suscripciones",
-      "proposito": "Suscripcion del negocio",
+      "proposito": null,
       "etapas": [
         "19"
       ],
@@ -6959,7 +6959,7 @@
     },
     {
       "nombre": "billing.facturas",
-      "proposito": "Documento fiscal",
+      "proposito": null,
       "etapas": [
         "01",
         "19"
@@ -6971,7 +6971,7 @@
     },
     {
       "nombre": "billing.lineas_factura",
-      "proposito": "Lineas de factura",
+      "proposito": null,
       "etapas": [
         "19"
       ],
@@ -6982,7 +6982,7 @@
     },
     {
       "nombre": "billing.pagos",
-      "proposito": "Cobros y estados",
+      "proposito": null,
       "etapas": [
         "19"
       ],
@@ -6993,7 +6993,7 @@
     },
     {
       "nombre": "billing.metodos_pago",
-      "proposito": "Metodos guardados del negocio",
+      "proposito": null,
       "etapas": [
         "19"
       ],
@@ -7004,7 +7004,7 @@
     },
     {
       "nombre": "billing.tasas_impuesto",
-      "proposito": "Impuestos por tipo y jurisdiccion",
+      "proposito": null,
       "etapas": [
         "19"
       ],
@@ -7015,7 +7015,7 @@
     },
     {
       "nombre": "qa.ejecuciones_prueba",
-      "proposito": "Ejecuciones de prueba",
+      "proposito": null,
       "etapas": [
         "20"
       ],
@@ -7026,18 +7026,18 @@
     },
     {
       "nombre": "qa.instantaneas_cobertura",
-      "proposito": "Cobertura por modulo y release",
+      "proposito": null,
       "etapas": [
         "20"
       ],
       "columnas": 7,
       "retencion": "2 anos",
       "tenant": false,
-      "notas": "Por release; piso 85%"
+      "notas": "Por liberacion; piso 85%"
     },
     {
       "nombre": "qa.reportes_estres",
-      "proposito": "Resultados de pruebas de estres",
+      "proposito": null,
       "etapas": [
         "20"
       ],
@@ -7048,7 +7048,7 @@
     },
     {
       "nombre": "qa.registro_defectos",
-      "proposito": "Defectos y regresiones",
+      "proposito": null,
       "etapas": [
         "20"
       ],
@@ -7059,7 +7059,7 @@
     },
     {
       "nombre": "ops.despliegues",
-      "proposito": "Historial de despliegues",
+      "proposito": null,
       "etapas": [
         "21"
       ],
@@ -7070,7 +7070,7 @@
     },
     {
       "nombre": "ops.respaldos",
-      "proposito": "Respaldos y su verificacion",
+      "proposito": null,
       "etapas": [
         "21"
       ],
@@ -7081,7 +7081,7 @@
     },
     {
       "nombre": "ops.incidentes",
-      "proposito": "Incidentes operativos",
+      "proposito": null,
       "etapas": [
         "21",
         "23"
@@ -7093,7 +7093,7 @@
     },
     {
       "nombre": "ops.runbooks",
-      "proposito": "Runbooks enlazados a alertas",
+      "proposito": null,
       "etapas": [
         "21"
       ],
@@ -7104,7 +7104,7 @@
     },
     {
       "nombre": "ops.metricas_piloto",
-      "proposito": "Metricas diarias del piloto",
+      "proposito": null,
       "etapas": [
         "23"
       ],
@@ -7115,7 +7115,7 @@
     },
     {
       "nombre": "ops.sesiones_capacitacion",
-      "proposito": "Capacitaciones al equipo y riders",
+      "proposito": null,
       "etapas": [
         "23"
       ],
@@ -7126,7 +7126,7 @@
     },
     {
       "nombre": "ops.lista_verificacion_lanzamiento",
-      "proposito": "Checklist de lanzamiento",
+      "proposito": null,
       "etapas": [
         "23"
       ],
@@ -7137,7 +7137,7 @@
     },
     {
       "nombre": "core.clasificaciones_datos",
-      "proposito": "Clasificacion por campo",
+      "proposito": null,
       "etapas": [
         "22"
       ],
@@ -7148,7 +7148,7 @@
     },
     {
       "nombre": "core.registros_consentimiento",
-      "proposito": "Registro detallado de consentimientos",
+      "proposito": null,
       "etapas": [
         "22"
       ],
@@ -7159,7 +7159,7 @@
     },
     {
       "nombre": "core.solicitudes_titular_datos",
-      "proposito": "Solicitudes del titular de los datos",
+      "proposito": null,
       "etapas": [
         "22"
       ],
@@ -7170,7 +7170,7 @@
     },
     {
       "nombre": "core.registro_incidentes",
-      "proposito": "Incidentes de seguridad",
+      "proposito": null,
       "etapas": [
         "22"
       ],
@@ -7181,7 +7181,7 @@
     },
     {
       "nombre": "core.politicas_retencion",
-      "proposito": "Retencion por tipo de dato",
+      "proposito": null,
       "etapas": [
         "22"
       ],

@@ -6,7 +6,7 @@ Estado general: Corpus documental v2.3.2 (auditoría crítica + verificador blin
 ## Convención de idioma actualizada (v2.3.2)
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua, con notación camelCase (PascalCase para clases).
 - La interfaz y la documentación también en español de Nicaragua.
-- Excepción de compatibilidad: los nombres ya publicados en `schema/model.yaml` y en el corpus v2.3.1 permanecen en inglés hasta que la etapa E01 los migre a español de forma aditiva (expand/contract). Las tablas y columnas NUEVAS se crean directamente en español.
+- Base de datos en español: 107 tablas en plural y 291 columnas de dominio traducidas. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`; enums y valores en español. La tabla `users` publicada se migra de forma aditiva con `usuario_heredado_id`.
 - Directorios y repositorios existentes NO se recrean; se validan y complementan.
 
 ## Hecho

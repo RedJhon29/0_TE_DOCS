@@ -1,5 +1,6 @@
 /**
- * Inicialización de Mermaid con la paleta del corpus (navy + ámbar).
+ * Inicialización de Mermaid con la paleta del corpus
+ * (azul marino #000a2d + azul #3589f1, igual que la plantilla financiera).
  * Usa la build UMD local (js/mermaid.min.js) para funcionar sin conexión.
  */
 (function () {
@@ -11,16 +12,16 @@
     fontFamily: "Poppins, 'Segoe UI', system-ui, sans-serif",
     themeVariables: {
       background: "#ffffff",
-      primaryColor: "#030f27",
-      primaryTextColor: "#ffffff",
-      primaryBorderColor: "#fdbe33",
-      secondaryColor: "#fdbe33",
-      secondaryTextColor: "#030f27",
-      secondaryBorderColor: "#e0a31b",
-      tertiaryColor: "#f3f6ff",
-      tertiaryTextColor: "#030f27",
-      lineColor: "#030f27",
-      textColor: "#16202e",
+      primaryColor: "#eaf2fe",
+      primaryTextColor: "#000a2d",
+      primaryBorderColor: "#3589f1",
+      secondaryColor: "#fff4e6",
+      secondaryTextColor: "#000a2d",
+      secondaryBorderColor: "#ff872d",
+      tertiaryColor: "#f7f9fc",
+      tertiaryTextColor: "#000a2d",
+      lineColor: "#3589f1",
+      textColor: "#33415a",
       fontSize: "15px"
     }
   });
