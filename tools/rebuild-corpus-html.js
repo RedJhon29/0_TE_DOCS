@@ -362,7 +362,7 @@ function tail({ mermaid }) {
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="${BOOTSTRAP_JS_SRI}" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
-${mermaid ? `<script type="module" src="js/mermaid-init.js"></script>\n` : ""}</body>
+${mermaid ? `<script src="js/mermaid.min.js"></script>\n<script src="js/mermaid-init.js"></script>\n` : ""}</body>
 </html>
 `;
 }

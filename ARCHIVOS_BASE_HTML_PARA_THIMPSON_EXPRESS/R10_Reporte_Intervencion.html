@@ -6,150 +6,195 @@
 <meta name="description" content="Reporte de la intervención realizada sobre el corpus documental del ecosistema Thimpson Express.">
 <meta name="generator" content="Thimpson Docs Engine v2.3.2">
 <title>R10 · Reporte de intervención documental · Servicio Express Thimpson</title>
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- CSS Libraries -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-
-<!-- Design System -->
-<link href="css/style.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#050a12; --bg-2:#08111f; --panel:#0d1828; --panel-2:#101f33;
+  --line:#1e3350; --line-soft:#16283f;
+  --text:#e8f0fc; --muted:#9ab0cd; --dim:#6f88a8;
+  --accent:#3b82f6; --accent-2:#60a5fa; --accent-ink:#0b1a30;
+  --ok:#22c55e; --ok-bg:#082016; --warn:#f59e0b; --warn-bg:#241805;
+  --bad:#ef4444; --bad-bg:#250d0d; --info:#38bdf8;
+  --radius:16px; --radius-sm:10px;
+  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --mono:'Cascadia Code','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
+  --shadow:0 18px 48px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1100px 620px at 78% -10%,rgba(59,130,246,.16),transparent 62%),
+    radial-gradient(900px 500px at 0% 0%,rgba(14,116,144,.12),transparent 55%),
+    linear-gradient(180deg,var(--bg),var(--bg-2) 40%,#061020 100%);
+  background-attachment:fixed;color:var(--text);font-family:var(--font);
+  font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid rgba(96,165,250,.25)}
+a:hover{color:#fff;border-bottom-color:#fff}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px}
+/* ---------- cabecera ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:rgba(5,10,18,.82);border-bottom:1px solid var(--line-soft);
+}
+.topbar-in{max-width:1420px;margin:0 auto;padding:10px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;color:#fff;border:0}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.crumbs{color:var(--dim);font-size:.82rem}
+.crumbs a{color:var(--muted);border:0}
+.topbar .spacer{flex:1}
+.topbar .v{font-size:.75rem;color:var(--dim);font-family:var(--mono)}
+/* ---------- portada ---------- */
+header.hero{
+  border-bottom:1px solid var(--line-soft);padding:52px 22px 38px;
+  background:radial-gradient(760px 300px at 82% 0%,rgba(59,130,246,.22),transparent 68%);
+}
+.hero-in{max-width:1420px;margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:14px}
+h1{margin:0 0 12px;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.18;letter-spacing:-.6px;color:#fff}
+.lead{color:var(--muted);max-width:92ch;font-size:1.03rem;margin:0 0 20px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.badge{background:#0f2036;border:1px solid var(--line);color:#cfe0ff;border-radius:999px;
+  padding:5px 12px;font-size:.78rem;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);border-color:#14532d;color:#a7f3d0}
+.badge.warn{background:var(--warn-bg);border-color:#57410c;color:#fde68a}
+.badge.bad{background:var(--bad-bg);border-color:#5b1b1b;color:#fecaca}
+.badge.info{background:#062432;border-color:#0e4a63;color:#a5f3fc}
+/* ---------- estructura ---------- */
+.layout{max-width:1420px;margin:0 auto;padding:26px 22px 100px;display:grid;
+  grid-template-columns:minmax(0,1fr) 286px;gap:34px;align-items:start}
+.layout.solo{grid-template-columns:minmax(0,1fr)}
+main{min-width:0}
+nav.toc{position:sticky;top:74px;background:rgba(13,24,40,.9);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px 16px;font-size:.85rem;max-height:calc(100vh - 100px);overflow:auto}
+nav.toc h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  margin:0 0 12px;border:0;padding:0}
+nav.toc ol{margin:0;padding-left:18px;color:var(--muted)}
+nav.toc li{margin:5px 0}
+nav.toc a{color:#b9cbe6;border:0;display:inline-block;padding:1px 0}
+nav.toc a:hover{color:#fff}
+/* ---------- secciones ---------- */
+section.block{background:linear-gradient(180deg,rgba(16,31,51,.94),rgba(11,22,38,.94));
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin:0 0 20px;
+  box-shadow:0 10px 28px rgba(0,0,0,.22);scroll-margin-top:82px}
+section.block.hi{border-color:#2b5b97;background:linear-gradient(180deg,rgba(18,38,64,.97),rgba(10,22,38,.97))}
+section.block.warn{border-left:4px solid var(--warn)}
+section.block.danger{border-left:4px solid var(--bad)}
+section.block.ok{border-left:4px solid var(--ok)}
+section.block h2{margin:0 0 14px;font-size:1.32rem;color:#fff;letter-spacing:-.25px;display:flex;gap:12px;align-items:baseline}
+section.block h2 .n{font-family:var(--mono);font-size:.85rem;color:var(--accent-2);
+  background:#0a1b31;border:1px solid var(--line);border-radius:6px;padding:2px 8px;flex:none}
+h3{margin:22px 0 8px;font-size:1.05rem;color:#d6e6ff}
+h4{margin:16px 0 6px;font-size:.94rem;color:#a9c7ff;text-transform:uppercase;letter-spacing:.06em}
+p{margin:10px 0;color:#dbe7f8}
+small,.small{font-size:.84rem;color:var(--muted)}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:6px 0;color:#d5e2f4}
+li>strong{color:#fff}
+.table-wrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+th{background:#102540;color:#bfd7f8;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;
+  position:sticky;top:0;font-weight:700}
+tbody tr:nth-child(even){background:rgba(255,255,255,.016)}
+tbody tr:hover{background:rgba(59,130,246,.07)}
+td code,li code,p code{white-space:nowrap}
+code{font-family:var(--mono);font-size:.86em;background:#04101f;border:1px solid var(--line-soft);
+  border-radius:6px;padding:1px 6px;color:#bfe0ff}
+pre{font-family:var(--mono);font-size:.83rem;line-height:1.62;background:#030b15;
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;
+  white-space:pre-wrap;word-break:break-word;color:#d6e8ff;margin:12px 0}
+/* ---------- tarjetas ---------- */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.card{background:#0b1a2d;border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px}
+.card h4{margin-top:0}
+.callout{border-radius:12px;padding:14px 18px;margin:14px 0;border-left:4px solid var(--info);
+  background:#071b26;color:#cfe9f5;font-size:.94rem}
+.callout b{color:#fff}
+.callout.rule{border-left-color:var(--accent);background:#0a1a2f;color:#d7e6ff}
+.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#ccf5dd}
+.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#ffe6b3}
+.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#ffd0d0}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
+.kpi .box{background:#08192c;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .v{font-family:var(--mono);font-size:1.35rem;color:#fff;font-weight:700}
+.kpi .l{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+/* ---------- prompts ---------- */
+.prompt{background:#04140d;border:1px solid #14532d;border-radius:14px;margin:16px 0;overflow:hidden}
+.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 16px;
+  background:#062315;border-bottom:1px solid #14532d}
+.prompt .ph .id{font-family:var(--mono);font-size:.76rem;background:#0b3a22;color:#a7f3d0;
+  border:1px solid #1d6b41;border-radius:6px;padding:1px 7px}
+.prompt .ph .name{font-weight:700;color:#e8fff1;font-size:.94rem}
+.prompt .ph .when{color:#8fc9a8;font-size:.78rem}
+.prompt .ph .spacer{flex:1}
+.prompt .ph button{cursor:pointer;background:#0d3a24;color:#b9f8d3;border:1px solid #1d6b41;
+  border-radius:8px;padding:4px 10px;font-size:.75rem;font-family:var(--font)}
+.prompt .ph button:hover{background:#14532d;color:#fff}
+.prompt pre{margin:0;border:0;border-radius:0;background:#03100a;color:#d8ffe8}
+/* ---------- varios ---------- */
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;border-radius:999px;
+  padding:2px 9px;border:1px solid var(--line);color:#cfe0ff;background:#102540}
+.pill.p0{background:#1e293b;color:#e2e8f0}.pill.p1{background:#172554;color:#bfdbfe}
+.pill.p2{background:#052e16;color:#bbf7d0}.pill.p3{background:#3b1d05;color:#fed7aa}
+.pill.p4{background:#2e1065;color:#ddd6fe}.pill.p5{background:#4a0519;color:#fecdd3}
+.pill.p6{background:#083344;color:#a5f3fc}.pill.p7{background:#3f2d05;color:#fde68a}
+.pill.p8{background:#1f2937;color:#d1d5db}.pill.tr{background:#0b3a4a;color:#a5f3fc}
+.tag-ok{color:#86efac}.tag-warn{color:#fcd34d}.tag-bad{color:#fca5a5}
+hr{border:0;border-top:1px solid var(--line-soft);margin:26px 0}
+footer.doc{border-top:1px solid var(--line-soft);margin-top:34px;padding-top:18px;color:var(--dim);font-size:.82rem}
+.toTop{position:fixed;right:20px;bottom:20px;background:#102540;border:1px solid var(--line);
+  color:#cfe0ff;border-radius:999px;padding:10px 15px;font-size:.8rem;box-shadow:var(--shadow);z-index:50}
+.toTop:hover{background:var(--accent);color:#fff}
+/* ---------- diagramas legibles por maquina (Mermaid) ---------- */
+.diagram{background:#040d19;border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  margin:14px 0;overflow:auto;text-align:center}
+.diagram pre.mermaid{margin:0;background:transparent;border:0;padding:0;text-align:left;
+  white-space:pre;color:#cfe4ff;font-family:var(--mono);font-size:.82rem;line-height:1.7}
+.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:10px;text-align:left}
+.diagram-source{margin:10px 0 0}
+.diagram-source summary{cursor:pointer;font-size:.76rem;color:var(--muted);letter-spacing:.04em}
+.diagram-source pre{margin:8px 0 0;font-size:.78rem}
+/* ---------- arbol (mapas mentales) ---------- */
+.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:#040d19;
+  border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;white-space:pre;color:#cfe4ff}
+.tree b{color:#fff}
+.tree i{color:#7dd3fc;font-style:normal}
+/* ---------- impresion ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,nav.toc,.toTop,.prompt .ph button{display:none}
+  section.block{break-inside:avoid;border:1px solid #ccc;background:#fff;box-shadow:none}
+  header.hero{background:#fff;border-bottom:2px solid #111}
+  h1,h2,h3,h4,p,li,td,th{color:#111}
+  a{color:#0645ad}
+  code,pre{background:#f4f4f4;color:#111;border-color:#ccc}
+  .prompt,.prompt pre{background:#f7fff9;color:#111}
+}
+@media (max-width:1080px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static;max-height:none;order:-1}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="wrapper">
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="container-fluid">
-      <div class="row align-items-center">
-        <div class="col-lg-5 col-md-6">
-          <div class="logo">
-            <a href="index.html">
-              <span class="logo-mark">TE</span>
-              <span class="logo-copy">
-                <span class="logo-title">Thimpson Express</span>
-                <span class="logo-sub">Documentación de ingeniería · v2.3.2</span>
-              </span>
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-7 col-md-6 d-none d-md-block">
-          <div class="row justify-content-end g-0">
-            <div class="col-auto">
-              <div class="top-bar-item">
-                <div class="top-bar-icon"><i class="fa fa-layer-group"></i></div>
-                <div class="top-bar-text">
-                  <h3>24 etapas · 12 referencias</h3>
-                  <p>Corpus documental completo</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-auto">
-              <div class="top-bar-item">
-                <div class="top-bar-icon"><i class="fa fa-code-branch"></i></div>
-                <div class="top-bar-text">
-                  <h3>v2.3.2 · 2026-12-08</h3>
-                  <p>Última revisión publicada</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- Nav Bar -->
-  <div class="nav-bar">
-    <div class="container-fluid">
-      <nav class="navbar navbar-expand-lg navbar-dark">
-        <a class="navbar-brand" href="index.html">Menú</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCorpus" aria-controls="navbarCorpus" aria-expanded="false" aria-label="Mostrar navegación">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-between" id="navbarCorpus">
-          <div class="navbar-nav">
-            <a class="nav-link" href="index.html">Inicio</a>
-        <div class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Etapas</a>
-          <div class="dropdown-menu dropdown-stages">
-            <div class="dropdown-stages-grid">
-              <a class="dropdown-item" href="E00_Gobierno_Arquitectura_Ecosistema.html"><span class="code-tag">E00</span>Gobierno, arquitectura y decisiones del ecosistema</a>
-              <a class="dropdown-item" href="E01_Base_Datos_PostgreSQL.html"><span class="code-tag">E01</span>Base de datos PostgreSQL, multi-tenancy y modelo relacional</a>
-              <a class="dropdown-item" href="E02_API_REST_Core.html"><span class="code-tag">E02</span>API REST core: dominio, capas y contratos</a>
-              <a class="dropdown-item" href="E03_API_Gateway_Seguridad.html"><span class="code-tag">E03</span>API Gateway, autenticación y seguridad perimetral</a>
-              <a class="dropdown-item" href="E04_Panel_Administrativo_Laravel.html"><span class="code-tag">E04</span>Panel administrativo Laravel: migración y núcleo operativo</a>
-              <a class="dropdown-item" href="E05_Panel_Administrativo_Modulos_Operativos.html"><span class="code-tag">E05</span>Panel administrativo: módulos operativos, despacho y agente de IA</a>
-              <a class="dropdown-item" href="E06_Panel_Negocios_Laravel.html"><span class="code-tag">E06</span>Panel de negocios Laravel: núcleo multi-tenant</a>
-              <a class="dropdown-item" href="E07_Panel_Negocios_Modulos_Avanzados.html"><span class="code-tag">E07</span>Panel de negocios: inventario avanzado, promociones y reportes</a>
-              <a class="dropdown-item" href="E08_App_Web_Publica_Base.html"><span class="code-tag">E08</span>App Web Pública: base, SEO, accesibilidad y suscripción</a>
-              <a class="dropdown-item" href="E09_App_Web_Publica_Marketplace.html"><span class="code-tag">E09</span>App Web Pública: marketplace y checkout con delivery obligatorio</a>
-              <a class="dropdown-item" href="E10_App_Web_Publica_Subastas.html"><span class="code-tag">E10</span>App Web Pública: subastas, pujas y republicación</a>
-              <a class="dropdown-item" href="E11_App_Web_Publica_CMS_Formularios.html"><span class="code-tag">E11</span>App Web Pública: CMS programable y formularios inteligentes</a>
-              <a class="dropdown-item" href="E12_App_Cliente_React_Native.html"><span class="code-tag">E12</span>App Cliente React Native: paridad móvil y experiencia de pedido</a>
-              <a class="dropdown-item" href="E13_App_Conductor_React_Native.html"><span class="code-tag">E13</span>App Conductor React Native: carga de trabajo y ganancias</a>
-              <a class="dropdown-item" href="E14_App_Negocios_React_Native.html"><span class="code-tag">E14</span>App Negocios React Native: gestión móvil del negocio</a>
-              <a class="dropdown-item" href="E15_Chatbot_Web_IA.html"><span class="code-tag">E15</span>Chatbot web con IA: captación y creación de solicitudes</a>
-              <a class="dropdown-item" href="E16_Chatbot_WhatsApp_Cloud_API.html"><span class="code-tag">E16</span>Chatbot WhatsApp Cloud API: mismo cerebro, otro canal</a>
-              <a class="dropdown-item" href="E17_Motor_Asignacion_Logistica.html"><span class="code-tag">E17</span>Motor de asignación logística: geografía, capacidad y equidad</a>
-              <a class="dropdown-item" href="E18_Tiempo_Real_Colas_Notificaciones.html"><span class="code-tag">E18</span>Tiempo real, colas y notificaciones</a>
-              <a class="dropdown-item" href="E19_Planes_Suscripciones_Facturacion.html"><span class="code-tag">E19</span>Planes, suscripciones y facturación</a>
-              <a class="dropdown-item" href="E20_QA_Testing_Estrés.html"><span class="code-tag">E20</span>QA, testing y pruebas de estrés</a>
-              <a class="dropdown-item" href="E21_CI_CD_DevOps_Observabilidad.html"><span class="code-tag">E21</span>CI/CD, DevOps y observabilidad</a>
-              <a class="dropdown-item" href="E22_Seguridad_Privacidad_Cumplimiento.html"><span class="code-tag">E22</span>Seguridad, privacidad y cumplimiento</a>
-              <a class="dropdown-item" href="E23_Operacion_Lanzamiento_Ocotal.html"><span class="code-tag">E23</span>Operación, piloto y lanzamiento en Ocotal</a>
-            </div>
-          </div>
-        </div>
-        <div class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Referencias</a>
-          <div class="dropdown-menu dropdown-stages">
-            <div class="dropdown-stages-grid">
-              <a class="dropdown-item" href="R00_Mapa_Mental_Ecosistema.html"><span class="code-tag">R00</span>Mapa mental del ecosistema</a>
-              <a class="dropdown-item" href="R01_Matriz_Trazabilidad.html"><span class="code-tag">R01</span>Matriz de trazabilidad</a>
-              <a class="dropdown-item" href="R02_Contratos_API.html"><span class="code-tag">R02</span>Contratos de API</a>
-              <a class="dropdown-item" href="R03_Diccionario_Datos.html"><span class="code-tag">R03</span>Diccionario de datos</a>
-              <a class="dropdown-item" href="R04_ADR_Decisiones.html"><span class="code-tag">R04</span>ADRs</a>
-              <a class="dropdown-item" href="R05_Glosario_Convenciones.html"><span class="code-tag">R05</span>Glosario y convenciones</a>
-              <a class="dropdown-item" href="R06_Playbook_Prompts.html"><span class="code-tag">R06</span>Playbook de prompts</a>
-              <a class="dropdown-item" href="R07_Memoria_Contexto.html"><span class="code-tag">R07</span>Memoria y contexto</a>
-              <a class="dropdown-item" href="R08_Runbooks_SRE.html"><span class="code-tag">R08</span>Runbooks</a>
-              <a class="dropdown-item" href="R09_Plan_Maestro_Roadmap.html"><span class="code-tag">R09</span>Plan maestro y roadmap</a>
-              <a class="dropdown-item active" href="R10_Reporte_Intervencion.html"><span class="code-tag">R10</span>Reporte de intervención</a>
-              <a class="dropdown-item" href="R11_Blueprint_Ingenieria_Extensibilidad.html"><span class="code-tag">R11</span>Blueprint de ingeniería y extensibilidad</a>
-            </div>
-          </div>
-        </div>
-          </div>
-          <div class="navbar-nav">
-            <a class="btn-nav" href="R01_Matriz_Trazabilidad.html"><i class="fa fa-sitemap"></i>Matriz de trazabilidad</a>
-          </div>
-        </div>
-      </nav>
-    </div>
-  </div>
-  <!-- Page Header -->
-  <div class="page-header page-header-hero">
-    <div class="container-fluid">
-      <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
-      <h1>R10 · Reporte de intervención documental</h1>
-      <p class="lead">Reporte de la intervención realizada sobre el corpus documental del ecosistema Thimpson Express.</p>
-      <div class="badges"><span class="badge">Reporte</span><span class="badge ok">Intervención completada</span></div>
-      <div class="crumbs"><a href="index.html">Índice</a> / Referencias / R10</div>
-    </div>
-  </div>
-
-  <!-- Layout -->
-  <div class="single">
-    <div class="container-fluid">
-      <div class="row g-4">
-        <!-- Main -->
-        <div class="col-lg-9">
-          <main id="contenido">
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><span class="dot"></span>THIMPSON EXPRESS</a>
+  <span class="crumbs"><a href="index.html">Índice</a> / Referencias / R10</span>
+  <span class="spacer"></span>
+  <span class="v">docs v2.3.2 · 2026-12-08</span>
+</div></div>
+<header class="hero"><div class="hero-in">
+  <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
+  <h1>R10 · Reporte de intervención documental</h1>
+  <p class="lead">Reporte de la intervención realizada sobre el corpus documental del ecosistema Thimpson Express.</p>
+  <div class="badges"><span class="badge">Reporte</span><span class="badge ok">Intervención completada</span></div>
+</div></header>
+<div class="layout ">
+<main id="contenido">
 <section class="block" id="s00"><h2><span class="n">00</span>Resumen ejecutivo</h2>
 <p>Se realizó una intervención de nivel empresarial sobre el corpus documental del ecosistema Servicio
 Express Thimpson. El objetivo fue elevar la precisión, la profesionalidad y la durabilidad del
@@ -159,125 +204,34 @@ contratos, diccionario, ADRs, prompts, memoria, runbooks, roadmap), y automatiza
 verificación para que el corpus no se degrade con el tiempo.</p>
 <div class="kpi"><div class="box"><div class="v">41 → 46</div><div class="l">archivos HTML</div></div><div class="box"><div class="v">24</div><div class="l">etapas reescritas</div></div><div class="box"><div class="v">3</div><div class="l">prompts por etapa</div></div><div class="box"><div class="v">12</div><div class="l">docs de referencia</div></div></div>
 </section><section class="block" id="s01"><h2><span class="n">01</span>Inventario antes / después</h2><div class="table-wrap"><table><thead><tr><th>Métrica</th><th>Antes</th><th>Después</th></tr></thead><tbody><tr><td>Archivos HTML</td><td>41</td><td>Mezcla de dos generaciones con numeración contradictoria.</td></tr><tr><td>Etapa 11 (subastas)</td><td>1 archivo pequeño (5 KB)</td><td>Sin modelo de datos ni contratos.</td></tr><tr><td>Etapa 11 (CMS)</td><td>1 archivo (9 KB)</td><td>Duplicaba el número de etapa con subastas.</td></tr><tr><td>Prompts</td><td>1 por etapa</td><td>Genéricos, sin archivos autorizados ni verificación.</td></tr><tr><td>Matriz de trazabilidad</td><td>Inexistente</td><td>No había vínculo etapa → código → prueba.</td></tr><tr><td>Mapa mental</td><td>Inexistente</td><td>Sin vista de conjunto.</td></tr><tr><td>Memoria del proyecto</td><td>Inexistente</td><td>Sin protocolo de sesión ni onboarding.</td></tr><tr><td>Runbooks</td><td>Inexistentes</td><td>Sin recetas operativas.</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Métrica</th><th>Cantidad</th><th>Descripción</th></tr></thead><tbody><tr><td>Archivos HTML</td><td>46</td><td>Numeración única, anatomía contractual de 17 secciones.</td></tr><tr><td>Etapas documentadas</td><td>24</td><td>E00 a E23, con frontera, datos, contratos, reglas, plan, prompts, pruebas, seguridad, observabilidad, riesgos, DoD.</td></tr><tr><td>Prompts</td><td>72</td><td>Construcción, endurecimiento y auditoría por etapa.</td></tr><tr><td>Documentos de referencia</td><td>12</td><td>R00 a R11 (incluye el blueprint de ingeniería y extensibilidad).</td></tr><tr><td>Archivos de memoria</td><td>8</td><td>README, AGENTS y 6 archivos en memory/.</td></tr><tr><td>Herramientas</td><td>3</td><td>Generador reproducible, verificador de enlaces y reporte.</td></tr></tbody></table></div></section><section class="block" id="s02"><h2><span class="n">02</span>Problemas detectados en la v1</h2><ul><li>Dos generaciones de archivos (5 KB y 9 KB) con la misma numeración, sin indicar cuál era la vigente.</li><li>Dos documentos distintos compartiendo el número de etapa 11 (Subastas y CMS).</li><li>Prompts genéricos de una línea, sin archivos autorizados, pasos ni verificación.</li><li>Listas de tareas de una línea sin ID, estimación ni dependencia.</li><li>Criterios de aceptación no verificables ('CMS funcional', 'pruebas').</li><li>Sin matriz de trazabilidad entre etapa, repositorio, tablas, endpoints y pruebas.</li><li>Sin mapa mental ni guía de lectura por rol.</li><li>Sin memoria del proyecto ni protocolo de sesión.</li><li>Sin runbooks ni plan de respuesta a incidentes.</li><li>Sin ADRs: decisiones implícitas y no auditables.</li><li>Sin diccionario de datos ni catálogo de contratos.</li><li>Sin estrategia de economía de tokens en los prompts.</li></ul></section><section class="block" id="s03"><h2><span class="n">03</span>Qué se hizo</h2><ul><li>Se archivó la v1 en <code>_archivo/v1_documentacion_html.zip</code> y se eliminó del directorio activo.</li><li>Se creó un sistema de diseño único (<code>tools/ds.py</code>) aplicado a todos los archivos generados.</li><li>Se reescribieron las 24 etapas con anatomía contractual de 17 secciones.</li><li>Se generaron 3 prompts por etapa (construcción, endurecimiento, auditoría) con formato quirúrgico.</li><li>Se crearon 12 documentos de referencia (R00 a R11).</li><li>Se crearon 8 archivos de memoria (README, AGENTS y 6 en <code>memory/</code>).</li><li>Se agregó un generador reproducible (<code>tools/build_docs.py</code>) y un verificador de enlaces.</li><li>Se documentaron reglas globales de tokens, pruebas, evidencia y observabilidad.</li></ul></section><section class="block" id="s04"><h2><span class="n">04</span>Archivos generados</h2><div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Tipo</th></tr></thead><tbody><tr><td><code>E00_Gobierno_Arquitectura_Ecosistema.html</code></td><td>HTML</td></tr><tr><td><code>E01_Base_Datos_PostgreSQL.html</code></td><td>HTML</td></tr><tr><td><code>E02_API_REST_Core.html</code></td><td>HTML</td></tr><tr><td><code>E03_API_Gateway_Seguridad.html</code></td><td>HTML</td></tr><tr><td><code>E04_Panel_Administrativo_Laravel.html</code></td><td>HTML</td></tr><tr><td><code>E05_Panel_Administrativo_Modulos_Operativos.html</code></td><td>HTML</td></tr><tr><td><code>E06_Panel_Negocios_Laravel.html</code></td><td>HTML</td></tr><tr><td><code>E07_Panel_Negocios_Modulos_Avanzados.html</code></td><td>HTML</td></tr><tr><td><code>E08_App_Web_Publica_Base.html</code></td><td>HTML</td></tr><tr><td><code>E09_App_Web_Publica_Marketplace.html</code></td><td>HTML</td></tr><tr><td><code>E10_App_Web_Publica_Subastas.html</code></td><td>HTML</td></tr><tr><td><code>E11_App_Web_Publica_CMS_Formularios.html</code></td><td>HTML</td></tr><tr><td><code>E12_App_Cliente_React_Native.html</code></td><td>HTML</td></tr><tr><td><code>E13_App_Conductor_React_Native.html</code></td><td>HTML</td></tr><tr><td><code>E14_App_Negocios_React_Native.html</code></td><td>HTML</td></tr><tr><td><code>E15_Chatbot_Web_IA.html</code></td><td>HTML</td></tr><tr><td><code>E16_Chatbot_WhatsApp_Cloud_API.html</code></td><td>HTML</td></tr><tr><td><code>E17_Motor_Asignacion_Logistica.html</code></td><td>HTML</td></tr><tr><td><code>E18_Tiempo_Real_Colas_Notificaciones.html</code></td><td>HTML</td></tr><tr><td><code>E19_Planes_Suscripciones_Facturacion.html</code></td><td>HTML</td></tr><tr><td><code>E20_QA_Testing_Estrés.html</code></td><td>HTML</td></tr><tr><td><code>E21_CI_CD_DevOps_Observabilidad.html</code></td><td>HTML</td></tr><tr><td><code>E22_Seguridad_Privacidad_Cumplimiento.html</code></td><td>HTML</td></tr><tr><td><code>E23_Operacion_Lanzamiento_Ocotal.html</code></td><td>HTML</td></tr><tr><td><code>R00_Mapa_Mental_Ecosistema.html</code></td><td>HTML</td></tr><tr><td><code>R01_Matriz_Trazabilidad.html</code></td><td>HTML</td></tr><tr><td><code>R02_Contratos_API.html</code></td><td>HTML</td></tr><tr><td><code>R03_Diccionario_Datos.html</code></td><td>HTML</td></tr><tr><td><code>R04_ADR_Decisiones.html</code></td><td>HTML</td></tr><tr><td><code>R05_Glosario_Convenciones.html</code></td><td>HTML</td></tr><tr><td><code>R06_Playbook_Prompts.html</code></td><td>HTML</td></tr><tr><td><code>R07_Memoria_Contexto.html</code></td><td>HTML</td></tr><tr><td><code>R08_Runbooks_SRE.html</code></td><td>HTML</td></tr><tr><td><code>R09_Plan_Maestro_Roadmap.html</code></td><td>HTML</td></tr><tr><td><code>R00_Mapa_Mental_Ecosistema.html</code></td><td>HTML</td></tr><tr><td><code>R01_Matriz_Trazabilidad.html</code></td><td>HTML</td></tr><tr><td><code>R02_Contratos_API.html</code></td><td>HTML</td></tr><tr><td><code>R03_Diccionario_Datos.html</code></td><td>HTML</td></tr><tr><td><code>R04_ADR_Decisiones.html</code></td><td>HTML</td></tr><tr><td><code>R05_Glosario_Convenciones.html</code></td><td>HTML</td></tr><tr><td><code>R06_Playbook_Prompts.html</code></td><td>HTML</td></tr><tr><td><code>R07_Memoria_Contexto.html</code></td><td>HTML</td></tr><tr><td><code>R08_Runbooks_SRE.html</code></td><td>HTML</td></tr><tr><td><code>R09_Plan_Maestro_Roadmap.html</code></td><td>HTML</td></tr><tr><td><code>R10_Reporte_Intervencion.html</code></td><td>HTML</td></tr><tr><td><code>R11_Blueprint_Ingenieria_Extensibilidad.html</code></td><td>HTML</td></tr></tbody></table></div></section><section class="block" id="s05"><h2><span class="n">05</span>Reglas de calidad aplicadas al corpus</h2><ul><li>Anatomía contractual: toda etapa tiene las 17 secciones o el build falla.</li><li>Frontera de responsabilidad explícita: qué entra y qué queda fuera.</li><li>Prompts con archivos autorizados, pasos, verificación y criterios de aceptación.</li><li>Economía de tokens documentada y aplicada.</li><li>Evidencia obligatoria: nada se declara probado sin medición.</li><li>Bitácora y matriz de trazabilidad actualizadas en el mismo commit.</li><li>Diagramas en Mermaid/ASCII verificados por <code>tools/verify_links.py</code>: sin imágenes ni placeholders.</li><li>Prompts con 14 bloques heredados por las 24 etapas (base de lectura, fronteras, parada, post-tarea).</li></ul></section><section class="block" id="s06"><h2><span class="n">06</span>Lo que NO se hizo (y por qué)</h2><ul><li>No se tocó código de aplicación: este repositorio es solo documentación.</li><li>No se desplegó nada: el corpus se entrega como archivos estáticos.</li><li>No se crearon migraciones ni endpoints: eso corresponde a las etapas E01–E19.</li><li>No se tradujeron los documentos al inglés: el público objetivo es hispanohablante.</li></ul></section><section class="block" id="s07"><h2><span class="n">07</span>Extensiones de esteroides (v2.1)</h2><ul><li>Política de mapas y tiempo real: un solo mapa operativo, actividades en vivo acotadas, privacidad de posición.</li><li>Política de asignación por IA: restricciones duras (3.5 km, 3 órdenes), scoring y auditoría de decisiones.</li><li>Estándares PHP modernos: Laravel 13.45 / PHP 8.5.12, tipado estricto, seguridad, colas y observabilidad.</li><li>Compatibilidad aditiva con la tabla <code>users</code> existente y convención de nombres de tablas/campos.</li><li>Solicitudes de servicio del público: mandado, delivery, encomienda, viaje expreso, transporte, acarreo, mudanza.</li><li>Columnas clave documentadas en el diccionario de datos (R03) y convención de nombres (R05).</li><li>Canales de tiempo real (Reverb) y endpoints de mapa en el panel administrativo.</li><li>ADRs nuevos: PHP moderno, mapas/tiempo real, IA, compatibilidad users, web pública en servidor.</li></ul></section><section class="block" id="s08"><h2><span class="n">08</span>Intervención v2.2.0 (escaneo estructural)</h2><ul><li>Se sustituyeron los mapas mentales y roadmaps basados en CSS e imágenes (incluido el SVG del ER y los placeholders 'subtítulo') por diagramas Mermaid en texto, legibles y versionables.</li><li>Se amplió el motor de prompts de 11 a 14 bloques: base de lectura, fronteras, condiciones de parada y post-tarea se heredan automáticamente en las 24 etapas.</li><li>Se creó <code>R11_Blueprint_Ingenieria_Extensibilidad.html</code>: estructura canónica de repos, reglas de dependencia, contextos, puntos de extensión, evolución sin ruptura, NFR, topología de infraestructura y playbook post-v1.</li><li>Se reforzó <code>AGENTS.md</code> con la arquitectura modular, las reglas de extensión y el protocolo de prompts.</li><li>Se eliminó el diagrama binario no referenciado (<code>assets/er_diagram.jpg</code>) y se verificó que ningún documento contiene imágenes ni placeholders.</li><li>Se documentaron nueve brechas estructurales con severidad y corrección en R11 sección 00.</li></ul></section><section class="block" id="s09"><h2><span class="n">09</span>Intervención v2.3.0 (modelo de datos unificado)</h2><ul><li>Se centralizó el modelo de datos en <code>schema/model.yaml</code>: 105 tablas, 581 columnas de dominio, enums, FKs y etapas que las tocan.</li><li>Se creó <code>tools/schema_model.py</code>: carga el modelo y genera R03 (columnas/tipos/relaciones), el ER de E01 (Mermaid + entidades + relaciones) y <code>docs/openapi.yaml</code> (OpenAPI 3.1).</li><li>Se regeneró <code>R03_Diccionario_Datos.html</code> completo desde el modelo, con las 105 tablas y sus columnas.</li><li>Se actualizó <code>docs/index.json</code> con <code>tablas</code> (105 entradas) para agentes.</li><li>Se amplió <code>tools/verify_links.py</code> con el bloque H (OpenAPI) y la verificación de <code>tablas</code> en el índice; pasa con 0 hallazgos.</li><li>Bump de versión del corpus a v2.3.0 y actualización de memoria, AGENTS.md y README.</li></ul></section><section class="block" id="s10"><h2><span class="n">10</span>Próximos pasos recomendados</h2><ol><li>Revisar el corpus con el CEO y aprobarlo como baseline.</li><li>Iniciar E00 con el prompt <code>P-00-B</code> en una sesión dedicada.</li><li>Mantener la memoria actualizada en cada commit.</li><li>Ejecutar el verificador de enlaces antes de cada release documental.</li></ol></section>
-    <!-- Continuidad del corpus -->
-    <nav class="doc-pager" aria-label="Documentos anterior y siguiente">
-      <a class="pager-btn pager-prev" href="R09_Plan_Maestro_Roadmap.html">
-        <span class="pager-label">Anterior · R09</span>
-        <span class="pager-title">Plan maestro y roadmap</span>
-      </a>
-      <a class="pager-btn pager-center" href="index.html"><span class="pager-label">Corpus</span><span class="pager-title">Índice general</span></a>
-      <a class="pager-btn pager-next" href="R11_Blueprint_Ingenieria_Extensibilidad.html">
-        <span class="pager-label">Siguiente · R11</span>
-        <span class="pager-title">Blueprint de ingeniería y extensibilidad</span>
-      </a>
-    </nav>
-
 <footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
-          </main>
-        </div>
+</main>
+<nav class="toc" aria-label="Índice del documento"><h2>En este documento</h2><ol><li><a href="#s00">Resumen</a></li><li><a href="#s01">Inventario</a></li><li><a href="#s02">Problemas v1</a></li><li><a href="#s03">Qué se hizo</a></li><li><a href="#s04">Archivos generados</a></li><li><a href="#s05">Reglas de calidad</a></li><li><a href="#s06">Lo que no se hizo</a></li><li><a href="#s07">Extensiones</a></li><li><a href="#s08">Intervención v2.2.0</a></li><li><a href="#s09">Intervención v2.3.0</a></li><li><a href="#s10">Próximos pasos</a></li></ol></nav>
+</div>
+<a class="toTop" href="#contenido">↑ Inicio</a>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  var box = document.getElementById(btn.getAttribute('data-copy'));
+  if (!box) return;
+  var text = box.innerText;
+  var done = function () {
+    var old = btn.textContent;
+    btn.textContent = 'Copiado';
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+  } else { fallback(text, done); }
+});
+function fallback(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (err) {}
+  document.body.removeChild(ta); done();
+}
+</script>
 
-      <!-- Sidebar -->
-      <div class="col-lg-3">
-        <div class="sidebar sidebar-sticky">
-          <div class="sidebar-widget">
-            <h2 class="widget-title">En este documento</h2>
-            <nav class="toc" aria-label="Índice del documento">
-              <ol><li><a href="#s00">Resumen</a></li><li><a href="#s01">Inventario</a></li><li><a href="#s02">Problemas v1</a></li><li><a href="#s03">Qué se hizo</a></li><li><a href="#s04">Archivos generados</a></li><li><a href="#s05">Reglas de calidad</a></li><li><a href="#s06">Lo que no se hizo</a></li><li><a href="#s07">Extensiones</a></li><li><a href="#s08">Intervención v2.2.0</a></li><li><a href="#s09">Intervención v2.3.0</a></li><li><a href="#s10">Próximos pasos</a></li></ol>
-            </nav>
-          </div>
-
-          <div class="sidebar-widget">
-            <h2 class="widget-title">Accesos directos</h2>
-            <ul class="sidebar-quick-links">
-              <li><a href="index.html"><i class="fa fa-angle-right"></i>Índice del corpus</a></li>
-              <li><a href="E00_Gobierno_Arquitectura_Ecosistema.html"><i class="fa fa-angle-right"></i>E00 · Gobierno y arquitectura</a></li>
-              <li><a href="R01_Matriz_Trazabilidad.html"><i class="fa fa-angle-right"></i>R01 · Matriz de trazabilidad</a></li>
-              <li><a href="R06_Playbook_Prompts.html"><i class="fa fa-angle-right"></i>R06 · Playbook de prompts</a></li>
-              <li><a href="R11_Blueprint_Ingenieria_Extensibilidad.html"><i class="fa fa-angle-right"></i>R11 · Blueprint de extensibilidad</a></li>
-            </ul>
-          </div>
-
-          <div class="sidebar-widget">
-            <h2 class="widget-title">Estado del corpus</h2>
-            <ul class="meta-list">
-              <li><span>Versión</span><strong>v2.3.2</strong></li>
-              <li><span>Revisión</span><strong>2026-12-08</strong></li>
-              <li><span>Etapas</span><strong>24</strong></li>
-              <li><span>Referencias</span><strong>12</strong></li>
-              <li><span>Estado</span><strong class="ok">Documento vivo</strong></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <div class="footer">
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-lg-4 col-md-6">
-          <div class="footer-contact">
-            <h2>Thimpson Express</h2>
-            <p>Corpus documental de ingeniería del ecosistema logístico, marketplace, subastas y SaaS multi-tenant con operación inicial en Ocotal.</p>
-            <p><i class="fa fa-code-branch"></i> v2.3.2 · revisión 2026-12-08</p>
-            <p><i class="fa fa-file-alt"></i> 24 etapas · 12 referencias · 36 documentos</p>
-          </div>
-        </div>
-        <div class="col-lg-2 col-md-6">
-          <div class="footer-link">
-            <h2>Etapas</h2>
-            <a href="E00_Gobierno_Arquitectura_Ecosistema.html">E00 · Gobierno y arquitectura</a>
-            <a href="E01_Base_Datos_PostgreSQL.html">E01 · Base de datos</a>
-            <a href="E02_API_REST_Core.html">E02 · API REST core</a>
-            <a href="E04_Panel_Administrativo_Laravel.html">E04 · Panel administrativo</a>
-            <a href="E08_App_Web_Publica_Base.html">E08 · App Web pública</a>
-            <a href="E12_App_Cliente_React_Native.html">E12 · App Cliente</a>
-            <a href="E20_QA_Testing_Estrés.html">E20 · QA y pruebas</a>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="footer-link">
-            <h2>Referencias</h2>
-            <a href="R00_Mapa_Mental_Ecosistema.html">R00 · Mapa mental</a>
-            <a href="R01_Matriz_Trazabilidad.html">R01 · Matriz de trazabilidad</a>
-            <a href="R02_Contratos_API.html">R02 · Contratos de API</a>
-            <a href="R06_Playbook_Prompts.html">R06 · Playbook de prompts</a>
-            <a href="R09_Plan_Maestro_Roadmap.html">R09 · Plan maestro</a>
-            <a href="R11_Blueprint_Ingenieria_Extensibilidad.html">R11 · Blueprint de ingeniería</a>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="footer-contact">
-            <h2>Regla de oro</h2>
-            <p>Si una etapa no aparece en la matriz de trazabilidad (R01), no existe para el resto del equipo.</p>
-            <p><i class="fa fa-shield-alt"></i> Documento vivo: se actualiza, no se elimina.</p>
-            <p><i class="fa fa-users"></i> Equipo Thimpson Express</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="container footer-menu">
-      <div class="f-menu">
-        <a href="index.html">Inicio</a>
-        <a href="E00_Gobierno_Arquitectura_Ecosistema.html">Gobierno</a>
-        <a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a>
-        <a href="R02_Contratos_API.html">Contratos</a>
-        <a href="R06_Playbook_Prompts.html">Prompts</a>
-        <a href="R09_Plan_Maestro_Roadmap.html">Roadmap</a>
-      </div>
-    </div>
-    <div class="container copyright">
-      <p>&copy; 2026 Servicio Express Thimpson · Corpus documental v2.3.2. Documento vivo: se actualiza, no se elimina.</p>
-    </div>
-  </div>
-</div><!-- /wrapper -->
-
-<a class="back-to-top" href="#" aria-label="Volver arriba"><i class="fa fa-angle-up"></i></a>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script src="js/main.js"></script>
 </body>
 </html>
