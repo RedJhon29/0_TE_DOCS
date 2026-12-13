@@ -160,17 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El cliente nicaragüense vive en el teléfono. La app debe abrir rápido, funcionar con red inestable, recordar la dirección y permitir pedir en menos de un minuto. Esta etapa construye la aplicación con React Native y Expo, con arquitectura por features, estado de servidor cacheado, navegación clara y notificaciones push. Se prioriza lo que reduce fricción: geolocalización de la dirección, selección de paradas, seguimiento en vivo y reintento automático cuando la red falla. Sin duplicar reglas de precios ni de despacho.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>App Cliente (React Native + Expo)
-   |
-   +-- Auth (token + refresh)
-   +-- Servicios --&gt; Origen/Destino/Paradas --&gt; Confirmar
-   +-- Marketplace --&gt; Carrito --&gt; Checkout
-   +-- Subastas --&gt; Puja
-   +-- Seguimiento (WebSocket + fallback polling)
-   +-- Cuenta --&gt; Direcciones --&gt; Historial
-   |
-   v
-API E02 (fuente única de reglas)</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["App Cliente (React Native + Expo)<br/>   |<br/>   +-- Auth (token + refresh)<br/>   +-- Servicios --> Origen/Destino/Paradas --> Confirmar<br/>   +-- Marketplace --> Carrito --> Checkout<br/>   +-- Subastas --> Puja<br/>   +-- Seguimiento (WebSocket + fallback polling)<br/>   +-- Cuenta --> Direcciones --> Historial<br/>   |<br/>   v<br/>API E02 (fuente única de reglas)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -744,5 +735,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

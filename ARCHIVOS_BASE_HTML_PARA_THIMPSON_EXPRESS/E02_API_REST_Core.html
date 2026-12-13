@@ -160,24 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 Con el esquema listo, la API se convierte en el contrato central del ecosistema. Ocho clientes distintos van a consumir los mismos datos con expectativas distintas: la web necesita HTML y metadatos, las apps necesitan JSON compacto con paginación por cursor y los paneles necesitan tablas filtrables con totales. Si cada cliente improvisa, aparecen ocho APIs de facto. Esta etapa define una arquitectura por capas (ruta → middleware → FormRequest → controlador delgado → acción de dominio → repositorio), un envelope de respuesta uniforme, códigos de error estables, idempotencia y versionado. También establece el catálogo de endpoints que los demás equipos consumirán como contrato.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Cliente (web / app / panel)
-   |
-   v
-[Gateway E03] -- auth, rate limit, WAF, firma
-   |
-   v
-Ruta /api/v1/... --&gt; Middleware (tenant, auth, idempotencia)
-   |
-   v
-FormRequest (validación) --&gt; Controlador delgado
-   |
-   v
-Acción de dominio (transacción + reglas) --&gt; Repositorio --&gt; PostgreSQL
-   |                                   |
-   +--&gt; Evento de dominio --&gt; outbox --&gt; cola (Horizon) --&gt; notificación / webhook
-   |
-   v
-Resource (JSON) + request_id</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Cliente (web / app / panel)<br/>   |<br/>   v<br/>[Gateway E03] -- auth, rate limit, WAF, firma<br/>   |<br/>   v<br/>Ruta /api/v1/... --> Middleware (tenant, auth, idempotencia)<br/>   |<br/>   v<br/>FormRequest (validación) --> Controlador delgado<br/>   |<br/>   v<br/>Acción de dominio (transacción + reglas) --> Repositorio --> PostgreSQL<br/>   |                                   |<br/>   +--> Evento de dominio --> outbox --> cola (Horizon) --> notificación / webhook<br/>   |<br/>   v<br/>Resource (JSON) + request_id"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -732,5 +716,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

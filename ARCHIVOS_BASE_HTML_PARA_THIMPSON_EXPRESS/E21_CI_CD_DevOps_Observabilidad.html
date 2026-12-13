@@ -160,15 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 Ocho repositorios, tres entornos y un equipo pequeño exigen automatización total. Esta etapa construye el pipeline de CI/CD por repositorio, la infraestructura como código, los entornos reproducibles, los respaldos automatizados y la observabilidad completa. El objetivo es que un commit aprobado llegue a producción en menos de 30 minutos con cero pasos manuales y con capacidad de rollback en minutos.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Commit --&gt; CI (lint + test + build + security)
-        |
-        +--&gt; staging (auto) --&gt; smoke tests
-        |
-        +--&gt; aprobación --&gt; producción (blue/green o rolling)
-        |
-        +--&gt; migraciones --&gt; health check --&gt; monitoreo
-        |
-        Si falla: rollback automático + alerta</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Commit --> CI (lint + test + build + security)<br/>        |<br/>        +--> staging (auto) --> smoke tests<br/>        |<br/>        +--> aprobación --> producción (blue/green o rolling)<br/>        |<br/>        +--> migraciones --> health check --> monitoreo<br/>        |<br/>        Si falla: rollback automático + alerta"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -703,5 +696,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

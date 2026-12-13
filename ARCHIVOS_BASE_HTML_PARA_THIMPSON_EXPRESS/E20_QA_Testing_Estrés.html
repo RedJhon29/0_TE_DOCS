@@ -160,15 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El proyecto exige pruebas en paralelo desde el primer commit, pero cada equipo puede interpretar 'probado' de forma distinta. Esta etapa unifica: define la pirámide, las herramientas por stack, las métricas de calidad, el gate de cobertura, las pruebas de concurrencia obligatorias y las pruebas de estrés con umbrales medidos. El resultado es un pipeline que bloquea el merge si no se cumple y un reporte de calidad que se publica en cada release.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Código (PR) --&gt; análisis estático --&gt; pruebas unitarias --&gt; integración --&gt; cobertura
-        |
-        +--&gt; pruebas de concurrencia --&gt; pruebas de estrés (noche)
-        |
-        +--&gt; auditoría de dependencias
-        |
-        +--&gt; gate: merge solo si todo pasa y cobertura &gt;= umbral
-        |
-        +--&gt; reporte de calidad por release</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Código (PR) --> análisis estático --> pruebas unitarias --> integración --> cobertura<br/>        |<br/>        +--> pruebas de concurrencia --> pruebas de estrés (noche)<br/>        |<br/>        +--> auditoría de dependencias<br/>        |<br/>        +--> gate: merge solo si todo pasa y cobertura >= umbral<br/>        |<br/>        +--> reporte de calidad por release"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -703,5 +696,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

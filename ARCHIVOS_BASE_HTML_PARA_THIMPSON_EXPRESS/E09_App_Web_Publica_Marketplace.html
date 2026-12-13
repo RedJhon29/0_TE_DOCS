@@ -160,19 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El marketplace convierte la web pública en un canal comercial real: el visitante descubre negocios, explora catálogos, arma un carrito, paga y recibe en su casa con la flota de Thimpson. Es el flujo con más dinero en juego y el que más se rompe si se improvisa: precios que cambian entre el carrito y el pago, stock que se sobrevende, pedidos pagados sin orden de entrega. Esta etapa construye el embudo completo con precios congelados al confirmar, reserva de stock transaccional, creación automática de la orden de entrega y seguimiento en vivo. Se integra con E17 para asignación y con E19 para comisiones.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Descubrir --&gt; Producto --&gt; Carrito --&gt; Checkout --&gt; Pago
-                                              |             |
-                                              |             +--&gt; comprobante
-                                              v
-                                    Transacción única:
-                                    1. congelar precios
-                                    2. descontar stock
-                                    3. crear pedido marketplace
-                                    4. crear orden de entrega
-                                    5. registrar comisión
-                                              |
-                                              v
-                                    [Despacho E17] --&gt; rider --&gt; entrega --&gt; reseña</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Descubrir --> Producto --> Carrito --> Checkout --> Pago<br/>                                              |             |<br/>                                              |             +--> comprobante<br/>                                              v<br/>                                    Transacción única:<br/>                                    1. congelar precios<br/>                                    2. descontar stock<br/>                                    3. crear pedido marketplace<br/>                                    4. crear orden de entrega<br/>                                    5. registrar comisión<br/>                                              |<br/>                                              v<br/>                                    [Despacho E17] --> rider --> entrega --> reseña"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -721,5 +710,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

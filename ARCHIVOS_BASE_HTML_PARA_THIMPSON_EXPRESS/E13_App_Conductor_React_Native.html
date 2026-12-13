@@ -160,17 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El rider es el punto donde el software toca la realidad: direcciones imprecisas, clientes que no contestan, lluvia, batería baja. La app debe dar claridad total sobre qué hacer ahora, permitir actualizar estados con un toque y dejar evidencia de la entrega. Esta etapa construye el ciclo completo del conductor: turno, ofertas de asignación, aceptación, navegación, estados, prueba de entrega, ganancias y reportes personales. Todo con operación offline tolerante: los estados se encolan y se sincronizan cuando vuelve la señal, sin perder ni duplicar eventos.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Turno inicia --&gt; disponible + ubicación
-        |
-   Oferta de asignación (3.5 km, &lt;=3 órdenes)
-        |
-   Aceptar --&gt; En camino --&gt; En punto --&gt; Entregada
-        |                        |
-        +--&gt; Fallida (motivo)     +--&gt; evidencia (foto/firma/código)
-        |
-   Cola offline (si no hay red) --&gt; sincronización al reconectar
-        |
-   Ganancias del día/semana/mes</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Turno inicia --> disponible + ubicación<br/>        |<br/>   Oferta de asignación (3.5 km, <=3 órdenes)<br/>        |<br/>   Aceptar --> En camino --> En punto --> Entregada<br/>        |                        |<br/>        +--> Fallida (motivo)     +--> evidencia (foto/firma/código)<br/>        |<br/>   Cola offline (si no hay red) --> sincronización al reconectar<br/>        |<br/>   Ganancias del día/semana/mes"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -729,5 +720,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

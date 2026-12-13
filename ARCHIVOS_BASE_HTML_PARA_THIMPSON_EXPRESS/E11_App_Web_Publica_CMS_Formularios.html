@@ -160,15 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 La web pública necesita cambiar constantemente: promociones de temporada, avisos de cobertura, banners de fechas festivas, formularios nuevos para servicios que aparecen. Hacerlo por despliegue es lento y riesgoso. Esta etapa construye un CMS de bloques con programación por rango de fechas y formularios dinámicos que el administrador configura sin programar. Se cuida lo que suele romperse en estos sistemas: caché que muestra contenido vencido, vista previa que se filtra al público, formularios que pierden envíos y bloques que se solapan en el tiempo.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Administrador --&gt; Bloque --&gt; Programación (desde/hasta) --&gt; Publicación
-                                        |
-                                   Caché por bloque
-                                        |
-Público --&gt; Página --&gt; Bloques vigentes (según now() en America/Managua)
-                                        |
-Formulario dinámico --&gt; validación --&gt; envío --&gt; bandeja E05 + notificación
-                                        |
-                                   vista previa (token, noindex)</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Administrador --> Bloque --> Programación (desde/hasta) --> Publicación<br/>                                        |<br/>                                   Caché por bloque<br/>                                        |<br/>Público --> Página --> Bloques vigentes (según now() en America/Managua)<br/>                                        |<br/>Formulario dinámico --> validación --> envío --> bandeja E05 + notificación<br/>                                        |<br/>                                   vista previa (token, noindex)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -717,5 +710,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

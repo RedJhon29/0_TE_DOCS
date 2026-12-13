@@ -160,18 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El seguimiento en vivo y el despacho dependen de que los cambios de estado lleguen rápido a todos los actores. Pero hacer del WebSocket el centro del sistema es un error que produce pérdida de datos cuando la red falla. Esta etapa construye la capa de eventos: un outbox transaccional que publica a Redis, un broker de WebSocket (Laravel Reverb) con canales privados por tenant y por orden, colas de trabajo con Horizon y un sistema de notificaciones multicanal (push, correo, WhatsApp, SMS) con preferencias del usuario y reintentos.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Transacción de negocio
-        |
-        +--&gt; outbox_events (misma transacción)
-        |
-        v
-Publicador (worker) --&gt; Redis --&gt; Reverb --&gt; clientes suscritos
-        |
-        +--&gt; Horizon (colas por dominio)
-        |
-        +--&gt; Notificaciones multicanal --&gt; proveedores --&gt; usuario
-        |
-        Si WebSocket cae: el cliente hace polling y se resincroniza</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Transacción de negocio<br/>        |<br/>        +--> outbox_events (misma transacción)<br/>        |<br/>        v<br/>Publicador (worker) --> Redis --> Reverb --> clientes suscritos<br/>        |<br/>        +--> Horizon (colas por dominio)<br/>        |<br/>        +--> Notificaciones multicanal --> proveedores --> usuario<br/>        |<br/>        Si WebSocket cae: el cliente hace polling y se resincroniza"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -746,5 +736,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

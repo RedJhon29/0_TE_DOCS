@@ -160,24 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El módulo de subastas permite a cualquier persona publicar un bien legal con precio base y recibir pujas durante 20 días. Si no se vende, puede republicar al 40% menos del precio inicial; si tampoco se vende, a la mitad del precio inicial. Es un módulo con riesgo financiero y legal: dos personas pujando en el mismo segundo, un cierre que no ocurre, un precio que se modifica después de publicado o un artículo prohibido publicado sin control. Esta etapa define el ciclo de vida completo, el motor de pujas con bloqueo, el cierre automático, las notificaciones y las reglas de publicación y moderación.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Publicar (borrador) --&gt; Moderación --&gt; Publicada (20 días)
-                                          |
-                        Puja válida &lt;------+------&gt; Puja rechazada (monto bajo)
-                             |
-                             v
-                    Historial inmutable + notificación al anterior
-                             |
-                        Cierre (job a T+20d)
-                             |
-              +--------------+--------------+
-              |                             |
-         Con pujas                      Sin pujas
-              |                             |
-         Adjudicada                    Desierta
-              |                             |
-      coordinación de entrega      Republicación 1: -40%
-                                          |
-                                   Republicación 2: 50% del base original</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Publicar (borrador) --> Moderación --> Publicada (20 días)<br/>                                          |<br/>                        Puja válida <------+------> Puja rechazada (monto bajo)<br/>                             |<br/>                             v<br/>                    Historial inmutable + notificación al anterior<br/>                             |<br/>                        Cierre (job a T+20d)<br/>                             |<br/>              +--------------+--------------+<br/>              |                             |<br/>         Con pujas                      Sin pujas<br/>              |                             |<br/>         Adjudicada                    Desierta<br/>              |                             |<br/>      coordinación de entrega      Republicación 1: -40%<br/>                                          |<br/>                                   Republicación 2: 50% del base original"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -726,5 +710,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

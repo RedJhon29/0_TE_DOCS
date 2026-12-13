@@ -160,14 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El ecosistema maneja datos personales (teléfonos, direcciones, documentos), dinero y operaciones logísticas. En Nicaragua aplican la Ley 787 de Protección de Datos Personales, la Ley 822 de Concertación Tributaria y la Ley 185 - Código del Trabajo, además de obligaciones contables y de conservación. Esta etapa consolida el marco: clasificación de datos, cifrado, gestión de secretos, auditoría, políticas de retención, derechos del titular, respuesta a incidentes y pruebas de seguridad (SAST/DAST/penetración). El resultado es un informe de cumplimiento y un plan de respuesta a incidentes probado.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Clasificación de datos
-        |
-        +--&gt; cifrado (tránsito + reposo + columna)
-        +--&gt; auditoría (5 años) + retención por tipo
-        +--&gt; derechos del titular (acceso, rectificación, supresión)
-        +--&gt; respuesta a incidentes (detección, contención, erradicación, recuperación)
-        |
-        Pruebas: SAST + DAST + penetración --&gt; informe de cumplimiento</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Clasificación de datos<br/>        |<br/>        +--> cifrado (tránsito + reposo + columna)<br/>        +--> auditoría (5 años) + retención por tipo<br/>        +--> derechos del titular (acceso, rectificación, supresión)<br/>        +--> respuesta a incidentes (detección, contención, erradicación, recuperación)<br/>        |<br/>        Pruebas: SAST + DAST + penetración --> informe de cumplimiento"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -701,5 +695,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

@@ -160,21 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 La monetización del ecosistema tiene dos fuentes: comisiones del marketplace y suscripciones de negocios a planes con funciones avanzadas. Esta etapa construye el ciclo completo: planes con límites, suscripciones con upgrade/downgrade y prorrateo, generación de facturas, cobro con pasarela y conciliación. Como no existe pasarela única dominante en Nicaragua, se diseña con un adaptador de pagos para soportar varios proveedores y se documenta la selección. Se incluye el manejo de impuestos según la normativa local y la emisión de comprobantes que el contador del negocio pueda usar.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Plan elegido --&gt; suscripción --&gt; ciclo de facturación
-        |
-        +--&gt; upgrade/downgrade --&gt; prorrateo
-        |
-        v
-Factura con líneas (suscripción + comisiones + impuestos)
-        |
-        v
-Cobro (adaptador de pago) --&gt; webhook idempotente
-        |
-        +--&gt; pago aprobado --&gt; activar/renovar
-        +--&gt; pago fallido --&gt; reintentos --&gt; suspensión gradual
-        |
-        v
-Conciliación mensual --&gt; reporte</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Plan elegido --> suscripción --> ciclo de facturación<br/>        |<br/>        +--> upgrade/downgrade --> prorrateo<br/>        |<br/>        v<br/>Factura con líneas (suscripción + comisiones + impuestos)<br/>        |<br/>        v<br/>Cobro (adaptador de pago) --> webhook idempotente<br/>        |<br/>        +--> pago aprobado --> activar/renovar<br/>        +--> pago fallido --> reintentos --> suspensión gradual<br/>        |<br/>        v<br/>Conciliación mensual --> reporte"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -708,5 +695,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

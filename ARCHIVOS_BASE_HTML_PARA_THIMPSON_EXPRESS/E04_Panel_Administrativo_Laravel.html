@@ -160,23 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El panel actual está construido en PHP con MVC artesanal, HTML5, CSS3, JavaScript, SweetAlert y PostgreSQL. Funciona, pero no escala en mantenibilidad. Migrarlo a Laravel no significa reescribir la interfaz: significa conservar la experiencia visual que el equipo ya conoce y ganar en seguridad, pruebas y estructura. Esta etapa inventaría cada pantalla existente, define la matriz de paridad y ejecuta la migración por módulos, con el panel viejo y el nuevo conviviendo hasta que la paridad sea demostrable. El resultado es un panel con roles reales, auditoría de cada acción y un dashboard que responde con datos de la API en menos de dos segundos.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>[Panel PHP actual] --inventario--&gt; matriz de paridad
-        |
-        v
-Laravel 13.45 + AdminLTE (continuidad visual)
-        |
-        +--&gt; Auth staff --&gt; RBAC --&gt; menú dinámico
-        |
-        +--&gt; Dashboard (API métricas)
-        |
-        +--&gt; Usuarios / Clientes / Negocios / Riders
-        |
-        +--&gt; Servicios y precios
-        |
-        +--&gt; Auditoría (todo lo que cambia estado)
-        |
-        v
-[API E02] --&gt; PostgreSQL</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["[Panel PHP actual] --inventario--> matriz de paridad<br/>        |<br/>        v<br/>Laravel 13.45 + AdminLTE (continuidad visual)<br/>        |<br/>        +--> Auth staff --> RBAC --> menú dinámico<br/>        |<br/>        +--> Dashboard (API métricas)<br/>        |<br/>        +--> Usuarios / Clientes / Negocios / Riders<br/>        |<br/>        +--> Servicios y precios<br/>        |<br/>        +--> Auditoría (todo lo que cambia estado)<br/>        |<br/>        v<br/>[API E02] --> PostgreSQL"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -756,5 +741,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

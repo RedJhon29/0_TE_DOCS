@@ -160,24 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 Asignar bien es el problema más difícil del negocio: hay riders en movimiento, órdenes que aparecen en ráfaga, distancias que cambian con el tráfico y clientes esperando. Un algoritmo opaco produce desconfianza y rotación de personal. Esta etapa construye un motor con candidatos calculados por PostGIS, filtros duros de capacidad y distancia, puntuación explicable (distancia, carga, tiempo sin asignación, desempeño) y oferta con expiración. Cada decisión se registra con sus componentes para poder auditarla y mejorarla con datos reales del piloto.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Orden creada
-   |
-   v
-[Filtros duros] rider activo, en turno, &lt;=3 órdenes, distancia &lt;=3.5 km
-   |
-   v
-[Candidatos] ST_DWithin con índice GiST (ordenados por distancia)
-   |
-   v
-[Puntuación] 0.5 distancia + 0.2 carga + 0.2 espera + 0.1 desempeño
-   |
-   v
-[Oferta] al mejor candidato, expira 60 s
-   |                |
- acepta          rechaza / expira
-   |                |
-   v                v
-Asignada      siguiente candidato / alerta a operaciones</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Orden creada<br/>   |<br/>   v<br/>[Filtros duros] rider activo, en turno, <=3 órdenes, distancia <=3.5 km<br/>   |<br/>   v<br/>[Candidatos] ST_DWithin con índice GiST (ordenados por distancia)<br/>   |<br/>   v<br/>[Puntuación] 0.5 distancia + 0.2 carga + 0.2 espera + 0.1 desempeño<br/>   |<br/>   v<br/>[Oferta] al mejor candidato, expira 60 s<br/>   |                |<br/> acepta          rechaza / expira<br/>   |                |<br/>   v                v<br/>Asignada      siguiente candidato / alerta a operaciones"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -753,5 +737,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

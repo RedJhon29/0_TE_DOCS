@@ -160,15 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 Muchos negocios de Ocotal no tienen computadora, pero sí un teléfono. Si la gestión depende de un panel web, esos negocios no publican catálogo ni atienden pedidos con rapidez. Esta etapa construye la app móvil del negocio reutilizando la API y respetando los límites del plan: alta rápida de productos con foto, control de stock, bandeja de pedidos con alertas, y métricas básicas del día. La prioridad es velocidad de publicación y notificación confiable de pedidos nuevos, que es donde se pierde dinero.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Negocio (móvil)
-   |
-   +-- Catálogo --&gt; foto --&gt; publicación (5 pasos)
-   +-- Stock --&gt; movimientos
-   +-- Pedidos --&gt; aceptar --&gt; preparar --&gt; entregar a rider
-   +-- Métricas del día
-   |
-   v
-API E02 (mismas reglas que el panel web)</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Negocio (móvil)<br/>   |<br/>   +-- Catálogo --> foto --> publicación (5 pasos)<br/>   +-- Stock --> movimientos<br/>   +-- Pedidos --> aceptar --> preparar --> entregar a rider<br/>   +-- Métricas del día<br/>   |<br/>   v<br/>API E02 (mismas reglas que el panel web)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -726,5 +719,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

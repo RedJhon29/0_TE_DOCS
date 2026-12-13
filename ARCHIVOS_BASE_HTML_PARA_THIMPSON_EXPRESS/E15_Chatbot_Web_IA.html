@@ -160,21 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El chatbot web es el primer contacto de muchos clientes. Debe recibir, orientar, cotizar y crear la solicitud completa sin fricción, a cualquier hora. La tentación es conectar un LLM al chat y esperar magia; el resultado es un asistente que inventa precios y confunde servicios. Esta etapa construye un flujo híbrido: máquina de estados determinista para el proceso de pedido y LLM solo para comprensión de lenguaje y redacción, con recuperación de datos reales (RAG) sobre el catálogo. Cada solicitud creada se registra con su transcripción y se envía a la bandeja de operaciones.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Visitante --&gt; Widget
-                |
-        [Orquestador de flujo determinista]
-                |
-    +-----------+------------+
-    |                        |
-[LLM: intención]        [API: precios y cobertura]
-    |                        |
-    +-----------+------------+
-                |
-        Solicitud validada --&gt; crear orden --&gt; bandeja E05
-                |                                |
-        Transcripción + métricas          Asignación E17
-                |
-        Si no puede resolver --&gt; handoff humano con contexto</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Visitante --> Widget<br/>                |<br/>        [Orquestador de flujo determinista]<br/>                |<br/>    +-----------+------------+<br/>    |                        |<br/>[LLM: intención]        [API: precios y cobertura]<br/>    |                        |<br/>    +-----------+------------+<br/>                |<br/>        Solicitud validada --> crear orden --> bandeja E05<br/>                |                                |<br/>        Transcripción + métricas          Asignación E17<br/>                |<br/>        Si no puede resolver --> handoff humano con contexto"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -710,5 +697,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

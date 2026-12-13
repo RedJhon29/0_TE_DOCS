@@ -160,19 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 En Nicaragua, WhatsApp es el canal real. La integración con WhatsApp Cloud API de Meta añade restricciones distintas a la web: ventana de 24 horas, plantillas aprobadas, webhooks que se reintentan, límites de tasa y verificación de firma. Esta etapa construye el adaptador de canal sobre el mismo orquestador de E15, con garantías de entrega, idempotencia de webhooks, cola de salida y plantillas para los mensajes que deben iniciar conversación fuera de la ventana. Incluye el registro de consentimiento y la política de opt-out, que es obligatoria y no opcional.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Usuario WhatsApp --&gt; Meta Cloud API
-                          |
-                    webhook (firma)
-                          |
-                  validar + deduplicar
-                          |
-                  Orquestador (E15)
-                          |
-                  cola de salida --&gt; Meta API --&gt; usuario
-                          |
-                  solicitud --&gt; E17 --&gt; rider
-                          |
-              ventana 24 h --&gt; plantilla aprobada si expiró</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Usuario WhatsApp --> Meta Cloud API<br/>                          |<br/>                    webhook (firma)<br/>                          |<br/>                  validar + deduplicar<br/>                          |<br/>                  Orquestador (E15)<br/>                          |<br/>                  cola de salida --> Meta API --> usuario<br/>                          |<br/>                  solicitud --> E17 --> rider<br/>                          |<br/>              ventana 24 h --> plantilla aprobada si expiró"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -704,5 +693,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

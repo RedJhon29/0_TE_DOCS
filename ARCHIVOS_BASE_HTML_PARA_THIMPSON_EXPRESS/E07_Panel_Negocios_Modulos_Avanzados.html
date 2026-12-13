@@ -160,16 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 Con el catálogo básico operando, el negocio necesita control real: saber qué se vendió, qué falta, qué se está por agotar, qué promoción funcionó y cuánto ganó. Esta etapa construye el inventario con kardex y alertas, promociones con reglas claras, múltiples sucursales, reportes exportables y conciliación. Todo se apoya en el kardex creado en E01: ningún reporte se calcula adivinando, todos se derivan de movimientos registrados. Los límites por plan se aplican con claridad para que la upgrade sea una decisión informada.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Compra / ajuste / devolución
-        |
-        v
-   inventory_movements (solo INSERT)
-        |
-        +--&gt; stock por variante y sucursal
-        +--&gt; alertas de mínimo
-        +--&gt; reportes de rotación y margen
-        |
-   Promoción vigente --&gt; precio efectivo --&gt; marketplace (E09)</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Compra / ajuste / devolución<br/>        |<br/>        v<br/>   inventory_movements (solo INSERT)<br/>        |<br/>        +--> stock por variante y sucursal<br/>        +--> alertas de mínimo<br/>        +--> reportes de rotación y margen<br/>        |<br/>   Promoción vigente --> precio efectivo --> marketplace (E09)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -721,5 +713,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

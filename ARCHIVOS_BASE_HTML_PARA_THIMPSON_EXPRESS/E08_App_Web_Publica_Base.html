@@ -160,19 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 La web pública recibe al cliente, explica los servicios, muestra precios base y lo lleva a pedir. También es la puerta de entrada de negocios que quieren afiliarse y de personas que quieren subastar. Esta etapa construye la base técnica correcta: Laravel con Blade y render en servidor para SEO real, diseño mobile-first, accesibilidad WCAG 2.2 AA, formularios con validación en ambos lados, y un sistema de suscripción que permite al visitante crear su cuenta y acceder a las funciones que lo requieren. Se incluye el andamiaje de contenidos que E11 convertirá en CMS programable.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Visitante
-   |
-   +--&gt; Home (servicios, precios, CTA)
-   +--&gt; Servicios / Cobertura / FAQ
-   +--&gt; Suscripción --&gt; cuenta --&gt; área de cliente
-   +--&gt; Afiliación de negocio --&gt; E06
-   +--&gt; [contenedor chatbot E15]
-   |
-   v
-Blade renderizado en servidor (SEO) + Livewire (interacción)
-   |
-   v
-API E02 --&gt; PostgreSQL</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Visitante<br/>   |<br/>   +--> Home (servicios, precios, CTA)<br/>   +--> Servicios / Cobertura / FAQ<br/>   +--> Suscripción --> cuenta --> área de cliente<br/>   +--> Afiliación de negocio --> E06<br/>   +--> [contenedor chatbot E15]<br/>   |<br/>   v<br/>Blade renderizado en servidor (SEO) + Livewire (interacción)<br/>   |<br/>   v<br/>API E02 --> PostgreSQL"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -746,5 +735,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

@@ -15,6 +15,14 @@ from stage_common import (PROMPT_PROTOCOL, TOKEN_RULES, TEST_STRATEGY, EVIDENCE_
                           DB_TABLE_NAMING, EXTENSIBILITY_RULES)
 
 
+def mermaid_label(text):
+    """Convierte texto plano en una etiqueta segura para un nodo Mermaid."""
+    return (text.replace('\\', '\\\\')
+                .replace('"', "#quot;")
+                .replace('\n', '<br/>')
+                .replace('\r', ''))
+
+
 # Base de lectura y reglas heredadas que todo prompt de etapa recibe sin repetirlas
 # en cada archivo de datos. Se inyectan aquí para que las 24 etapas sean homogeneas.
 def _baseline(st):
@@ -216,7 +224,8 @@ def render(st):
     sec2 = section("02", "Resumen ejecutivo", f"""
 {st["exec"]}
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>{e(st['diagram'])}</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["{mermaid_label(st['diagram'])}"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 {('<h4>Versión Mermaid del mismo flujo (legible por maquina)</h4>' + mermaid(st['mermaid'])) if st.get('mermaid') else ''}
 {callout(st.get("why_now", "Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y "
          "su costo de corrección crece de forma no lineal si se pospone."), "rule", "Por qué ahora")}
@@ -248,7 +257,9 @@ def render(st):
     # --- bloque de modelo ER (solo si la etapa lo trae) ---
     er_block = ""
     if st.get("er_diagram"):
-        er_block += "<h3>Diagrama entidad-relación (ER) simplificado</h3>\n<pre>" + e(st["er_diagram"]) + "</pre>\n"
+        er_block += ("<h3>Diagrama entidad-relación (ER) simplificado</h3>\n"
+                     "<figure class=\"diagram\"><pre class=\"mermaid\">flowchart TD\n  E[\"" + mermaid_label(st["er_diagram"]) + "\"]</pre>"
+                     "<figcaption>Mapa del modelo, en Mermaid.</figcaption></figure>\n")
     if st.get("er_entities"):
         er_block += "<h3>Entidades principales</h3>\n" + table(
             ["Entidad", "Atributos clave", "Notas"], st["er_entities"]) + "\n"

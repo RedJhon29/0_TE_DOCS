@@ -160,18 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 Todo el trabajo anterior se valida aquí con clientes, riders y negocios reales en Ocotal. El piloto es controlado: un número limitado de riders, negocios y clientes, con métricas diarias y una reunión de revisión cada mañana. Esta etapa define el plan de piloto, el checklist de lanzamiento, la capacitación, la gestión de incidencias, las métricas base y el plan de mejora continua. El resultado es el lanzamiento comercial documentado y la transición a operación sostenida.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Preparación --&gt; Capacitación --&gt; Piloto (4 semanas)
-        |                |                |
-        |                |                +--&gt; métricas diarias
-        |                |                +--&gt; incidencias
-        |                |                +--&gt; revisión matutina
-        |                |                |
-        v                v                v
-   Checklist de    Materiales y     Plan de mejora
-   lanzamiento     manuales         (hallazgos + dueños)
-        |
-        v
-   Lanzamiento comercial --&gt; operación sostenida</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Preparación --> Capacitación --> Piloto (4 semanas)<br/>        |                |                |<br/>        |                |                +--> métricas diarias<br/>        |                |                +--> incidencias<br/>        |                |                +--> revisión matutina<br/>        |                |                |<br/>        v                v                v<br/>   Checklist de    Materiales y     Plan de mejora<br/>   lanzamiento     manuales         (hallazgos + dueños)<br/>        |<br/>        v<br/>   Lanzamiento comercial --> operación sostenida"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -705,5 +695,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

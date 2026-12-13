@@ -160,23 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 Con el núcleo del panel listo, la operación real necesita una consola: tablero de órdenes en vivo, mapa de flota, despacho manual asistido, gestión de incidencias, seguimiento de negocios y riders, y un centro de conversaciones donde llegan las solicitudes de los dos chatbots y de los formularios web. El agente administrativo de IA es la pieza que absorbe lo repetitivo: clasifica, prioriza, sugiere asignación y responde consultas internas, siempre con límites explícitos y registro de lo que hizo. Esta etapa define esos límites: qué puede hacer solo, qué requiere aprobación humana y qué está prohibido.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Chatbot web / WhatsApp / Formularios
-        |                |            |
-        +----------------+------------+
-                         v
-             Bandeja única de solicitudes
-                         |
-                [Agente IA administrativo]
-                 | clasifica | prioriza | sugiere
-                         v
-                 Consola de operación
-        +--------+--------+---------+---------+
-        | Órdenes|  Mapa  |Despacho |Incidencias|
-        +--------+--------+---------+---------+
-                         |
-                    [API E02/E17] --&gt; PostgreSQL
-                         |
-                 [Tiempo real E18] --&gt; clientes</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Chatbot web / WhatsApp / Formularios<br/>        |                |            |<br/>        +----------------+------------+<br/>                         v<br/>             Bandeja única de solicitudes<br/>                         |<br/>                [Agente IA administrativo]<br/>                 | clasifica | prioriza | sugiere<br/>                         v<br/>                 Consola de operación<br/>        +--------+--------+---------+---------+<br/>        | Órdenes|  Mapa  |Despacho |Incidencias|<br/>        +--------+--------+---------+---------+<br/>                         |<br/>                    [API E02/E17] --> PostgreSQL<br/>                         |<br/>                 [Tiempo real E18] --> clientes"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -754,5 +739,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

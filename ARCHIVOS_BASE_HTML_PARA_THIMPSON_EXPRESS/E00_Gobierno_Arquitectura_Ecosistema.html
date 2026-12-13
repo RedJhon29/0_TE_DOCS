@@ -160,23 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El ecosistema nace con ocho repositorios que deben comportarse como una sola máquina: una base de datos PostgreSQL como fuente única de verdad, una API que expone las reglas del negocio, un panel administrativo que lo controla todo, una web pública con marketplace, subastas y CMS, tres aplicaciones móviles y un panel de negocios. El riesgo número uno no es técnico sino organizativo: ocho bases de código evolucionando sin contratos comunes producen ocho verdades distintas. Esta etapa congela lenguaje, límites, stack, entornos, ramas y criterios de aceptación antes de escribir la primera migración. El resultado es un marco de gobierno que cualquier desarrollador nuevo puede leer en 40 minutos y aplicar sin preguntar.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>GOBIERNO (E00)
-  |
-  +-- ADRs + estándares + glosario + DoD global
-  |
-  +--&gt; DATOS (E01) --&gt; API (E02, E03) --&gt; PANELES (E04-E07)
-  |                                        |
-  +--&gt; WEB PÚBLICA (E08-E11) --------------+
-  |                                        |
-  +--&gt; MÓVIL (E12-E14) --------------------+
-  |                                        |
-  +--&gt; IA Y DESPACHO (E15-E18) ------------+
-  |                                        |
-  +--&gt; DINERO (E19) --&gt; CALIDAD (E20) --&gt; INFRA (E21)
-                                           |
-                                      SEGURIDAD (E22)
-                                           |
-                                      LANZAMIENTO (E23)</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["GOBIERNO (E00)<br/>  |<br/>  +-- ADRs + estándares + glosario + DoD global<br/>  |<br/>  +--> DATOS (E01) --> API (E02, E03) --> PANELES (E04-E07)<br/>  |                                        |<br/>  +--> WEB PÚBLICA (E08-E11) --------------+<br/>  |                                        |<br/>  +--> MÓVIL (E12-E14) --------------------+<br/>  |                                        |<br/>  +--> IA Y DESPACHO (E15-E18) ------------+<br/>  |                                        |<br/>  +--> DINERO (E19) --> CALIDAD (E20) --> INFRA (E21)<br/>                                           |<br/>                                      SEGURIDAD (E22)<br/>                                           |<br/>                                      LANZAMIENTO (E23)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -709,5 +694,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

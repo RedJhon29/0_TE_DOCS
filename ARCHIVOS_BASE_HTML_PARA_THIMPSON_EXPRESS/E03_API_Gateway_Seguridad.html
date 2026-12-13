@@ -160,16 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 Un ecosistema con clientes públicos, apps móviles, paneles internos, chatbots y webhooks externos necesita una frontera explícita. El gateway resuelve cuatro problemas que, si se dejan a cada endpoint, se implementan mal y de forma distinta: identificación del actor y del tenant, límites de uso justos, protección contra abuso automatizado y trazabilidad completa de cada petición. Esta etapa define el flujo de autenticación de punta a punta (incluida la recuperación de contraseña y la verificación de teléfono), los límites por tipo de actor, la rotación de secretos y el procedimiento de respuesta a incidentes de credenciales comprometidas.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Request
-  |
-  v
-[TLS / WAF] -&gt; [Rate limit IP] -&gt; [Tenant resolver] -&gt; [Auth: token o sesión]
-  |                                                        |
-  |                                                   [Scopes / abilities]
-  v                                                        v
-[Auditoría de acceso] &lt;-- [Autorización por política] --&gt; [Dominio E02]
-  |
-  +--&gt; 401 / 403 / 429 con request_id y motivo</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Request<br/>  |<br/>  v<br/>[TLS / WAF] -> [Rate limit IP] -> [Tenant resolver] -> [Auth: token o sesión]<br/>  |                                                        |<br/>  |                                                   [Scopes / abilities]<br/>  v                                                        v<br/>[Auditoría de acceso] <-- [Autorización por política] --> [Dominio E02]<br/>  |<br/>  +--> 401 / 403 / 429 con request_id y motivo"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -725,5 +717,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>

@@ -160,19 +160,8 @@
 </section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
 El negocio afiliado es un cliente del ecosistema con obligaciones y derechos: publica su catálogo, recibe pedidos que se entregan obligatoriamente con la flota de Thimpson, gestiona su stock y su equipo, y paga un plan si quiere funciones avanzadas. El panel es su centro de trabajo. Esta etapa construye el esqueleto completo sobre AdminLTE: alta y onboarding del negocio, gestión de usuarios y roles internos, catálogo base, pedidos recibidos y perfil público. La afiliación sigue un flujo con aprobación administrativa, documentos y aceptación de términos, y cada paso queda registrado para auditoría.
 <h3>Diagrama de flujo de la etapa</h3>
-<pre>Web pública --&gt; solicitud de afiliación
-                        |
-                   [documentos + términos]
-                        |
-                   revisión administrativa (E04)
-                        |
-              aprobado --&gt; credenciales + enlace al panel
-                        |
-        +---------------+----------------+
-        | Catálogo | Pedidos | Perfil | Equipo |
-        +---------------+----------------+
-                        |
-                  [API E02] --&gt; PostgreSQL (tenant del negocio)</pre>
+<figure class="diagram"><pre class="mermaid">flowchart TD
+  D["Web pública --> solicitud de afiliación<br/>                        |<br/>                   [documentos + términos]<br/>                        |<br/>                   revisión administrativa (E04)<br/>                        |<br/>              aprobado --> credenciales + enlace al panel<br/>                        |<br/>        +---------------+----------------+<br/>        | Catálogo | Pedidos | Perfil | Equipo |<br/>        +---------------+----------------+<br/>                        |<br/>                  [API E02] --> PostgreSQL (tenant del negocio)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
@@ -728,5 +717,6 @@ documentación va después, no va.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
 </body>
 </html>
