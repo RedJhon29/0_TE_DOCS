@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reporte final — Corpus Thimpson Express v2.3.0</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f7f8fa;color:#16202e;margin:0;padding:24px;font-size:18px;line-height:1.7;}
+h1{font-size:2rem;color:#1d4ed8;}h2{color:#1e40af;margin-top:24px;}
+.card{background:#ffffff;border:1px solid #d7dfea;border-radius:12px;padding:16px;margin:12px 0;}
+table{width:100%;border-collapse:collapse;}th,td{border:1px solid #d7dfea;padding:8px;text-align:left;}
+th{background:#eef2f8;} .ok{color:#15803d;font-weight:700;} .kpi{font-size:2rem;font-weight:700;color:#1d4ed8;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+</style>
+</head>
+<body>
+<p style="margin:0 0 18px"><a href="../ARCHIVOS%20BASE%20HTML%20PARA%20THIMPSON%20EXPRESS/index.html">&#8592; Volver al índice</a></p>
+
+<h1>Reporte final — Corpus documental Thimpson Express</h1>
+<p>Versión <strong>v2.3.0</strong> · Fecha 2026-12-08 · Generado desde <code>tools/build_docs.py</code> y <code>tools/verify_links.py</code>.</p>
+
+<h2>Resumen</h2>
+<div class="grid">
+  <div class="card"><div class="kpi">37</div>Archivos HTML</div>
+  <div class="card"><div class="kpi">24</div>Etapas E00–E23</div>
+  <div class="card"><div class="kpi">12</div>Referencias R00–R11</div>
+  <div class="card"><div class="kpi">72</div>Prompts (24×3)</div>
+  <div class="card"><div class="kpi">156</div>Endpoints verificados</div>
+  <div class="card"><div class="kpi">124</div>Criterios de aceptación</div>
+  <div class="card"><div class="kpi">105</div>Tablas del modelo</div>
+  <div class="card"><div class="kpi">1091</div>Columnas totales</div>
+  <div class="card"><div class="kpi">197</div>Relaciones (FK)</div>
+  <div class="card"><div class="kpi">0</div>Hallazgos del verificador</div>
+</div>
+
+<h2>Verificación cruzada (bloques A–H)</h2>
+<div class="card">
+  <p class="ok">Estructura, contratos, datos, trazabilidad, prompts e índices: OK</p>
+  <table>
+    <tr><th>Bloque</th><th>Resultado</th></tr>
+    <tr><td>A. Estructura</td><td class="ok">OK</td></tr>
+    <tr><td>B. Contratos (endpoints)</td><td class="ok">OK</td></tr>
+    <tr><td>C. Datos (tablas)</td><td class="ok">OK</td></tr>
+    <tr><td>D. Trazabilidad (R01)</td><td class="ok">OK</td></tr>
+    <tr><td>E. Prompts (72)</td><td class="ok">OK</td></tr>
+    <tr><td>F. Referencias cruzadas</td><td class="ok">OK</td></tr>
+    <tr><td>G. Índice JSON (tablas)</td><td class="ok">OK</td></tr>
+    <tr><td>H. OpenAPI 3.1</td><td class="ok">OK</td></tr>
+  </table>
+</div>
+
+<h2>Artefactos generados</h2>
+<ul>
+  <li><code>ARCHIVOS BASE HTML PARA THIMPSON EXPRESS/</code> — 37 HTML (24 etapas + 12 referencias + índice).</li>
+  <li><code>prompts/</code> — 72 packs Markdown (E00–E23 × B/H/A) + README.</li>
+  <li><code>docs/index.json</code> — índice máquina-legible con <code>tablas</code> (105).</li>
+  <li><code>docs/openapi.yaml</code> — OpenAPI 3.1 desde endpoints + esquemas del modelo.</li>
+  <li><code>schema/model.yaml</code> — fuente única del modelo de datos.</li>
+  <li><code>tools/schema_model.py</code> — generador de R03, ER de E01 y OpenAPI.</li>
+</ul>
+
+<h2>Limitaciones / no verificado</h2>
+<ul>
+  <li>No se verificó renderizado visual en navegador (HTML estático, no se abrió).</li>
+  <li>No se ejecutaron pruebas de aplicación: este repositorio es solo documentación.</li>
+  <li>No se generó código de aplicación ni migraciones.</li>
+</ul>
+
+<h2>Comandos de verificación</h2>
+<pre>PYTHONIOENCODING=utf-8 python tools/build_docs.py
+PYTHONIOENCODING=utf-8 python tools/verify_links.py</pre>
+<p>Salida final del verificador: <span class="ok">Estructura, contratos, datos, trazabilidad, prompts e indices: OK</span> (0 hallazgos).</p>
+</body>
+</html>

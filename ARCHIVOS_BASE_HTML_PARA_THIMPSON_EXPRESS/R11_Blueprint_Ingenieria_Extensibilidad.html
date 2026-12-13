@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estructura canónica, reglas de dependencia, puntos de extensión, NFR medibles y playbook para crecer sin romper la plataforma.">
+<meta name="generator" content="Thimpson Docs Engine v2.3.2">
+<title>R11 · Blueprint de ingenieria y extensibilidad · Servicio Express Thimpson</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<!-- Design System -->
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrapper">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-lg-5 col-md-6">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-mark">TE</span>
+              <span class="logo-copy">
+                <span class="logo-title">Thimpson Express</span>
+                <span class="logo-sub">Documentación de ingeniería · v2.3.2</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-7 col-md-6 d-none d-md-block">
+          <div class="row justify-content-end g-0">
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-layer-group"></i></div>
+                <div class="top-bar-text">
+                  <h3>24 etapas · 12 referencias</h3>
+                  <p>Corpus documental completo</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-code-branch"></i></div>
+                <div class="top-bar-text">
+                  <h3>v2.3.2 · 2026-12-08</h3>
+                  <p>Última revisión publicada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Nav Bar -->
+  <div class="nav-bar">
+    <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="index.html">Menú</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCorpus" aria-controls="navbarCorpus" aria-expanded="false" aria-label="Mostrar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCorpus">
+          <div class="navbar-nav">
+            <a class="nav-link" href="index.html">Inicio</a>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Etapas</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="E00_Gobierno_Arquitectura_Ecosistema.html"><span class="code-tag">E00</span>Gobierno, arquitectura y decisiones del ecosistema</a>
+              <a class="dropdown-item" href="E01_Base_Datos_PostgreSQL.html"><span class="code-tag">E01</span>Base de datos PostgreSQL, multi-tenancy y modelo relacional</a>
+              <a class="dropdown-item" href="E02_API_REST_Core.html"><span class="code-tag">E02</span>API REST core: dominio, capas y contratos</a>
+              <a class="dropdown-item" href="E03_API_Gateway_Seguridad.html"><span class="code-tag">E03</span>API Gateway, autenticación y seguridad perimetral</a>
+              <a class="dropdown-item" href="E04_Panel_Administrativo_Laravel.html"><span class="code-tag">E04</span>Panel administrativo Laravel: migración y núcleo operativo</a>
+              <a class="dropdown-item" href="E05_Panel_Administrativo_Modulos_Operativos.html"><span class="code-tag">E05</span>Panel administrativo: módulos operativos, despacho y agente de IA</a>
+              <a class="dropdown-item" href="E06_Panel_Negocios_Laravel.html"><span class="code-tag">E06</span>Panel de negocios Laravel: núcleo multi-tenant</a>
+              <a class="dropdown-item" href="E07_Panel_Negocios_Modulos_Avanzados.html"><span class="code-tag">E07</span>Panel de negocios: inventario avanzado, promociones y reportes</a>
+              <a class="dropdown-item" href="E08_App_Web_Publica_Base.html"><span class="code-tag">E08</span>App Web Pública: base, SEO, accesibilidad y suscripción</a>
+              <a class="dropdown-item" href="E09_App_Web_Publica_Marketplace.html"><span class="code-tag">E09</span>App Web Pública: marketplace y checkout con delivery obligatorio</a>
+              <a class="dropdown-item" href="E10_App_Web_Publica_Subastas.html"><span class="code-tag">E10</span>App Web Pública: subastas, pujas y republicación</a>
+              <a class="dropdown-item" href="E11_App_Web_Publica_CMS_Formularios.html"><span class="code-tag">E11</span>App Web Pública: CMS programable y formularios inteligentes</a>
+              <a class="dropdown-item" href="E12_App_Cliente_React_Native.html"><span class="code-tag">E12</span>App Cliente React Native: paridad móvil y experiencia de pedido</a>
+              <a class="dropdown-item" href="E13_App_Conductor_React_Native.html"><span class="code-tag">E13</span>App Conductor React Native: carga de trabajo y ganancias</a>
+              <a class="dropdown-item" href="E14_App_Negocios_React_Native.html"><span class="code-tag">E14</span>App Negocios React Native: gestión móvil del negocio</a>
+              <a class="dropdown-item" href="E15_Chatbot_Web_IA.html"><span class="code-tag">E15</span>Chatbot web con IA: captación y creación de solicitudes</a>
+              <a class="dropdown-item" href="E16_Chatbot_WhatsApp_Cloud_API.html"><span class="code-tag">E16</span>Chatbot WhatsApp Cloud API: mismo cerebro, otro canal</a>
+              <a class="dropdown-item" href="E17_Motor_Asignacion_Logistica.html"><span class="code-tag">E17</span>Motor de asignación logística: geografía, capacidad y equidad</a>
+              <a class="dropdown-item" href="E18_Tiempo_Real_Colas_Notificaciones.html"><span class="code-tag">E18</span>Tiempo real, colas y notificaciones</a>
+              <a class="dropdown-item" href="E19_Planes_Suscripciones_Facturacion.html"><span class="code-tag">E19</span>Planes, suscripciones y facturación</a>
+              <a class="dropdown-item" href="E20_QA_Testing_Estrés.html"><span class="code-tag">E20</span>QA, testing y pruebas de estrés</a>
+              <a class="dropdown-item" href="E21_CI_CD_DevOps_Observabilidad.html"><span class="code-tag">E21</span>CI/CD, DevOps y observabilidad</a>
+              <a class="dropdown-item" href="E22_Seguridad_Privacidad_Cumplimiento.html"><span class="code-tag">E22</span>Seguridad, privacidad y cumplimiento</a>
+              <a class="dropdown-item" href="E23_Operacion_Lanzamiento_Ocotal.html"><span class="code-tag">E23</span>Operación, piloto y lanzamiento en Ocotal</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Referencias</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="R00_Mapa_Mental_Ecosistema.html"><span class="code-tag">R00</span>Mapa mental del ecosistema</a>
+              <a class="dropdown-item" href="R01_Matriz_Trazabilidad.html"><span class="code-tag">R01</span>Matriz de trazabilidad</a>
+              <a class="dropdown-item" href="R02_Contratos_API.html"><span class="code-tag">R02</span>Contratos de API</a>
+              <a class="dropdown-item" href="R03_Diccionario_Datos.html"><span class="code-tag">R03</span>Diccionario de datos</a>
+              <a class="dropdown-item" href="R04_ADR_Decisiones.html"><span class="code-tag">R04</span>ADRs</a>
+              <a class="dropdown-item" href="R05_Glosario_Convenciones.html"><span class="code-tag">R05</span>Glosario y convenciones</a>
+              <a class="dropdown-item" href="R06_Playbook_Prompts.html"><span class="code-tag">R06</span>Playbook de prompts</a>
+              <a class="dropdown-item" href="R07_Memoria_Contexto.html"><span class="code-tag">R07</span>Memoria y contexto</a>
+              <a class="dropdown-item" href="R08_Runbooks_SRE.html"><span class="code-tag">R08</span>Runbooks</a>
+              <a class="dropdown-item" href="R09_Plan_Maestro_Roadmap.html"><span class="code-tag">R09</span>Plan maestro y roadmap</a>
+              <a class="dropdown-item" href="R10_Reporte_Intervencion.html"><span class="code-tag">R10</span>Reporte de intervención</a>
+              <a class="dropdown-item active" href="R11_Blueprint_Ingenieria_Extensibilidad.html"><span class="code-tag">R11</span>Blueprint de ingeniería y extensibilidad</a>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="navbar-nav">
+            <a class="btn-nav" href="R01_Matriz_Trazabilidad.html"><i class="fa fa-sitemap"></i>Matriz de trazabilidad</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <!-- Page Header -->
+  <div class="page-header page-header-hero">
+    <div class="container-fluid">
+      <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
+      <h1>R11 · Blueprint de ingenieria y extensibilidad</h1>
+      <p class="lead">Estructura canónica, reglas de dependencia, puntos de extensión, NFR medibles y playbook para crecer sin romper la plataforma.</p>
+      <div class="badges"><span class="badge">Referencia</span><span class="badge info">Arquitectura</span><span class="badge ok">Base extensible</span></div>
+      <div class="crumbs"><a href="index.html">Índice</a> / Referencias / R11</div>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="single">
+    <div class="container-fluid">
+      <div class="row g-4">
+        <!-- Main -->
+        <div class="col-lg-9">
+          <main id="contenido">
+<section class="block" id="s00"><h2><span class="n">00</span>Diagnóstico del escaneo estructural</h2>
+<p>El corpus v2.1.0 describia bien <em>que</em> construir, pero no fijaba <em>como</em> debe crecer sin
+romperse. El escaneo detecto nueve brechas estructurales; todas están corregidas en esta versión y se
+resumen aquí para que cualquiera pueda auditar la intervencion.</p>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Diagnóstico del escaneo v2.2.0 (2026-12-08).</caption><thead><tr><th>#</th><th>Hallazgo</th><th>Severidad</th><th>Riesgo si no se corrige</th><th>Corrección aplicada</th></tr></thead><tbody><tr><td>1</td><td>Mapas mentales y roadmap con divs CSS y placeholders ('subtitulo'); ER como SVG</td><td>Alta</td><td>Un agente no puede interpretar la estructura; la documentacion no es verificable</td><td>Diagramas en Mermaid + ASCII, sin imagenes ni placeholders (R00, R09, E01)</td></tr><tr><td>2</td><td>Prompts sin base de lectura, fronteras, condiciones de parada ni post-tarea</td><td>Crítica</td><td>El agente improvisa alcance y declara exito sin evidencia</td><td>Motor de prompts con 14 bloques y herencia automatica en las 24 etapas (R06)</td></tr><tr><td>3</td><td>Sin estructura de carpetas ni regla de dependencias entre capas</td><td>Crítica</td><td>Cada módulo crece a su manera; el monolito se vuelve inmantenible</td><td>Sección 02 y 03 de este documento, aplicables desde el primer commit</td></tr><tr><td>4</td><td>Sin catálogo de puntos de extensión</td><td>Alta</td><td>Cada tipo de servicio o pasarela nueva exige tocar el núcleo</td><td>Sección 05: registro + interfaz + prueba de contrato</td></tr><tr><td>5</td><td>Sin estrategia de evolución de esquema, API ni eventos</td><td>Crítica</td><td>El primer cambio incompatible obliga a ventana de mantenimiento</td><td>Sección 06: expand/contract, versionado y deprecacion con plazos</td></tr><tr><td>6</td><td>NFR sin numeros (solo adjetivos: rápido, escalable)</td><td>Alta</td><td>No se puede decidir cuando escalar ni probar que se cumplio</td><td>Sección 08: presupuestos medibles para piloto y año 1</td></tr><tr><td>7</td><td>Sin modelo de datos canónico legible por máquina</td><td>Media</td><td>Deriva entre documento, migraciones y código</td><td>Sección 10: ER Mermaid + R03 como fuente de nombres</td></tr><tr><td>8</td><td>Sin Definition of Ready para funcionalidades nuevas</td><td>Media</td><td>Se empieza a construir con requisitos incompletos</td><td>Sección 12: DoR y DoD de funcionalidad</td></tr><tr><td>9</td><td>Sin disparadores de escalabilidad por señal</td><td>Alta</td><td>Se escala tarde (por incidente) o temprano (por miedo)</td><td>Sección 13: señal medible, accion y costo</td></tr></tbody></table></div>
+<div class="callout rule">Este documento no reemplaza a las etapas: las gobierna. Si una etapa contradice una regla de aquí, se corrige la etapa o se escribe un ADR que deroga la regla. Nunca se ignora en silencio.</div>
+</section><section class="block" id="s01"><h2><span class="n">01</span>Principios y reglas duras</h2><ol><li><strong>Monolito modular.</strong> Un despliegue por repositorio, limites por módulo, contratos internos explicitos. Microservicio solo con ADR y medicion del cuello de botella.</li><li><strong>El dominio no conoce el framework.</strong> Las reglas de negocio no importan HTTP, Eloquent, Livewire ni el mapa. Si necesita infraestructura, la recibe por interfaz.</li><li><strong>Un dueño por dato.</strong> Solo el módulo propietario escribe sus tablas; los demas leen por contrato o por evento.</li><li><strong>Multi-tenant por construccion.</strong> <code>tenant_id</code> obligatorio, RLS activo, prueba con dos tenants en cada endpoint.</li><li><strong>Aditivo por defecto.</strong> Esquema, API y eventos crecen agregando; romper exige expand/contract y versión nueva.</li><li><strong>Dinero en centavos, tiempo en UTC.</strong> bigint para NIO; presentacion en America/Managua; nunca float para dinero.</li><li><strong>Idempotencia donde hay dinero o estado.</strong> Webhooks, jobs, asignaciones y pagos con clave explícita y prueba de doble ejecución.</li><li><strong>Observabilidad por defecto.</strong> request_id, tenant_id y resultado en cada caso de uso; sin datos personales.</li><li><strong>Feature flags para lo incompleto.</strong> Se despliega apagado, no en rama eterna.</li><li><strong>Presupuesto de cambio.</strong> Si una tarea exige tocar más de 3 módulos, el diseño esta mal: se replantea antes de escribir código.</li></ol></section><section class="block" id="s02"><h2><span class="n">02</span>Estructura canónica de repositorios</h2>
+<p>Esta estructura se crea en el primer commit de cada repositorio y no se improvisa después. OpenCode la
+usa como contrato: si un archivo nuevo no encaja en esta forma, la tarea esta mal definida.</p>
+<pre>2-ThimpsonExpressAPI/
+  app/
+    Modules/
+      Orders/
+        Domain/            Entidades, Value Objects, reglas, contratos, eventos, excepciones
+        Application/       Actions (casos de uso), DTOs, Queries, Listeners
+        Infrastructure/    Persistence/Eloquent, Providers, integraciones externas
+        Presentation/      Http/Controllers, Http/Requests, Http/Resources, Routes
+      Identity/  Business/  Catalog/  Dispatch/  Auction/
+      CMS/       Chat/      Billing/  Notifications/  Ops/
+    Shared/                Money, Clock, TenantContext, Uuid, Pagination
+    Providers/ModuleServiceProvider.php   (registra rutas, bindings, policies por módulo)
+  config/extensions.php     Registro de puntos de extensión (nunca if/switch en el núcleo)
+  config/flags.php          Feature flags declarativos
+  routes/api.php            Solo incluye los route files de cada módulo
+  database/migrations/      Aditivas, una por cambio logico, nombradas por fecha
+  tests/Unit/  tests/Feature/  tests/Integration/  tests/Regression/
+
+1-ThimpsonExpressDB/
+  database/migrations/  database/seeders/  database/factories/
+  database/sql/         Politicas RLS, particiones, funciones, rollbacks
+  docs/                 Convencion de nombres y diccionario (espejo de R03)
+
+4-ThimpsonExpressAppWeb/
+  app/Http/  app/Livewire/  resources/views/  resources/js/  resources/css/
+  routes/web.php  (SSR; la API se consume solo en el servidor o con Livewire)
+
+5..7-ThimpsonExpressApp*/ (React Native + Expo)
+  src/app/            Rutas por archivo (expo-router)
+  src/features/       Un directorio por dominio, espejo de los módulos de la API
+  src/shared/         cliente API, tokens, dinero, fechas, mapa
+  src/store/          estado mínimo; la verdad vive en la API</pre>
+<div class="callout rule">Regla de espejo: los nombres de módulos y de features son los mismos en API, web, móvil y base de datos. Un dominio nuevo se crea una vez y se réplica con el mismo nombre en las 8 plataformas.</div>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Matriz de dependencia permitida. Es verificable, no una recomendacion.</caption><thead><tr><th>Capa</th><th>Puede importar de</th><th>Prohibido importar de</th><th>Verificación</th></tr></thead><tbody><tr><td>Domain</td><td>PHP estandar y Domain del mismo módulo</td><td>Laravel, Eloquent, HTTP, UI, otro módulo</td><td>PHPStan + regla de arquitectura (deptrac)</td></tr><tr><td>Application</td><td>Domain, Shared</td><td>Infrastructure concreta, HTTP</td><td>Revisión + deptrac</td></tr><tr><td>Infrastructure</td><td>Domain, Application, librerias externas</td><td>Presentation</td><td>Revisión</td></tr><tr><td>Presentation</td><td>Application, DTOs</td><td>Domain interno, Eloquent directo</td><td>Revisión + PHPStan</td></tr></tbody></table></div>
+</section><section class="block" id="s03"><h2><span class="n">03</span>Reglas de dependencia y fronteras</h2>
+<p>La direccion de dependencia es única: Presentacion conoce Aplicación, Aplicación conoce Dominio, e
+Infraestructura implementa contratos del Dominio. Nunca al reves. Esto permite cambiar Eloquent, el
+proveedor de mapas o la pasarela de pago sin tocar una regla de negocio.</p>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  subgraph Presentacion
+    HTTP[Controllers / Livewire / RN screens]
+  end
+  subgraph Aplicacion
+    UC[Casos de uso / Actions / DTO]
+  end
+  subgraph Dominio
+    ENT[Entidades / Value Objects / Reglas]
+    CON[Contratos / Interfaces]
+    EVT[Eventos de dominio]
+  end
+  subgraph Infraestructura
+    ORM[Eloquent / Repositorios]
+    EXT[Pasarelas / WhatsApp / Mapas / IA]
+  end
+  HTTP --&gt; UC --&gt; ENT
+  UC --&gt; CON
+  ORM -. implementa .-&gt; CON
+  EXT -. implementa .-&gt; CON
+  ENT --&gt; EVT
+  ORM --&gt; DB[(PostgreSQL)]
+  EVT --&gt; OUT[(Outbox)]</pre><figcaption>Direccion permitida de dependencias dentro de cada módulo.</figcaption></figure>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Fronteras verificables en cada PR.</caption><thead><tr><th>Regla</th><th>Se cumple cuando</th><th>Como se verifica en CI</th></tr></thead><tbody><tr><td>El dominio no importa framework</td><td>Ningun archivo en Domain usa Illuminate\*</td><td>grep + deptrac</td></tr><tr><td>Un módulo no escribe tablas de otro</td><td>Solo el repositorio dueño hace INSERT/UPDATE</td><td>Revisión de migraciones y modelos</td></tr><tr><td>La API no expone modelos</td><td>Toda salida pasa por Resource/DTO</td><td>PHPStan + revisión</td></tr><tr><td>Los jobs no contienen reglas</td><td>El job solo invoca una Action</td><td>Revisión de PR</td></tr><tr><td>Los eventos son inmutables</td><td>Outbox con event_type versionado, nunca editado</td><td>Test de contrato de evento</td></tr><tr><td>Ningun tenant cruza</td><td>Prueba con dos tenants devuelve 404, no 403 con datos</td><td>Test de integración</td></tr></tbody></table></div>
+<div class="callout warn">Si dos módulos necesitan el mismo dato en tiempo real, se pública un evento; no se comparte la tabla. Compartir tabla es acoplamiento disfrazado de eficiencia.</div>
+</section><section class="block" id="s04"><h2><span class="n">04</span>Contextos delimitados (módulos y esquemas)</h2>
+<figure class="diagram"><pre class="mermaid">flowchart LR
+  core[core&lt;br/&gt;tenants, users, roles]
+  business[business&lt;br/&gt;businesses, members]
+  catalog[catalog&lt;br/&gt;categories, products]
+  orders[orders&lt;br/&gt;orders, stops, items]
+  fleet[fleet&lt;br/&gt;riders, locations, shifts]
+  dispatch[dispatch&lt;br/&gt;offers, assignments]
+  auction[auction&lt;br/&gt;auctions, bids, closures]
+  cms[cms&lt;br/&gt;pages, blocks, schedules]
+  chat[chat&lt;br/&gt;sessions, messages]
+  billing[billing&lt;br/&gt;plans, subscriptions, invoices]
+  notify[notifications&lt;br/&gt;templates, deliveries]
+  ops[ops&lt;br/&gt;audit_logs, outbox_events, feature_flags]
+
+  core --&gt; business --&gt; catalog --&gt; orders
+  orders --&gt; fleet --&gt; dispatch
+  orders --&gt; billing
+  catalog --&gt; auction
+  core --&gt; cms
+  core --&gt; chat
+  core --&gt; notify
+  orders --&gt; ops
+  dispatch --&gt; ops</pre><figcaption>Mapa de esquemas y direccion de dependencia entre contextos.</figcaption></figure>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Un módulo, un esquema, un dueño. Los nombres de tablas se rigen por R03.</caption><thead><tr><th>Módulo</th><th>Responsabilidad única</th><th>Entidades / agregados</th><th>Esquema</th><th>Eventos que pública</th></tr></thead><tbody><tr><td>Identity</td><td>Tenants, usuarios, roles y sesiones</td><td>Tenant, User, Role</td><td>core</td><td>identity.user.created.v1, identity.tenant.suspended.v1</td></tr><tr><td>Business</td><td>Negocios afiliados y miembros</td><td>Business, BusinessMember</td><td>business</td><td>business.business.approved.v1</td></tr><tr><td>Catalog</td><td>Categorias, productos, variantes e inventario</td><td>Product, Variant, InventoryMovement</td><td>catalog</td><td>catalog.product.published.v1, catalog.stock.changed.v1</td></tr><tr><td>Orders</td><td>Solicitudes de servicio y su ciclo de vida</td><td>Order, OrderStop, OrderItem</td><td>orders</td><td>orders.order.created.v1, orders.order.status_changed.v1</td></tr><tr><td>Dispatch</td><td>Ofertas, asignacion y jornada del rider</td><td>DispatchOffer, Assignment, Shift</td><td>dispatch</td><td>dispatch.offer.sent.v1, dispatch.order.assigned.v1</td></tr><tr><td>Fleet</td><td>Perfiles de rider y trazas GPS</td><td>RiderProfile, RiderLocation</td><td>fleet</td><td>fleet.rider.online.v1</td></tr><tr><td>Auction</td><td>Subastas, lotes, pujas y cierres</td><td>Auction, Lot, Bid, Closure</td><td>auction</td><td>auction.bid.placed.v1, auction.closed.v1</td></tr><tr><td>CMS</td><td>Paginas, bloques y programacion</td><td>Page, Block, Schedule</td><td>cms</td><td>cms.page.published.v1</td></tr><tr><td>Chat</td><td>Sesiones y mensajes de chatbots</td><td>ChatSession, Message</td><td>chat</td><td>chat.message.received.v1</td></tr><tr><td>Billing</td><td>Planes, suscripciones y facturas</td><td>Plan, Subscription, Invoice</td><td>billing</td><td>billing.invoice.issued.v1, billing.payment.settled.v1</td></tr><tr><td>Notifications</td><td>Plantillas y entregas por canal</td><td>Template, Delivery</td><td>notifications</td><td>notifications.delivery.failed.v1</td></tr><tr><td>Ops</td><td>Auditoria, outbox, flags y salud operativa</td><td>AuditLog, OutboxEvent, FeatureFlag</td><td>ops</td><td>—</td></tr></tbody></table></div>
+</section><section class="block" id="s05"><h2><span class="n">05</span>Catálogo de puntos de extensión</h2>
+<p>Un punto de extensión es una interfaz con registro: agregar una variante nueva no puede modificar el
+núcleo. Cada punto tiene una <strong>prueba de contrato</strong> que toda implementación debe pasar.</p>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Extender es registrar una implementación nueva, no editar el núcleo.</caption><thead><tr><th>Punto de extensión</th><th>Interfaz / contrato</th><th>Donde se registra</th><th>Ejemplo de variante nueva</th><th>Prueba de contrato</th></tr></thead><tbody><tr><td>Tipo de servicio</td><td><code>ServiceFlow</code> (validar, cotizar, paradas, cierre)</td><td>config/extensions.php</td><td>Transporte de carga con peso/volumen</td><td>Misma orden puede recorrerse con cada flujo sin cambiar Orders</td></tr><tr><td>Proveedor de pago</td><td><code>PaymentGateway</code> (charge, refund, verifyWebhook)</td><td>config/extensions.php</td><td>Pasarela local nueva o contra entrega</td><td>Webhook duplicado no cobra dos veces</td></tr><tr><td>Canal de notificación</td><td><code>NotificationChannel</code> (send, status)</td><td>config/extensions.php</td><td>Push, correo, WhatsApp, SMS</td><td>Reintento y fallback entre canales</td></tr><tr><td>Estrategia de despacho</td><td><code>DispatchStrategy</code> (filtros duros, scoring)</td><td>config/extensions.php</td><td>Heuristica v1, ML v2</td><td>Restricciones duras se aplican siempre</td></tr><tr><td>Regla de precio</td><td><code>PricingStrategy</code> (quote)</td><td>config/extensions.php</td><td>Por parada, por distancia, manual</td><td>Total en centavos, sin float, auditable</td></tr><tr><td>Tipo de bloque CMS</td><td><code>BlockType</code> (schema, render)</td><td>config/extensions.php</td><td>Carrusel, formulario, mapa, testimonios</td><td>Render SSR sin JS y con JS</td></tr><tr><td>Tipo de formulario</td><td><code>FormFieldType</code> (validate, render)</td><td>config/extensions.php</td><td>Archivo, select dependiente</td><td>Validación server-side obligatoria</td></tr><tr><td>Intencion de chatbot</td><td><code>IntentHandler</code> (match, respond)</td><td>config/extensions.php</td><td>Rastreo de orden, cotizacion, FAQ</td><td>Mismo cerebro para web y WhatsApp</td></tr><tr><td>Importador</td><td><code>Importer</code> (parse, map, validate)</td><td>config/extensions.php</td><td>CSV de catálogo, Excel de negocios</td><td>Importacion idempotente por clave externa</td></tr><tr><td>Reporte</td><td>Definición declarativa (query, columnas, filtros)</td><td>config/extensions.php</td><td>Ventas por negocio, carga por rider</td><td>Mismo resultado con filtros y sin ellos</td></tr></tbody></table></div>
+<div class="callout bad">Anti-patron prohibido: <code>switch ($type)</code> dentro del dominio. Si aparece un switch de tipo en el núcleo, falta un registro. Se rechaza en revisión.</div>
+</section><section class="block" id="s06"><h2><span class="n">06</span>Evolución sin ruptura (API, datos, eventos, flags)</h2>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Ninguna ruptura silenciosa: todo cambio incompatible tiene plan, plazo y verificación.</caption><thead><tr><th>Frente</th><th>Regla de cambio</th><th>Ventana / plazo</th><th>Verificación en CI</th></tr></thead><tbody><tr><td>API</td><td>Aditivo en /api/v1: campos opcionales y rutas nuevas. Ruptura = /api/v2</td><td>Coexistencia minima 90 dias; header Sunset</td><td>oasdiff breaking-change sobre OpenAPI</td></tr><tr><td>Esquema</td><td>Expand/contract en dos despliegues; renombrar = agregar + backfill + deprecar</td><td>Contract en release posterior, con respaldo</td><td>migrate --pretend + prueba de rollback</td></tr><tr><td>Eventos</td><td>event_type con sufijo de versión; consumidores ignoran campos desconocidos</td><td>Dos versiones activas mientras haya consumidores</td><td>Test de contrato de evento</td></tr><tr><td>Jobs y webhooks</td><td>Idempotencia por clave; reintento con backoff; dead letter revisado</td><td>Permanente</td><td>Prueba de doble ejecución</td></tr><tr><td>Feature flags</td><td>Todo lo incompleto se despliega apagado; kill switch por flag</td><td>Flag se retira al estabilizar (max 2 releases)</td><td>Test de flag apagado = comportamiento anterior</td></tr><tr><td>Dependencias</td><td>Actualizacion por PR dedicado, con changelog leido y pruebas</td><td>Mensual, no en el mismo PR de funcionalidad</td><td>composer audit / npm audit</td></tr></tbody></table></div>
+<h3>Secuencia expand/contract (obligatoria)</h3>
+<ol><li>Expand: crear columna/tabla nueva nullable, índices y backfill idempotente por lotes.</li><li>Dual write: el código escribe en ambos lados y lee del nuevo con fallback.</li><li>Verificar con trafico real una ventana completa antes de continuar.</li><li>Contract: en un release posterior, eliminar el lado viejo con respaldo y rollback probado.</li></ol>
+</section><section class="block" id="s07"><h2><span class="n">07</span>Contratos transversales</h2><div class="table-wrap"><table><thead><tr><th>Contrato</th><th>Regla única</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Envelope de exito</td><td>data, meta, request_id</td><td>{"data": {...}, "meta": {...}, "request_id": "req_..."}</td></tr><tr><td>Envelope de error</td><td>code, message, details, request_id</td><td>{"error": {"code": "ORDER_STATE_INVALID", ...}}</td></tr><tr><td>Paginacion</td><td>Cursor, no offset, en colecciones grandes</td><td>?cursor=...&limit=50</td></tr><tr><td>Idempotencia</td><td>Idempotency-Key en POST que crea dinero, orden o puja</td><td>Header obligatorio; 409 si se repite con payload distinto</td></tr><tr><td>Dinero</td><td>bigint en centavos + currency ISO</td><td>total_cents=45000, currency=NIO</td></tr><tr><td>Tiempo</td><td>timestamptz en UTC; presentacion America/Managua</td><td>created_at 2026-12-08T14:00:00Z → 08:00 en Ocotal</td></tr><tr><td>Identificadores</td><td>bigint interno, UUID v7 público</td><td>id=42, uuid=0190f3...</td></tr><tr><td>Eventos</td><td>event_id, event_type versionado, occurred_at, payload, tenant_id</td><td>orders.order.created.v1</td></tr><tr><td>Archivos</td><td>Storage S3 compatible con URL firmada; nunca binario en la DB</td><td>proof_url expira en 15 min</td></tr><tr><td>Logs</td><td>JSON con request_id, tenant_id, resultado; sin datos personales</td><td>{"level":"info","request_id":"..."}</td></tr></tbody></table></div></section><section class="block" id="s08"><h2><span class="n">08</span>NFR y presupuestos medibles</h2>
+<p>Un NFR sin número no es un requisito. Estos son los presupuestos de la versión piloto y del primer
+año; se miden con las métricas de E21 y se revisan al cerrar cada fase.</p>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Presupuesto, no promesa: si no se mide, se reporta NO VERIFICADO.</caption><thead><tr><th>Dimension</th><th>Piloto Ocotal</th><th>Año 1</th><th>Como se mide</th></tr></thead><tbody><tr><td>Usuarios concurrentes</td><td>200</td><td>2 000</td><td>k6 en staging + métricas de producción</td></tr><tr><td>API p95 (lecturas)</td><td>< 300 ms</td><td>< 200 ms</td><td>Histograma por ruta en Prometheus</td></tr><tr><td>Creacion de orden p95</td><td>< 800 ms</td><td>< 500 ms</td><td>Traza OTel del caso de uso</td></tr><tr><td>Oferta de despacho p95</td><td>< 2 s</td><td>< 1 s</td><td>Tiempo entre created_at y offer.sent</td></tr><tr><td>Disponibilidad</td><td>99.5% mensual</td><td>99.9% mensual</td><td>Sonda externa cada minuto</td></tr><tr><td>Tasa de error 5xx</td><td>< 1%</td><td>< 0.1%</td><td>Conteo por request_id</td></tr><tr><td>Ordenes por dia</td><td>500</td><td>10 000</td><td>Métrica de negocio diaria</td></tr><tr><td>Ingesta GPS</td><td>20 riders cada 5 s</td><td>500 riders cada 5 s</td><td>Filas/s en rider_locations</td></tr><tr><td>Tamano de base</td><td>< 20 GB</td><td>< 200 GB</td><td>pg_database_size</td></tr><tr><td>RTO / RPO</td><td>2 h / 15 min</td><td>1 h / 5 min</td><td>Simulacro trimestral de restauracion</td></tr><tr><td>Entrega de notificación</td><td>< 30 s</td><td>< 15 s</td><td>Marca de tiempo de envio vs recepcion</td></tr></tbody></table></div>
+<div class="callout warn">Regla de capacidad: se escala cuando la señal de la sección 13 lo indica, con medicion anexada. Escalar antes de medir es gasto; escalar después del incidente es dano.</div>
+</section><section class="block" id="s09"><h2><span class="n">09</span>Infraestructura, entornos y continuidad</h2>
+<figure class="diagram"><pre class="mermaid">flowchart TB
+  U[Usuarios: web, apps, WhatsApp] --&gt; EDGE[CDN + WAF + TLS]
+  EDGE --&gt; LB[Balanceador Nginx / Traefik]
+  LB --&gt; APP1[app-1 PHP-FPM]
+  LB --&gt; APP2[app-2 PHP-FPM]
+  LB --&gt; REV[Reverb WebSocket]
+  APP1 --&gt; PG[(PostgreSQL 16 primary)]
+  APP2 --&gt; PG
+  PG --&gt; REP[(Replica de lectura)]
+  APP1 --&gt; RD[(Redis 7)]
+  APP2 --&gt; RD
+  WK[Horizon workers] --&gt; RD
+  WK --&gt; PG
+  APP1 --&gt; OBJ[(Storage S3 compatible)]
+  APP1 --&gt; OTEL[OpenTelemetry Collector]
+  WK --&gt; OTEL
+  OTEL --&gt; MON[Prometheus + Grafana + Sentry]</pre><figcaption>Topologia objetivo del piloto: dos instancias de aplicación, PostgreSQL con réplica, Redis y Horizon.</figcaption></figure>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Dimensionamiento inicial; se ajusta con la señal de la sección 13.</caption><thead><tr><th>Componente</th><th>Piloto (Ocotal)</th><th>Año 1</th><th>Nota de operación</th></tr></thead><tbody><tr><td>app</td><td>2 x 2 vCPU / 4 GB</td><td>4 x 4 vCPU / 8 GB</td><td>Sin estado; escalado horizontal detras del balanceador</td></tr><tr><td>PostgreSQL</td><td>4 vCPU / 16 GB / 200 GB SSD</td><td>8 vCPU / 32 GB / 1 TB SSD</td><td>PgBouncer en modo transaction; réplica de lectura</td></tr><tr><td>Redis</td><td>1 GB, persistencia AOF</td><td>4 GB, AOF + réplica</td><td>Colas, cache, locks, sesiones de Reverb</td></tr><tr><td>Reverb</td><td>1 x 2 vCPU</td><td>2 x 2 vCPU</td><td>Clientes resincronizan por polling si cae</td></tr><tr><td>Horizon</td><td>2 workers, 4 procesos</td><td>6 workers</td><td>Supervisor por cola; dead letter revisada</td></tr><tr><td>Storage</td><td>S3 compatible 100 GB</td><td>1 TB</td><td>Comprobantes y fotos con URL firmada</td></tr></tbody></table></div>
+<h3>Entornos y secretos</h3>
+<ul><li><strong>local:</strong> Docker Compose (app, PostgreSQL+PostGIS, Redis, Mailpit); datos sinteticos.</li><li><strong>staging:</strong> copia anonimizada de producción; mismas versiones de motor; pruebas de migración aquí primero.</li><li><strong>producción:</strong> acceso por VPN, sin SSH directo a la base, auditoria de accesos.</li><li><strong>secretos:</strong> gestor de secretos del proveedor o variables cifradas; rotacion trimestral; nunca en git ni en logs.</li><li><strong>respaldos:</strong> base diaria completa + WAL cada 15 min; retención 30 dias; restauracion probada cada trimestre.</li></ul>
+<div class="callout rule">Ningun despliegue se considera exitoso sin health check, migración reversible y rollback automático probado. El runbook RB-10 de R08 describe el procedimiento.</div>
+</section><section class="block" id="s10"><h2><span class="n">10</span>Modelo de datos canónico (legible por máquina)</h2>
+<p>Este es el núcleo del modelo en DSL Mermaid. El detalle de columnas, índices, constraints y politicas
+de retención vive en <code>R03_Diccionario_Datos.html</code>; aquí esta la forma que un agente necesita
+para razonar sobre relaciones sin interpretar una imagen.</p>
+<figure class="diagram"><pre class="mermaid">erDiagram
+  TENANTS ||--o{ USERS : "1:N"
+  TENANTS ||--o{ BUSINESSES : "1:N"
+  TENANTS ||--o{ SUBSCRIPTIONS : "1:N"
+  BUSINESSES ||--o{ PRODUCTS : "1:N"
+  PRODUCTS ||--o{ PRODUCT_VARIANTS : "1:N"
+  USERS ||--o{ ORDERS : "solicita"
+  ORDERS ||--o{ ORDER_STOPS : "1:N"
+  ORDERS ||--o{ ORDER_ITEMS : "1:N"
+  PRODUCTS ||--o{ ORDER_ITEMS : "1:N"
+  ORDERS ||--o{ PAYMENTS : "1:N"
+  USERS ||--o| RIDER_PROFILES : "1:1"
+  RIDER_PROFILES ||--o{ RIDER_LOCATIONS : "1:N"
+  ORDERS ||--o{ DISPATCH_OFFERS : "1:N"
+  RIDER_PROFILES ||--o{ DISPATCH_OFFERS : "1:N"
+  TENANTS ||--o{ AUCTIONS : "1:N"
+  AUCTIONS ||--o{ AUCTION_LOTS : "1:N"
+  AUCTION_LOTS ||--o{ AUCTION_BIDS : "1:N"
+  USERS ||--o{ AUCTION_BIDS : "1:N"
+  PLANS ||--o{ SUBSCRIPTIONS : "1:N"
+  SUBSCRIPTIONS ||--o{ INVOICES : "1:N"
+  ORDERS ||--o{ OUTBOX_EVENTS : "1:N"
+
+  TENANTS {
+    bigint id PK
+    uuid uuid UK
+    string slug
+    string status
+  }
+  USERS {
+    bigint id PK
+    uuid uuid UK
+    bigint tenant_id FK
+    string phone_e164
+    string status
+    bigint legacy_user_id
+  }
+  ORDERS {
+    bigint id PK
+    uuid uuid UK
+    bigint tenant_id FK
+    bigint customer_id FK
+    string service_type
+    string status
+    bigint total_cents
+    timestamptz created_at
+  }
+  DISPATCH_OFFERS {
+    bigint id PK
+    uuid uuid UK
+    bigint order_id FK
+    bigint rider_id FK
+    int score
+    string status
+    timestamptz expires_at
+  }
+  OUTBOX_EVENTS {
+    bigint id PK
+    uuid event_id UK
+    string event_type
+    jsonb payload
+    string status
+    timestamptz published_at
+  }</pre><figcaption>Agregados raiz y relaciones. Toda tabla de negocio lleva tenant_id con RLS.</figcaption></figure>
+<ul><li><strong>Fuente de nombres:</strong> R03. Si un nombre no esta en R03, no se crea la tabla.</li><li><strong>Propietario:</strong> cada tabla pertenece a un solo módulo (sección 04).</li><li><strong>Inmutables:</strong> bids, inventory_movements, order_status_history, audit_logs, outbox_events.</li><li><strong>Particionadas:</strong> rider_locations (mensual), outbox_events (mensual), audit_logs (mensual).</li><li><strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>legacy_user_id</code>.</li></ul>
+</section><section class="block" id="s11"><h2><span class="n">11</span>Playbook: agregar funcionalidad después de la v1</h2>
+<p>Este es el procedimiento obligatorio para cualquier funcionalidad nueva una vez lanzada la v1. Existe
+para que crecer no rompa lo que ya funciona.</p>
+<ol><li><strong>Requisito:</strong> escribe la funcionalidad como resultado observable y criterio de aceptación. Si no cabe, se parte.</li><li><strong>Clasifica:</strong> decide si es (a) nueva variante de un punto de extensión, (b) nuevo caso de uso en un módulo existente, o (c) módulo nuevo. La opcion (c) requiere ADR.</li><li><strong>Impacto:</strong> lista tablas, endpoints, permisos, eventos, pantallas y reportes afectados. Si toca más de 3 módulos, replantea.</li><li><strong>Contrato:</strong> define DTO, ruta, evento y errores antes de código. Nunca inventes nombres fuera de R03.</li><li><strong>Datos:</strong> migración aditiva con índices y constraints nombrados; sin rename ni drop en el mismo cambio.</li><li><strong>Dominio:</strong> implementa la regla con prueba unitaria propia; sin lógica en controlador ni job.</li><li><strong>Aplicación:</strong> caso de uso transaccional, idempotente y observable.</li><li><strong>Presentacion:</strong> ruta con FormRequest, Policy y Resource; sin exponer modelos.</li><li><strong>Eventos:</strong> pública por outbox con <code>event_type</code> versionado dentro de la transacción.</li><li><strong>UI:</strong> si hay pantalla nueva, usa el componente compartido; un solo mapa por vista operativa.</li><li><strong>Flags:</strong> despliega apagado; documenta el flag y su condicion de retiro.</li><li><strong>Pruebas:</strong> unidad, integración con PostgreSQL real, concurrencia en lo que mueve dinero o estado.</li><li><strong>Documentacion:</strong> actualiza R01, R02/R03 si cambio el contrato, memoria y bitácora en el mismo commit.</li><li><strong>Observabilidad:</strong> agrega SLI, alerta con runbook y panel si aplica.</li><li><strong>Cierre:</strong> auditoria tipo PB-06; sin bloqueantes abiertos no hay cierre.</li></ol>
+<h3>Checklist de impacto (se pega en el PR)</h3>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Si alguna respuesta deja un artefacto sin actualizar, el PR no se fusiona.</caption><thead><tr><th>Pregunta</th><th>Si la respuesta es si</th></tr></thead><tbody><tr><td>Crea una tabla o columna</td><td>Migración aditiva + R03 actualizado</td></tr><tr><td>Expone o cambia un endpoint</td><td>R02 actualizado + prueba de contrato + versión revisada</td></tr><tr><td>Pública o consume un evento</td><td>event_type versionado + prueba de contrato</td></tr><tr><td>Mueve dinero o inventario</td><td>Idempotencia + transacción + prueba de concurrencia</td></tr><tr><td>Muestra datos de otra persona o tenant</td><td>Policy + prueba con dos tenants</td></tr><tr><td>Agrega una pantalla operativa</td><td>Un solo mapa + estado vacio + estado de error</td></tr><tr><td>Agrega una dependencia externa</td><td>ADR + justificacion de peso + plan de fallo</td></tr><tr><td>Toca más de 3 módulos</td><td>Replantear el diseño antes de codificar</td></tr></tbody></table></div>
+</section><section class="block" id="s12"><h2><span class="n">12</span>Definition of Ready y Definition of Done de funcionalidad</h2>
+<h3>Definition of Ready (antes de empezar)</h3>
+<ul><li>Resultado observable escrito en una frase, con criterio de aceptación binario.</li><li>Módulo dueño identificado y punto de extensión decidido (nuevo, existente o módulo nuevo con ADR).</li><li>Contratos nombrados: tablas, rutas, eventos y permisos, alineados con R02/R03.</li><li>Impacto en las 8 plataformas identificado (que cambia en web, apps, paneles).</li><li>Presupuesto de cambio dentro de 12 archivos y 3 módulos; si no, dividido.</li><li>Datos de prueba definidos; sin datos personales reales.</li></ul>
+<h3>Definition of Done (para cerrar)</h3>
+<ul><li>Prueba que falla si se rompe la regla de negocio, y suite completa en verde.</li><li>PHPStan nivel 8 y Pint sin hallazgos; ESLint/TS estricto en web y móvil.</li><li>Contrato de API y diccionario de datos actualizados en el mismo commit.</li><li>Migración aditiva probada en staging con rollback documentado.</li><li>Flag apagado verificado: el sistema se comporta igual que antes.</li><li>Observabilidad: log con request_id, SLI y alerta con runbook si aplica.</li><li>R01, memoria y bitácora actualizados; sin TODOs en rutas críticas.</li></ul>
+<div class="callout ok">Una funcionalidad 'casi lista' no se despliega encendida. Se despliega apagada, y se enciende cuando cumple el DoD completo. Esa es la diferencia entre crecer y romperse.</div>
+</section><section class="block" id="s13"><h2><span class="n">13</span>Escalabilidad: señales, umbrales y acciones</h2><div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Escalar por señal, no por miedo ni por incidente.</caption><thead><tr><th>Señal medible</th><th>Umbral</th><th>Accion inmediata</th><th>Accion estructural</th></tr></thead><tbody><tr><td>Profundidad de cola Horizon</td><td>> 1 000 durante 5 min</td><td>Escalar workers</td><td>Separar colas por dominio (dispatch, notify, media)</td></tr><tr><td>p95 de consulta de catálogo</td><td>> 150 ms</td><td>Revisar plan y cache</td><td>Índice compuesto + réplica de lectura</td></tr><tr><td>Ofertas de despacho sin aceptar</td><td>> 3 min en zona con riders</td><td>Ampliar radio con aprobacion</td><td>Revisar estrategia y turnos</td></tr><tr><td>Filas en rider_locations</td><td>> 50 M por particion anual</td><td>Verificar retención</td><td>Particion mensual + agregados</td></tr><tr><td>Tasa de 5xx</td><td>> 1% durante 5 min</td><td>Rollback del ultimo despliegue</td><td>Prueba de carga en CI y limite de conexiones</td></tr><tr><td>Latencia de Reverb</td><td>> 2 s en eventos</td><td>Resincronizar clientes por polling</td><td>Segunda instancia y canales por zona</td></tr><tr><td>Uso de disco de base</td><td>> 75%</td><td>Rotar y archivar</td><td>Ampliar volumen y politica de retención</td></tr><tr><td>Lag de réplica</td><td>> 5 s</td><td>Enviar lecturas al primario</td><td>Revisar escritura por lote y red</td></tr><tr><td>Costo de WhatsApp</td><td>> presupuesto mensual</td><td>Bajar plantillas no críticas</td><td>Priorizar push y correo como fallback</td></tr></tbody></table></div></section><section class="block" id="s14"><h2><span class="n">14</span>Cómo consumir este corpus con OpenCode</h2>
+<p>No se lee todo: se lee lo que la tarea necesita. Esta tabla evita cargar contexto innecesario.</p>
+<div class="table-wrap"><table><caption class="small" style="text-align:left;padding:8px 12px">Contexto por referencia: la ruta basta, no se pega el documento.</caption><thead><tr><th>Tipo de tarea</th><th>Documentos obligatorios</th><th>Documento auxiliar</th></tr></thead><tbody><tr><td>Scaffold o estructura</td><td>AGENTS.md, R11 (02–03), R05</td><td>E00</td></tr><tr><td>Modelo de datos</td><td>R03, R11 (10), E01</td><td>R02</td></tr><tr><td>Endpoint nuevo</td><td>R02, R03, R06 (PB-02), R11 (07)</td><td>E02/E03</td></tr><tr><td>Variante de negocio</td><td>R11 (05), R06 (PB-03)</td><td>Etapa del dominio</td></tr><tr><td>Cambio de esquema</td><td>R03, R11 (06), R06 (PB-04)</td><td>R08</td></tr><tr><td>Bug en producción</td><td>R08, R06 (PB-05)</td><td>E21</td></tr><tr><td>Cierre de etapa</td><td>R06 (PB-06), R01, R11 (12)</td><td>Bitácora de la etapa</td></tr><tr><td>Infraestructura</td><td>R11 (08–09), E21, R08</td><td>E22</td></tr></tbody></table></div>
+<div class="callout info">El corpus esta disenado para leerse por secciones y por referencias. Un agente que recibe rutas concretas trabaja mejor y cuesta menos que uno que recibe 34 documentos completos.</div>
+<div class="callout rule"><b>Vigencia.</b> Este documento es la base estructural vigente desde v2.2.0. Cualquier cambio a estas reglas requiere un ADR nuevo que derogue el criterio anterior; no se edita en silencio.</div>
+</section><section class="block" id="s15"><h2><span class="n">15</span>Gate legal del Definition of Done (DoR y DoD)</h2>
+<p><strong>Propósito.</strong> Todo entregable que implique tratamiento de datos personales o toma de
+"
+"decisiones automatizadas pasa por el filtro legal antes de considerarse terminado.</p>
+<p><strong>Definition of Ready (DoR).</strong> Antes de iniciar un ticket que involucre datos personales, el
+"
+"equipo cumple cuatro pasos:</p>
+<ol><li>Identificar la base legal: Ley 787 de Protección de Datos Personales, consentimiento o interés legítimo.</li><li>Definir la categoría del dato: pública, interna, confidencial o restrictida.</li><li>Designar responsable y encargado del tratamiento.</li><li>Establecer plazo de retención y criterio de borrado.</li></ol>
+<p><strong>Definition of Done (DoD).</strong> Un ticket se cierra solo si:</p>
+<ol><li>Cumple el DoR legal.</li><li>Cada dato tiene clasificación declarada.</li><li>La política RLS del tenant está definida y probada.</li><li>Hay responsable nombrado para una eventual brecha.</li><li>El runbook de fuga de datos de R08 está enlazado.</li></ol>
+<div class="callout warn"><b>Regla.</b> Lo incompleto que toca requisitos legales se despliega apagado con <code>config/flags.php</code> y se activa por escrito después de la revisión legal.</div>
+</section>
+    <!-- Continuidad del corpus -->
+    <nav class="doc-pager" aria-label="Documentos anterior y siguiente">
+      <a class="pager-btn pager-prev" href="R10_Reporte_Intervencion.html">
+        <span class="pager-label">Anterior · R10</span>
+        <span class="pager-title">Reporte de intervención</span>
+      </a>
+      <a class="pager-btn pager-center" href="index.html"><span class="pager-label">Corpus</span><span class="pager-title">Índice general</span></a>
+
+    </nav>
+
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+          </main>
+        </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="sidebar sidebar-sticky">
+          <div class="sidebar-widget">
+            <h2 class="widget-title">En este documento</h2>
+            <nav class="toc" aria-label="Índice del documento">
+              <ol><li><a href="#s00">Diagnóstico del escaneo</a></li><li><a href="#s01">Principios y reglas duras</a></li><li><a href="#s02">Estructura de repositorios</a></li><li><a href="#s03">Dependencias y fronteras</a></li><li><a href="#s04">Contextos delimitados</a></li><li><a href="#s05">Puntos de extensión</a></li><li><a href="#s06">Evolución sin ruptura</a></li><li><a href="#s07">Contratos transversales</a></li><li><a href="#s08">NFR y presupuestos</a></li><li><a href="#s09">Infraestructura y continuidad</a></li><li><a href="#s10">Modelo canónico</a></li><li><a href="#s11">Playbook post-v1</a></li><li><a href="#s12">DoR y DoD</a></li><li><a href="#s13">Escalabilidad</a></li><li><a href="#s14">Consumo con OpenCode</a></li><li><a href="#s15">Gate legal del DoD</a></li></ol>
+            </nav>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Accesos directos</h2>
+            <ul class="sidebar-quick-links">
+              <li><a href="index.html"><i class="fa fa-angle-right"></i>Índice del corpus</a></li>
+              <li><a href="E00_Gobierno_Arquitectura_Ecosistema.html"><i class="fa fa-angle-right"></i>E00 · Gobierno y arquitectura</a></li>
+              <li><a href="R01_Matriz_Trazabilidad.html"><i class="fa fa-angle-right"></i>R01 · Matriz de trazabilidad</a></li>
+              <li><a href="R06_Playbook_Prompts.html"><i class="fa fa-angle-right"></i>R06 · Playbook de prompts</a></li>
+              <li><a href="R11_Blueprint_Ingenieria_Extensibilidad.html" aria-current="page"><i class="fa fa-angle-right"></i>R11 · Blueprint de extensibilidad</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Estado del corpus</h2>
+            <ul class="meta-list">
+              <li><span>Versión</span><strong>v2.3.2</strong></li>
+              <li><span>Revisión</span><strong>2026-12-08</strong></li>
+              <li><span>Etapas</span><strong>24</strong></li>
+              <li><span>Referencias</span><strong>12</strong></li>
+              <li><span>Estado</span><strong class="ok">Documento vivo</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-contact">
+            <h2>Thimpson Express</h2>
+            <p>Corpus documental de ingeniería del ecosistema logístico, marketplace, subastas y SaaS multi-tenant con operación inicial en Ocotal.</p>
+            <p><i class="fa fa-code-branch"></i> v2.3.2 · revisión 2026-12-08</p>
+            <p><i class="fa fa-file-alt"></i> 24 etapas · 12 referencias · 36 documentos</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-link">
+            <h2>Etapas</h2>
+            <a href="E00_Gobierno_Arquitectura_Ecosistema.html">E00 · Gobierno y arquitectura</a>
+            <a href="E01_Base_Datos_PostgreSQL.html">E01 · Base de datos</a>
+            <a href="E02_API_REST_Core.html">E02 · API REST core</a>
+            <a href="E04_Panel_Administrativo_Laravel.html">E04 · Panel administrativo</a>
+            <a href="E08_App_Web_Publica_Base.html">E08 · App Web pública</a>
+            <a href="E12_App_Cliente_React_Native.html">E12 · App Cliente</a>
+            <a href="E20_QA_Testing_Estrés.html">E20 · QA y pruebas</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-link">
+            <h2>Referencias</h2>
+            <a href="R00_Mapa_Mental_Ecosistema.html">R00 · Mapa mental</a>
+            <a href="R01_Matriz_Trazabilidad.html">R01 · Matriz de trazabilidad</a>
+            <a href="R02_Contratos_API.html">R02 · Contratos de API</a>
+            <a href="R06_Playbook_Prompts.html">R06 · Playbook de prompts</a>
+            <a href="R09_Plan_Maestro_Roadmap.html">R09 · Plan maestro</a>
+            <a href="R11_Blueprint_Ingenieria_Extensibilidad.html">R11 · Blueprint de ingeniería</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-contact">
+            <h2>Regla de oro</h2>
+            <p>Si una etapa no aparece en la matriz de trazabilidad (R01), no existe para el resto del equipo.</p>
+            <p><i class="fa fa-shield-alt"></i> Documento vivo: se actualiza, no se elimina.</p>
+            <p><i class="fa fa-users"></i> Equipo Thimpson Express</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-menu">
+      <div class="f-menu">
+        <a href="index.html">Inicio</a>
+        <a href="E00_Gobierno_Arquitectura_Ecosistema.html">Gobierno</a>
+        <a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a>
+        <a href="R02_Contratos_API.html">Contratos</a>
+        <a href="R06_Playbook_Prompts.html">Prompts</a>
+        <a href="R09_Plan_Maestro_Roadmap.html">Roadmap</a>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>&copy; 2026 Servicio Express Thimpson · Corpus documental v2.3.2. Documento vivo: se actualiza, no se elimina.</p>
+    </div>
+  </div>
+</div><!-- /wrapper -->
+
+<a class="back-to-top" href="#" aria-label="Volver arriba"><i class="fa fa-angle-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
+</body>
+</html>

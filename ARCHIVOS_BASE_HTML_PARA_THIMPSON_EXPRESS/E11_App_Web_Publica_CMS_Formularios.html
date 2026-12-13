@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Especificación de nivel empresarial de la etapa 11: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizad">
+<meta name="generator" content="Thimpson Docs Engine v2.3.2">
+<title>Etapa 11 · App Web Pública: CMS programable y formularios inteligentes · Servicio Express Thimpson</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<!-- Design System -->
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrapper">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-lg-5 col-md-6">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-mark">TE</span>
+              <span class="logo-copy">
+                <span class="logo-title">Thimpson Express</span>
+                <span class="logo-sub">Documentación de ingeniería · v2.3.2</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-7 col-md-6 d-none d-md-block">
+          <div class="row justify-content-end g-0">
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-layer-group"></i></div>
+                <div class="top-bar-text">
+                  <h3>24 etapas · 12 referencias</h3>
+                  <p>Corpus documental completo</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-code-branch"></i></div>
+                <div class="top-bar-text">
+                  <h3>v2.3.2 · 2026-12-08</h3>
+                  <p>Última revisión publicada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Nav Bar -->
+  <div class="nav-bar">
+    <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="index.html">Menú</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCorpus" aria-controls="navbarCorpus" aria-expanded="false" aria-label="Mostrar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCorpus">
+          <div class="navbar-nav">
+            <a class="nav-link" href="index.html">Inicio</a>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Etapas</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="E00_Gobierno_Arquitectura_Ecosistema.html"><span class="code-tag">E00</span>Gobierno, arquitectura y decisiones del ecosistema</a>
+              <a class="dropdown-item" href="E01_Base_Datos_PostgreSQL.html"><span class="code-tag">E01</span>Base de datos PostgreSQL, multi-tenancy y modelo relacional</a>
+              <a class="dropdown-item" href="E02_API_REST_Core.html"><span class="code-tag">E02</span>API REST core: dominio, capas y contratos</a>
+              <a class="dropdown-item" href="E03_API_Gateway_Seguridad.html"><span class="code-tag">E03</span>API Gateway, autenticación y seguridad perimetral</a>
+              <a class="dropdown-item" href="E04_Panel_Administrativo_Laravel.html"><span class="code-tag">E04</span>Panel administrativo Laravel: migración y núcleo operativo</a>
+              <a class="dropdown-item" href="E05_Panel_Administrativo_Modulos_Operativos.html"><span class="code-tag">E05</span>Panel administrativo: módulos operativos, despacho y agente de IA</a>
+              <a class="dropdown-item" href="E06_Panel_Negocios_Laravel.html"><span class="code-tag">E06</span>Panel de negocios Laravel: núcleo multi-tenant</a>
+              <a class="dropdown-item" href="E07_Panel_Negocios_Modulos_Avanzados.html"><span class="code-tag">E07</span>Panel de negocios: inventario avanzado, promociones y reportes</a>
+              <a class="dropdown-item" href="E08_App_Web_Publica_Base.html"><span class="code-tag">E08</span>App Web Pública: base, SEO, accesibilidad y suscripción</a>
+              <a class="dropdown-item" href="E09_App_Web_Publica_Marketplace.html"><span class="code-tag">E09</span>App Web Pública: marketplace y checkout con delivery obligatorio</a>
+              <a class="dropdown-item" href="E10_App_Web_Publica_Subastas.html"><span class="code-tag">E10</span>App Web Pública: subastas, pujas y republicación</a>
+              <a class="dropdown-item active" href="E11_App_Web_Publica_CMS_Formularios.html"><span class="code-tag">E11</span>App Web Pública: CMS programable y formularios inteligentes</a>
+              <a class="dropdown-item" href="E12_App_Cliente_React_Native.html"><span class="code-tag">E12</span>App Cliente React Native: paridad móvil y experiencia de pedido</a>
+              <a class="dropdown-item" href="E13_App_Conductor_React_Native.html"><span class="code-tag">E13</span>App Conductor React Native: carga de trabajo y ganancias</a>
+              <a class="dropdown-item" href="E14_App_Negocios_React_Native.html"><span class="code-tag">E14</span>App Negocios React Native: gestión móvil del negocio</a>
+              <a class="dropdown-item" href="E15_Chatbot_Web_IA.html"><span class="code-tag">E15</span>Chatbot web con IA: captación y creación de solicitudes</a>
+              <a class="dropdown-item" href="E16_Chatbot_WhatsApp_Cloud_API.html"><span class="code-tag">E16</span>Chatbot WhatsApp Cloud API: mismo cerebro, otro canal</a>
+              <a class="dropdown-item" href="E17_Motor_Asignacion_Logistica.html"><span class="code-tag">E17</span>Motor de asignación logística: geografía, capacidad y equidad</a>
+              <a class="dropdown-item" href="E18_Tiempo_Real_Colas_Notificaciones.html"><span class="code-tag">E18</span>Tiempo real, colas y notificaciones</a>
+              <a class="dropdown-item" href="E19_Planes_Suscripciones_Facturacion.html"><span class="code-tag">E19</span>Planes, suscripciones y facturación</a>
+              <a class="dropdown-item" href="E20_QA_Testing_Estrés.html"><span class="code-tag">E20</span>QA, testing y pruebas de estrés</a>
+              <a class="dropdown-item" href="E21_CI_CD_DevOps_Observabilidad.html"><span class="code-tag">E21</span>CI/CD, DevOps y observabilidad</a>
+              <a class="dropdown-item" href="E22_Seguridad_Privacidad_Cumplimiento.html"><span class="code-tag">E22</span>Seguridad, privacidad y cumplimiento</a>
+              <a class="dropdown-item" href="E23_Operacion_Lanzamiento_Ocotal.html"><span class="code-tag">E23</span>Operación, piloto y lanzamiento en Ocotal</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Referencias</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="R00_Mapa_Mental_Ecosistema.html"><span class="code-tag">R00</span>Mapa mental del ecosistema</a>
+              <a class="dropdown-item" href="R01_Matriz_Trazabilidad.html"><span class="code-tag">R01</span>Matriz de trazabilidad</a>
+              <a class="dropdown-item" href="R02_Contratos_API.html"><span class="code-tag">R02</span>Contratos de API</a>
+              <a class="dropdown-item" href="R03_Diccionario_Datos.html"><span class="code-tag">R03</span>Diccionario de datos</a>
+              <a class="dropdown-item" href="R04_ADR_Decisiones.html"><span class="code-tag">R04</span>ADRs</a>
+              <a class="dropdown-item" href="R05_Glosario_Convenciones.html"><span class="code-tag">R05</span>Glosario y convenciones</a>
+              <a class="dropdown-item" href="R06_Playbook_Prompts.html"><span class="code-tag">R06</span>Playbook de prompts</a>
+              <a class="dropdown-item" href="R07_Memoria_Contexto.html"><span class="code-tag">R07</span>Memoria y contexto</a>
+              <a class="dropdown-item" href="R08_Runbooks_SRE.html"><span class="code-tag">R08</span>Runbooks</a>
+              <a class="dropdown-item" href="R09_Plan_Maestro_Roadmap.html"><span class="code-tag">R09</span>Plan maestro y roadmap</a>
+              <a class="dropdown-item" href="R10_Reporte_Intervencion.html"><span class="code-tag">R10</span>Reporte de intervención</a>
+              <a class="dropdown-item" href="R11_Blueprint_Ingenieria_Extensibilidad.html"><span class="code-tag">R11</span>Blueprint de ingeniería y extensibilidad</a>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="navbar-nav">
+            <a class="btn-nav" href="R01_Matriz_Trazabilidad.html"><i class="fa fa-sitemap"></i>Matriz de trazabilidad</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <!-- Page Header -->
+  <div class="page-header page-header-hero">
+    <div class="container-fluid">
+      <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
+      <h1>Etapa 11 · App Web Pública: CMS programable y formularios inteligentes</h1>
+      <p class="lead">Especificación de nivel empresarial de la etapa 11: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizados para OpenCode. Plataforma: Plataforma 4 · App Web Pública.</p>
+      <div class="badges"><span class="badge">Etapa 11</span><span class="badge info">Plataforma 4 · App Web Pública</span><span class="badge">4-ThimpsonExpressAppWeb</span><span class="badge warn">Alta · autonomía del negocio sin tocar código</span><span class="badge ok">Documento vivo</span></div>
+      <div class="crumbs"><a href="index.html">Índice</a> / <a href="index.html#s01">Etapas</a> / E11</div>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="single">
+    <div class="container-fluid">
+      <div class="row g-4">
+        <!-- Main -->
+        <div class="col-lg-9">
+          <main id="contenido">
+<section class="block" id="s00"><h2><span class="n">00</span>Ficha de control</h2><div class="table-wrap"><table><thead><tr><th>Atributo</th><th>Valor</th></tr></thead><tbody><tr><td>Identificador</td><td><code>E11</code> · prompt pack <code>P-11-B</code>, <code>P-11-H</code>, <code>P-11-A</code></td></tr><tr><td>Plataforma</td><td><span class="pill p4">Plataforma 4 · App Web Pública</span></td></tr><tr><td>Repositorio</td><td><code>4-ThimpsonExpressAppWeb</code></td></tr><tr><td>Fase / Sprint</td><td>Fase 3 · Cara al público · Sprints 23–25 (semanas 45–50)</td></tr><tr><td>Criticidad</td><td>Alta · autonomía del negocio sin tocar código</td></tr><tr><td>Responsable</td><td>Backend Senior + Contenido</td></tr><tr><td>Depende de</td><td>E08, E02</td></tr><tr><td>Habilita a</td><td>E04, E05, E15</td></tr><tr><td>Entorno de referencia</td><td>Local → Staging → Producción (Ocotal)</td></tr><tr><td>Estado</td><td>Abierto · documentación viva</td></tr></tbody></table></div><div class="kpi"><div class="box"><div class="v">&lt; 5 min</div><div class="l">publicar un cambio de contenido</div></div><div class="box"><div class="v">0</div><div class="l">contenidos vencidos visibles</div></div><div class="box"><div class="v">9</div><div class="l">tareas atómicas</div></div><div class="box"><div class="v">5</div><div class="l">criterios de aceptación</div></div></div><div class="callout rule"><b>Regla.</b> Esta ficha es el contrato operativo de la etapa. Si cambia el repositorio, el responsable o la criticidad, se actualiza aquí y en la matriz de trazabilidad (<code>R01</code>) en el mismo commit.</div></section><section class="block hi" id="s01"><h2><span class="n">01</span>Frontera de responsabilidad</h2>
+<div class="callout rule"><b>Regla de oro de la etapa.</b> El contenido es dato, no código. El super administrador debe poder publicar, programar y retirar contenido sin un despliegue. Si cambiar un banner requiere un programador, el CMS falló.</div>
+<h3>Qué entra en esta etapa</h3><ul><li>Bloques de contenido: texto, imagen, banner, tarjetas, FAQ, aviso.</li><li>Programación por rango de fechas con zona horaria de Nicaragua.</li><li>Vista previa con token temporal y no indexable.</li><li>Versionado y restauración de bloques.</li><li>Formularios dinámicos: campos, validaciones, condicionales y plantillas.</li><li>Recepción de envíos, notificación al equipo y registro en la bandeja.</li><li>Caché por bloque y por página con invalidación dirigida.</li><li>Catálogo de formularios por servicio y por campaña.</li></ul>
+<h3>Qué queda explícitamente fuera</h3><ul><li>Editor visual tipo página completa (se evalúa post-lanzamiento).</li><li>IA de generación de contenido (fase posterior).</li><li>Publicación multi-idioma.</li></ul>
+<h3>Contratos con otras etapas</h3>
+<div class="table-wrap"><table><thead><tr><th>Etapa / Plataforma</th><th>Tipo de relación</th><th>Contrato</th></tr></thead><tbody><tr><td>E04/E05</td><td>Provee</td><td>Pantallas de administración y bandeja de envíos</td></tr><tr><td>E08</td><td>Extiende</td><td>Páginas y componentes públicos</td></tr><tr><td>E15</td><td>Consume</td><td>Formularios como entrada del chatbot</td></tr><tr><td>E18</td><td>Consume</td><td>Notificación de nuevos envíos</td></tr></tbody></table></div>
+<div class="callout warn"><b>Frontera dura.</b> Ninguna plataforma lee ni escribe tablas de otra por fuera de la API. Toda frontera se cruza con un contrato versionado y un actor autenticado. Si una tarea exige romper esta regla, la tarea está mal definida: se corrige el diseño, no la regla.</div>
+</section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
+La web pública necesita cambiar constantemente: promociones de temporada, avisos de cobertura, banners de fechas festivas, formularios nuevos para servicios que aparecen. Hacerlo por despliegue es lento y riesgoso. Esta etapa construye un CMS de bloques con programación por rango de fechas y formularios dinámicos que el administrador configura sin programar. Se cuida lo que suele romperse en estos sistemas: caché que muestra contenido vencido, vista previa que se filtra al público, formularios que pierden envíos y bloques que se solapan en el tiempo.
+<h3>Diagrama de flujo de la etapa</h3>
+<pre>Administrador --&gt; Bloque --&gt; Programación (desde/hasta) --&gt; Publicación
+                                        |
+                                   Caché por bloque
+                                        |
+Público --&gt; Página --&gt; Bloques vigentes (según now() en America/Managua)
+                                        |
+Formulario dinámico --&gt; validación --&gt; envío --&gt; bandeja E05 + notificación
+                                        |
+                                   vista previa (token, noindex)</pre>
+
+<div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
+</section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
+<p><strong>Objetivo específico.</strong> Construir un CMS de bloques programables y un motor de formularios dinámicos que permita al super administrador operar la web pública sin despliegues, con caché consistente y vista previa segura.</p>
+<h3>Resultados clave medibles (KR)</h3><ul><li>Publicación y despublicación de contenido en menos de 5 minutos sin deploy.</li><li>Programación por fecha con expiración automática y cero contenidos vencidos visibles.</li><li>Formularios configurables con validación, campos condicionales y envío a la bandeja de E05.</li><li>Vista previa privada con token y sin indexación.</li><li>Invalidación de caché dirigida: un cambio no purga todo el sitio.</li><li>Historial de versiones por bloque con restauración.</li></ul>
+<h3>Fuera de objetivo</h3>
+<p class="small">Todo lo que no esté en los KR de arriba no se implementa en esta etapa, aunque sea
+útil. Se registra como idea en el backlog del proyecto para no contaminar el alcance.</p>
+</section><section class="block" id="s04"><h2><span class="n">04</span>Arquitectura de la etapa</h2>
+<div class="table-wrap"><table><thead><tr><th>Componente</th><th>Responsabilidad única</th><th>Tecnología</th><th>Notas de diseño</th></tr></thead><tbody><tr><td>Bloques</td><td>Unidad de contenido reutilizable</td><td>Tabla + componentes Blade</td><td>Un bloque no conoce la página que lo usa</td></tr><tr><td>Programación</td><td>Vigencia temporal</td><td>Rango con exclusión de solapamiento</td><td>Evaluación en servidor</td></tr><tr><td>Caché</td><td>Rendimiento de lectura</td><td>Redis con tags por bloque</td><td>Purga dirigida al guardar</td></tr><tr><td>Formularios</td><td>Captura estructurada</td><td>Esquema JSON validado</td><td>Versionado del esquema</td></tr><tr><td>Envíos</td><td>Recepción confiable</td><td>Transacción + cola</td><td>Nunca se pierde un envío por fallo de correo</td></tr><tr><td>Vista previa</td><td>Revisión sin publicar</td><td>Token firmado temporal</td><td>No indexable, no cacheada</td></tr></tbody></table></div>
+<h3>Decisiones que condicionan la implementación</h3><ul><li><strong>Bloques atómicos, no páginas completas.</strong> Más reutilización y menos duplicación.</li><li><strong>El contenido vive en la base, no en archivos Blade.</strong> Cambiarlo no requiere deploy.</li><li><strong>La programación se evalúa con hora del servidor</strong> en America/Managua.</li><li><strong>El envío se guarda primero, se notifica después.</strong> La notificación nunca bloquea la captura.</li></ul>
+<div class="callout rule"><b>Sesgo arquitectónico.</b> Preferimos monolito modular sobre microservicios en esta fase: un solo despliegue por repositorio, límites por módulo y contratos internos explícitos. La extracción a servicios solo se justifica cuando exista una medición que demuestre el cuello de botella.</div>
+
+<h3>Reglas de extensibilidad (obligatorias en toda etapa)</h3>
+<p>Estas reglas existen para que la plataforma crezca por adición y no por reescritura. Se verifican en
+revisión de código; un PR que las viola se rechaza aunque funcione.</p>
+<ol>
+<li><strong>Abierto/cerrado.</strong> Agregar un tipo de servicio, un proveedor de pago, un canal de
+ notificación o un tipo de bloque de CMS no puede exigir modificar el núcleo: se registra en un
+ <em>registro de extensión</em> (config o tabla de códigos) y se implementa contra una interfaz.</li>
+<li><strong>Dependencias en una sola dirección.</strong> Presentación → Aplicación → Dominio ←
+ Infraestructura. El Dominio no conoce Laravel, HTTP, Eloquent ni el mapa. La infraestructura
+ implementa interfaces del dominio; nunca al revés.</li>
+<li><strong>Un módulo, un dueño del dato.</strong> Solo el módulo propietario escribe sus tablas. Los
+ demás leen a través de su contrato (servicio de aplicación o evento).</li>
+<li><strong>Contratos antes que implementación.</strong> Toda funcionalidad nueva define primero su
+ contrato de entrada/salida (DTO + evento) y después el código.</li>
+<li><strong>Aditivo por defecto.</strong> Cambios de esquema, API y eventos son aditivos. Si requieren
+ ruptura: migración expand/contract, versión nueva y periodo de coexistencia.</li>
+<li><strong>Sin lógica de negocio en controladores, componentes de UI ni jobs.</strong> Controladores
+ orquestan; jobs encolan; la regla vive en el dominio y tiene prueba propia.</li>
+<li><strong>Idempotencia y reintento.</strong> Todo consumidor de webhook, job de cola y operación que
+ mueva dinero debe ser idempotente por clave explícita.</li>
+<li><strong>Observabilidad por defecto.</strong> Cada caso de uso emite log estructurado con
+ <code>request_id</code>, <code>tenant_id</code> y resultado; sin datos personales.</li>
+<li><strong>Feature flag para lo incompleto.</strong> Lo que no está listo se despliega apagado
+ (<code>config/flags.php</code>), nunca en rama eterna.</li>
+<li><strong>Presupuesto de cambio.</strong> Si una tarea obliga a tocar más de 3 módulos, el diseño está
+ mal: se replantea antes de escribir código.</li>
+</ol>
+
+
+
+</section><section class="block" id="s05"><h2><span class="n">05</span>Modelo de datos involucrado</h2>
+<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>cms.cms_blocks</code></td><td>Contenido versionado</td><td>Slug, tipo, payload JSON, estado</td></tr><tr><td><code>cms.cms_schedules</code></td><td>Vigencia por bloque</td><td>EXCLUDE de solapamiento por bloque</td></tr><tr><td><code>cms.cms_block_versions</code></td><td>Historial</td><td>Restauración por versión</td></tr><tr><td><code>cms.form_templates</code></td><td>Plantilla de formulario</td><td>Versión de esquema</td></tr><tr><td><code>cms.form_fields</code></td><td>Campos y validaciones</td><td>Orden, condicionales, obligatoriedad</td></tr><tr><td><code>cms.form_submissions</code></td><td>Envíos</td><td>Estado, origen, asignación</td></tr><tr><td><code>cms.form_submission_values</code></td><td>Respuestas</td><td>Una fila por campo, tipada</td></tr></tbody></table></div>
+
+
+<h3>Invariantes de datos</h3><ul><li>Un bloque no puede tener dos programaciones activas solapadas.</li><li>Toda versión publicada conserva el autor y la fecha.</li><li>Un envío guardado no se pierde aunque falle la notificación.</li><li>La vista previa nunca aparece en sitemap ni en caché pública.</li></ul>
+<div class="callout rule">El diccionario completo de columnas, tipos y políticas de retención vive en <code>R03_Diccionario_Datos.html</code>. Este documento define solo lo que la etapa toca.</div>
+</section><section class="block" id="s06"><h2><span class="n">06</span>Contratos de API y superficie expuesta</h2>
+<div class="table-wrap"><table><thead><tr><th>Método</th><th>Ruta</th><th>Propósito</th><th>Autorización</th></tr></thead><tbody><tr><td>GET</td><td>/api/v1/cms/blocks</td><td>Bloques vigentes</td><td>Pública (cacheada)</td></tr><tr><td>POST</td><td>/api/v1/admin/cms/blocks</td><td>Crear bloque</td><td>Permiso cms.manage</td></tr><tr><td>PUT</td><td>/api/v1/admin/cms/blocks/{id}</td><td>Editar bloque</td><td>Permiso cms.manage</td></tr><tr><td>POST</td><td>/api/v1/admin/cms/blocks/{id}/schedule</td><td>Programar vigencia</td><td>Permiso cms.manage</td></tr><tr><td>POST</td><td>/api/v1/admin/cms/blocks/{id}/preview</td><td>Generar vista previa</td><td>Permiso cms.manage</td></tr><tr><td>GET</td><td>/api/v1/cms/forms/{slug}</td><td>Esquema del formulario</td><td>Pública</td></tr><tr><td>POST</td><td>/api/v1/forms/{slug}/submissions</td><td>Enviar formulario</td><td>Pública + throttle + anti-spam</td></tr><tr><td>GET</td><td>/api/v1/admin/forms/submissions</td><td>Bandeja de envíos</td><td>Permiso requests.view</td></tr></tbody></table></div>
+<h3>Formato de error esperado</h3>
+<pre>{
+  "error": {
+    "code": "ORDER_STATE_INVALID",
+    "message": "La orden no permite esta transición.",
+    "details": { "from": "delivered", "to": "in_transit" },
+    "request_id": "req_01J8Z8Q9K2"
+  }
+}</pre>
+<h3>Reglas de contrato</h3><ul><li>Versionado en la ruta: <code>/api/v1/...</code>. Nunca se rompe un contrato existente.</li><li>Paginación por cursor, no por offset, en colecciones grandes.</li><li>Idempotency-Key obligatorio en POST que crean dinero, órdenes o pujas.</li><li>Toda respuesta incluye <code>request_id</code> para trazabilidad.</li></ul>
+</section><section class="block" id="s07"><h2><span class="n">07</span>Reglas de negocio y casos límite</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regla</th><th>Verificación</th></tr></thead><tbody><tr><td>CMS-01</td><td>Ningún contenido vencido se muestra al público.</td><td>Prueba con reloj simulado</td></tr><tr><td>CMS-02</td><td>La programación usa America/Managua, no UTC del navegador.</td><td>Prueba de cambio de día</td></tr><tr><td>CMS-03</td><td>La vista previa requiere token válido y no se indexa.</td><td>Revisión de cabeceras y robots</td></tr><tr><td>CMS-04</td><td>Al guardar un bloque se invalida solo su caché.</td><td>Prueba de purga dirigida</td></tr><tr><td>CMS-05</td><td>Todo envío queda persistido antes de notificar.</td><td>Prueba con cola caída</td></tr><tr><td>CMS-06</td><td>Un formulario con esquema inválido no se publica.</td><td>Validación de esquema</td></tr></tbody></table></div>
+<h3>Casos límite que deben estar cubiertos</h3><ul><li>Bloque programado para las 00:00 del 25 de diciembre: aparece exactamente a esa hora local.</li><li>Dos bloques del mismo slot programados por error: la restricción de exclusión lo impide.</li><li>Cambio de contenido en hora pico: la purga dirigida no tumba el sitio.</li><li>Envío duplicado por doble clic: se detecta por token de formulario.</li></ul>
+
+<h3>Solicitudes de servicio del público (funcionalidades clave)</h3>
+<ul>
+<li><strong>Tipos de servicio:</strong> mandado, delivery, encomienda, viaje expreso, transporte, acarreo y
+ mudanza; cada uno con flujo propio (paradas, ítems, peso/volumen, pasajeros).</li>
+<li><strong>Solicitud express:</strong> origen/destino, tipo de vehículo, número de pasajeros, notas; precio
+ calculado por paradas (C$40/parada) o manual según tipo.</li>
+<li><strong>Seguimiento:</strong> estado en vivo, posición del rider en mapa, ETA, prueba de entrega (foto/firma).</li>
+<li><strong>Reprogramación y cancelación:</strong> ventanas de cancelación sin costo, reasignación si el rider
+ no llega.</li>
+<li><strong>Pago:</strong> en efectivo o digital; comprobante; propina opcional.</li>
+<li><strong>Calificación:</strong> rating bilateral cliente↔rider con comentario moderado.</li>
+<li><strong>Historial:</strong> todas las solicitudes del cliente con filtros y reorden.</li>
+</ul>
+
+
+<div class="callout warn"><b>Cierre de brecha.</b> Un caso límite sin prueba es una promesa, no una garantía. Cada elemento de esta lista debe aparecer como prueba en la sección 10 con su identificador.</div>
+</section><section class="block" id="s08"><h2><span class="n">08</span>Plan de ejecución</h2>
+<p class="small">Orden de ejecución quirúrgico: cada tarea deja el repositorio en estado desplegable.
+No se abre la siguiente sin verificación de la anterior.</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tarea</th><th>Salida verificable</th><th>Estimación</th><th>Depende de</th></tr></thead><tbody><tr><td><code>T-11.01</code></td><td>Modelar bloques, versiones y programación.</td><td>Migraciones + modelos</td><td>1.5 d</td><td>—</td></tr><tr><td><code>T-11.02</code></td><td>Implementar CRUD de bloques con editor simple.</td><td>Pantalla de administración</td><td>2 d</td><td>T-11.01</td></tr><tr><td><code>T-11.03</code></td><td>Implementar vista previa con token y noindex.</td><td>Preview segura</td><td>1 d</td><td>T-11.02</td></tr><tr><td><code>T-11.04</code></td><td>Implementar caché por bloque con purga dirigida.</td><td>Caché + pruebas</td><td>1.5 d</td><td>T-11.02</td></tr><tr><td><code>T-11.05</code></td><td>Implementar motor de formularios dinámicos.</td><td>Esquema + render</td><td>2.5 d</td><td>T-11.01</td></tr><tr><td><code>T-11.06</code></td><td>Implementar validación condicional y anti-spam.</td><td>Reglas + pruebas</td><td>1.5 d</td><td>T-11.05</td></tr><tr><td><code>T-11.07</code></td><td>Integrar envíos con la bandeja de E05 y notificaciones.</td><td>Flujo completo</td><td>1.5 d</td><td>T-11.05</td></tr><tr><td><code>T-11.08</code></td><td>Implementar historial y restauración de versiones.</td><td>Versionado</td><td>1 d</td><td>T-11.01</td></tr><tr><td><code>T-11.09</code></td><td>Pruebas de expiración, caché y concurrencia de envíos.</td><td>Suite + reporte</td><td>1.5 d</td><td>T-11.04</td></tr></tbody></table></div>
+<h3>Puertas de calidad por tarea</h3><ul><li>La tarea compila y pasa el análisis estático antes de cerrarse.</li><li>Cada tarea termina con commit atómico y mensaje Conventional Commits.</li><li>La bitácora (sección 15) se actualiza en el mismo commit que el código.</li><li>Si una tarea crece más de 1.5 días, se parte: el tamaño es un riesgo, no un mérito.</li></ul>
+</section><section class="block hi" id="s09"><h2><span class="n">09</span>Prompts quirúrgicos para OpenCode</h2>
+<div class="callout warn"><b>Protocolo de uso.</b> Orden de uso: <strong>construcción → endurecimiento → auditoría</strong>. Un prompt por sesión. No encadenar los tres en la misma conversación: el contexto acumulado degrada la precisión y multiplica el costo en tokens.</div>
+
+<h3>Protocolo de sesión con OpenCode</h3>
+<ol>
+<li><strong>Una etapa por sesión.</strong> Abre una sesión nueva por prompt. El historial largo es
+el principal enemigo de la precisión y el principal consumidor de tokens.</li>
+<li><strong>Contexto por referencia, no por pegado.</strong> Indica archivos concretos
+(<code>@app/Services/...</code>) en lugar de pegar código. El agente lee lo que necesita; pegar
+código duplica el contexto y lo desactualiza.</li>
+<li><strong>Primero reconocimiento, después escritura.</strong> Exige un breve plan (máximo 10
+líneas) y la lista de archivos que se tocarán antes de cualquier edición.</li>
+<li><strong>Un prompt, un objetivo.</strong> Si necesitas dos cosas distintas, son dos prompts.
+Mezclar "implementa" con "refactoriza" produce diffs inrevisables.</li>
+<li><strong>Verificación al final del prompt.</strong> Todo prompt termina con comandos exactos
+que el agente debe ejecutar y con el formato del resumen final.</li>
+<li><strong>Si el agente se desvía, se detiene.</strong> No se corrige sobre la marcha con diez
+mensajes: se cierra la sesión y se relanza el prompt con el alcance más estrecho.</li>
+</ol>
+
+
+<h3>Economía de tokens (reglas para escribir prompts)</h3>
+<ul>
+<li><strong>Regla del 60/40.</strong> El prompt debe ser 60% restricciones y contratos, 40% contexto.
+El relleno narrativo es lo primero que sobra.</li>
+<li><strong>Prohibido pegar el documento completo.</strong> Se pasan identificadores, rutas y
+contratos; nunca las 15 secciones del documento.</li>
+<li><strong>Vocabulario estable.</strong> Usa los mismos nombres que el modelo de datos
+(<code>orders</code>, <code>order_stops</code>, <code>dispatch_offers</code>). La ambigüedad de
+nombres cuesta tokens en correcciones.</li>
+<li><strong>Presupuesto declarado.</strong> Fija un techo (por ejemplo, "no más de 400 líneas
+netas nuevas"). Los límites explícitos reducen la sobreproducción.</li>
+<li><strong>Salida acotada.</strong> Pide diff y resumen, no la reimpresión de archivos completos.</li>
+<li><strong>Sin duplicar reglas.</strong> Las reglas globales viven en <code>AGENTS.md</code>; en el
+prompt solo se citan las que esta tarea necesita.</li>
+</ul>
+
+<h3>Pack de prompts de la etapa</h3>
+<div class="prompt"><div class="ph"><span class="id">P-11-B</span><span class="name">CMS programable y formularios dinámicos</span><span class="when">etapa 11</span><span class="spacer"></span><button type="button" data-copy="pre-P-11-B">Copiar</button></div><pre id="pre-P-11-B">## ROL
+Backend Senior Laravel con experiencia en CMS y contenido programable.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E11 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Zona horaria de operación: America/Managua. Moneda: NIO.
+- El contenido se administra desde el panel (E04/E05).
+- Los envíos alimentan la bandeja única de E05.
+
+## OBJETIVO
+Entregar CMS de bloques con programación por fechas, versionado, caché dirigida y formularios configurables.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- app/Domain/Cms/*
+- app/Domain/Forms/*
+- resources/views/public/blocks/*
+- tests/Feature/Cms/*
+
+## PROHIBIDO
+- Guardar contenido en archivos del repositorio
+- Purgar toda la caché en cada guardado
+- Permitir HTML arbitrario sin sanitizar
+- Indexar la vista previa
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Bloques atómicos y reutilizables; el contenido en base de datos.
+- Programación con exclusión de solapamiento y hora local.
+- Sanitización estricta del HTML permitido.
+- Envío persistido antes de cualquier notificación.
+
+## PASOS
+1. Modela bloques, versiones y programaciones con restricción de solapamiento.
+2. Implementa CRUD y editor con sanitización.
+3. Implementa vista previa con token temporal y noindex.
+4. Implementa caché por bloque y purga dirigida.
+5. Implementa el motor de formularios con esquema validado.
+6. Implementa condicionales, validación y anti-spam.
+7. Integra envíos con la bandeja y notificaciones.
+8. Prueba expiración exacta, purga y envíos concurrentes.
+
+## VERIFICACIÓN OBLIGATORIA
+- php artisan test --testsuite=Cms
+- Prueba con reloj simulado en el cambio de fecha
+- Verificación de purga dirigida
+- Prueba de envío con cola detenida
+
+## CRITERIOS DE ACEPTACIÓN
+- Cero contenidos vencidos visibles.
+- Publicación sin deploy.
+- Vista previa no indexable.
+- Envíos nunca perdidos.
+
+## FORMATO DE ENTREGA
+Módulos CMS y formularios con evidencia.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Máximo 35 archivos.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div><div class="prompt"><div class="ph"><span class="id">P-11-H</span><span class="name">Endurecimiento, pruebas y observabilidad</span><span class="when">misma sesión, inmediatamente después del prompt de construcción</span><span class="spacer"></span><button type="button" data-copy="pre-P-11-H">Copiar</button></div><pre id="pre-P-11-H">## ROL
+Ingeniero de Calidad y SRE Senior con criterio de producción.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E11 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Etapa 11 ya implementada en 4-ThimpsonExpressAppWeb.
+- No agregues funcionalidad de negocio: solo robustez, pruebas y evidencia.
+- Toda prueba nueva debe fallar si se rompe la regla que protege.
+
+## OBJETIVO
+Cerrar la etapa 11 con pruebas ejecutables, métricas y evidencia verificable.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- tests/ de 4-ThimpsonExpressAppWeb
+- config/ y .env.example
+- docs/ de la etapa
+
+## PROHIBIDO
+- Eliminar o debilitar aserciones para que pasen las pruebas
+- Silenciar excepciones con try/catch vacíos o @ts-ignore
+- Agregar dependencias sin justificar peso y mantenimiento
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Una prueba por criterio de aceptación, nombrada con el ID del criterio.
+- Los casos límite de la sección 8 se convierten en pruebas de regresión.
+- Las pruebas de estrés declaran usuarios concurrentes, duración y umbral de error.
+
+## PASOS
+1. Lista los criterios de aceptación y mapéalos a archivos de prueba existentes o nuevos.
+2. Escribe pruebas unitarias de las reglas de negocio centrales de la etapa.
+3. Escribe pruebas de integración contra PostgreSQL real, nunca contra mocks de la base de datos.
+4. Agrega la prueba de estrés con umbral explícito y registra el resultado en la bitácora.
+5. Instrumenta las métricas de la sección 13 (SLI) y deja un panel o consulta documentada.
+6. Registra riesgos residuales que no se pudieron cerrar.
+
+## VERIFICACIÓN OBLIGATORIA
+- Suite unitaria en verde con cobertura de las reglas críticas.
+- Suite de integración en verde contra base de datos real.
+- Prueba de estrés ejecutada y resultado anexado (no estimado).
+- php artisan test / npm test / flutter test según corresponda, sin omisiones.
+
+## CRITERIOS DE ACEPTACIÓN
+- ('Publicación sin deploy.', 'Prueba de cambio en caliente')
+- ('Programación exacta.', 'Prueba con reloj simulado')
+- ('Formularios configurables.', 'Formulario creado desde el panel')
+- ('Vista previa aislada.', 'Verificación de robots y caché')
+- ('Envíos íntegros.', 'Conteo antes y después de fallo simulado')
+
+## FORMATO DE ENTREGA
+Matriz criterio → prueba → resultado y archivo de evidencia.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Máximo 12 archivos tocados y 400 líneas netas nuevas. Si el trabajo excede cualquiera de los dos limites, divide la tarea y pide confirmacion.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div><div class="prompt"><div class="ph"><span class="id">P-11-A</span><span class="name">Auditoría de cierre de etapa</span><span class="when">antes de marcar la etapa como cerrada y antes de cada release</span><span class="spacer"></span><button type="button" data-copy="pre-P-11-A">Copiar</button></div><pre id="pre-P-11-A">## ROL
+Tech Lead Auditor y Red Team. Tono implacable, sin cortesías.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E11 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Revisa exclusivamente la etapa 11 y sus fronteras.
+- No reescribas la solución completa: entrega hallazgos priorizados y parches mínimos.
+- Si algo no puede verificarse, se reporta como NO VERIFICADO, nunca como correcto.
+
+## OBJETIVO
+Demostrar que la etapa es segura, mantenible y operable, o bloquear el cierre.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- todo el árbol de 4-ThimpsonExpressAppWeb
+- este documento como contrato
+
+## PROHIBIDO
+- Aprobar por cortesía
+- Reportar como probado algo solo compilado
+- Sugerir refactors fuera del alcance de la etapa
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Cada hallazgo lleva severidad (Bloqueante/Alta/Media/Baja), evidencia y parche propuesto.
+- Verifica autorización por tenant en cada endpoint listado en la sección 6.
+- Busca N+1, consultas sin índice, escrituras sin transacción y carreras de concurrencia.
+- Contrasta el resultado contra la Definición de Terminado de la sección 14.
+
+## PASOS
+1. Recorre la lista de verificación de seguridad de la sección 11.
+2. Ejecuta las consultas de EXPLAIN sobre las operaciones de mayor volumen.
+3. Revisa idempotencia, reintentos y manejo de errores de cada contrato externo.
+4. Compara la bitácora contra el repositorio: todo cambio debe tener evidencia.
+5. Emite veredicto: APTO, APTO CON CONDICIONES o NO APTO, con la lista de bloqueantes.
+
+## VERIFICACIÓN OBLIGATORIA
+- Salida de EXPLAIN anexada
+- Lista de endpoints y su control de tenant
+- Veredicto firmado con fecha
+
+## CRITERIOS DE ACEPTACIÓN
+- Cero hallazgos bloqueantes abiertos.
+- Todos los riesgos de severidad alta tienen mitigación verificada.
+- La bitácora refleja el estado real del repositorio.
+
+## FORMATO DE ENTREGA
+Informe de auditoría en tabla: Gravedad | Ubicación | Hallazgo | Solución | Estado.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Máximo 12 archivos tocados y 400 líneas netas nuevas. Si el trabajo excede cualquiera de los dos limites, divide la tarea y pide confirmacion.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div>
+</section><section class="block" id="s10"><h2><span class="n">10</span>Estrategia de pruebas y aceptación</h2>
+<div class="grid"><div class="card"><h4>Unitarias</h4><ul><li>Evaluación de vigencia.</li><li>Sanitización de HTML.</li><li>Validación condicional de campos.</li></ul></div><div class="card"><h4>Integración</h4><ul><li>Bloque vencido no aparece.</li><li>Purga dirigida afecta solo al bloque.</li><li>Envío persiste con cola caída.</li><li>Versionado restaura contenido previo.</li></ul></div><div class="card"><h4>Estrés y concurrencia</h4><ul><li>1 000 lecturas/min de bloques cacheados sin golpear la base.</li><li>500 envíos simultáneos sin pérdida.</li></ul></div></div>
+<h3>Criterios de aceptación (verificables)</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Criterio</th><th>Evidencia esperada</th></tr></thead><tbody><tr><td><code>AC-11.01</code></td><td>Publicación sin deploy.</td><td>Prueba de cambio en caliente</td></tr><tr><td><code>AC-11.02</code></td><td>Programación exacta.</td><td>Prueba con reloj simulado</td></tr><tr><td><code>AC-11.03</code></td><td>Formularios configurables.</td><td>Formulario creado desde el panel</td></tr><tr><td><code>AC-11.04</code></td><td>Vista previa aislada.</td><td>Verificación de robots y caché</td></tr><tr><td><code>AC-11.05</code></td><td>Envíos íntegros.</td><td>Conteo antes y después de fallo simulado</td></tr></tbody></table></div>
+
+<h3>Política de pruebas del ecosistema</h3>
+<ul>
+<li><strong>Pirámide invertida controlada:</strong> muchas pruebas de regla de negocio (rápidas), pruebas
+de integración contra PostgreSQL real para repositorios y transacciones, y pocas pruebas E2E de los
+flujos que mueven dinero o estados.</li>
+<li><strong>Prohibido mockear la base de datos</strong> en pruebas de integración: los errores
+reales aparecen en constraints, transacciones y bloqueos, no en el mock.</li>
+<li><strong>Cada bug corregido deja una prueba de regresión</strong> nombrada con el ID del incidente.</li>
+<li><strong>Pruebas de concurrencia obligatorias</strong> en: pujas, asignación de órdenes, webhooks de
+pago, creación de órdenes y cualquier contador de inventario.</li>
+<li><strong>Umbral de calidad:</strong> 85% de cobertura global, 90% en lógica financiera y acceso a
+datos. La cobertura es un piso, no una meta.</li>
+<li><strong>Datos de prueba deterministas</strong> con factories y seeds versionados; nada de datos
+reales de clientes en entornos de prueba.</li>
+</ul>
+
+
+<div class="callout warn"><b>Lo que no se acepta como prueba.</b> "Debería funcionar", una captura sin
+fecha, un test comentado, un <code>skip</code> sin issue asociado, o un resultado de estrés estimado
+en lugar de medido. Si no hay medición, se reporta como no verificado.</div>
+
+</section><section class="block" id="s11"><h2><span class="n">11</span>Seguridad y cumplimiento de la etapa</h2>
+<ul><li>Sanitización de HTML y lista blanca de etiquetas.</li><li>Token de vista previa de un solo uso y expiración corta.</li><li>Anti-spam en formularios públicos.</li><li>Auditoría de cambios de contenido.</li></ul>
+<h3>Controles mínimos heredados del ecosistema</h3><ul><li>Autorización por política en cada endpoint, jamás por ocultamiento en la interfaz.</li><li>Validación de entrada con FormRequest / zod / class-validator; nunca confiar en el cliente.</li><li>Secretos solo en variables de entorno; prohibido en el repositorio y en logs.</li><li>Consultas parametrizadas vía ORM o Query Builder; SQL crudo solo con bindings.</li><li>Registro de auditoría para toda acción administrativa o que mueva dinero.</li></ul>
+<div class="callout rule">El marco completo de privacidad y cumplimiento (Ley 787 de Protección de Datos Personales, Ley 822 de Concertación Tributaria, Ley 185 - Código del Trabajo y reglas de conservación contable) se desarrolla en <code>E22_Seguridad_Privacidad_Cumplimiento.html</code>.</div>
+</section><section class="block" id="s12"><h2><span class="n">12</span>Observabilidad, métricas y SLO</h2>
+<div class="table-wrap"><table><thead><tr><th>Indicador (SLI)</th><th>Objetivo (SLO)</th><th>Cómo se mide</th></tr></thead><tbody><tr><td>Contenidos vencidos visibles</td><td>0</td><td>Consulta programada</td></tr><tr><td>Tiempo de publicación</td><td>&lt; 5 min</td><td>Medición de flujo</td></tr><tr><td>Envíos perdidos</td><td>0</td><td>Conciliación diaria</td></tr><tr><td>Aciertos de caché</td><td>&gt; 90% en páginas públicas</td><td>Redis stats</td></tr></tbody></table></div>
+
+<h3>Reglas de observabilidad</h3>
+<ul>
+<li><strong>Todo request tiene <code>request_id</code></strong> y aparece en logs estructurados JSON.</li>
+<li><strong>Logs con nivel correcto:</strong> <code>error</code> solo para fallos que requieren acción
+humana; el resto es ruido que encarece el diagnóstico.</li>
+<li><strong>Sin datos personales en logs</strong> (teléfono, correo, dirección, documento). Se enmascaran.</li>
+<li><strong>Alertas accionables:</strong> cada alerta apunta a un runbook de <code>R08</code>. Alerta sin
+runbook se elimina o se documenta.</li>
+<li><strong>Retención:</strong> métricas 90 días, logs 30 días, trazas 7 días, auditoría 5 años.</li>
+</ul>
+
+<h3>Métricas de negocio de la etapa</h3><ul><li>Campañas publicadas</li><li>Envíos por formulario</li><li>Conversión por bloque</li></ul>
+</section><section class="block" id="s13"><h2><span class="n">13</span>Riesgos y mitigaciones</h2>
+<div class="table-wrap"><table><thead><tr><th>Riesgo</th><th>Severidad</th><th>Impacto si ocurre</th><th>Mitigación y disparador</th></tr></thead><tbody><tr><td>Caché muestra contenido vencido</td><td><span class="tag-bad">Alta</span></td><td>Promociones falsas y reclamos</td><td>Purga por evento + verificación de vigencia en render</td></tr><tr><td>HTML malicioso en contenido</td><td><span class="tag-bad">Alta</span></td><td>XSS en la web pública</td><td>Sanitización con lista blanca</td></tr><tr><td>Formularios que pierden envíos</td><td><span class="tag-warn">Media</span></td><td>Pérdida de solicitudes y clientes</td><td>Persistir antes de notificar</td></tr></tbody></table></div>
+<div class="callout warn">Un riesgo sin disparador definido no se monitorea. Si el disparador se activa, se abre incidente y se actualiza esta tabla el mismo día.</div>
+</section><section class="block" id="s14"><h2><span class="n">14</span>Definición de Terminado (DoD)</h2>
+<ul><li>CMS operativo con programación y versionado.</li><li>Formularios configurables y conectados a la bandeja.</li><li>Caché dirigida verificada.</li><li>Vista previa segura.</li><li>Manual del administrador publicado.</li></ul>
+<h3>Lo que NO cuenta como terminado</h3><ul><li>Compila pero no tiene pruebas de la regla de negocio.</li><li>Funciona en local sin evidencia en staging.</li><li>La bitácora o la matriz de trazabilidad quedaron desactualizadas.</li><li>Hay TODOs en rutas críticas o código comentado sin referencia a un issue.</li></ul>
+</section><section class="block" id="s15"><h2><span class="n">15</span>Artefactos, evidencias y bitácora</h2>
+<h3>Artefactos obligatorios</h3><ul><li>Módulos CMS y forms</li><li>Manual del administrador</li><li>Suite de pruebas</li><li>Reporte de caché</li></ul>
+
+<h3>Regla de evidencia</h3>
+<p>Una afirmación sin evidencia se trata como falsa. Cada entregable se acompaña de: ruta del archivo,
+comando ejecutado y salida (o captura) que demuestra el resultado. La bitácora registra commit,
+fecha, responsable y estado. La documentación se actualiza en el mismo commit que el código: si la
+documentación va después, no va.</p>
+
+<h3>Bitácora de avance</h3>
+<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cambio</th><th>Responsable</th><th>Evidencia (commit / artefacto)</th><th>Estado</th></tr></thead><tbody><tr><td>2026-12-05</td><td>Reescritura de élite del documento E11 (v2.0.0).</td><td>Equipo Thimpson Express</td><td>Commit documental</td><td>Vigente</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</section><section class="block" id="s16"><h2><span class="n">16</span>Navegación y continuidad</h2><div class="table-wrap"><table><thead><tr><th>Siguiente paso</th><th>Documento</th></tr></thead><tbody><tr><td>E15 · Chatbot web</td><td>E15_Chatbot_Web_IA.html</td></tr><tr><td>E05 · Bandeja operativa</td><td>E05_Panel_Administrativo_Modulos_Operativos.html</td></tr><tr><td>E22 · XSS y cumplimiento</td><td>E22_Seguridad_Privacidad_Cumplimiento.html</td></tr></tbody></table></div><div class="callout ok">Al cerrar esta etapa, actualiza <code>R07_Memoria_Contexto.html</code> y <code>R01_Matriz_Trazabilidad.html</code>. Ese es el mecanismo que permite que otra persona —o tú en tres meses— retome el proyecto sin reconstruir el contexto desde cero.</div></section>
+    <!-- Continuidad del corpus -->
+    <nav class="doc-pager" aria-label="Documentos anterior y siguiente">
+      <a class="pager-btn pager-prev" href="E10_App_Web_Publica_Subastas.html">
+        <span class="pager-label">Anterior · E10</span>
+        <span class="pager-title">App Web Pública: subastas, pujas y republicación</span>
+      </a>
+      <a class="pager-btn pager-center" href="index.html"><span class="pager-label">Corpus</span><span class="pager-title">Índice general</span></a>
+      <a class="pager-btn pager-next" href="E12_App_Cliente_React_Native.html">
+        <span class="pager-label">Siguiente · E12</span>
+        <span class="pager-title">App Cliente React Native: paridad móvil y experiencia de pedido</span>
+      </a>
+    </nav>
+
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+          </main>
+        </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="sidebar sidebar-sticky">
+          <div class="sidebar-widget">
+            <h2 class="widget-title">En este documento</h2>
+            <nav class="toc" aria-label="Índice del documento">
+              <ol><li><a href="#s00">Ficha de control</a></li><li><a href="#s01">Frontera de responsabilidad</a></li><li><a href="#s02">Resumen ejecutivo</a></li><li><a href="#s03">Objetivos y KR</a></li><li><a href="#s04">Arquitectura</a></li><li><a href="#s05">Modelo de datos</a></li><li><a href="#s06">Contratos de API</a></li><li><a href="#s07">Reglas y casos límite</a></li><li><a href="#s08">Plan de ejecución</a></li><li><a href="#s09">Prompts OpenCode</a></li><li><a href="#s10">Pruebas y aceptación</a></li><li><a href="#s11">Seguridad</a></li><li><a href="#s12">Observabilidad</a></li><li><a href="#s13">Riesgos</a></li><li><a href="#s14">Definición de Terminado</a></li><li><a href="#s15">Artefactos y bitácora</a></li><li><a href="#s16">Navegación</a></li></ol>
+            </nav>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Accesos directos</h2>
+            <ul class="sidebar-quick-links">
+              <li><a href="index.html"><i class="fa fa-angle-right"></i>Índice del corpus</a></li>
+              <li><a href="E00_Gobierno_Arquitectura_Ecosistema.html"><i class="fa fa-angle-right"></i>E00 · Gobierno y arquitectura</a></li>
+              <li><a href="R01_Matriz_Trazabilidad.html"><i class="fa fa-angle-right"></i>R01 · Matriz de trazabilidad</a></li>
+              <li><a href="R06_Playbook_Prompts.html"><i class="fa fa-angle-right"></i>R06 · Playbook de prompts</a></li>
+              <li><a href="R11_Blueprint_Ingenieria_Extensibilidad.html"><i class="fa fa-angle-right"></i>R11 · Blueprint de extensibilidad</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Estado del corpus</h2>
+            <ul class="meta-list">
+              <li><span>Versión</span><strong>v2.3.2</strong></li>
+              <li><span>Revisión</span><strong>2026-12-08</strong></li>
+              <li><span>Etapas</span><strong>24</strong></li>
+              <li><span>Referencias</span><strong>12</strong></li>
+              <li><span>Estado</span><strong class="ok">Documento vivo</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-contact">
+            <h2>Thimpson Express</h2>
+            <p>Corpus documental de ingeniería del ecosistema logístico, marketplace, subastas y SaaS multi-tenant con operación inicial en Ocotal.</p>
+            <p><i class="fa fa-code-branch"></i> v2.3.2 · revisión 2026-12-08</p>
+            <p><i class="fa fa-file-alt"></i> 24 etapas · 12 referencias · 36 documentos</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-link">
+            <h2>Etapas</h2>
+            <a href="E00_Gobierno_Arquitectura_Ecosistema.html">E00 · Gobierno y arquitectura</a>
+            <a href="E01_Base_Datos_PostgreSQL.html">E01 · Base de datos</a>
+            <a href="E02_API_REST_Core.html">E02 · API REST core</a>
+            <a href="E04_Panel_Administrativo_Laravel.html">E04 · Panel administrativo</a>
+            <a href="E08_App_Web_Publica_Base.html">E08 · App Web pública</a>
+            <a href="E12_App_Cliente_React_Native.html">E12 · App Cliente</a>
+            <a href="E20_QA_Testing_Estrés.html">E20 · QA y pruebas</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-link">
+            <h2>Referencias</h2>
+            <a href="R00_Mapa_Mental_Ecosistema.html">R00 · Mapa mental</a>
+            <a href="R01_Matriz_Trazabilidad.html">R01 · Matriz de trazabilidad</a>
+            <a href="R02_Contratos_API.html">R02 · Contratos de API</a>
+            <a href="R06_Playbook_Prompts.html">R06 · Playbook de prompts</a>
+            <a href="R09_Plan_Maestro_Roadmap.html">R09 · Plan maestro</a>
+            <a href="R11_Blueprint_Ingenieria_Extensibilidad.html">R11 · Blueprint de ingeniería</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-contact">
+            <h2>Regla de oro</h2>
+            <p>Si una etapa no aparece en la matriz de trazabilidad (R01), no existe para el resto del equipo.</p>
+            <p><i class="fa fa-shield-alt"></i> Documento vivo: se actualiza, no se elimina.</p>
+            <p><i class="fa fa-users"></i> Equipo Thimpson Express</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-menu">
+      <div class="f-menu">
+        <a href="index.html">Inicio</a>
+        <a href="E00_Gobierno_Arquitectura_Ecosistema.html">Gobierno</a>
+        <a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a>
+        <a href="R02_Contratos_API.html">Contratos</a>
+        <a href="R06_Playbook_Prompts.html">Prompts</a>
+        <a href="R09_Plan_Maestro_Roadmap.html">Roadmap</a>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>&copy; 2026 Servicio Express Thimpson · Corpus documental v2.3.2. Documento vivo: se actualiza, no se elimina.</p>
+    </div>
+  </div>
+</div><!-- /wrapper -->
+
+<a class="back-to-top" href="#" aria-label="Volver arriba"><i class="fa fa-angle-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Auditoría crítica — Corpus Thimpson Express</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f7f8fa;color:#16202e;margin:0;padding:24px;line-height:1.7;font-size:18px;}
+h1{font-size:2rem;color:#b91c1c;}h2{color:#92400e;margin-top:28px;}h3{color:#1d4ed8;}
+.card{background:#ffffff;border:1px solid #d7dfea;border-radius:12px;padding:16px;margin:12px 0;}
+table{width:100%;border-collapse:collapse;font-size:1rem;}th,td{border:1px solid #d7dfea;padding:8px;text-align:left;vertical-align:top;}
+th{background:#eef2f8;} .ok{color:#15803d;font-weight:700;} .bad{color:#b91c1c;font-weight:700;} .warn{color:#92400e;font-weight:700;}
+code{background:#eef2f8;padding:1px 4px;border-radius:4px;}
+ul{margin:6px 0 6px 20px;}
+</style>
+</head>
+<body>
+<p style="margin:0 0 18px"><a href="../ARCHIVOS%20BASE%20HTML%20PARA%20THIMPSON%20EXPRESS/index.html">&#8592; Volver al índice</a></p>
+
+<h1>Auditoría crítica — Corpus documental Thimpson Express</h1>
+<p>Versión auditada: <strong>v2.3.1</strong> · Fecha 2026-12-08 · Alcance: todo el directorio (tools, schema, docs, prompts, HTML, memoria).</p>
+
+<h2>1. Veredicto general</h2>
+<div class="card">
+  <p>El corpus es <span class="ok">estructuralmente coherente</span> después de la auditoría: build y verificador pasan con 0 hallazgos y hay 3 pruebas de regresión. Sin embargo, la auditoría encontró <span class="warn">inconsistencias reales</span> entre el modelo de datos, la documentación de E01 y los puntos de extensión de R11. Todas se corrigieron en esta pasada, pero quedan decisiones de diseño que debes validar.</p>
+</div>
+
+<h2>2. Inconsistencias encontradas y cómo se resolvieron</h2>
+<table>
+<tr><th>Sev.</th><th>Archivo</th><th>Hallazgo</th><th>Solución aplicada</th></tr>
+<tr><td class="bad">Alta</td><td>tools/stages_a.py</td><td>E01 listaba en <code>in_scope</code> tablas que no existían en <code>schema/model.yaml</code> (settings, media, feature_flags, geo.*, services, price_rules, order_incidents, rider_profiles, cms_banners, chat_channels, coupons).</td><td>Se recortó <code>in_scope</code> a las tablas reales del modelo. Se eliminaron bloques ER estáticos (<code>er_entities</code>, <code>er_relationships</code>) que contradecían al ER generado.</td></tr>
+<tr><td class="bad">Alta</td><td>schema/model.yaml</td><td>El modelo omitía tablas referenciadas como inmutables o de catálogo: <code>orders.order_status_history</code>, <code>catalog.categories</code>. El esquema <code>geo</code> estaba declarado sin tablas.</td><td>Se agregaron <code>catalog.categories</code> (con <code>category_id</code> en products) y <code>orders.order_status_history</code>. Se eliminó el esquema <code>geo</code> vacío. Se ajustó R05 para no listar <code>geo</code>.</td></tr>
+<tr><td class="warn">Media</td><td>tools/reference_r11.py</td><td>R11 citaba tablas de registro (<code>core.service_types</code>, <code>cms.block_types</code>, <code>cms.form_field_types</code>, <code>ops.report_definitions</code>) que no existen en el modelo.</td><td>Se cambió el registro a <code>config/extensions.php</code>, consistente con el resto de puntos de extensión.</td></tr>
+<tr><td class="warn">Media</td><td>tools/stage_common.py</td><td><code>EXTENSIBILITY_RULES</code> prometía tabla <code>ops.feature_flags</code> inexistente.</td><td>Se cambió a <code>config/flags.php</code>.</td></tr>
+<tr><td class="warn">Media</td><td>tools/render_stage.py</td><td>Solo se renderizaba el primer diagrama ER (de 4 grupos); los demás (<code>er_mermaids</code>) se ignoraban.</td><td>Se agregó el bucle que renderiza todos los grupos Mermaid.</td></tr>
+<tr><td class="warn">Media</td><td>tools/schema_model.py</td><td><code>er_relationships</code> calculaba ON DELETE con una heurística frágil (solo <code>_items</code>).</td><td>Se permite <code>on_delete</code> por columna en el modelo y se usa si está presente.</td></tr>
+<tr><td class="bad">Alta</td><td>tools/verify_links.py</td><td>El verificador no validaba la integridad del modelo (FKs, esquemas vacíos, tenants, stages duplicados).</td><td>Se agregó el bloque <strong>I. Modelo</strong> y 3 pruebas de regresión en <code>tests/test_verify_links.py</code>.</td></tr>
+</table>
+
+<h2>3. Cuestionamiento a tus decisiones (CEO / arquitecto)</h2>
+<ul>
+  <li><strong>Modelo de 105 tablas vs. promesas de E01:</strong> E01 original prometía ~80 tablas adicionales (geo, rider_profiles, settings, media, coupons). Se recortó a 105 tablas reales. <em>Pregunta:</em> ¿aceptas que el modelo actual es el alcance real de v1, o necesitas re-incorporar geo/rider_profiles para el piloto de Ocotal?</li>
+  <li><strong>Rider como usuario:</strong> El modelo usa <code>rider_id → core.users</code>. El ER antiguo usaba <code>rider_profiles</code>. Se eligió el modelo simple. <em>Pregunta:</em> ¿el piloto necesita perfil de rider separado (vehículo, documentos, rating) o basta con atributos en <code>users</code> + <code>user_preferences</code>?</li>
+  <li><strong>Registros como config:</strong> Los puntos de extensión (tipos de servicio, bloques CMS, campos de formulario, reportes) quedan en <code>config/extensions.php</code>, no en tablas. <em>Pregunta:</em> ¿quieres que sean editables en runtime por el panel admin (requiere tablas) o basta con config versionada?</li>
+  <li><strong>24 etapas:</strong> El corpus es muy extenso para un equipo pequeño. <em>Pregunta:</em> ¿se mantiene el plan de 24 etapas o se fusionan E04/E05, E06/E07, E08/E09 para reducir overhead?</li>
+  <li><strong>Solo documentación:</strong> No hay código de aplicación. El corpus es excelente, pero no genera valor hasta que se implemente E00. <em>Recomendación:</em> priorizar E00–E03 antes de seguir documentando.</li>
+</ul>
+
+<h2>4. Cuestionamiento a mi trabajo (el agente)</h2>
+<ul>
+  <li><strong>Verifier estructural, no semántico:</strong> Aunque se agregó el bloque I, el verificador sigue sin detectar prosa inconsistente (ej. un invariante que menciona una tabla inexistente). Se corrigió a mano, pero el próximo cambio puede romperlo de nuevo.</li>
+  <li><strong>Pruebas mínimas:</strong> Solo 3 pruebas de regresión. No cubren mutaciones controladas (inyectar un enlace roto y verificar que falle). Falta un test de "debe fallar".</li>
+  <li><strong>ER parcial:</strong> Los diagramas Mermaid cubren ~35 tablas de 105. El resto no aparece en ningún ER visual. Aceptable para legibilidad, pero debe quedar documentado.</li>
+  <li><strong>ON DELETE heurístico:</strong> Aunque ahora se permite <code>on_delete</code> por columna, la mayoría de FKs no lo declaran y quedan en RESTRICT por defecto. Revisar antes de migrar.</li>
+  <li><strong>OpenAPI incompleto:</strong> Solo 26 recursos publicados; muchos endpoints (pagos, subastas, chat) no tienen schema de request/response detallado. Es un contrato mínimo, no completo.</li>
+</ul>
+
+<h2>5. Archivos que debes comprobar manualmente</h2>
+<table>
+<tr><th>Archivo</th><th>Qué verificar</th><th>Parámetro / secuencia correcta</th></tr>
+<tr><td><code>schema/model.yaml</code></td><td>Tablas, columnas, FKs, enums, stages.</td><td>105 tablas (ahora 107 con categories y order_status_history). Cada FK debe apuntar a tabla existente. Cada tabla multi-tenant debe tener <code>tenant_id</code>. Cada <code>stages</code> debe ser lista de 2 dígitos.</td></tr>
+<tr><td><code>tools/stages_a.py</code> (E01)</td><td><code>in_scope</code>, <code>tables</code>, <code>data_invariants</code>.</td><td>Los tokens en <code>tables</code> (primera columna) deben existir en <code>model.yaml</code>. Los invariants no deben mencionar tablas inexistentes.</td></tr>
+<tr><td><code>tools/reference_r11.py</code></td><td>Puntos de extensión.</td><td>Donde diga "se registra", debe ser <code>config/extensions.php</code> o una tabla real del modelo.</td></tr>
+<tr><td><code>tools/render_stage.py</code></td><td>Secciones 05 (ER).</td><td>Debe renderizar <code>er_mermaid</code> + todos los <code>er_mermaids</code> (4 grupos).</td></tr>
+<tr><td><code>docs/openapi.yaml</code></td><td>Paths y schemas.</td><td>Todo endpoint <code>/api/</code> de las etapas debe estar en <code>paths</code>. Todo <code>$ref</code> debe existir en <code>components.schemas</code>.</td></tr>
+<tr><td><code>docs/index.json</code></td><td>Resumen y tablas.</td><td><code>resumen.tablas = 107</code>, <code>etapas = 24</code>, <code>referencias = 12</code>, <code>prompts = 72</code>.</td></tr>
+<tr><td><code>memory/PROJECT_MEMORY.md</code></td><td>Estado y versión.</td><td>Debe decir v2.3.1 y listar la auditoría.</td></tr>
+<tr><td><code>reportes/</code></td><td>Reportes generados.</td><td>Debe existir al mismo nivel que <code>tools/</code>.</td></tr>
+</table>
+
+<h2>6. Cómo se resolvieron las brechas de lógica</h2>
+<ul>
+  <li><strong>Brecha 1 (modelo vs. docs):</strong> Se eligió el modelo como fuente de verdad y se recortó la documentación para que no prometa tablas inexistentes. Cuando una tabla era claramente necesaria (categories, order_status_history), se agregó al modelo.</li>
+  <li><strong>Brecha 2 (ER estático vs. generado):</strong> Se eliminaron los bloques estáticos de E01 para que el ER provenga exclusivamente de <code>schema_model</code>. Ahora no hay dos verdades.</li>
+  <li><strong>Brecha 3 (esquema geo vacío):</strong> Se eliminó el esquema <code>geo</code> del modelo y de R05. Si se necesita geo en v2, se agrega con tablas reales.</li>
+  <li><strong>Brecha 4 (registros inexistentes):</strong> Se cambió la fuente de registro a <code>config/extensions.php</code>, que ya es el patrón usado en los demás puntos de extensión.</li>
+  <li><strong>Brecha 5 (ER incompleto en HTML):</strong> Se renderizan los 4 grupos Mermaid en lugar de 1.</li>
+  <li><strong>Brecha 6 (verificador ciego):</strong> Se agregó el bloque I y 3 pruebas de regresión. El verificador ahora detecta FKs rotas, esquemas vacíos, tenants sin <code>tenant_id</code> y stages inválidos.</li>
+</ul>
+
+<h2>7. Comandos de verificación ejecutados</h2>
+<pre>PYTHONIOENCODING=utf-8 python tools/build_docs.py
+PYTHONIOENCODING=utf-8 python tools/verify_links.py
+python -m unittest tests.test_verify_links -v</pre>
+<p>Resultado: <span class="ok">build OK · verificador 0 hallazgos · 3 tests OK</span>.</p>
+
+<h2>8. Riesgos residuales</h2>
+<ul>
+  <li>No hay código de aplicación; el corpus no se ha validado contra una implementación real.</li>
+  <li>El verificador sigue siendo estructural: no valida semántica de la prosa.</li>
+  <li>Las pruebas de regresión no incluyen casos negativos (debe fallar).</li>
+  <li>El ON DELETE de la mayoría de FKs queda en RESTRICT por defecto; revisar en migración.</li>
+  <li>OpenAPI es un contrato mínimo (26 recursos); faltan schemas detallados de request/response.</li>
+</ul>
+</body>
+</html>

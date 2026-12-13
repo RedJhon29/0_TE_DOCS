@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Especificación de nivel empresarial de la etapa 20: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizad">
+<meta name="generator" content="Thimpson Docs Engine v2.3.2">
+<title>Etapa 20 · QA, testing y pruebas de estrés · Servicio Express Thimpson</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<!-- Design System -->
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrapper">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-lg-5 col-md-6">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-mark">TE</span>
+              <span class="logo-copy">
+                <span class="logo-title">Thimpson Express</span>
+                <span class="logo-sub">Documentación de ingeniería · v2.3.2</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-7 col-md-6 d-none d-md-block">
+          <div class="row justify-content-end g-0">
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-layer-group"></i></div>
+                <div class="top-bar-text">
+                  <h3>24 etapas · 12 referencias</h3>
+                  <p>Corpus documental completo</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-code-branch"></i></div>
+                <div class="top-bar-text">
+                  <h3>v2.3.2 · 2026-12-08</h3>
+                  <p>Última revisión publicada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Nav Bar -->
+  <div class="nav-bar">
+    <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="index.html">Menú</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCorpus" aria-controls="navbarCorpus" aria-expanded="false" aria-label="Mostrar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCorpus">
+          <div class="navbar-nav">
+            <a class="nav-link" href="index.html">Inicio</a>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Etapas</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="E00_Gobierno_Arquitectura_Ecosistema.html"><span class="code-tag">E00</span>Gobierno, arquitectura y decisiones del ecosistema</a>
+              <a class="dropdown-item" href="E01_Base_Datos_PostgreSQL.html"><span class="code-tag">E01</span>Base de datos PostgreSQL, multi-tenancy y modelo relacional</a>
+              <a class="dropdown-item" href="E02_API_REST_Core.html"><span class="code-tag">E02</span>API REST core: dominio, capas y contratos</a>
+              <a class="dropdown-item" href="E03_API_Gateway_Seguridad.html"><span class="code-tag">E03</span>API Gateway, autenticación y seguridad perimetral</a>
+              <a class="dropdown-item" href="E04_Panel_Administrativo_Laravel.html"><span class="code-tag">E04</span>Panel administrativo Laravel: migración y núcleo operativo</a>
+              <a class="dropdown-item" href="E05_Panel_Administrativo_Modulos_Operativos.html"><span class="code-tag">E05</span>Panel administrativo: módulos operativos, despacho y agente de IA</a>
+              <a class="dropdown-item" href="E06_Panel_Negocios_Laravel.html"><span class="code-tag">E06</span>Panel de negocios Laravel: núcleo multi-tenant</a>
+              <a class="dropdown-item" href="E07_Panel_Negocios_Modulos_Avanzados.html"><span class="code-tag">E07</span>Panel de negocios: inventario avanzado, promociones y reportes</a>
+              <a class="dropdown-item" href="E08_App_Web_Publica_Base.html"><span class="code-tag">E08</span>App Web Pública: base, SEO, accesibilidad y suscripción</a>
+              <a class="dropdown-item" href="E09_App_Web_Publica_Marketplace.html"><span class="code-tag">E09</span>App Web Pública: marketplace y checkout con delivery obligatorio</a>
+              <a class="dropdown-item" href="E10_App_Web_Publica_Subastas.html"><span class="code-tag">E10</span>App Web Pública: subastas, pujas y republicación</a>
+              <a class="dropdown-item" href="E11_App_Web_Publica_CMS_Formularios.html"><span class="code-tag">E11</span>App Web Pública: CMS programable y formularios inteligentes</a>
+              <a class="dropdown-item" href="E12_App_Cliente_React_Native.html"><span class="code-tag">E12</span>App Cliente React Native: paridad móvil y experiencia de pedido</a>
+              <a class="dropdown-item" href="E13_App_Conductor_React_Native.html"><span class="code-tag">E13</span>App Conductor React Native: carga de trabajo y ganancias</a>
+              <a class="dropdown-item" href="E14_App_Negocios_React_Native.html"><span class="code-tag">E14</span>App Negocios React Native: gestión móvil del negocio</a>
+              <a class="dropdown-item" href="E15_Chatbot_Web_IA.html"><span class="code-tag">E15</span>Chatbot web con IA: captación y creación de solicitudes</a>
+              <a class="dropdown-item" href="E16_Chatbot_WhatsApp_Cloud_API.html"><span class="code-tag">E16</span>Chatbot WhatsApp Cloud API: mismo cerebro, otro canal</a>
+              <a class="dropdown-item" href="E17_Motor_Asignacion_Logistica.html"><span class="code-tag">E17</span>Motor de asignación logística: geografía, capacidad y equidad</a>
+              <a class="dropdown-item" href="E18_Tiempo_Real_Colas_Notificaciones.html"><span class="code-tag">E18</span>Tiempo real, colas y notificaciones</a>
+              <a class="dropdown-item" href="E19_Planes_Suscripciones_Facturacion.html"><span class="code-tag">E19</span>Planes, suscripciones y facturación</a>
+              <a class="dropdown-item active" href="E20_QA_Testing_Estrés.html"><span class="code-tag">E20</span>QA, testing y pruebas de estrés</a>
+              <a class="dropdown-item" href="E21_CI_CD_DevOps_Observabilidad.html"><span class="code-tag">E21</span>CI/CD, DevOps y observabilidad</a>
+              <a class="dropdown-item" href="E22_Seguridad_Privacidad_Cumplimiento.html"><span class="code-tag">E22</span>Seguridad, privacidad y cumplimiento</a>
+              <a class="dropdown-item" href="E23_Operacion_Lanzamiento_Ocotal.html"><span class="code-tag">E23</span>Operación, piloto y lanzamiento en Ocotal</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Referencias</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="R00_Mapa_Mental_Ecosistema.html"><span class="code-tag">R00</span>Mapa mental del ecosistema</a>
+              <a class="dropdown-item" href="R01_Matriz_Trazabilidad.html"><span class="code-tag">R01</span>Matriz de trazabilidad</a>
+              <a class="dropdown-item" href="R02_Contratos_API.html"><span class="code-tag">R02</span>Contratos de API</a>
+              <a class="dropdown-item" href="R03_Diccionario_Datos.html"><span class="code-tag">R03</span>Diccionario de datos</a>
+              <a class="dropdown-item" href="R04_ADR_Decisiones.html"><span class="code-tag">R04</span>ADRs</a>
+              <a class="dropdown-item" href="R05_Glosario_Convenciones.html"><span class="code-tag">R05</span>Glosario y convenciones</a>
+              <a class="dropdown-item" href="R06_Playbook_Prompts.html"><span class="code-tag">R06</span>Playbook de prompts</a>
+              <a class="dropdown-item" href="R07_Memoria_Contexto.html"><span class="code-tag">R07</span>Memoria y contexto</a>
+              <a class="dropdown-item" href="R08_Runbooks_SRE.html"><span class="code-tag">R08</span>Runbooks</a>
+              <a class="dropdown-item" href="R09_Plan_Maestro_Roadmap.html"><span class="code-tag">R09</span>Plan maestro y roadmap</a>
+              <a class="dropdown-item" href="R10_Reporte_Intervencion.html"><span class="code-tag">R10</span>Reporte de intervención</a>
+              <a class="dropdown-item" href="R11_Blueprint_Ingenieria_Extensibilidad.html"><span class="code-tag">R11</span>Blueprint de ingeniería y extensibilidad</a>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="navbar-nav">
+            <a class="btn-nav" href="R01_Matriz_Trazabilidad.html"><i class="fa fa-sitemap"></i>Matriz de trazabilidad</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <!-- Page Header -->
+  <div class="page-header page-header-hero">
+    <div class="container-fluid">
+      <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
+      <h1>Etapa 20 · QA, testing y pruebas de estrés</h1>
+      <p class="lead">Especificación de nivel empresarial de la etapa 20: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizados para OpenCode. Plataforma: Transversal.</p>
+      <div class="badges"><span class="badge">Etapa 20</span><span class="badge info">Transversal</span><span class="badge">Todos los repos</span><span class="badge warn">Crítica · puerta de salida a producción</span><span class="badge ok">Documento vivo</span></div>
+      <div class="crumbs"><a href="index.html">Índice</a> / <a href="index.html#s01">Etapas</a> / E20</div>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="single">
+    <div class="container-fluid">
+      <div class="row g-4">
+        <!-- Main -->
+        <div class="col-lg-9">
+          <main id="contenido">
+<section class="block" id="s00"><h2><span class="n">00</span>Ficha de control</h2><div class="table-wrap"><table><thead><tr><th>Atributo</th><th>Valor</th></tr></thead><tbody><tr><td>Identificador</td><td><code>E20</code> · prompt pack <code>P-20-B</code>, <code>P-20-H</code>, <code>P-20-A</code></td></tr><tr><td>Plataforma</td><td><span class="pill tr">Transversal</span></td></tr><tr><td>Repositorio</td><td><code>Todos los repos</code></td></tr><tr><td>Fase / Sprint</td><td>Fase 6 · Calidad · Sprints 42–44 (semanas 83–88)</td></tr><tr><td>Criticidad</td><td>Crítica · puerta de salida a producción</td></tr><tr><td>Responsable</td><td>QA Lead + Tech Lead</td></tr><tr><td>Depende de</td><td>E02, E04, E09, E10, E17</td></tr><tr><td>Habilita a</td><td>E21, E23</td></tr><tr><td>Entorno de referencia</td><td>Local → Staging → Producción (Ocotal)</td></tr><tr><td>Estado</td><td>Abierto · documentación viva</td></tr></tbody></table></div><div class="kpi"><div class="box"><div class="v">≥ 85%</div><div class="l">cobertura global</div></div><div class="box"><div class="v">≥ 90%</div><div class="l">cobertura en lógica financiera y datos</div></div><div class="box"><div class="v">9</div><div class="l">tareas atómicas</div></div><div class="box"><div class="v">5</div><div class="l">criterios de aceptación</div></div></div><div class="callout rule"><b>Regla.</b> Esta ficha es el contrato operativo de la etapa. Si cambia el repositorio, el responsable o la criticidad, se actualiza aquí y en la matriz de trazabilidad (<code>R01</code>) en el mismo commit.</div></section><section class="block hi" id="s01"><h2><span class="n">01</span>Frontera de responsabilidad</h2>
+<div class="callout rule"><b>Regla de oro de la etapa.</b> La calidad no se agrega al final: se construye en paralelo con el código. Pero sin una puerta de salida explícita, el código que se acumula no se puede desplegar con confianza. Esta etapa define la puerta y la deja automatizada.</div>
+<h3>Qué entra en esta etapa</h3><ul><li>Pirámide de pruebas y política por tipo de código.</li><li>PHPUnit para backend, Jest para RN y web, Playwright para E2E.</li><li>PHPStan nivel 8, ESLint estricto, TypeScript strict.</li><li>Gate de cobertura en CI.</li><li>Pruebas de concurrencia para pujas, asignación, pagos y stock.</li><li>Pruebas de estrés con k6 o Artillery y umbrales.</li><li>Auditoría de dependencias (npm audit, composer audit, Snyk).</li><li>Reporte de calidad por release.</li></ul>
+<h3>Qué queda explícitamente fuera</h3><ul><li>Pruebas de seguridad ofensiva avanzada (E22).</li><li>Chaos engineering en producción (fase posterior).</li><li>Pruebas de rendimiento de UI detalladas (se miden en cada etapa).</li></ul>
+<h3>Contratos con otras etapas</h3>
+<div class="table-wrap"><table><thead><tr><th>Etapa / Plataforma</th><th>Tipo de relación</th><th>Contrato</th></tr></thead><tbody><tr><td>E02–E19</td><td>Verifica</td><td>Toda la funcionalidad implementada</td></tr><tr><td>E21</td><td>Ejecuta</td><td>Pipeline de CI/CD</td></tr><tr><td>E23</td><td>Provee</td><td>Reporte para el piloto</td></tr></tbody></table></div>
+<div class="callout warn"><b>Frontera dura.</b> Ninguna plataforma lee ni escribe tablas de otra por fuera de la API. Toda frontera se cruza con un contrato versionado y un actor autenticado. Si una tarea exige romper esta regla, la tarea está mal definida: se corrige el diseño, no la regla.</div>
+</section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
+El proyecto exige pruebas en paralelo desde el primer commit, pero cada equipo puede interpretar 'probado' de forma distinta. Esta etapa unifica: define la pirámide, las herramientas por stack, las métricas de calidad, el gate de cobertura, las pruebas de concurrencia obligatorias y las pruebas de estrés con umbrales medidos. El resultado es un pipeline que bloquea el merge si no se cumple y un reporte de calidad que se publica en cada release.
+<h3>Diagrama de flujo de la etapa</h3>
+<pre>Código (PR) --&gt; análisis estático --&gt; pruebas unitarias --&gt; integración --&gt; cobertura
+        |
+        +--&gt; pruebas de concurrencia --&gt; pruebas de estrés (noche)
+        |
+        +--&gt; auditoría de dependencias
+        |
+        +--&gt; gate: merge solo si todo pasa y cobertura &gt;= umbral
+        |
+        +--&gt; reporte de calidad por release</pre>
+
+<div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
+</section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
+<p><strong>Objetivo específico.</strong> Definir y automatizar la puerta de calidad del ecosistema: pirámide de pruebas, cobertura, concurrencia, estrés, análisis estático y reportes por release.</p>
+<h3>Resultados clave medibles (KR)</h3><ul><li>Cobertura global ≥ 85% y ≥ 90% en lógica financiera y acceso a datos.</li><li>Cero fallos en pruebas de concurrencia de pujas, asignación, pagos y stock.</li><li>Análisis estático sin errores en los 8 repos (PHPStan nivel 8, ESLint estricto).</li><li>Suite completa ejecutada en CI en menos de 15 minutos.</li><li>Pruebas de estrés con umbrales medidos y reportados, no estimados.</li><li>Reporte de calidad publicado en cada release.</li></ul>
+<h3>Fuera de objetivo</h3>
+<p class="small">Todo lo que no esté en los KR de arriba no se implementa en esta etapa, aunque sea
+útil. Se registra como idea en el backlog del proyecto para no contaminar el alcance.</p>
+</section><section class="block" id="s04"><h2><span class="n">04</span>Arquitectura de la etapa</h2>
+<div class="table-wrap"><table><thead><tr><th>Componente</th><th>Responsabilidad única</th><th>Tecnología</th><th>Notas de diseño</th></tr></thead><tbody><tr><td>PHPUnit</td><td>Pruebas de backend</td><td>PHPUnit 11</td><td>Suites separadas por dominio</td></tr><tr><td>Jest</td><td>Pruebas de JS/TS</td><td>Jest + Testing Library</td><td>Componentes y hooks</td></tr><tr><td>Playwright</td><td>E2E</td><td>Playwright</td><td>Flujos críticos de dinero y estado</td></tr><tr><td>PHPStan</td><td>Análisis estático</td><td>Nivel 8</td><td>Sin errores ni warnings</td></tr><tr><td>ESLint</td><td>Análisis estático JS</td><td>Config estricta</td><td>Sin any implícito</td></tr><tr><td>k6</td><td>Estrés</td><td>k6</td><td>Umbrales por endpoint</td></tr><tr><td>Snyk</td><td>Dependencias</td><td>Snyk + npm/composer audit</td><td>Sin vulnerabilidades críticas</td></tr></tbody></table></div>
+<h3>Decisiones que condicionan la implementación</h3><ul><li><strong>Pruebas contra PostgreSQL real</strong> en integración; sin mocks de base de datos.</li><li><strong>Cobertura como piso, no como meta</strong>: 85% global, 90% en dinero y datos.</li><li><strong>Pruebas de concurrencia obligatorias</strong> en pujas, asignación, pagos y stock.</li><li><strong>Estrés nocturno</strong> para no bloquear el desarrollo diario.</li></ul>
+<div class="callout rule"><b>Sesgo arquitectónico.</b> Preferimos monolito modular sobre microservicios en esta fase: un solo despliegue por repositorio, límites por módulo y contratos internos explícitos. La extracción a servicios solo se justifica cuando exista una medición que demuestre el cuello de botella.</div>
+
+<h3>Reglas de extensibilidad (obligatorias en toda etapa)</h3>
+<p>Estas reglas existen para que la plataforma crezca por adición y no por reescritura. Se verifican en
+revisión de código; un PR que las viola se rechaza aunque funcione.</p>
+<ol>
+<li><strong>Abierto/cerrado.</strong> Agregar un tipo de servicio, un proveedor de pago, un canal de
+ notificación o un tipo de bloque de CMS no puede exigir modificar el núcleo: se registra en un
+ <em>registro de extensión</em> (config o tabla de códigos) y se implementa contra una interfaz.</li>
+<li><strong>Dependencias en una sola dirección.</strong> Presentación → Aplicación → Dominio ←
+ Infraestructura. El Dominio no conoce Laravel, HTTP, Eloquent ni el mapa. La infraestructura
+ implementa interfaces del dominio; nunca al revés.</li>
+<li><strong>Un módulo, un dueño del dato.</strong> Solo el módulo propietario escribe sus tablas. Los
+ demás leen a través de su contrato (servicio de aplicación o evento).</li>
+<li><strong>Contratos antes que implementación.</strong> Toda funcionalidad nueva define primero su
+ contrato de entrada/salida (DTO + evento) y después el código.</li>
+<li><strong>Aditivo por defecto.</strong> Cambios de esquema, API y eventos son aditivos. Si requieren
+ ruptura: migración expand/contract, versión nueva y periodo de coexistencia.</li>
+<li><strong>Sin lógica de negocio en controladores, componentes de UI ni jobs.</strong> Controladores
+ orquestan; jobs encolan; la regla vive en el dominio y tiene prueba propia.</li>
+<li><strong>Idempotencia y reintento.</strong> Todo consumidor de webhook, job de cola y operación que
+ mueva dinero debe ser idempotente por clave explícita.</li>
+<li><strong>Observabilidad por defecto.</strong> Cada caso de uso emite log estructurado con
+ <code>request_id</code>, <code>tenant_id</code> y resultado; sin datos personales.</li>
+<li><strong>Feature flag para lo incompleto.</strong> Lo que no está listo se despliega apagado
+ (<code>config/flags.php</code>), nunca en rama eterna.</li>
+<li><strong>Presupuesto de cambio.</strong> Si una tarea obliga a tocar más de 3 módulos, el diseño está
+ mal: se replantea antes de escribir código.</li>
+</ol>
+
+
+
+</section><section class="block" id="s05"><h2><span class="n">05</span>Modelo de datos involucrado</h2>
+<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>qa.test_runs</code></td><td>Ejecuciones de prueba</td><td>Commit, resultado, duración</td></tr><tr><td><code>qa.coverage_snapshots</code></td><td>Cobertura por módulo</td><td>Por release</td></tr><tr><td><code>qa.stress_reports</code></td><td>Resultados de estrés</td><td>Umbral y medición</td></tr><tr><td><code>qa.defect_log</code></td><td>Defectos y regresiones</td><td>ID, severidad, estado</td></tr></tbody></table></div>
+
+
+<h3>Invariantes de datos</h3><ul><li>Toda regresión deja una prueba que falla sin la corrección.</li><li>Toda prueba de estrés declara usuarios, duración y umbral.</li><li>Ningún merge se fusiona con pruebas rojas.</li></ul>
+<div class="callout rule">El diccionario completo de columnas, tipos y políticas de retención vive en <code>R03_Diccionario_Datos.html</code>. Este documento define solo lo que la etapa toca.</div>
+</section><section class="block" id="s06"><h2><span class="n">06</span>Contratos de API y superficie expuesta</h2>
+<div class="table-wrap"><table><thead><tr><th>Método</th><th>Ruta</th><th>Propósito</th><th>Autorización</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>Esta etapa no expone endpoints de negocio.</td><td>—</td></tr><tr><td>CI</td><td>Pipeline</td><td>GitHub Actions por repositorio</td><td>Gate de cobertura y análisis estático</td></tr></tbody></table></div>
+<h3>Formato de error esperado</h3>
+<pre>{
+  "error": {
+    "code": "ORDER_STATE_INVALID",
+    "message": "La orden no permite esta transición.",
+    "details": { "from": "delivered", "to": "in_transit" },
+    "request_id": "req_01J8Z8Q9K2"
+  }
+}</pre>
+<h3>Reglas de contrato</h3><ul><li>Versionado en la ruta: <code>/api/v1/...</code>. Nunca se rompe un contrato existente.</li><li>Paginación por cursor, no por offset, en colecciones grandes.</li><li>Idempotency-Key obligatorio en POST que crean dinero, órdenes o pujas.</li><li>Toda respuesta incluye <code>request_id</code> para trazabilidad.</li></ul>
+</section><section class="block" id="s07"><h2><span class="n">07</span>Reglas de negocio y casos límite</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regla</th><th>Verificación</th></tr></thead><tbody><tr><td>QA-01</td><td>Ningún merge con pruebas rojas o cobertura bajo umbral.</td><td>Regla de rama protegida</td></tr><tr><td>QA-02</td><td>Toda corrección de bug deja una prueba de regresión.</td><td>Revisión de PR</td></tr><tr><td>QA-03</td><td>Toda prueba de estrés declara usuarios, duración y umbral.</td><td>Revisión de prueba</td></tr><tr><td>QA-04</td><td>Análisis estático sin errores en los 8 repos.</td><td>Gate de CI</td></tr><tr><td>QA-05</td><td>Auditoría de dependencias sin vulnerabilidades críticas.</td><td>Gate de CI</td></tr><tr><td>QA-06</td><td>Reporte de calidad publicado en cada release.</td><td>Pipeline de release</td></tr></tbody></table></div>
+<h3>Casos límite que deben estar cubiertos</h3><ul><li>Una prueba inestable (flaky) se trata como fallo: se arregla o se elimina con justificación.</li><li>Un umbral de estrés no alcanzado bloquea el release hasta investigación.</li><li>Una dependencia con vulnerabilidad crítica se actualiza o se justifica por escrito.</li></ul>
+
+
+<div class="callout warn"><b>Cierre de brecha.</b> Un caso límite sin prueba es una promesa, no una garantía. Cada elemento de esta lista debe aparecer como prueba en la sección 10 con su identificador.</div>
+</section><section class="block" id="s08"><h2><span class="n">08</span>Plan de ejecución</h2>
+<p class="small">Orden de ejecución quirúrgico: cada tarea deja el repositorio en estado desplegable.
+No se abre la siguiente sin verificación de la anterior.</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tarea</th><th>Salida verificable</th><th>Estimación</th><th>Depende de</th></tr></thead><tbody><tr><td><code>T-20.01</code></td><td>Definir la pirámide y la política por tipo de código.</td><td>Documento de QA</td><td>1 d</td><td>—</td></tr><tr><td><code>T-20.02</code></td><td>Configurar PHPUnit, Jest y Playwright en los repos.</td><td>Herramientas operativas</td><td>2 d</td><td>T-20.01</td></tr><tr><td><code>T-20.03</code></td><td>Configurar PHPStan nivel 8 y ESLint estricto.</td><td>Análisis estático</td><td>1 d</td><td>T-20.01</td></tr><tr><td><code>T-20.04</code></td><td>Implementar gate de cobertura en CI.</td><td>Pipeline con umbral</td><td>1.5 d</td><td>T-20.03</td></tr><tr><td><code>T-20.05</code></td><td>Escribir pruebas de concurrencia para pujas, asignación, pagos y stock.</td><td>Suites de concurrencia</td><td>3 d</td><td>T-20.01</td></tr><tr><td><code>T-20.06</code></td><td>Diseñar y ejecutar pruebas de estrés con k6.</td><td>Reportes de estrés</td><td>2.5 d</td><td>T-20.05</td></tr><tr><td><code>T-20.07</code></td><td>Configurar auditoría de dependencias en CI.</td><td>Escaneo automático</td><td>1 d</td><td>T-20.03</td></tr><tr><td><code>T-20.08</code></td><td>Publicar reporte de calidad por release.</td><td>Plantilla de reporte</td><td>1 d</td><td>T-20.06</td></tr><tr><td><code>T-20.09</code></td><td>Capacitar al equipo en la política de QA.</td><td>Sesión + guía</td><td>0.5 d</td><td>T-20.07</td></tr></tbody></table></div>
+<h3>Puertas de calidad por tarea</h3><ul><li>La tarea compila y pasa el análisis estático antes de cerrarse.</li><li>Cada tarea termina con commit atómico y mensaje Conventional Commits.</li><li>La bitácora (sección 15) se actualiza en el mismo commit que el código.</li><li>Si una tarea crece más de 1.5 días, se parte: el tamaño es un riesgo, no un mérito.</li></ul>
+</section><section class="block hi" id="s09"><h2><span class="n">09</span>Prompts quirúrgicos para OpenCode</h2>
+<div class="callout warn"><b>Protocolo de uso.</b> Orden de uso: <strong>construcción → endurecimiento → auditoría</strong>. Un prompt por sesión. No encadenar los tres en la misma conversación: el contexto acumulado degrada la precisión y multiplica el costo en tokens.</div>
+
+<h3>Protocolo de sesión con OpenCode</h3>
+<ol>
+<li><strong>Una etapa por sesión.</strong> Abre una sesión nueva por prompt. El historial largo es
+el principal enemigo de la precisión y el principal consumidor de tokens.</li>
+<li><strong>Contexto por referencia, no por pegado.</strong> Indica archivos concretos
+(<code>@app/Services/...</code>) en lugar de pegar código. El agente lee lo que necesita; pegar
+código duplica el contexto y lo desactualiza.</li>
+<li><strong>Primero reconocimiento, después escritura.</strong> Exige un breve plan (máximo 10
+líneas) y la lista de archivos que se tocarán antes de cualquier edición.</li>
+<li><strong>Un prompt, un objetivo.</strong> Si necesitas dos cosas distintas, son dos prompts.
+Mezclar "implementa" con "refactoriza" produce diffs inrevisables.</li>
+<li><strong>Verificación al final del prompt.</strong> Todo prompt termina con comandos exactos
+que el agente debe ejecutar y con el formato del resumen final.</li>
+<li><strong>Si el agente se desvía, se detiene.</strong> No se corrige sobre la marcha con diez
+mensajes: se cierra la sesión y se relanza el prompt con el alcance más estrecho.</li>
+</ol>
+
+
+<h3>Economía de tokens (reglas para escribir prompts)</h3>
+<ul>
+<li><strong>Regla del 60/40.</strong> El prompt debe ser 60% restricciones y contratos, 40% contexto.
+El relleno narrativo es lo primero que sobra.</li>
+<li><strong>Prohibido pegar el documento completo.</strong> Se pasan identificadores, rutas y
+contratos; nunca las 15 secciones del documento.</li>
+<li><strong>Vocabulario estable.</strong> Usa los mismos nombres que el modelo de datos
+(<code>orders</code>, <code>order_stops</code>, <code>dispatch_offers</code>). La ambigüedad de
+nombres cuesta tokens en correcciones.</li>
+<li><strong>Presupuesto declarado.</strong> Fija un techo (por ejemplo, "no más de 400 líneas
+netas nuevas"). Los límites explícitos reducen la sobreproducción.</li>
+<li><strong>Salida acotada.</strong> Pide diff y resumen, no la reimpresión de archivos completos.</li>
+<li><strong>Sin duplicar reglas.</strong> Las reglas globales viven en <code>AGENTS.md</code>; en el
+prompt solo se citan las que esta tarea necesita.</li>
+</ul>
+
+<h3>Pack de prompts de la etapa</h3>
+<div class="prompt"><div class="ph"><span class="id">P-20-B</span><span class="name">Puerta de calidad y estrés</span><span class="when">etapa 20, en paralelo con el desarrollo</span><span class="spacer"></span><button type="button" data-copy="pre-P-20-B">Copiar</button></div><pre id="pre-P-20-B">## ROL
+QA Lead senior con experiencia en plataformas de alta concurrencia.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E20 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Stacks: Laravel 13.45 (PHPUnit, PHPStan), React Native (Jest), web (Playwright).
+- Umbral: 85% global, 90% en dinero y datos.
+- Pruebas contra PostgreSQL real, sin mocks.
+
+## OBJETIVO
+Definir y automatizar la puerta de calidad con análisis estático, cobertura, concurrencia y estrés.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- phpunit.xml
+- jest.config.js
+- playwright.config.ts
+- .github/workflows/*
+- tests/*
+
+## PROHIBIDO
+- Mockear la base de datos en integración
+- Debilitar aserciones para pasar
+- Omitir pruebas de concurrencia
+- Estimar resultados de estrés
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Pruebas contra base real.
+- Cobertura como piso medido en CI.
+- Concurrencia obligatoria en pujas, asignación, pagos y stock.
+- Estrés con usuarios, duración y umbral explícitos.
+
+## PASOS
+1. Define la pirámide y la política por tipo de código.
+2. Configura herramientas y análisis estático.
+3. Implementa el gate de cobertura en CI.
+4. Escribe pruebas de concurrencia críticas.
+5. Diseña y ejecuta pruebas de estrés con k6.
+6. Configura auditoría de dependencias.
+7. Publica el reporte de calidad por release.
+
+## VERIFICACIÓN OBLIGATORIA
+- Ejecución completa de la suite en CI
+- Reporte de cobertura por módulo
+- Reporte de estrés con umbrales
+- Auditoría de dependencias sin críticas
+
+## CRITERIOS DE ACEPTACIÓN
+- Cobertura ≥ 85% global y ≥ 90% en dinero/datos.
+- Cero fallos de concurrencia.
+- Análisis estático limpio.
+- Reporte de calidad publicado.
+
+## FORMATO DE ENTREGA
+Pipeline de calidad y reportes.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Máximo 25 archivos de configuración y pruebas.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div><div class="prompt"><div class="ph"><span class="id">P-20-H</span><span class="name">Endurecimiento, pruebas y observabilidad</span><span class="when">misma sesión, inmediatamente después del prompt de construcción</span><span class="spacer"></span><button type="button" data-copy="pre-P-20-H">Copiar</button></div><pre id="pre-P-20-H">## ROL
+Ingeniero de Calidad y SRE Senior con criterio de producción.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E20 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Etapa 20 ya implementada en Todos los repos.
+- No agregues funcionalidad de negocio: solo robustez, pruebas y evidencia.
+- Toda prueba nueva debe fallar si se rompe la regla que protege.
+
+## OBJETIVO
+Cerrar la etapa 20 con pruebas ejecutables, métricas y evidencia verificable.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- tests/ de Todos los repos
+- config/ y .env.example
+- docs/ de la etapa
+
+## PROHIBIDO
+- Eliminar o debilitar aserciones para que pasen las pruebas
+- Silenciar excepciones con try/catch vacíos o @ts-ignore
+- Agregar dependencias sin justificar peso y mantenimiento
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Una prueba por criterio de aceptación, nombrada con el ID del criterio.
+- Los casos límite de la sección 8 se convierten en pruebas de regresión.
+- Las pruebas de estrés declaran usuarios concurrentes, duración y umbral de error.
+
+## PASOS
+1. Lista los criterios de aceptación y mapéalos a archivos de prueba existentes o nuevos.
+2. Escribe pruebas unitarias de las reglas de negocio centrales de la etapa.
+3. Escribe pruebas de integración contra PostgreSQL real, nunca contra mocks de la base de datos.
+4. Agrega la prueba de estrés con umbral explícito y registra el resultado en la bitácora.
+5. Instrumenta las métricas de la sección 13 (SLI) y deja un panel o consulta documentada.
+6. Registra riesgos residuales que no se pudieron cerrar.
+
+## VERIFICACIÓN OBLIGATORIA
+- Suite unitaria en verde con cobertura de las reglas críticas.
+- Suite de integración en verde contra base de datos real.
+- Prueba de estrés ejecutada y resultado anexado (no estimado).
+- php artisan test / npm test / flutter test según corresponda, sin omisiones.
+
+## CRITERIOS DE ACEPTACIÓN
+- ('Gate de cobertura operativo.', 'PR de prueba bloqueado por cobertura baja')
+- ('Pruebas de concurrencia verdes.', 'Reporte de ejecución')
+- ('Análisis estático limpio.', 'Salida de PHPStan y ESLint')
+- ('Auditoría de dependencias sin críticas.', 'Reporte de Snyk')
+- ('Reporte de calidad publicado.', 'Artefacto del release')
+
+## FORMATO DE ENTREGA
+Matriz criterio → prueba → resultado y archivo de evidencia.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Máximo 12 archivos tocados y 400 líneas netas nuevas. Si el trabajo excede cualquiera de los dos limites, divide la tarea y pide confirmacion.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div><div class="prompt"><div class="ph"><span class="id">P-20-A</span><span class="name">Auditoría de cierre de etapa</span><span class="when">antes de marcar la etapa como cerrada y antes de cada release</span><span class="spacer"></span><button type="button" data-copy="pre-P-20-A">Copiar</button></div><pre id="pre-P-20-A">## ROL
+Tech Lead Auditor y Red Team. Tono implacable, sin cortesías.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E20 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Revisa exclusivamente la etapa 20 y sus fronteras.
+- No reescribas la solución completa: entrega hallazgos priorizados y parches mínimos.
+- Si algo no puede verificarse, se reporta como NO VERIFICADO, nunca como correcto.
+
+## OBJETIVO
+Demostrar que la etapa es segura, mantenible y operable, o bloquear el cierre.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- todo el árbol de Todos los repos
+- este documento como contrato
+
+## PROHIBIDO
+- Aprobar por cortesía
+- Reportar como probado algo solo compilado
+- Sugerir refactors fuera del alcance de la etapa
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Cada hallazgo lleva severidad (Bloqueante/Alta/Media/Baja), evidencia y parche propuesto.
+- Verifica autorización por tenant en cada endpoint listado en la sección 6.
+- Busca N+1, consultas sin índice, escrituras sin transacción y carreras de concurrencia.
+- Contrasta el resultado contra la Definición de Terminado de la sección 14.
+
+## PASOS
+1. Recorre la lista de verificación de seguridad de la sección 11.
+2. Ejecuta las consultas de EXPLAIN sobre las operaciones de mayor volumen.
+3. Revisa idempotencia, reintentos y manejo de errores de cada contrato externo.
+4. Compara la bitácora contra el repositorio: todo cambio debe tener evidencia.
+5. Emite veredicto: APTO, APTO CON CONDICIONES o NO APTO, con la lista de bloqueantes.
+
+## VERIFICACIÓN OBLIGATORIA
+- Salida de EXPLAIN anexada
+- Lista de endpoints y su control de tenant
+- Veredicto firmado con fecha
+
+## CRITERIOS DE ACEPTACIÓN
+- Cero hallazgos bloqueantes abiertos.
+- Todos los riesgos de severidad alta tienen mitigación verificada.
+- La bitácora refleja el estado real del repositorio.
+
+## FORMATO DE ENTREGA
+Informe de auditoría en tabla: Gravedad | Ubicación | Hallazgo | Solución | Estado.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Máximo 12 archivos tocados y 400 líneas netas nuevas. Si el trabajo excede cualquiera de los dos limites, divide la tarea y pide confirmacion.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div>
+</section><section class="block" id="s10"><h2><span class="n">10</span>Estrategia de pruebas y aceptación</h2>
+<div class="grid"><div class="card"><h4>Unitarias</h4><ul><li>No aplica: esta etapa es la política de pruebas.</li></ul></div><div class="card"><h4>Integración</h4><ul><li>Ejecución de la suite completa en CI.</li><li>Reproducción de un defecto con su prueba.</li></ul></div><div class="card"><h4>Estrés y concurrencia</h4><ul><li>Ejecución nocturna de la suite de estrés.</li><li>Comparación contra el baseline.</li></ul></div></div>
+<h3>Criterios de aceptación (verificables)</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Criterio</th><th>Evidencia esperada</th></tr></thead><tbody><tr><td><code>AC-20.01</code></td><td>Gate de cobertura operativo.</td><td>PR de prueba bloqueado por cobertura baja</td></tr><tr><td><code>AC-20.02</code></td><td>Pruebas de concurrencia verdes.</td><td>Reporte de ejecución</td></tr><tr><td><code>AC-20.03</code></td><td>Análisis estático limpio.</td><td>Salida de PHPStan y ESLint</td></tr><tr><td><code>AC-20.04</code></td><td>Auditoría de dependencias sin críticas.</td><td>Reporte de Snyk</td></tr><tr><td><code>AC-20.05</code></td><td>Reporte de calidad publicado.</td><td>Artefacto del release</td></tr></tbody></table></div>
+
+<h3>Política de pruebas del ecosistema</h3>
+<ul>
+<li><strong>Pirámide invertida controlada:</strong> muchas pruebas de regla de negocio (rápidas), pruebas
+de integración contra PostgreSQL real para repositorios y transacciones, y pocas pruebas E2E de los
+flujos que mueven dinero o estados.</li>
+<li><strong>Prohibido mockear la base de datos</strong> en pruebas de integración: los errores
+reales aparecen en constraints, transacciones y bloqueos, no en el mock.</li>
+<li><strong>Cada bug corregido deja una prueba de regresión</strong> nombrada con el ID del incidente.</li>
+<li><strong>Pruebas de concurrencia obligatorias</strong> en: pujas, asignación de órdenes, webhooks de
+pago, creación de órdenes y cualquier contador de inventario.</li>
+<li><strong>Umbral de calidad:</strong> 85% de cobertura global, 90% en lógica financiera y acceso a
+datos. La cobertura es un piso, no una meta.</li>
+<li><strong>Datos de prueba deterministas</strong> con factories y seeds versionados; nada de datos
+reales de clientes en entornos de prueba.</li>
+</ul>
+
+
+<div class="callout warn"><b>Lo que no se acepta como prueba.</b> "Debería funcionar", una captura sin
+fecha, un test comentado, un <code>skip</code> sin issue asociado, o un resultado de estrés estimado
+en lugar de medido. Si no hay medición, se reporta como no verificado.</div>
+
+</section><section class="block" id="s11"><h2><span class="n">11</span>Seguridad y cumplimiento de la etapa</h2>
+<ul><li>Pruebas de seguridad en el pipeline (SAST).</li><li>Auditoría de dependencias con bloqueo de críticas.</li><li>Datos de prueba sintéticos; nunca datos reales.</li></ul>
+<h3>Controles mínimos heredados del ecosistema</h3><ul><li>Autorización por política en cada endpoint, jamás por ocultamiento en la interfaz.</li><li>Validación de entrada con FormRequest / zod / class-validator; nunca confiar en el cliente.</li><li>Secretos solo en variables de entorno; prohibido en el repositorio y en logs.</li><li>Consultas parametrizadas vía ORM o Query Builder; SQL crudo solo con bindings.</li><li>Registro de auditoría para toda acción administrativa o que mueva dinero.</li></ul>
+<div class="callout rule">El marco completo de privacidad y cumplimiento (Ley 787 de Protección de Datos Personales, Ley 822 de Concertación Tributaria, Ley 185 - Código del Trabajo y reglas de conservación contable) se desarrolla en <code>E22_Seguridad_Privacidad_Cumplimiento.html</code>.</div>
+</section><section class="block" id="s12"><h2><span class="n">12</span>Observabilidad, métricas y SLO</h2>
+<div class="table-wrap"><table><thead><tr><th>Indicador (SLI)</th><th>Objetivo (SLO)</th><th>Cómo se mide</th></tr></thead><tbody><tr><td>Duración de la suite</td><td>&lt; 15 min</td><td>CI metrics</td></tr><tr><td>Cobertura global</td><td>≥ 85%</td><td>Reporte por release</td></tr><tr><td>Defectos escapados a producción</td><td>0</td><td>Post-mortem</td></tr></tbody></table></div>
+
+<h3>Reglas de observabilidad</h3>
+<ul>
+<li><strong>Todo request tiene <code>request_id</code></strong> y aparece en logs estructurados JSON.</li>
+<li><strong>Logs con nivel correcto:</strong> <code>error</code> solo para fallos que requieren acción
+humana; el resto es ruido que encarece el diagnóstico.</li>
+<li><strong>Sin datos personales en logs</strong> (teléfono, correo, dirección, documento). Se enmascaran.</li>
+<li><strong>Alertas accionables:</strong> cada alerta apunta a un runbook de <code>R08</code>. Alerta sin
+runbook se elimina o se documenta.</li>
+<li><strong>Retención:</strong> métricas 90 días, logs 30 días, trazas 7 días, auditoría 5 años.</li>
+</ul>
+
+<h3>Métricas de negocio de la etapa</h3><ul><li>Defectos por release</li><li>Tiempo de corrección</li><li>Costo de no calidad</li></ul>
+</section><section class="block" id="s13"><h2><span class="n">13</span>Riesgos y mitigaciones</h2>
+<div class="table-wrap"><table><thead><tr><th>Riesgo</th><th>Severidad</th><th>Impacto si ocurre</th><th>Mitigación y disparador</th></tr></thead><tbody><tr><td>Pruebas inestables</td><td><span class="tag-warn">Media</span></td><td>Desconfianza en la puerta</td><td>Política de flaky + cuarentena</td></tr><tr><td>Cobertura como vanidad</td><td><span class="tag-warn">Media</span></td><td>Pruebas sin valor</td><td>Revisión de calidad de pruebas en PR</td></tr><tr><td>Estrés no representativo</td><td><span class="tag-warn">Media</span></td><td>Falsa sensación de seguridad</td><td>Escenarios basados en datos reales</td></tr></tbody></table></div>
+<div class="callout warn">Un riesgo sin disparador definido no se monitorea. Si el disparador se activa, se abre incidente y se actualiza esta tabla el mismo día.</div>
+</section><section class="block" id="s14"><h2><span class="n">14</span>Definición de Terminado (DoD)</h2>
+<ul><li>Pirámide y política publicadas.</li><li>Herramientas configuradas en los 8 repos.</li><li>Gate de cobertura operativo.</li><li>Concurrencia y estrés probados.</li><li>Reporte de calidad por release.</li></ul>
+<h3>Lo que NO cuenta como terminado</h3><ul><li>Compila pero no tiene pruebas de la regla de negocio.</li><li>Funciona en local sin evidencia en staging.</li><li>La bitácora o la matriz de trazabilidad quedaron desactualizadas.</li><li>Hay TODOs en rutas críticas o código comentado sin referencia a un issue.</li></ul>
+</section><section class="block" id="s15"><h2><span class="n">15</span>Artefactos, evidencias y bitácora</h2>
+<h3>Artefactos obligatorios</h3><ul><li>Configuración de pruebas</li><li>Suites de concurrencia</li><li>Reportes de estrés</li><li>Pipeline de CI</li><li>Reporte de calidad</li></ul>
+
+<h3>Regla de evidencia</h3>
+<p>Una afirmación sin evidencia se trata como falsa. Cada entregable se acompaña de: ruta del archivo,
+comando ejecutado y salida (o captura) que demuestra el resultado. La bitácora registra commit,
+fecha, responsable y estado. La documentación se actualiza en el mismo commit que el código: si la
+documentación va después, no va.</p>
+
+<h3>Bitácora de avance</h3>
+<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cambio</th><th>Responsable</th><th>Evidencia (commit / artefacto)</th><th>Estado</th></tr></thead><tbody><tr><td>2026-12-05</td><td>Reescritura de élite del documento E20 (v2.0.0).</td><td>Equipo Thimpson Express</td><td>Commit documental</td><td>Vigente</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</section><section class="block" id="s16"><h2><span class="n">16</span>Navegación y continuidad</h2><div class="table-wrap"><table><thead><tr><th>Siguiente paso</th><th>Documento</th></tr></thead><tbody><tr><td>E21 · CI/CD</td><td>E21_CI_CD_DevOps_Observabilidad.html</td></tr><tr><td>E22 · Seguridad</td><td>E22_Seguridad_Privacidad_Cumplimiento.html</td></tr><tr><td>E23 · Lanzamiento</td><td>E23_Operacion_Lanzamiento_Ocotal.html</td></tr></tbody></table></div><div class="callout ok">Al cerrar esta etapa, actualiza <code>R07_Memoria_Contexto.html</code> y <code>R01_Matriz_Trazabilidad.html</code>. Ese es el mecanismo que permite que otra persona —o tú en tres meses— retome el proyecto sin reconstruir el contexto desde cero.</div></section>
+    <!-- Continuidad del corpus -->
+    <nav class="doc-pager" aria-label="Documentos anterior y siguiente">
+      <a class="pager-btn pager-prev" href="E19_Planes_Suscripciones_Facturacion.html">
+        <span class="pager-label">Anterior · E19</span>
+        <span class="pager-title">Planes, suscripciones y facturación</span>
+      </a>
+      <a class="pager-btn pager-center" href="index.html"><span class="pager-label">Corpus</span><span class="pager-title">Índice general</span></a>
+      <a class="pager-btn pager-next" href="E21_CI_CD_DevOps_Observabilidad.html">
+        <span class="pager-label">Siguiente · E21</span>
+        <span class="pager-title">CI/CD, DevOps y observabilidad</span>
+      </a>
+    </nav>
+
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+          </main>
+        </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="sidebar sidebar-sticky">
+          <div class="sidebar-widget">
+            <h2 class="widget-title">En este documento</h2>
+            <nav class="toc" aria-label="Índice del documento">
+              <ol><li><a href="#s00">Ficha de control</a></li><li><a href="#s01">Frontera de responsabilidad</a></li><li><a href="#s02">Resumen ejecutivo</a></li><li><a href="#s03">Objetivos y KR</a></li><li><a href="#s04">Arquitectura</a></li><li><a href="#s05">Modelo de datos</a></li><li><a href="#s06">Contratos de API</a></li><li><a href="#s07">Reglas y casos límite</a></li><li><a href="#s08">Plan de ejecución</a></li><li><a href="#s09">Prompts OpenCode</a></li><li><a href="#s10">Pruebas y aceptación</a></li><li><a href="#s11">Seguridad</a></li><li><a href="#s12">Observabilidad</a></li><li><a href="#s13">Riesgos</a></li><li><a href="#s14">Definición de Terminado</a></li><li><a href="#s15">Artefactos y bitácora</a></li><li><a href="#s16">Navegación</a></li></ol>
+            </nav>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Accesos directos</h2>
+            <ul class="sidebar-quick-links">
+              <li><a href="index.html"><i class="fa fa-angle-right"></i>Índice del corpus</a></li>
+              <li><a href="E00_Gobierno_Arquitectura_Ecosistema.html"><i class="fa fa-angle-right"></i>E00 · Gobierno y arquitectura</a></li>
+              <li><a href="R01_Matriz_Trazabilidad.html"><i class="fa fa-angle-right"></i>R01 · Matriz de trazabilidad</a></li>
+              <li><a href="R06_Playbook_Prompts.html"><i class="fa fa-angle-right"></i>R06 · Playbook de prompts</a></li>
+              <li><a href="R11_Blueprint_Ingenieria_Extensibilidad.html"><i class="fa fa-angle-right"></i>R11 · Blueprint de extensibilidad</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Estado del corpus</h2>
+            <ul class="meta-list">
+              <li><span>Versión</span><strong>v2.3.2</strong></li>
+              <li><span>Revisión</span><strong>2026-12-08</strong></li>
+              <li><span>Etapas</span><strong>24</strong></li>
+              <li><span>Referencias</span><strong>12</strong></li>
+              <li><span>Estado</span><strong class="ok">Documento vivo</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-contact">
+            <h2>Thimpson Express</h2>
+            <p>Corpus documental de ingeniería del ecosistema logístico, marketplace, subastas y SaaS multi-tenant con operación inicial en Ocotal.</p>
+            <p><i class="fa fa-code-branch"></i> v2.3.2 · revisión 2026-12-08</p>
+            <p><i class="fa fa-file-alt"></i> 24 etapas · 12 referencias · 36 documentos</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-link">
+            <h2>Etapas</h2>
+            <a href="E00_Gobierno_Arquitectura_Ecosistema.html">E00 · Gobierno y arquitectura</a>
+            <a href="E01_Base_Datos_PostgreSQL.html">E01 · Base de datos</a>
+            <a href="E02_API_REST_Core.html">E02 · API REST core</a>
+            <a href="E04_Panel_Administrativo_Laravel.html">E04 · Panel administrativo</a>
+            <a href="E08_App_Web_Publica_Base.html">E08 · App Web pública</a>
+            <a href="E12_App_Cliente_React_Native.html">E12 · App Cliente</a>
+            <a href="E20_QA_Testing_Estrés.html">E20 · QA y pruebas</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-link">
+            <h2>Referencias</h2>
+            <a href="R00_Mapa_Mental_Ecosistema.html">R00 · Mapa mental</a>
+            <a href="R01_Matriz_Trazabilidad.html">R01 · Matriz de trazabilidad</a>
+            <a href="R02_Contratos_API.html">R02 · Contratos de API</a>
+            <a href="R06_Playbook_Prompts.html">R06 · Playbook de prompts</a>
+            <a href="R09_Plan_Maestro_Roadmap.html">R09 · Plan maestro</a>
+            <a href="R11_Blueprint_Ingenieria_Extensibilidad.html">R11 · Blueprint de ingeniería</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-contact">
+            <h2>Regla de oro</h2>
+            <p>Si una etapa no aparece en la matriz de trazabilidad (R01), no existe para el resto del equipo.</p>
+            <p><i class="fa fa-shield-alt"></i> Documento vivo: se actualiza, no se elimina.</p>
+            <p><i class="fa fa-users"></i> Equipo Thimpson Express</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-menu">
+      <div class="f-menu">
+        <a href="index.html">Inicio</a>
+        <a href="E00_Gobierno_Arquitectura_Ecosistema.html">Gobierno</a>
+        <a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a>
+        <a href="R02_Contratos_API.html">Contratos</a>
+        <a href="R06_Playbook_Prompts.html">Prompts</a>
+        <a href="R09_Plan_Maestro_Roadmap.html">Roadmap</a>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>&copy; 2026 Servicio Express Thimpson · Corpus documental v2.3.2. Documento vivo: se actualiza, no se elimina.</p>
+    </div>
+  </div>
+</div><!-- /wrapper -->
+
+<a class="back-to-top" href="#" aria-label="Volver arriba"><i class="fa fa-angle-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1562 @@
+# =============================================================================
+# model.yaml - Fuente UNICA de verdad del modelo de datos.
+#
+# De este archivo se generan tres artefactos que antes se escribian a mano y
+# podian contradecirse:
+#   * R03_Diccionario_Datos.html  (diccionario completo, columna por columna)
+#   * E01_Base_Datos_PostgreSQL   (ER Mermaid, entidades y relaciones)
+#   * docs/openapi.yaml           (esquemas de recursos del contrato publico)
+#
+# Reglas:
+#   * Nombres de tabla: {esquema}.{tabla_en_plural}, snake_case.
+#   * Nada de columnas base repetidas: id, uuid, tenant_id y timestamps se
+#     aplican desde `conventions.base_columns`. Solo se declaran las columnas
+#     de dominio, mas `key` cuando no son obvias.
+#   * `stages` lista las etapas que tocan la tabla (alimenta R03 y R01).
+#   * `fk` usa el nombre de columna como clave y la tabla destino como valor.
+#   * `enums` es la unica definicion de estados: los documentos citan el enum,
+#     no la lista de valores.
+# =============================================================================
+version: "1.0.0"
+project: Servicio Express Thimpson
+updated: "2026-12-08"
+
+schemas:
+  core:          {dominio: Identidad y plataforma}
+  business:      {dominio: Negocios}
+  catalog:       {dominio: Catalogo e inventario}
+  orders:        {dominio: Pedidos y pagos}
+  fleet:         {dominio: Flota}
+  auction:       {dominio: Subastas}
+  cms:           {dominio: Contenido}
+  chat:          {dominio: Conversaciones}
+  billing:       {dominio: Facturacion}
+  notifications: {dominio: Notificaciones}
+  dispatch:      {dominio: Despacho}
+  analytics:     {dominio: Analitica}
+  support:       {dominio: Soporte}
+  ops:           {dominio: Operacion}
+  qa:            {dominio: Calidad}
+
+conventions:
+  base_columns:
+    - {name: id, type: bigint, null: false, key: pk, note: "PK interna, identity"}
+    - {name: uuid, type: uuid, null: false, unique: true, note: "UUID v7 publico"}
+    - {name: tenant_id, type: uuid, null: false, when: tenant, fk: core.tenants, note: "RLS obligatorio"}
+    - {name: created_at, type: timestamptz, null: false, default: now()}
+    - {name: updated_at, type: timestamptz, null: false, default: now()}
+    - {name: deleted_at, type: timestamptz, null: true, when: soft_delete}
+  money_suffix: _cents
+  money_type: bigint
+  timestamp_type: timestamptz
+  index_naming: "idx_{tabla}_{columnas} / uq_{tabla}_{columnas} / chk_{tabla}_{regla}"
+
+enums:
+  tenant_status: [active, suspended, closed]
+  user_status: [pending, active, suspended, blocked, deleted]
+  business_status: [draft, submitted, in_review, approved, rejected, suspended]
+  order_status: [draft, quoted, pending, assigned, accepted, picked_up, in_transit, delivered, cancelled, failed, refunded]
+  service_type: [mandado, delivery, encomienda, viaje_expreso, transporte, acarreo, mudanza]
+  vehicle_type: [moto, auto, camioneta, camion, furgon]
+  payment_status: [pending, authorized, captured, failed, refunded, chargeback]
+  invoice_status: [draft, issued, paid, void, overdue]
+  auction_status: [draft, scheduled, active, closed, settled, cancelled, rejected]
+  bid_status: [active, winning, outbid, withdrawn, rejected]
+  dispatch_offer_status: [offered, accepted, rejected, expired, cancelled]
+  notification_status: [queued, sent, delivered, failed, read]
+  subscription_status: [trialing, active, past_due, cancelled, suspended]
+  content_status: [draft, scheduled, published, archived]
+  document_status: [pending, approved, rejected, expired]
+  shift_status: [open, closed, auto_closed]
+  incident_severity: [sev1, sev2, sev3, sev4]
+  data_classification: [public, internal, confidential, sensitive, restricted]
+  request_type: [access, rectification, erasure, objection, portability]
+  request_status: [received, in_progress, resolved, rejected]
+
+tables:
+
+  # ---------------------------------------------------------------------------
+  # E01 · Núcleo de identidad
+  # ---------------------------------------------------------------------------
+  - name: core.tenants
+    stages: ["01"]
+    purpose: Inquilino raiz del ecosistema
+    tenant: false
+    retention: permanente
+    notes: "slug unico; estado; plan vigente"
+    columns:
+      - {name: slug, type: citext, null: false, unique: true}
+      - {name: name, type: text, null: false}
+      - {name: status, type: "enum:tenant_status", null: false, default: active}
+      - {name: plan_id, type: bigint, null: true, fk: billing.plans}
+      - {name: timezone, type: text, null: false, default: "America/Managua"}
+      - {name: locale, type: text, null: false, default: es-NI}
+      - {name: settings, type: jsonb, null: false, default: "{}"}
+
+  - name: core.users
+    stages: ["01", "04", "08", "12"]
+    purpose: Identidad unica para clientes, riders, negocios y staff
+    tenant: true
+    soft_delete: true
+    retention: "5 anos tras cierre de cuenta"
+    notes: "Compatibilidad con tabla users existente; migracion aditiva"
+    columns:
+      - {name: email, type: citext, null: true, unique: true, note: "unico por tenant en lower(email)"}
+      - {name: phone_e164, type: text, null: true, index: true}
+      - {name: password_hash, type: text, null: true, note: "Argon2id; nulo si solo OTP"}
+      - {name: status, type: "enum:user_status", null: false, default: pending}
+      - {name: locale, type: text, null: false, default: es-NI}
+      - {name: timezone, type: text, null: false, default: "America/Managua"}
+      - {name: legacy_user_id, type: bigint, null: true, unique: true}
+      - {name: email_verified_at, type: timestamptz, null: true}
+      - {name: phone_verified_at, type: timestamptz, null: true}
+      - {name: last_login_at, type: timestamptz, null: true}
+
+  - name: core.roles
+    stages: ["01", "04"]
+    purpose: Roles RBAC por tenant
+    tenant: true
+    retention: permanente
+    notes: "Spatie Permission; scope por tenant"
+    columns:
+      - {name: name, type: text, null: false}
+      - {name: guard_name, type: text, null: false, default: web}
+      - {name: level, type: smallint, null: false, default: 0}
+
+  - name: core.permissions
+    stages: ["01"]
+    purpose: Permisos granulares
+    tenant: true
+    retention: permanente
+    notes: "Nombre {recurso}.{accion}: orders.view, billing.audit"
+    columns:
+      - {name: name, type: text, null: false}
+      - {name: guard_name, type: text, null: false, default: web}
+
+  - name: core.audit_logs
+    stages: ["01", "04"]
+    purpose: Trazabilidad de acciones
+    tenant: true
+    retention: "5 anos"
+    notes: "Particionada por mes; indice (tenant_id, created_at)"
+    columns:
+      - {name: actor_id, type: uuid, null: true, fk: core.users}
+      - {name: entity_type, type: text, null: false}
+      - {name: entity_id, type: text, null: false}
+      - {name: action, type: text, null: false}
+      - {name: before_json, type: jsonb, null: true}
+      - {name: after_json, type: jsonb, null: true}
+      - {name: request_id, type: text, null: false, index: true}
+      - {name: ip, type: inet, null: true}
+      - {name: created_at, type: timestamptz, null: false, default: now(), note: "clave de particion"}
+
+  - name: core.outbox_events
+    stages: ["01", "02", "18"]
+    purpose: Eventos pendientes de publicar
+    tenant: true
+    retention: "30 dias tras publicacion"
+    notes: "Publicacion al menos una vez; consumidores idempotentes"
+    columns:
+      - {name: aggregate_type, type: text, null: false}
+      - {name: aggregate_id, type: text, null: false}
+      - {name: event_type, type: text, null: false, index: true}
+      - {name: payload, type: jsonb, null: false}
+      - {name: available_at, type: timestamptz, null: false, default: now()}
+      - {name: published_at, type: timestamptz, null: true, index: true}
+      - {name: attempts, type: smallint, null: false, default: 0}
+
+  # ---------------------------------------------------------------------------
+  # E02 · Contratos, idempotencia y webhooks
+  # ---------------------------------------------------------------------------
+  - name: core.idempotency_keys
+    stages: ["02"]
+    purpose: Registro de claves idempotentes
+    tenant: true
+    retention: "24 horas"
+    notes: "Unica por (tenant, key)"
+    columns:
+      - {name: key, type: text, null: false}
+      - {name: request_hash, type: text, null: false}
+      - {name: response_code, type: smallint, null: true}
+      - {name: response_body, type: jsonb, null: true}
+      - {name: expires_at, type: timestamptz, null: false, index: true}
+
+  - name: core.personal_access_tokens
+    stages: ["02"]
+    purpose: Tokens de apps y paneles
+    tenant: true
+    retention: "hasta revocacion + 90 dias"
+    notes: "Solo hash; nunca el token en claro"
+    columns:
+      - {name: tokenable_type, type: text, null: false}
+      - {name: tokenable_id, type: bigint, null: false}
+      - {name: name, type: text, null: false}
+      - {name: token_hash, type: text, null: false, unique: true}
+      - {name: abilities, type: "text[]", null: false, default: "{}"}
+      - {name: last_used_at, type: timestamptz, null: true}
+      - {name: expires_at, type: timestamptz, null: true}
+
+  - name: core.webhook_endpoints
+    stages: ["02"]
+    purpose: Suscriptores externos
+    tenant: true
+    retention: permanente
+    notes: "Secreto HMAC, estado, reintentos"
+    columns:
+      - {name: url, type: text, null: false}
+      - {name: secret_hash, type: text, null: false}
+      - {name: events, type: "text[]", null: false}
+      - {name: status, type: "enum:document_status", null: false, default: pending}
+      - {name: failure_count, type: smallint, null: false, default: 0}
+
+  - name: core.webhook_deliveries
+    stages: ["02"]
+    purpose: Intentos de entrega de webhooks
+    tenant: true
+    retention: "90 dias"
+    notes: "Respuesta truncada; latencia medida"
+    columns:
+      - {name: endpoint_id, type: bigint, null: false, fk: core.webhook_endpoints}
+      - {name: event_type, type: text, null: false}
+      - {name: payload, type: jsonb, null: false}
+      - {name: attempt, type: smallint, null: false, default: 1}
+      - {name: response_code, type: smallint, null: true}
+      - {name: latency_ms, type: integer, null: true}
+      - {name: response_body, type: text, null: true}
+
+  - name: core.failed_jobs
+    stages: ["02"]
+    purpose: Trabajos de cola fallidos
+    tenant: false
+    retention: "30 dias"
+    notes: "Revision diaria obligatoria; alerta a R08"
+    columns:
+      - {name: connection, type: text, null: false}
+      - {name: queue, type: text, null: false}
+      - {name: payload, type: jsonb, null: false}
+      - {name: exception, type: text, null: false}
+      - {name: failed_at, type: timestamptz, null: false, default: now()}
+
+  # ---------------------------------------------------------------------------
+  # E03-E05 · Autenticacion, seguridad y operacion administrativa
+  # ---------------------------------------------------------------------------
+  - name: core.login_attempts
+    stages: ["03"]
+    purpose: Intentos fallidos por identificador e IP
+    tenant: true
+    retention: "30 dias"
+    notes: "Indice (identifier, created_at); purga automatica"
+    columns:
+      - {name: identifier, type: citext, null: false, index: true}
+      - {name: ip, type: inet, null: false}
+      - {name: successful, type: boolean, null: false, default: false}
+      - {name: user_agent, type: text, null: true}
+
+  - name: core.otp_codes
+    stages: ["03"]
+    purpose: Codigos de verificacion
+    tenant: true
+    retention: "24 horas"
+    notes: "Solo hash del codigo; contador de intentos"
+    columns:
+      - {name: identifier, type: citext, null: false, index: true}
+      - {name: code_hash, type: text, null: false}
+      - {name: purpose, type: text, null: false}
+      - {name: attempts, type: smallint, null: false, default: 0}
+      - {name: expires_at, type: timestamptz, null: false}
+      - {name: consumed_at, type: timestamptz, null: true}
+
+  - name: core.devices
+    stages: ["03", "12", "14"]
+    purpose: Dispositivos y push tokens
+    tenant: true
+    retention: "180 dias tras ultima actividad"
+    notes: "Unico por push_token; limpieza en error del proveedor"
+    columns:
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: platform, type: text, null: false}
+      - {name: push_token, type: text, null: false, unique: true}
+      - {name: app_version, type: text, null: true}
+      - {name: last_seen_at, type: timestamptz, null: false, default: now()}
+
+  - name: core.access_logs
+    stages: ["03"]
+    purpose: Registro de acceso sin datos personales
+    tenant: true
+    retention: "90 dias"
+    notes: "Particionada por dia; IP seudonimizada a los 30 dias"
+    columns:
+      - {name: user_id, type: bigint, null: true, fk: core.users}
+      - {name: action, type: text, null: false}
+      - {name: ip, type: inet, null: true}
+      - {name: user_agent, type: text, null: true}
+      - {name: result, type: text, null: false}
+
+  - name: core.blocked_identities
+    stages: ["03"]
+    purpose: Bloqueos temporales de identidad
+    tenant: true
+    retention: "hasta expiracion + 30 dias"
+    notes: "Motivo obligatorio; actor que bloqueo"
+    columns:
+      - {name: identifier, type: citext, null: false, index: true}
+      - {name: reason, type: text, null: false}
+      - {name: blocked_by, type: bigint, null: true, fk: core.users}
+      - {name: expires_at, type: timestamptz, null: false}
+
+  - name: core.user_preferences
+    stages: ["04"]
+    purpose: Preferencias de interfaz del staff
+    tenant: true
+    retention: permanente
+    notes: "Tema, columnas visibles, filtros guardados"
+    columns:
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: theme, type: text, null: false, default: dark}
+      - {name: columns, type: jsonb, null: false, default: "{}"}
+      - {name: filters, type: jsonb, null: false, default: "{}"}
+
+  - name: core.saved_views
+    stages: ["04"]
+    purpose: Vistas guardadas de listados
+    tenant: true
+    retention: permanente
+    notes: "Compartibles por rol"
+    columns:
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: resource, type: text, null: false}
+      - {name: name, type: text, null: false}
+      - {name: filters, type: jsonb, null: false}
+      - {name: shared, type: boolean, null: false, default: false}
+
+  - name: analytics.kpi_snapshots
+    stages: ["04", "05"]
+    purpose: Foto diaria de KPIs para dashboard rapido
+    tenant: true
+    retention: "2 anos"
+    notes: "Refresco programado; evita agregacion en vivo"
+    columns:
+      - {name: day, type: date, null: false, index: true}
+      - {name: metric, type: text, null: false}
+      - {name: value, type: numeric(18,4), null: false}
+      - {name: dimensions, type: jsonb, null: false, default: "{}"}
+
+  - name: support.tickets
+    stages: ["05"]
+    purpose: Incidencias y casos de soporte
+    tenant: true
+    retention: "3 anos"
+    notes: "Prioridad, SLA y responsable"
+    columns:
+      - {name: order_id, type: bigint, null: true, fk: orders.orders}
+      - {name: opened_by, type: bigint, null: true, fk: core.users}
+      - {name: assigned_to, type: bigint, null: true, fk: core.users}
+      - {name: priority, type: smallint, null: false, default: 3}
+      - {name: status, type: text, null: false, default: open}
+      - {name: sla_due_at, type: timestamptz, null: true}
+      - {name: description, type: text, null: false}
+
+  - name: chat.chat_sessions
+    stages: ["05", "15", "16"]
+    purpose: Sesion de conversacion por canal
+    tenant: true
+    retention: "2 anos"
+    notes: "Canal web o whatsapp; estado y agente asignado"
+    columns:
+      - {name: channel, type: text, null: false}
+      - {name: user_id, type: bigint, null: true, fk: core.users}
+      - {name: external_id, type: text, null: true, note: "wa_id o session token"}
+      - {name: status, type: text, null: false, default: open}
+      - {name: assigned_to, type: bigint, null: true, fk: core.users}
+      - {name: closed_at, type: timestamptz, null: true}
+
+  - name: dispatch.dispatch_events
+    stages: ["05", "17"]
+    purpose: Historial inmutable de decisiones de despacho
+    tenant: true
+    retention: "2 anos"
+    notes: "Actor, motivo y resultado; solo INSERT"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: actor_type, type: text, null: false}
+      - {name: actor_id, type: bigint, null: true}
+      - {name: event, type: text, null: false}
+      - {name: reason, type: text, null: true}
+      - {name: payload, type: jsonb, null: false, default: "{}"}
+
+  # ---------------------------------------------------------------------------
+  # E01 y E06-E07 · Negocio, catalogo e inventario
+  # ---------------------------------------------------------------------------
+  - name: business.businesses
+    stages: ["01", "06"]
+    purpose: Negocio afiliado
+    tenant: true
+    retention: permanente
+    notes: "Estado de aprobacion; unicidad de RUC; plan vigente"
+    columns:
+      - {name: legal_name, type: text, null: false}
+      - {name: trade_name, type: text, null: false}
+      - {name: ruc, type: text, null: false, unique: true}
+      - {name: slug, type: citext, null: false, unique: true}
+      - {name: status, type: "enum:business_status", null: false, default: draft}
+      - {name: plan_id, type: bigint, null: true, fk: billing.plans}
+      - {name: email, type: citext, null: true}
+      - {name: phone_e164, type: text, null: true}
+      - {name: logo_path, type: text, null: true}
+      - {name: rating_avg, type: numeric(3,2), null: false, default: 0}
+      - {name: approved_at, type: timestamptz, null: true}
+
+  - name: business.business_members
+    stages: ["06", "14"]
+    purpose: Usuarios del negocio y su rol
+    tenant: true
+    retention: permanente
+    notes: "Unico (business_id, user_id)"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: role, type: text, null: false, default: owner}
+      - {name: invited_at, type: timestamptz, null: true}
+      - {name: accepted_at, type: timestamptz, null: true}
+
+  - name: business.business_documents
+    stages: ["06"]
+    purpose: Documentos de afiliacion
+    tenant: true
+    retention: "mientras dure la relacion + 5 anos"
+    notes: "Archivo cifrado; estado de verificacion"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: kind, type: text, null: false}
+      - {name: file_path, type: text, null: false}
+      - {name: status, type: "enum:document_status", null: false, default: pending}
+      - {name: reviewed_by, type: bigint, null: true, fk: core.users}
+      - {name: expires_at, type: timestamptz, null: true}
+
+  - name: business.business_hours
+    stages: ["06"]
+    purpose: Horarios de atencion
+    tenant: true
+    retention: permanente
+    notes: "Exclusion de solapamiento por dia"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: weekday, type: smallint, null: false}
+      - {name: opens_at, type: time, null: false}
+      - {name: closes_at, type: time, null: false}
+
+  - name: business.branches
+    stages: ["07"]
+    purpose: Sucursales del negocio
+    tenant: true
+    retention: "5 anos"
+    notes: "Limite por plan aplicado en servicio"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: name, type: text, null: false}
+      - {name: address_id, type: bigint, null: true, fk: orders.addresses}
+      - {name: is_primary, type: boolean, null: false, default: false}
+      - {name: status, type: "enum:business_status", null: false, default: approved}
+
+  - name: catalog.categories
+    stages: ["01"]
+    purpose: Arbol de categorias del catalogo
+    tenant: true
+    retention: permanente
+    notes: "parent_id self-FK; slug unico por tenant"
+    columns:
+      - {name: parent_id, type: bigint, null: true, fk: catalog.categories}
+      - {name: name, type: text, null: false}
+      - {name: slug, type: citext, null: false, unique: true}
+      - {name: sort_order, type: smallint, null: false, default: 0}
+      - {name: status, type: text, null: false, default: active}
+
+  - name: catalog.products
+    stages: ["01", "06", "14"]
+    purpose: Producto del marketplace
+    tenant: true
+    retention: "5 anos"
+    notes: "stock CHECK >= 0; search_vector tsvector"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: category_id, type: bigint, null: true, fk: catalog.categories}
+      - {name: name, type: text, null: false}
+      - {name: slug, type: citext, null: false}
+      - {name: sku, type: text, null: true}
+      - {name: description, type: text, null: true}
+      - {name: price_cents, type: bigint, null: false}
+      - {name: currency, type: char(3), null: false, default: NIO}
+      - {name: stock, type: integer, null: false, default: 0}
+      - {name: status, type: text, null: false, default: active}
+      - {name: images, type: jsonb, null: false, default: "[]"}
+      - {name: search_vector, type: tsvector, null: true}
+
+  - name: catalog.product_variants
+    stages: ["06"]
+    purpose: Variantes y precios
+    tenant: true
+    retention: "5 anos"
+    notes: "SKU unico por negocio"
+    columns:
+      - {name: product_id, type: bigint, null: false, fk: catalog.products}
+      - {name: sku, type: text, null: false}
+      - {name: name, type: text, null: false}
+      - {name: price_cents, type: bigint, null: false}
+      - {name: attributes, type: jsonb, null: false, default: "{}"}
+
+  - name: catalog.stock_levels
+    stages: ["07", "14"]
+    purpose: Stock por variante y sucursal
+    tenant: true
+    retention: "5 anos"
+    notes: "CHECK >= 0; actualizacion transaccional con bloqueo"
+    columns:
+      - {name: variant_id, type: bigint, null: false, fk: catalog.product_variants}
+      - {name: branch_id, type: bigint, null: false, fk: business.branches}
+      - {name: quantity, type: integer, null: false, default: 0}
+      - {name: min_quantity, type: integer, null: false, default: 0}
+
+  - name: catalog.inventory_movements
+    stages: ["01", "07"]
+    purpose: Kardex de inventario inmutable
+    tenant: true
+    retention: "5 anos"
+    notes: "Solo INSERT; tipo entrada/salida/ajuste"
+    columns:
+      - {name: variant_id, type: bigint, null: false, fk: catalog.product_variants}
+      - {name: type, type: text, null: false}
+      - {name: quantity, type: integer, null: false}
+      - {name: reason, type: text, null: true}
+      - {name: reference, type: text, null: true}
+      - {name: created_by, type: bigint, null: true, fk: core.users}
+
+  - name: catalog.promotions
+    stages: ["07"]
+    purpose: Promociones con vigencia y tope de uso
+    tenant: true
+    retention: "3 anos"
+    notes: "Vigencia y tope de uso"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: code, type: text, null: true}
+      - {name: kind, type: text, null: false}
+      - {name: value_cents, type: bigint, null: true}
+      - {name: percent, type: smallint, null: true}
+      - {name: starts_at, type: timestamptz, null: false}
+      - {name: ends_at, type: timestamptz, null: false}
+      - {name: max_redemptions, type: integer, null: true}
+
+  - name: catalog.promotion_redemptions
+    stages: ["07"]
+    purpose: Usos de promocion
+    tenant: true
+    retention: "3 anos"
+    notes: "Unico por (order_id, promotion_id)"
+    columns:
+      - {name: promotion_id, type: bigint, null: false, fk: catalog.promotions}
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: discount_cents, type: bigint, null: false}
+
+  - name: analytics.sales_daily
+    stages: ["07"]
+    purpose: Agregado diario de ventas
+    tenant: true
+    retention: "3 anos"
+    notes: "Vista materializada refrescada por scheduler"
+    columns:
+      - {name: day, type: date, null: false, index: true}
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: orders_count, type: integer, null: false, default: 0}
+      - {name: gross_cents, type: bigint, null: false, default: 0}
+      - {name: commission_cents, type: bigint, null: false, default: 0}
+
+  - name: cms.cms_pages
+    stages: ["08"]
+    purpose: Paginas y metadatos SEO
+    tenant: true
+    retention: permanente
+    notes: "Slug unico; estado; metadatos SEO"
+    columns:
+      - {name: slug, type: citext, null: false, unique: true}
+      - {name: title, type: text, null: false}
+      - {name: meta_description, type: text, null: true}
+      - {name: status, type: "enum:content_status", null: false, default: draft}
+      - {name: published_at, type: timestamptz, null: true}
+
+  - name: cms.cms_blocks
+    stages: ["11"]
+    purpose: Contenido versionado por bloque
+    tenant: true
+    retention: permanente
+    notes: "Slug, tipo, payload JSON, estado"
+    columns:
+      - {name: page_id, type: bigint, null: true, fk: cms.cms_pages}
+      - {name: slug, type: citext, null: false}
+      - {name: type, type: text, null: false}
+      - {name: payload, type: jsonb, null: false}
+      - {name: status, type: "enum:content_status", null: false, default: draft}
+      - {name: version, type: integer, null: false, default: 1}
+
+  - name: cms.cms_block_versions
+    stages: ["11"]
+    purpose: Historial de versiones de bloque
+    tenant: true
+    retention: "2 anos"
+    notes: "Restauracion por version"
+    columns:
+      - {name: block_id, type: bigint, null: false, fk: cms.cms_blocks}
+      - {name: version, type: integer, null: false}
+      - {name: payload, type: jsonb, null: false}
+      - {name: created_by, type: bigint, null: true, fk: core.users}
+
+  - name: cms.cms_schedules
+    stages: ["01", "11"]
+    purpose: Programacion de contenido por fechas
+    tenant: true
+    retention: permanente
+    notes: "EXCLUDE para evitar solapamientos por bloque"
+    columns:
+      - {name: block_id, type: bigint, null: false, fk: cms.cms_blocks}
+      - {name: starts_at, type: timestamptz, null: false}
+      - {name: ends_at, type: timestamptz, null: true}
+      - {name: audience, type: text, null: false, default: public}
+      - {name: status, type: "enum:content_status", null: false, default: scheduled}
+
+  - name: cms.form_templates
+    stages: ["08", "11"]
+    purpose: Plantilla de formulario
+    tenant: true
+    retention: permanente
+    notes: "Slug y version de esquema"
+    columns:
+      - {name: slug, type: citext, null: false, unique: true}
+      - {name: name, type: text, null: false}
+      - {name: version, type: integer, null: false, default: 1}
+      - {name: status, type: "enum:content_status", null: false, default: draft}
+
+  - name: cms.form_fields
+    stages: ["11"]
+    purpose: Campos y validaciones del formulario
+    tenant: true
+    retention: permanente
+    notes: "Orden, condicionales y obligatoriedad"
+    columns:
+      - {name: template_id, type: bigint, null: false, fk: cms.form_templates}
+      - {name: key, type: text, null: false}
+      - {name: type, type: text, null: false}
+      - {name: label, type: text, null: false}
+      - {name: required, type: boolean, null: false, default: false}
+      - {name: position, type: smallint, null: false, default: 0}
+      - {name: rules, type: jsonb, null: false, default: "{}"}
+
+  - name: cms.form_submissions
+    stages: ["08", "11"]
+    purpose: Envios de formularios
+    tenant: true
+    retention: "2 anos"
+    notes: "Estado, origen y asignacion"
+    columns:
+      - {name: template_id, type: bigint, null: false, fk: cms.form_templates}
+      - {name: status, type: text, null: false, default: received}
+      - {name: source, type: text, null: true}
+      - {name: ip_hash, type: text, null: true}
+      - {name: assigned_to, type: bigint, null: true, fk: core.users}
+
+  - name: cms.form_submission_values
+    stages: ["11"]
+    purpose: Respuestas tipadas por campo
+    tenant: true
+    retention: "2 anos"
+    notes: "Una fila por campo"
+    columns:
+      - {name: submission_id, type: bigint, null: false, fk: cms.form_submissions}
+      - {name: field_id, type: bigint, null: false, fk: cms.form_fields}
+      - {name: value, type: text, null: true}
+
+  - name: core.consents
+    stages: ["08"]
+    purpose: Consentimientos de politicas
+    tenant: true
+    retention: "mientras haya base legal + 5 anos"
+    notes: "Version de politica y fecha"
+    columns:
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: policy_version, type: text, null: false}
+      - {name: accepted_at, type: timestamptz, null: false}
+      - {name: ip, type: inet, null: true}
+  # ---------------------------------------------------------------------------
+  # E01 y E09-E14 · Pedidos, carrito y flota
+  # ---------------------------------------------------------------------------
+  - name: orders.orders
+    stages: ["01", "05", "06", "09", "12", "14"]
+    purpose: Solicitud de servicio o pedido
+    tenant: true
+    retention: "5 anos"
+    notes: "Particionada por created_at; estado enum; totales en centavos"
+    columns:
+      - {name: customer_id, type: bigint, null: false, fk: core.users}
+      - {name: business_id, type: bigint, null: true, fk: business.businesses}
+      - {name: service_type, type: "enum:service_type", null: false}
+      - {name: status, type: "enum:order_status", null: false, default: pending}
+      - {name: origin_address_id, type: bigint, null: true, fk: orders.addresses}
+      - {name: destination_address_id, type: bigint, null: true, fk: orders.addresses}
+      - {name: vehicle_type, type: "enum:vehicle_type", null: true}
+      - {name: passengers, type: smallint, null: true}
+      - {name: notes, type: text, null: true}
+      - {name: price_cents, type: bigint, null: false, default: 0}
+      - {name: tip_cents, type: bigint, null: false, default: 0}
+      - {name: currency, type: char(3), null: false, default: NIO}
+      - {name: scheduled_at, type: timestamptz, null: true}
+      - {name: accepted_at, type: timestamptz, null: true}
+      - {name: picked_up_at, type: timestamptz, null: true}
+      - {name: delivered_at, type: timestamptz, null: true}
+      - {name: cancelled_at, type: timestamptz, null: true}
+      - {name: cancellation_reason, type: text, null: true}
+      - {name: rating, type: smallint, null: true}
+      - {name: created_at, type: timestamptz, null: false, default: now(), note: "clave de particion"}
+
+  - name: orders.order_stops
+    stages: ["01"]
+    purpose: Paradas origen/destino de la orden
+    tenant: true
+    retention: "5 anos"
+    notes: "Orden secuencial unico por orden; geom geography(Point,4326)"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: sequence, type: smallint, null: false}
+      - {name: kind, type: text, null: false}
+      - {name: address_id, type: bigint, null: true, fk: orders.addresses}
+      - {name: geom, type: "geography(Point,4326)", null: true, index: gist}
+      - {name: notes, type: text, null: true}
+      - {name: completed_at, type: timestamptz, null: true}
+
+  - name: orders.addresses
+    stages: ["12"]
+    purpose: Direcciones guardadas del cliente
+    tenant: true
+    retention: "mientras la cuenta exista"
+    notes: "Maximo configurable por usuario; geom para ruteo"
+    columns:
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: label, type: text, null: true}
+      - {name: line1, type: text, null: false}
+      - {name: reference, type: text, null: true}
+      - {name: municipality_id, type: bigint, null: true}
+      - {name: lat, type: numeric(9,6), null: true}
+      - {name: lng, type: numeric(9,6), null: true}
+      - {name: geom, type: "geography(Point,4326)", null: true, index: gist}
+
+  - name: orders.carts
+    stages: ["09"]
+    purpose: Carrito de compra del marketplace
+    tenant: true
+    retention: "7 dias tras ultima actividad"
+    notes: "Expira a los 7 dias"
+    columns:
+      - {name: user_id, type: bigint, null: true, fk: core.users}
+      - {name: session_token, type: text, null: true, unique: true}
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: expires_at, type: timestamptz, null: false}
+
+  - name: orders.cart_items
+    stages: ["09"]
+    purpose: Lineas del carrito
+    tenant: true
+    retention: "7 dias"
+    notes: "Precio referencial; el precio se congela al confirmar"
+    columns:
+      - {name: cart_id, type: bigint, null: false, fk: orders.carts}
+      - {name: variant_id, type: bigint, null: false, fk: catalog.product_variants}
+      - {name: quantity, type: integer, null: false, default: 1}
+      - {name: unit_price_cents, type: bigint, null: false}
+
+  - name: orders.order_items
+    stages: ["09"]
+    purpose: Lineas del pedido con precio congelado
+    tenant: true
+    retention: "5 anos"
+    notes: "Guarda precio unitario y total del momento de compra"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: variant_id, type: bigint, null: true, fk: catalog.product_variants}
+      - {name: name, type: text, null: false}
+      - {name: quantity, type: integer, null: false}
+      - {name: unit_price_cents, type: bigint, null: false}
+      - {name: total_cents, type: bigint, null: false}
+
+  - name: orders.order_status_history
+    stages: ["01"]
+    purpose: Historial inmutable de transiciones de estado
+    tenant: true
+    retention: "5 anos"
+    notes: "Solo INSERT; from_status/to_status/actor"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: from_status, type: text, null: true}
+      - {name: to_status, type: text, null: false}
+      - {name: actor_id, type: bigint, null: true, fk: core.users}
+      - {name: reason, type: text, null: true}
+
+  - name: orders.payments
+    stages: ["09"]
+    purpose: Pagos y estados del pedido
+    tenant: true
+    retention: "5 anos"
+    notes: "Idempotente por referencia externa"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: provider, type: text, null: false}
+      - {name: external_reference, type: text, null: false, unique: true}
+      - {name: status, type: "enum:payment_status", null: false, default: pending}
+      - {name: amount_cents, type: bigint, null: false}
+      - {name: currency, type: char(3), null: false, default: NIO}
+      - {name: captured_at, type: timestamptz, null: true}
+
+  - name: orders.delivery_orders
+    stages: ["09"]
+    purpose: Vinculo entre pedido de marketplace y orden logistica
+    tenant: true
+    retention: "5 anos"
+    notes: "Unico por pedido"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: logistics_order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: distance_m, type: integer, null: true}
+      - {name: fee_cents, type: bigint, null: false, default: 0}
+
+  - name: orders.reviews
+    stages: ["09"]
+    purpose: Resenas verificadas
+    tenant: true
+    retention: "5 anos"
+    notes: "Solo tras entrega; una por pedido"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: author_id, type: bigint, null: false, fk: core.users}
+      - {name: subject_id, type: bigint, null: true, fk: core.users}
+      - {name: rating, type: smallint, null: false}
+      - {name: comment, type: text, null: true}
+      - {name: status, type: text, null: false, default: published}
+
+  - name: orders.order_assignments
+    stages: ["13"]
+    purpose: Asignaciones, ofertas y rechazos
+    tenant: true
+    retention: "2 anos"
+    notes: "Oferta, aceptacion, rechazo y motivo"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: rider_id, type: bigint, null: false, fk: core.users}
+      - {name: status, type: "enum:dispatch_offer_status", null: false, default: offered}
+      - {name: offered_at, type: timestamptz, null: false, default: now()}
+      - {name: responded_at, type: timestamptz, null: true}
+      - {name: rejection_reason, type: text, null: true}
+
+  - name: orders.order_proofs
+    stages: ["13"]
+    purpose: Evidencia de entrega
+    tenant: true
+    retention: "5 anos"
+    notes: "Tipo, archivo y hash de integridad"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: kind, type: text, null: false}
+      - {name: file_path, type: text, null: false}
+      - {name: file_hash, type: text, null: false}
+      - {name: captured_at, type: timestamptz, null: false, default: now()}
+
+  - name: fleet.rider_locations
+    stages: ["01", "05", "13", "17"]
+    purpose: Ultima posicion y traza del rider
+    tenant: true
+    retention: "90 dias"
+    notes: "Particionada por dia; indice GiST; solo se comparte con el cliente mientras la orden esta activa"
+    columns:
+      - {name: rider_id, type: bigint, null: false, fk: core.users}
+      - {name: order_id, type: bigint, null: true, fk: orders.orders}
+      - {name: lat, type: numeric(9,6), null: false}
+      - {name: lng, type: numeric(9,6), null: false}
+      - {name: geom, type: "geography(Point,4326)", null: false, index: gist}
+      - {name: accuracy_m, type: numeric(6,2), null: true}
+      - {name: speed_mps, type: numeric(6,2), null: true}
+      - {name: heading_deg, type: smallint, null: true}
+      - {name: battery_pct, type: smallint, null: true}
+      - {name: recorded_at, type: timestamptz, null: false, default: now(), note: "clave de particion"}
+
+  - name: fleet.rider_shifts
+    stages: ["13"]
+    purpose: Turnos de trabajo del rider
+    tenant: true
+    retention: "2 anos"
+    notes: "Inicio, fin, ubicacion y duracion"
+    columns:
+      - {name: rider_id, type: bigint, null: false, fk: core.users}
+      - {name: status, type: "enum:shift_status", null: false, default: open}
+      - {name: started_at, type: timestamptz, null: false, default: now()}
+      - {name: ended_at, type: timestamptz, null: true}
+      - {name: starts_geom, type: "geography(Point,4326)", null: true}
+
+  - name: fleet.rider_earnings
+    stages: ["13"]
+    purpose: Ganancias por orden
+    tenant: true
+    retention: "5 anos"
+    notes: "Monto en centavos; estado de liquidacion"
+    columns:
+      - {name: rider_id, type: bigint, null: false, fk: core.users}
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: amount_cents, type: bigint, null: false}
+      - {name: tip_cents, type: bigint, null: false, default: 0}
+      - {name: settlement_status, type: text, null: false, default: pending}
+      - {name: settled_at, type: timestamptz, null: true}
+
+  - name: fleet.rider_penalties
+    stages: ["13"]
+    purpose: Penalizaciones y apelaciones
+    tenant: true
+    retention: "3 anos"
+    notes: "Motivo, monto y estado de apelacion"
+    columns:
+      - {name: rider_id, type: bigint, null: false, fk: core.users}
+      - {name: order_id, type: bigint, null: true, fk: orders.orders}
+      - {name: reason, type: text, null: false}
+      - {name: amount_cents, type: bigint, null: false, default: 0}
+      - {name: appealed_at, type: timestamptz, null: true}
+      - {name: resolution, type: text, null: true}
+
+  - name: billing.commissions
+    stages: ["09", "19"]
+    purpose: Comision por pedido segun plan
+    tenant: true
+    retention: "5 anos"
+    notes: "Porcentaje congelado al momento del pedido"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: business_id, type: bigint, null: true, fk: business.businesses}
+      - {name: percent, type: numeric(5,2), null: false}
+      - {name: amount_cents, type: bigint, null: false}
+      - {name: settled_at, type: timestamptz, null: true}
+  # ---------------------------------------------------------------------------
+  # E10 · Subastas
+  # ---------------------------------------------------------------------------
+  - name: auction.auctions
+    stages: ["10"]
+    purpose: Subasta y su estado
+    tenant: true
+    retention: "5 anos"
+    notes: "Indice (status, ends_at); precio base en centavos"
+    columns:
+      - {name: lot_id, type: bigint, null: false, fk: auction.auction_lots}
+      - {name: status, type: "enum:auction_status", null: false, default: draft}
+      - {name: base_cents, type: bigint, null: false}
+      - {name: min_increment_cents, type: bigint, null: false, default: 1000}
+      - {name: starts_at, type: timestamptz, null: false}
+      - {name: ends_at, type: timestamptz, null: false, index: true}
+      - {name: currency, type: char(3), null: false, default: NIO}
+
+  - name: auction.auction_lots
+    stages: ["10"]
+    purpose: Articulo subastado y su evidencia
+    tenant: true
+    retention: "5 anos"
+    notes: "Fotos, categoria y condicion"
+    columns:
+      - {name: seller_id, type: bigint, null: false, fk: core.users}
+      - {name: title, type: text, null: false}
+      - {name: description, type: text, null: false}
+      - {name: category, type: text, null: true}
+      - {name: condition, type: text, null: true}
+      - {name: photos, type: jsonb, null: false, default: "[]"}
+
+  - name: auction.auction_bids
+    stages: ["01", "10"]
+    purpose: Pujas inmutables
+    tenant: true
+    retention: "5 anos"
+    notes: "Solo INSERT; indice (auction_id, amount_cents DESC); CHECK monto > base"
+    columns:
+      - {name: auction_id, type: bigint, null: false, fk: auction.auctions}
+      - {name: bidder_id, type: bigint, null: false, fk: core.users}
+      - {name: amount_cents, type: bigint, null: false}
+      - {name: currency, type: char(3), null: false, default: NIO}
+      - {name: status, type: "enum:bid_status", null: false, default: active}
+      - {name: placed_at, type: timestamptz, null: false, default: now()}
+      - {name: withdrawn_at, type: timestamptz, null: true}
+      - {name: withdraw_reason, type: text, null: true}
+
+  - name: auction.auction_closures
+    stages: ["10"]
+    purpose: Resultado del cierre
+    tenant: true
+    retention: "5 anos"
+    notes: "Unico por subasta; idempotente"
+    columns:
+      - {name: auction_id, type: bigint, null: false, fk: auction.auctions, unique: true}
+      - {name: winner_id, type: bigint, null: true, fk: core.users}
+      - {name: winning_bid_id, type: bigint, null: true, fk: auction.auction_bids}
+      - {name: closed_at, type: timestamptz, null: false}
+
+  - name: auction.auction_relistings
+    stages: ["10"]
+    purpose: Republicaciones con descuento
+    tenant: true
+    retention: "5 anos"
+    notes: "Maximo 2; guarda precio base original"
+    columns:
+      - {name: auction_id, type: bigint, null: false, fk: auction.auctions}
+      - {name: original_base_cents, type: bigint, null: false}
+      - {name: new_base_cents, type: bigint, null: false}
+      - {name: attempt, type: smallint, null: false, default: 1}
+
+  - name: auction.moderation_actions
+    stages: ["10"]
+    purpose: Aprobaciones y rechazos de subastas
+    tenant: true
+    retention: "5 anos"
+    notes: "Motivo obligatorio"
+    columns:
+      - {name: auction_id, type: bigint, null: false, fk: auction.auctions}
+      - {name: moderator_id, type: bigint, null: false, fk: core.users}
+      - {name: action, type: text, null: false}
+      - {name: reason, type: text, null: false}
+
+  # ---------------------------------------------------------------------------
+  # E15-E16 · Conversaciones e IA
+  # ---------------------------------------------------------------------------
+  - name: chat.chat_messages
+    stages: ["15"]
+    purpose: Mensajes y metadatos de la conversacion
+    tenant: true
+    retention: "2 anos"
+    notes: "Rol, tokens y herramienta usada; sin PII en texto de log"
+    columns:
+      - {name: session_id, type: bigint, null: false, fk: chat.chat_sessions}
+      - {name: role, type: text, null: false}
+      - {name: content, type: text, null: false}
+      - {name: tokens_in, type: integer, null: true}
+      - {name: tokens_out, type: integer, null: true}
+      - {name: tool_used, type: text, null: true}
+
+  - name: chat.chat_intents
+    stages: ["15"]
+    purpose: Intenciones detectadas por el modelo
+    tenant: true
+    retention: "1 ano"
+    notes: "Confianza y resultado"
+    columns:
+      - {name: session_id, type: bigint, null: false, fk: chat.chat_sessions}
+      - {name: intent, type: text, null: false}
+      - {name: confidence, type: numeric(4,3), null: false}
+      - {name: resolved, type: boolean, null: false, default: false}
+
+  - name: chat.chat_handoffs
+    stages: ["15"]
+    purpose: Escalamientos a humano
+    tenant: true
+    retention: "2 anos"
+    notes: "Motivo, agente y tiempos"
+    columns:
+      - {name: session_id, type: bigint, null: false, fk: chat.chat_sessions}
+      - {name: reason, type: text, null: false}
+      - {name: agent_id, type: bigint, null: true, fk: core.users}
+      - {name: requested_at, type: timestamptz, null: false, default: now()}
+      - {name: taken_at, type: timestamptz, null: true}
+
+  - name: chat.conversation_metrics
+    stages: ["15"]
+    purpose: Embudo de conversion del chatbot
+    tenant: true
+    retention: "1 ano"
+    notes: "Inicio, servicio elegido y solicitud creada"
+    columns:
+      - {name: session_id, type: bigint, null: false, fk: chat.chat_sessions}
+      - {name: stage, type: text, null: false}
+      - {name: service_selected, type: text, null: true}
+      - {name: request_created, type: boolean, null: false, default: false}
+
+  - name: chat.wa_webhook_events
+    stages: ["16"]
+    purpose: Eventos crudos de Meta
+    tenant: true
+    retention: "90 dias"
+    notes: "Unico por id de mensaje; reintentos idempotentes"
+    columns:
+      - {name: wa_message_id, type: text, null: false, unique: true}
+      - {name: event_type, type: text, null: false}
+      - {name: payload, type: jsonb, null: false}
+      - {name: processed_at, type: timestamptz, null: true}
+
+  - name: chat.wa_templates
+    stages: ["16"]
+    purpose: Plantillas aprobadas por Meta
+    tenant: true
+    retention: permanente
+    notes: "Estado y version de plantilla"
+    columns:
+      - {name: name, type: text, null: false}
+      - {name: language, type: text, null: false, default: es}
+      - {name: status, type: text, null: false, default: pending}
+      - {name: version, type: integer, null: false, default: 1}
+
+  - name: chat.wa_consents
+    stages: ["16"]
+    purpose: Consentimiento y opt-out de WhatsApp
+    tenant: true
+    retention: "mientras exista base legal"
+    notes: "Fecha, origen y estado"
+    columns:
+      - {name: wa_id, type: text, null: false, index: true}
+      - {name: opted_in, type: boolean, null: false, default: false}
+      - {name: source, type: text, null: true}
+      - {name: recorded_at, type: timestamptz, null: false, default: now()}
+
+  - name: chat.outbound_messages
+    stages: ["16"]
+    purpose: Cola de salida hacia Meta
+    tenant: true
+    retention: "90 dias"
+    notes: "Estado, intentos y error"
+    columns:
+      - {name: wa_id, type: text, null: false}
+      - {name: template_name, type: text, null: true}
+      - {name: payload, type: jsonb, null: false}
+      - {name: status, type: "enum:notification_status", null: false, default: queued}
+      - {name: attempts, type: smallint, null: false, default: 0}
+      - {name: error, type: text, null: true}
+
+  # ---------------------------------------------------------------------------
+  # E17 · Motor de despacho
+  # ---------------------------------------------------------------------------
+  - name: dispatch.dispatch_rules
+    stages: ["17"]
+    purpose: Pesos y umbrales del motor
+    tenant: true
+    retention: "5 anos"
+    notes: "Versionado; cambios auditados"
+    columns:
+      - {name: version, type: integer, null: false}
+      - {name: weights, type: jsonb, null: false}
+      - {name: max_distance_m, type: integer, null: false, default: 3500}
+      - {name: max_active_orders, type: smallint, null: false, default: 3}
+      - {name: active, type: boolean, null: false, default: true}
+
+  - name: dispatch.dispatch_candidates
+    stages: ["17"]
+    purpose: Candidatos evaluados por el motor
+    tenant: true
+    retention: "90 dias"
+    notes: "Distancia, carga y puntaje por orden"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: rider_id, type: bigint, null: false, fk: core.users}
+      - {name: distance_m, type: integer, null: false}
+      - {name: active_orders, type: smallint, null: false}
+      - {name: score, type: numeric(8,4), null: false}
+      - {name: features, type: jsonb, null: false, default: "{}"}
+
+  - name: dispatch.dispatch_offers
+    stages: ["17"]
+    purpose: Ofertas emitidas al rider
+    tenant: true
+    retention: "1 ano"
+    notes: "Estado y expiracion; auditoria de asignacion"
+    columns:
+      - {name: order_id, type: bigint, null: false, fk: orders.orders}
+      - {name: rider_id, type: bigint, null: false, fk: core.users}
+      - {name: status, type: "enum:dispatch_offer_status", null: false, default: offered}
+      - {name: score, type: numeric(8,4), null: true}
+      - {name: offered_at, type: timestamptz, null: false, default: now()}
+      - {name: expires_at, type: timestamptz, null: false}
+      - {name: responded_at, type: timestamptz, null: true}
+
+  # ---------------------------------------------------------------------------
+  # E18 · Notificaciones
+  # ---------------------------------------------------------------------------
+  - name: notifications.notifications
+    stages: ["18"]
+    purpose: Notificaciones generadas
+    tenant: true
+    retention: "1 ano"
+    notes: "Estado, canal e intentos"
+    columns:
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: type, type: text, null: false}
+      - {name: channel, type: text, null: false}
+      - {name: status, type: "enum:notification_status", null: false, default: queued}
+      - {name: payload, type: jsonb, null: false, default: "{}"}
+      - {name: read_at, type: timestamptz, null: true}
+
+  - name: notifications.notification_preferences
+    stages: ["18"]
+    purpose: Preferencias por usuario y tipo
+    tenant: true
+    retention: "mientras la cuenta exista"
+    notes: "Unico (user_id, type, channel)"
+    columns:
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: type, type: text, null: false}
+      - {name: channel, type: text, null: false}
+      - {name: enabled, type: boolean, null: false, default: true}
+
+  - name: notifications.push_tokens
+    stages: ["18"]
+    purpose: Tokens de dispositivo para push
+    tenant: true
+    retention: "180 dias"
+    notes: "Plataforma y limpieza en error"
+    columns:
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: token, type: text, null: false, unique: true}
+      - {name: platform, type: text, null: false}
+      - {name: invalidated_at, type: timestamptz, null: true}
+
+  - name: notifications.notification_deliveries
+    stages: ["18"]
+    purpose: Intentos de envio por proveedor
+    tenant: true
+    retention: "90 dias"
+    notes: "Proveedor, codigo y latencia"
+    columns:
+      - {name: notification_id, type: bigint, null: false, fk: notifications.notifications}
+      - {name: provider, type: text, null: false}
+      - {name: response_code, type: text, null: true}
+      - {name: latency_ms, type: integer, null: true}
+
+  - name: core.channel_subscriptions
+    stages: ["18"]
+    purpose: Suscripciones a canales de tiempo real
+    tenant: true
+    retention: "30 dias"
+    notes: "Autorizacion de canal por usuario y conexion"
+    columns:
+      - {name: channel, type: text, null: false}
+      - {name: user_id, type: bigint, null: false, fk: core.users}
+      - {name: socket_id, type: text, null: true}
+      - {name: revoked_at, type: timestamptz, null: true}
+
+  # ---------------------------------------------------------------------------
+  # E01 y E19 · Planes, suscripciones y facturacion
+  # ---------------------------------------------------------------------------
+  - name: billing.plans
+    stages: ["19"]
+    purpose: Planes Free, Pro, Premium y Gold
+    tenant: false
+    retention: permanente
+    notes: "Catalogo global; precios en centavos"
+    columns:
+      - {name: code, type: text, null: false, unique: true}
+      - {name: name, type: text, null: false}
+      - {name: price_cents, type: bigint, null: false, default: 0}
+      - {name: currency, type: char(3), null: false, default: NIO}
+      - {name: interval, type: text, null: false, default: monthly}
+      - {name: active, type: boolean, null: false, default: true}
+
+  - name: billing.plan_features
+    stages: ["19"]
+    purpose: Features y limites por plan
+    tenant: false
+    retention: permanente
+    notes: "Limite numerico o booleano"
+    columns:
+      - {name: plan_id, type: bigint, null: false, fk: billing.plans}
+      - {name: feature, type: text, null: false}
+      - {name: limit_value, type: bigint, null: true}
+      - {name: enabled, type: boolean, null: false, default: true}
+
+  - name: billing.subscriptions
+    stages: ["19"]
+    purpose: Suscripcion del negocio
+    tenant: true
+    retention: "5 anos"
+    notes: "Estado, ciclo y fechas; una activa por negocio"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: plan_id, type: bigint, null: false, fk: billing.plans}
+      - {name: status, type: "enum:subscription_status", null: false, default: trialing}
+      - {name: current_period_start, type: timestamptz, null: false}
+      - {name: current_period_end, type: timestamptz, null: false}
+      - {name: cancelled_at, type: timestamptz, null: true}
+
+  - name: billing.invoices
+    stages: ["01", "19"]
+    purpose: Documento fiscal
+    tenant: true
+    soft_delete: true
+    retention: "5 anos"
+    notes: "Serie + correlativo unico por tenant; totales en centavos"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: series, type: text, null: false}
+      - {name: number, type: text, null: false}
+      - {name: status, type: "enum:invoice_status", null: false, default: draft}
+      - {name: subtotal_cents, type: bigint, null: false}
+      - {name: tax_cents, type: bigint, null: false}
+      - {name: total_cents, type: bigint, null: false}
+      - {name: issued_at, type: timestamptz, null: true}
+      - {name: due_at, type: timestamptz, null: true}
+      - {name: paid_at, type: timestamptz, null: true}
+
+  - name: billing.invoice_lines
+    stages: ["19"]
+    purpose: Lineas de factura
+    tenant: true
+    retention: "5 anos"
+    notes: "Cantidad, precio e impuesto"
+    columns:
+      - {name: invoice_id, type: bigint, null: false, fk: billing.invoices}
+      - {name: description, type: text, null: false}
+      - {name: quantity, type: integer, null: false, default: 1}
+      - {name: unit_price_cents, type: bigint, null: false}
+      - {name: tax_cents, type: bigint, null: false, default: 0}
+
+  - name: billing.payments
+    stages: ["19"]
+    purpose: Cobros y estados
+    tenant: true
+    retention: "5 anos"
+    notes: "Proveedor, referencia y estado"
+    columns:
+      - {name: invoice_id, type: bigint, null: true, fk: billing.invoices}
+      - {name: provider, type: text, null: false}
+      - {name: external_reference, type: text, null: false, unique: true}
+      - {name: status, type: "enum:payment_status", null: false, default: pending}
+      - {name: amount_cents, type: bigint, null: false}
+      - {name: captured_at, type: timestamptz, null: true}
+
+  - name: billing.payment_methods
+    stages: ["19"]
+    purpose: Metodos guardados del negocio
+    tenant: true
+    retention: "hasta revocacion"
+    notes: "Solo token del proveedor; nunca datos crudos de tarjeta"
+    columns:
+      - {name: business_id, type: bigint, null: false, fk: business.businesses}
+      - {name: provider, type: text, null: false}
+      - {name: provider_token, type: text, null: false}
+      - {name: brand, type: text, null: true}
+      - {name: last4, type: char(4), null: true}
+      - {name: expires_at, type: date, null: true}
+
+  - name: billing.tax_rates
+    stages: ["19"]
+    purpose: Impuestos por tipo y jurisdiccion
+    tenant: true
+    retention: permanente
+    notes: "Vigencia por fecha"
+    columns:
+      - {name: code, type: text, null: false}
+      - {name: rate, type: numeric(5,2), null: false}
+      - {name: jurisdiction, type: text, null: false, default: NI}
+      - {name: valid_from, type: date, null: false}
+      - {name: valid_to, type: date, null: true}
+  # ---------------------------------------------------------------------------
+  # E20 · Calidad
+  # ---------------------------------------------------------------------------
+  - name: qa.test_runs
+    stages: ["20"]
+    purpose: Ejecuciones de prueba
+    tenant: false
+    retention: "1 ano"
+    notes: "Commit, resultado y duracion"
+    columns:
+      - {name: commit_sha, type: text, null: false}
+      - {name: suite, type: text, null: false}
+      - {name: result, type: text, null: false}
+      - {name: duration_ms, type: integer, null: true}
+      - {name: started_at, type: timestamptz, null: false}
+
+  - name: qa.coverage_snapshots
+    stages: ["20"]
+    purpose: Cobertura por modulo y release
+    tenant: false
+    retention: "2 anos"
+    notes: "Por release; piso 85%"
+    columns:
+      - {name: release, type: text, null: false}
+      - {name: module, type: text, null: false}
+      - {name: percent, type: numeric(5,2), null: false}
+
+  - name: qa.stress_reports
+    stages: ["20"]
+    purpose: Resultados de pruebas de estres
+    tenant: false
+    retention: "2 anos"
+    notes: "Umbral y medicion real, nunca estimada"
+    columns:
+      - {name: scenario, type: text, null: false}
+      - {name: concurrent_users, type: integer, null: false}
+      - {name: duration_s, type: integer, null: false}
+      - {name: p95_ms, type: integer, null: true}
+      - {name: error_rate, type: numeric(5,2), null: true}
+      - {name: threshold_met, type: boolean, null: false}
+
+  - name: qa.defect_log
+    stages: ["20"]
+    purpose: Defectos y regresiones
+    tenant: false
+    retention: "5 anos"
+    notes: "ID, severidad y estado; enlaza la prueba de regresion"
+    columns:
+      - {name: code, type: text, null: false, unique: true}
+      - {name: severity, type: "enum:incident_severity", null: false}
+      - {name: status, type: text, null: false, default: open}
+      - {name: regression_test, type: text, null: true}
+
+  # ---------------------------------------------------------------------------
+  # E21 y E23 · Operacion
+  # ---------------------------------------------------------------------------
+  - name: ops.deployments
+    stages: ["21"]
+    purpose: Historial de despliegues
+    tenant: false
+    retention: "2 anos"
+    notes: "Commit, entorno, resultado y duracion"
+    columns:
+      - {name: commit_sha, type: text, null: false}
+      - {name: environment, type: text, null: false}
+      - {name: result, type: text, null: false}
+      - {name: duration_s, type: integer, null: true}
+      - {name: deployed_at, type: timestamptz, null: false, default: now()}
+
+  - name: ops.backups
+    stages: ["21"]
+    purpose: Respaldos y su verificacion
+    tenant: false
+    retention: "1 ano"
+    notes: "Tipo, fecha y verificacion de restauracion"
+    columns:
+      - {name: kind, type: text, null: false}
+      - {name: size_bytes, type: bigint, null: true}
+      - {name: verified_at, type: timestamptz, null: true}
+      - {name: location, type: text, null: false}
+
+  - name: ops.incidents
+    stages: ["21", "23"]
+    purpose: Incidentes operativos
+    tenant: false
+    retention: "5 anos"
+    notes: "Severidad, duracion y causa raiz"
+    columns:
+      - {name: severity, type: "enum:incident_severity", null: false}
+      - {name: title, type: text, null: false}
+      - {name: detected_at, type: timestamptz, null: false}
+      - {name: resolved_at, type: timestamptz, null: true}
+      - {name: root_cause, type: text, null: true}
+      - {name: runbook_id, type: bigint, null: true, fk: ops.runbooks}
+
+  - name: ops.runbooks
+    stages: ["21"]
+    purpose: Runbooks enlazados a alertas
+    tenant: false
+    retention: permanente
+    notes: "Toda alerta apunta a un runbook"
+    columns:
+      - {name: code, type: text, null: false, unique: true}
+      - {name: title, type: text, null: false}
+      - {name: last_tested_at, type: timestamptz, null: true}
+
+  - name: ops.pilot_metrics
+    stages: ["23"]
+    purpose: Metricas diarias del piloto
+    tenant: true
+    retention: "2 anos"
+    notes: "Por dia y por zona de Ocotal"
+    columns:
+      - {name: day, type: date, null: false, index: true}
+      - {name: zone, type: text, null: false}
+      - {name: orders_count, type: integer, null: false, default: 0}
+      - {name: riders_active, type: smallint, null: false, default: 0}
+      - {name: avg_delivery_min, type: numeric(6,2), null: true}
+
+  - name: ops.training_sessions
+    stages: ["23"]
+    purpose: Capacitaciones al equipo y riders
+    tenant: true
+    retention: "3 anos"
+    notes: "Asistentes y material"
+    columns:
+      - {name: topic, type: text, null: false}
+      - {name: held_at, type: timestamptz, null: false}
+      - {name: attendees, type: integer, null: false, default: 0}
+      - {name: material_path, type: text, null: true}
+
+  - name: ops.launch_checklist
+    stages: ["23"]
+    purpose: Checklist de lanzamiento
+    tenant: true
+    retention: "5 anos"
+    notes: "Item, responsable y estado"
+    columns:
+      - {name: item, type: text, null: false}
+      - {name: owner, type: text, null: false}
+      - {name: status, type: text, null: false, default: pending}
+      - {name: completed_at, type: timestamptz, null: true}
+
+  # ---------------------------------------------------------------------------
+  # E22 · Privacidad y cumplimiento
+  # ---------------------------------------------------------------------------
+  - name: core.data_classifications
+    stages: ["22"]
+    purpose: Clasificacion por campo
+    tenant: false
+    retention: permanente
+    notes: "Nivel y justificacion por columna"
+    columns:
+      - {name: table_name, type: text, null: false}
+      - {name: column_name, type: text, null: false}
+      - {name: level, type: "enum:data_classification", null: false}
+      - {name: justification, type: text, null: false}
+
+  - name: core.consent_records
+    stages: ["22"]
+    purpose: Registro detallado de consentimientos
+    tenant: true
+    retention: "mientras exista base legal + 5 anos"
+    notes: "Version de politica y fecha"
+    columns:
+      - {name: subject_id, type: bigint, null: false, fk: core.users}
+      - {name: purpose, type: text, null: false}
+      - {name: policy_version, type: text, null: false}
+      - {name: granted, type: boolean, null: false}
+      - {name: recorded_at, type: timestamptz, null: false, default: now()}
+
+  - name: core.data_subject_requests
+    stages: ["22"]
+    purpose: Solicitudes del titular de los datos
+    tenant: true
+    retention: "5 anos"
+    notes: "Tipo, estado y SLA de respuesta"
+    columns:
+      - {name: subject_id, type: bigint, null: false, fk: core.users}
+      - {name: type, type: "enum:request_type", null: false}
+      - {name: status, type: "enum:request_status", null: false, default: received}
+      - {name: requested_at, type: timestamptz, null: false, default: now()}
+      - {name: due_at, type: timestamptz, null: true}
+      - {name: resolution, type: text, null: true}
+
+  - name: core.incident_log
+    stages: ["22"]
+    purpose: Incidentes de seguridad
+    tenant: false
+    retention: "5 anos"
+    notes: "Severidad, causa raiz y lecciones"
+    columns:
+      - {name: severity, type: "enum:incident_severity", null: false}
+      - {name: category, type: text, null: false}
+      - {name: description, type: text, null: false}
+      - {name: root_cause, type: text, null: true}
+      - {name: lessons, type: text, null: true}
+      - {name: detected_at, type: timestamptz, null: false}
+      - {name: resolved_at, type: timestamptz, null: true}
+
+  - name: core.retention_policies
+    stages: ["22"]
+    purpose: Retencion por tipo de dato
+    tenant: false
+    retention: permanente
+    notes: "Plazo y accion al vencer"
+    columns:
+      - {name: data_type, type: text, null: false, unique: true}
+      - {name: retention_days, type: integer, null: false}
+      - {name: action, type: text, null: false}
+      - {name: justification, type: text, null: false}

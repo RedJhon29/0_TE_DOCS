@@ -1,0 +1,39 @@
+# --- Python ---
+*.pyc
+*.pyo
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Entornos y secretos ---
+*.env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.log
+
+# --- Dependencias ---
+venv/
+.venv/
+node_modules/
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# --- Respaldo local que no se publica ---
+_archivo/
+
+# --- Bases de datos locales ---
+*.sqlite
+*.sqlite3
+*.db

@@ -1,0 +1,7194 @@
+{
+  "proyecto": "Servicio Express Thimpson",
+  "version": "2.3.2",
+  "fecha": "2026-12-08",
+  "generado_por": "tools/export_corpus.py",
+  "rutas": {
+    "html": "ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS",
+    "prompts": "prompts",
+    "openapi": "docs/openapi.yaml"
+  },
+  "resumen": {
+    "etapas": 24,
+    "referencias": 12,
+    "prompts": 72,
+    "endpoints": 156,
+    "endpoints_declarados": 171,
+    "archivos_html": 37,
+    "tablas": 107
+  },
+  "etapas": [
+    {
+      "id": "E00",
+      "titulo": "Gobierno, arquitectura y decisiones del ecosistema",
+      "archivo": "E00_Gobierno_Arquitectura_Ecosistema.html",
+      "plataforma": "Transversal",
+      "repositorio": "1 al 8 (todos)",
+      "fase": "Fase 0 · Fundación",
+      "sprint": "Sprint 0 (semana 1)",
+      "criticidad": "Bloqueante para todo el proyecto",
+      "depende_de": [
+        "Documento maestro THIMPSON_EXPRESS_DOCUMENTACION.docx",
+        "Diagrama de base de datos"
+      ],
+      "habilita_a": [
+        "E01 a E23"
+      ],
+      "conteos": {
+        "tablas": 0,
+        "endpoints": 0,
+        "tareas": 10,
+        "criterios": 6,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-00.01",
+        "AC-00.02",
+        "AC-00.03",
+        "AC-00.04",
+        "AC-00.05",
+        "AC-00.06"
+      ],
+      "tareas": [
+        "Inventariar los 8 repositorios: estado real, stack, deuda y responsable.",
+        "Clasificar el ecosistema y escribir el ADR de monolito modular.",
+        "Definir el mapa de plataformas y la matriz de comunicación.",
+        "Escribir los 12 ADRs fundacionales.",
+        "Publicar estándares de código y configuración de linters.",
+        "Definir estrategia Git, protección de ramas y plantilla de PR.",
+        "Definir matriz de entornos y política de secretos.",
+        "Construir el glosario de 60 términos.",
+        "Instalar plantilla de bitácora y DoD global.",
+        "Revisión de gobierno con el CEO y cierre de la etapa."
+      ],
+      "prompts": [
+        {
+          "id": "P-00-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E00/P-00-B.md"
+        },
+        {
+          "id": "P-00-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E00/P-00-H.md"
+        },
+        {
+          "id": "P-00-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E00/P-00-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E01",
+      "titulo": "Base de datos PostgreSQL, multi-tenancy y modelo relacional",
+      "archivo": "E01_Base_Datos_PostgreSQL.html",
+      "plataforma": "Plataforma 1 · Base de Datos",
+      "repositorio": "1-ThimpsonExpressDB",
+      "fase": "Fase 1 · Núcleo de datos",
+      "sprint": "Sprints 1–2 (semanas 2–5)",
+      "criticidad": "Crítica · un error aquí cuesta meses",
+      "depende_de": [
+        "E00"
+      ],
+      "habilita_a": [
+        "E02",
+        "E09",
+        "E10",
+        "E17",
+        "E19"
+      ],
+      "conteos": {
+        "tablas": 16,
+        "endpoints": 1,
+        "tareas": 15,
+        "criterios": 6,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-01.01",
+        "AC-01.02",
+        "AC-01.03",
+        "AC-01.04",
+        "AC-01.05",
+        "AC-01.06"
+      ],
+      "tareas": [
+        "Crear la estructura de esquemas y extensiones (postgis, pg_trgm, pgcrypto).",
+        "Modelar identidad: tenants, users, roles, permissions, sessions.",
+        "Modelar geografía y direcciones con PostGIS.",
+        "Modelar negocios, miembros y documentos.",
+        "Modelar catálogo, variantes e inventario con kardex.",
+        "Modelar órdenes, paradas, ítems, historial y pruebas de entrega.",
+        "Modelar flota: perfiles, turnos, ubicaciones particionadas, ganancias.",
+        "Modelar subastas, pujas y republicaciones.",
+        "Modelar CMS, programación y formularios dinámicos.",
+        "Modelar conversaciones, mensajes e intenciones de chatbot.",
+        "Modelar planes, suscripciones, facturas y pagos.",
+        "Aplicar RLS, triggers de auditoría y políticas de retención.",
+        "Construir seeds deterministas y dataset de 1 M de órdenes para pruebas.",
+        "Escribir pruebas de aislamiento, concurrencia y EXPLAIN de consultas críticas.",
+        "Publicar diccionario de datos y ERD."
+      ],
+      "prompts": [
+        {
+          "id": "P-01-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E01/P-01-B.md"
+        },
+        {
+          "id": "P-01-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E01/P-01-H.md"
+        },
+        {
+          "id": "P-01-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E01/P-01-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E02",
+      "titulo": "API REST core: dominio, capas y contratos",
+      "archivo": "E02_API_REST_Core.html",
+      "plataforma": "Plataforma 2 · API",
+      "repositorio": "2-ThimpsonExpressAPI",
+      "fase": "Fase 1 · Núcleo de datos",
+      "sprint": "Sprints 3–5 (semanas 5–10)",
+      "criticidad": "Crítica · es el único camino a los datos",
+      "depende_de": [
+        "E01"
+      ],
+      "habilita_a": [
+        "E03",
+        "E04",
+        "E08",
+        "E12",
+        "E17"
+      ],
+      "conteos": {
+        "tablas": 6,
+        "endpoints": 18,
+        "tareas": 14,
+        "criterios": 6,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-02.01",
+        "AC-02.02",
+        "AC-02.03",
+        "AC-02.04",
+        "AC-02.05",
+        "AC-02.06"
+      ],
+      "tareas": [
+        "Crear el esqueleto modular y la convención de carpetas por dominio.",
+        "Implementar el envelope de respuesta, manejador global de excepciones y códigos de error.",
+        "Implementar autenticación con Sanctum, scopes y revocación.",
+        "Implementar resolución de tenant y política de aislamiento.",
+        "Construir el módulo de servicios y precios base (C$40 por parada, precios manuales).",
+        "Construir el módulo de órdenes con paradas, estados e historial.",
+        "Construir catálogo de negocios y productos.",
+        "Construir el módulo de subastas con pujas idempotentes.",
+        "Construir CMS y formularios dinámicos (solo lectura/escritura de contrato).",
+        "Implementar idempotencia y webhooks salientes firmados.",
+        "Implementar outbox worker y eventos de dominio.",
+        "Generar OpenAPI 3.1 y publicar el catálogo R02.",
+        "Optimizar listados: eliminar N+1, agregar índices y caché de lectura.",
+        "Pruebas de contrato, carga y seguridad de endpoints."
+      ],
+      "prompts": [
+        {
+          "id": "P-02-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E02/P-02-B.md"
+        },
+        {
+          "id": "P-02-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E02/P-02-H.md"
+        },
+        {
+          "id": "P-02-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E02/P-02-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E03",
+      "titulo": "API Gateway, autenticación y seguridad perimetral",
+      "archivo": "E03_API_Gateway_Seguridad.html",
+      "plataforma": "Plataforma 2 · API",
+      "repositorio": "2-ThimpsonExpressAPI",
+      "fase": "Fase 1 · Núcleo de datos",
+      "sprint": "Sprints 5–6 (semanas 9–12)",
+      "criticidad": "Crítica · primer y último control de acceso",
+      "depende_de": [
+        "E02"
+      ],
+      "habilita_a": [
+        "E04",
+        "E12",
+        "E22"
+      ],
+      "conteos": {
+        "tablas": 5,
+        "endpoints": 9,
+        "tareas": 11,
+        "criterios": 6,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-03.01",
+        "AC-03.02",
+        "AC-03.03",
+        "AC-03.04",
+        "AC-03.05",
+        "AC-03.06"
+      ],
+      "tareas": [
+        "Implementar resolución de tenant por dominio y cabecera firmada.",
+        "Implementar guards separados por tipo de actor con Sanctum.",
+        "Implementar rate limiting por actor y ruta con Redis.",
+        "Implementar registro, login, refresh y logout con rotación de token.",
+        "Implementar OTP para teléfono con expiración y bloqueo.",
+        "Implementar recuperación de contraseña con token de un solo uso.",
+        "Implementar sesiones por dispositivo y revocación selectiva/global.",
+        "Implementar access logs sin PII y su consulta administrativa.",
+        "Configurar cabeceras de seguridad, CORS y política de contenido.",
+        "Documentar rotación de secretos y probar revocación masiva.",
+        "Pruebas de abuso: fuerza bruta, enumeración y ráfagas."
+      ],
+      "prompts": [
+        {
+          "id": "P-03-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E03/P-03-B.md"
+        },
+        {
+          "id": "P-03-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E03/P-03-H.md"
+        },
+        {
+          "id": "P-03-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E03/P-03-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E04",
+      "titulo": "Panel administrativo Laravel: migración y núcleo operativo",
+      "archivo": "E04_Panel_Administrativo_Laravel.html",
+      "plataforma": "Plataforma 3 · Panel Administrativo",
+      "repositorio": "3-ThimpsonExpressPanelAdministrativo",
+      "fase": "Fase 2 · Operación interna",
+      "sprint": "Sprints 7–9 (semanas 13–18)",
+      "criticidad": "Alta · centro de control del negocio",
+      "depende_de": [
+        "E02",
+        "E03"
+      ],
+      "habilita_a": [
+        "E05",
+        "E17",
+        "E18"
+      ],
+      "conteos": {
+        "tablas": 5,
+        "endpoints": 11,
+        "tareas": 12,
+        "criterios": 6,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-04.01",
+        "AC-04.02",
+        "AC-04.03",
+        "AC-04.04",
+        "AC-04.05",
+        "AC-04.06"
+      ],
+      "tareas": [
+        "Inventariar pantallas, formularios y reportes del panel PHP actual.",
+        "Instalar Laravel 13.45 con AdminLTE y replicar la piel visual.",
+        "Implementar autenticación de staff y RBAC con 6 roles.",
+        "Implementar menú dinámico y preferencias de usuario.",
+        "Implementar dashboard con snapshots de KPIs.",
+        "Migrar módulo de usuarios y clientes.",
+        "Migrar módulo de negocios y aprobación de afiliación.",
+        "Migrar módulo de riders y documentos.",
+        "Migrar configuración de servicios y precios.",
+        "Implementar bandeja de solicitudes entrantes.",
+        "Implementar auditoría transversal y consulta.",
+        "Pruebas de paridad, permisos y rendimiento."
+      ],
+      "prompts": [
+        {
+          "id": "P-04-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E04/P-04-B.md"
+        },
+        {
+          "id": "P-04-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E04/P-04-H.md"
+        },
+        {
+          "id": "P-04-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E04/P-04-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E05",
+      "titulo": "Panel administrativo: módulos operativos, despacho y agente de IA",
+      "archivo": "E05_Panel_Administrativo_Modulos_Operativos.html",
+      "plataforma": "Plataforma 3 · Panel Administrativo",
+      "repositorio": "3-ThimpsonExpressPanelAdministrativo",
+      "fase": "Fase 2 · Operación interna",
+      "sprint": "Sprints 9–11 (semanas 17–22)",
+      "criticidad": "Alta · aquí se ejecuta la operación diaria",
+      "depende_de": [
+        "E04",
+        "E17",
+        "E18"
+      ],
+      "habilita_a": [
+        "E15",
+        "E16",
+        "E23"
+      ],
+      "conteos": {
+        "tablas": 6,
+        "endpoints": 9,
+        "tareas": 9,
+        "criterios": 6,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-05.01",
+        "AC-05.02",
+        "AC-05.03",
+        "AC-05.04",
+        "AC-05.05",
+        "AC-05.06"
+      ],
+      "tareas": [
+        "Construir el tablero de órdenes en vivo con Reverb.",
+        "Construir el mapa de flota con última posición y carga.",
+        "Implementar despacho manual y reasignación con motivo.",
+        "Implementar gestión de incidencias con SLA.",
+        "Construir bandeja unificada de conversaciones.",
+        "Implementar handoff de chatbot a humano.",
+        "Implementar agente de IA con 3 niveles de autonomía.",
+        "Implementar reportes operativos diarios y semanales.",
+        "Pruebas de carga del tablero y del mapa."
+      ],
+      "prompts": [
+        {
+          "id": "P-05-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E05/P-05-B.md"
+        },
+        {
+          "id": "P-05-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E05/P-05-H.md"
+        },
+        {
+          "id": "P-05-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E05/P-05-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E06",
+      "titulo": "Panel de negocios Laravel: núcleo multi-tenant",
+      "archivo": "E06_Panel_Negocios_Laravel.html",
+      "plataforma": "Plataforma 8 · Panel de Negocios",
+      "repositorio": "8-ThimpsonExpressPanelNegocios",
+      "fase": "Fase 2 · Operación interna",
+      "sprint": "Sprints 12–14 (semanas 23–28)",
+      "criticidad": "Alta · puerta de los negocios afiliados",
+      "depende_de": [
+        "E02",
+        "E03"
+      ],
+      "habilita_a": [
+        "E07",
+        "E09",
+        "E19"
+      ],
+      "conteos": {
+        "tablas": 7,
+        "endpoints": 12,
+        "tareas": 10,
+        "criterios": 6,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-06.01",
+        "AC-06.02",
+        "AC-06.03",
+        "AC-06.04",
+        "AC-06.05",
+        "AC-06.06"
+      ],
+      "tareas": [
+        "Modelar el flujo de afiliación como máquina de estados.",
+        "Implementar formulario público de solicitud y carga de documentos.",
+        "Implementar revisión y aprobación en el panel administrativo.",
+        "Implementar autenticación de negocio y roles internos.",
+        "Implementar layout AdminLTE y navegación por plan.",
+        "Implementar catálogo con imágenes y variantes.",
+        "Implementar stock con descuento transaccional.",
+        "Implementar pedidos recibidos y ciclo de preparación.",
+        "Implementar perfil público con vista previa.",
+        "Pruebas de aislamiento, límites de plan y concurrencia de stock."
+      ],
+      "prompts": [
+        {
+          "id": "P-06-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E06/P-06-B.md"
+        },
+        {
+          "id": "P-06-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E06/P-06-H.md"
+        },
+        {
+          "id": "P-06-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E06/P-06-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E07",
+      "titulo": "Panel de negocios: inventario avanzado, promociones y reportes",
+      "archivo": "E07_Panel_Negocios_Modulos_Avanzados.html",
+      "plataforma": "Plataforma 8 · Panel de Negocios",
+      "repositorio": "8-ThimpsonExpressPanelNegocios",
+      "fase": "Fase 2 · Operación interna",
+      "sprint": "Sprints 14–16 (semanas 27–32)",
+      "criticidad": "Media-alta · diferenciador del plan premium",
+      "depende_de": [
+        "E06"
+      ],
+      "habilita_a": [
+        "E09",
+        "E19"
+      ],
+      "conteos": {
+        "tablas": 6,
+        "endpoints": 9,
+        "tareas": 9,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-07.01",
+        "AC-07.02",
+        "AC-07.03",
+        "AC-07.04",
+        "AC-07.05"
+      ],
+      "tareas": [
+        "Implementar kardex y stock derivado por sucursal.",
+        "Implementar ajustes y devoluciones con motivo.",
+        "Implementar alertas de stock mínimo y sugerencias.",
+        "Implementar promociones y su evaluación en servidor.",
+        "Implementar sucursales y traspasos.",
+        "Implementar reportes de ventas, margen y rotación.",
+        "Implementar exportación asíncrona CSV/PDF.",
+        "Implementar conciliación de inventario y caja.",
+        "Pruebas de concurrencia de promociones y traspasos."
+      ],
+      "prompts": [
+        {
+          "id": "P-07-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E07/P-07-B.md"
+        },
+        {
+          "id": "P-07-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E07/P-07-H.md"
+        },
+        {
+          "id": "P-07-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E07/P-07-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E08",
+      "titulo": "App Web Pública: base, SEO, accesibilidad y suscripción",
+      "archivo": "E08_App_Web_Publica_Base.html",
+      "plataforma": "Plataforma 4 · App Web Pública",
+      "repositorio": "4-ThimpsonExpressAppWeb",
+      "fase": "Fase 3 · Cara al público",
+      "sprint": "Sprints 17–19 (semanas 33–38)",
+      "criticidad": "Alta · primera impresión y captación",
+      "depende_de": [
+        "E02",
+        "E03"
+      ],
+      "habilita_a": [
+        "E09",
+        "E10",
+        "E11"
+      ],
+      "conteos": {
+        "tablas": 5,
+        "endpoints": 8,
+        "tareas": 10,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-08.01",
+        "AC-08.02",
+        "AC-08.03",
+        "AC-08.04",
+        "AC-08.05"
+      ],
+      "tareas": [
+        "Configurar Laravel, Tailwind y sistema de componentes base.",
+        "Construir Home con propuesta de valor, servicios y precios base.",
+        "Construir páginas de servicios, cobertura y FAQ.",
+        "Implementar SEO técnico y JSON-LD.",
+        "Implementar accesibilidad AA y auditoría axe.",
+        "Implementar registro, verificación, login y recuperación.",
+        "Implementar formularios de contacto y afiliación con anti-spam.",
+        "Implementar consentimiento y analítica.",
+        "Optimizar imágenes, fuentes y Core Web Vitals.",
+        "Pruebas en dispositivos y redes lentas."
+      ],
+      "prompts": [
+        {
+          "id": "P-08-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E08/P-08-B.md"
+        },
+        {
+          "id": "P-08-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E08/P-08-H.md"
+        },
+        {
+          "id": "P-08-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E08/P-08-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E09",
+      "titulo": "App Web Pública: marketplace y checkout con delivery obligatorio",
+      "archivo": "E09_App_Web_Publica_Marketplace.html",
+      "plataforma": "Plataforma 4 · App Web Pública",
+      "repositorio": "4-ThimpsonExpressAppWeb",
+      "fase": "Fase 3 · Cara al público",
+      "sprint": "Sprints 19–21 (semanas 37–42)",
+      "criticidad": "Crítica · aquí se genera ingreso del marketplace",
+      "depende_de": [
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "habilita_a": [
+        "E12",
+        "E17",
+        "E19"
+      ],
+      "conteos": {
+        "tablas": 7,
+        "endpoints": 10,
+        "tareas": 10,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-09.01",
+        "AC-09.02",
+        "AC-09.03",
+        "AC-09.04",
+        "AC-09.05"
+      ],
+      "tareas": [
+        "Implementar búsqueda y filtros con índices GIN.",
+        "Implementar páginas de negocio y producto.",
+        "Implementar carrito para invitado y usuario.",
+        "Implementar checkout con congelamiento de precios.",
+        "Integrar pasarela de pago y webhook idempotente.",
+        "Implementar creación automática de orden de entrega.",
+        "Implementar seguimiento en vivo del pedido.",
+        "Implementar reseñas verificadas.",
+        "Implementar comisiones para facturación.",
+        "Pruebas de concurrencia, atomicidad y carga del checkout."
+      ],
+      "prompts": [
+        {
+          "id": "P-09-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E09/P-09-B.md"
+        },
+        {
+          "id": "P-09-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E09/P-09-H.md"
+        },
+        {
+          "id": "P-09-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E09/P-09-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E10",
+      "titulo": "App Web Pública: subastas, pujas y republicación",
+      "archivo": "E10_App_Web_Publica_Subastas.html",
+      "plataforma": "Plataforma 4 · App Web Pública",
+      "repositorio": "4-ThimpsonExpressAppWeb",
+      "fase": "Fase 3 · Cara al público",
+      "sprint": "Sprints 21–23 (semanas 41–46)",
+      "criticidad": "Crítica · concurrencia y dinero en juego",
+      "depende_de": [
+        "E01",
+        "E02",
+        "E08"
+      ],
+      "habilita_a": [
+        "E09",
+        "E18",
+        "E22"
+      ],
+      "conteos": {
+        "tablas": 6,
+        "endpoints": 8,
+        "tareas": 10,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-10.01",
+        "AC-10.02",
+        "AC-10.03",
+        "AC-10.04",
+        "AC-10.05"
+      ],
+      "tareas": [
+        "Modelar el ciclo de vida y las transiciones de la subasta.",
+        "Implementar publicación con fotos y validaciones.",
+        "Implementar moderación con catálogo de prohibidos.",
+        "Implementar motor de pujas con bloqueo transaccional.",
+        "Implementar historial inmutable y consulta.",
+        "Implementar cierre automático idempotente.",
+        "Implementar adjudicación y coordinación de entrega.",
+        "Implementar republicación con reglas de 40% y 50%.",
+        "Implementar notificaciones de puja y cierre.",
+        "Pruebas de concurrencia, cierre y reinicio."
+      ],
+      "prompts": [
+        {
+          "id": "P-10-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E10/P-10-B.md"
+        },
+        {
+          "id": "P-10-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E10/P-10-H.md"
+        },
+        {
+          "id": "P-10-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E10/P-10-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E11",
+      "titulo": "App Web Pública: CMS programable y formularios inteligentes",
+      "archivo": "E11_App_Web_Publica_CMS_Formularios.html",
+      "plataforma": "Plataforma 4 · App Web Pública",
+      "repositorio": "4-ThimpsonExpressAppWeb",
+      "fase": "Fase 3 · Cara al público",
+      "sprint": "Sprints 23–25 (semanas 45–50)",
+      "criticidad": "Alta · autonomía del negocio sin tocar código",
+      "depende_de": [
+        "E08",
+        "E02"
+      ],
+      "habilita_a": [
+        "E04",
+        "E05",
+        "E15"
+      ],
+      "conteos": {
+        "tablas": 7,
+        "endpoints": 8,
+        "tareas": 9,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-11.01",
+        "AC-11.02",
+        "AC-11.03",
+        "AC-11.04",
+        "AC-11.05"
+      ],
+      "tareas": [
+        "Modelar bloques, versiones y programación.",
+        "Implementar CRUD de bloques con editor simple.",
+        "Implementar vista previa con token y noindex.",
+        "Implementar caché por bloque con purga dirigida.",
+        "Implementar motor de formularios dinámicos.",
+        "Implementar validación condicional y anti-spam.",
+        "Integrar envíos con la bandeja de E05 y notificaciones.",
+        "Implementar historial y restauración de versiones.",
+        "Pruebas de expiración, caché y concurrencia de envíos."
+      ],
+      "prompts": [
+        {
+          "id": "P-11-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E11/P-11-B.md"
+        },
+        {
+          "id": "P-11-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E11/P-11-H.md"
+        },
+        {
+          "id": "P-11-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E11/P-11-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E12",
+      "titulo": "App Cliente React Native: paridad móvil y experiencia de pedido",
+      "archivo": "E12_App_Cliente_React_Native.html",
+      "plataforma": "Plataforma 5 · App Cliente",
+      "repositorio": "5-ThimpsonExpressAppCliente",
+      "fase": "Fase 4 · Móvil",
+      "sprint": "Sprints 26–28 (semanas 51–56)",
+      "criticidad": "Alta · canal principal del cliente final",
+      "depende_de": [
+        "E02",
+        "E03",
+        "E08"
+      ],
+      "habilita_a": [
+        "E09",
+        "E17",
+        "E18"
+      ],
+      "conteos": {
+        "tablas": 4,
+        "endpoints": 8,
+        "tareas": 10,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-12.01",
+        "AC-12.02",
+        "AC-12.03",
+        "AC-12.04",
+        "AC-12.05"
+      ],
+      "tareas": [
+        "Configurar Expo, TypeScript estricto, lint y estructura por features.",
+        "Implementar navegación, tema y componentes base.",
+        "Implementar auth con SecureStore y refresh automático.",
+        "Implementar selección de servicio, direcciones y paradas.",
+        "Implementar cotización y confirmación idempotente.",
+        "Implementar marketplace móvil y carrito.",
+        "Implementar subastas y pujas.",
+        "Implementar seguimiento en vivo con mapa.",
+        "Implementar push, deep links e historial.",
+        "Pruebas en dispositivos de gama media y redes lentas."
+      ],
+      "prompts": [
+        {
+          "id": "P-12-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E12/P-12-B.md"
+        },
+        {
+          "id": "P-12-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E12/P-12-H.md"
+        },
+        {
+          "id": "P-12-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E12/P-12-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E13",
+      "titulo": "App Conductor React Native: carga de trabajo y ganancias",
+      "archivo": "E13_App_Conductor_React_Native.html",
+      "plataforma": "Plataforma 6 · App Conductor",
+      "repositorio": "6-ThimpsonExpressAppConductor",
+      "fase": "Fase 4 · Móvil",
+      "sprint": "Sprints 28–30 (semanas 55–60)",
+      "criticidad": "Crítica · sin riders operando no hay servicio",
+      "depende_de": [
+        "E02",
+        "E03",
+        "E17",
+        "E18"
+      ],
+      "habilita_a": [
+        "E05",
+        "E23"
+      ],
+      "conteos": {
+        "tablas": 6,
+        "endpoints": 9,
+        "tareas": 10,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-13.01",
+        "AC-13.02",
+        "AC-13.03",
+        "AC-13.04",
+        "AC-13.05"
+      ],
+      "tareas": [
+        "Configurar Expo, estructura offline-first y almacenamiento local.",
+        "Implementar login, verificación y turno.",
+        "Implementar ofertas con temporizador y aceptación.",
+        "Implementar lista de órdenes y detalle con navegación.",
+        "Implementar estados con cola offline y deduplicación.",
+        "Implementar evidencia de entrega (foto, firma, código).",
+        "Implementar ganancias y reportes por período.",
+        "Implementar incidencias y botón de emergencia.",
+        "Optimizar batería y consumo de datos.",
+        "Pruebas de campo con riders reales en Ocotal."
+      ],
+      "prompts": [
+        {
+          "id": "P-13-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E13/P-13-B.md"
+        },
+        {
+          "id": "P-13-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E13/P-13-H.md"
+        },
+        {
+          "id": "P-13-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E13/P-13-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E14",
+      "titulo": "App Negocios React Native: gestión móvil del negocio",
+      "archivo": "E14_App_Negocios_React_Native.html",
+      "plataforma": "Plataforma 7 · App Negocios",
+      "repositorio": "7-ThimpsonExpressAppNegocios",
+      "fase": "Fase 4 · Móvil",
+      "sprint": "Sprints 30–32 (semanas 59–64)",
+      "criticidad": "Media-alta · adopción del negocio pequeño",
+      "depende_de": [
+        "E06",
+        "E07"
+      ],
+      "habilita_a": [
+        "E09",
+        "E19"
+      ],
+      "conteos": {
+        "tablas": 5,
+        "endpoints": 8,
+        "tareas": 8,
+        "criterios": 4,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-14.01",
+        "AC-14.02",
+        "AC-14.03",
+        "AC-14.04"
+      ],
+      "tareas": [
+        "Configurar Expo y reutilizar componentes de la app cliente.",
+        "Implementar login y selección de sucursal.",
+        "Implementar catálogo y publicación guiada con cámara.",
+        "Implementar control de stock y movimientos.",
+        "Implementar bandeja de pedidos con acciones.",
+        "Implementar push de pedido nuevo y cambios.",
+        "Implementar métricas del día y perfil público.",
+        "Pruebas de paridad, permisos y concurrencia."
+      ],
+      "prompts": [
+        {
+          "id": "P-14-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E14/P-14-B.md"
+        },
+        {
+          "id": "P-14-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E14/P-14-H.md"
+        },
+        {
+          "id": "P-14-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E14/P-14-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E15",
+      "titulo": "Chatbot web con IA: captación y creación de solicitudes",
+      "archivo": "E15_Chatbot_Web_IA.html",
+      "plataforma": "Transversal · IA conversacional",
+      "repositorio": "2-ThimpsonExpressAPI + 4-ThimpsonExpressAppWeb",
+      "fase": "Fase 5 · Automatización",
+      "sprint": "Sprints 33–35 (semanas 65–70)",
+      "criticidad": "Alta · canal de captación 24/7",
+      "depende_de": [
+        "E02",
+        "E09",
+        "E11",
+        "E17"
+      ],
+      "habilita_a": [
+        "E05",
+        "E16",
+        "E18"
+      ],
+      "conteos": {
+        "tablas": 5,
+        "endpoints": 6,
+        "tareas": 8,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-15.01",
+        "AC-15.02",
+        "AC-15.03",
+        "AC-15.04",
+        "AC-15.05"
+      ],
+      "tareas": [
+        "Diseñar la máquina de estados del flujo de solicitud.",
+        "Implementar widget y streaming de respuestas.",
+        "Implementar integración con LLM y salida estructurada.",
+        "Implementar RAG de catálogo, precios y FAQ.",
+        "Implementar creación de solicitud validada.",
+        "Implementar handoff con contexto a la bandeja.",
+        "Implementar métricas del embudo y auditoría.",
+        "Pruebas de conversación, invención y carga."
+      ],
+      "prompts": [
+        {
+          "id": "P-15-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E15/P-15-B.md"
+        },
+        {
+          "id": "P-15-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E15/P-15-H.md"
+        },
+        {
+          "id": "P-15-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E15/P-15-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E16",
+      "titulo": "Chatbot WhatsApp Cloud API: mismo cerebro, otro canal",
+      "archivo": "E16_Chatbot_WhatsApp_Cloud_API.html",
+      "plataforma": "Transversal · IA conversacional",
+      "repositorio": "2-ThimpsonExpressAPI",
+      "fase": "Fase 5 · Automatización",
+      "sprint": "Sprints 35–36 (semanas 69–72)",
+      "criticidad": "Alta · canal de mayor uso en Nicaragua",
+      "depende_de": [
+        "E15",
+        "E02",
+        "E17"
+      ],
+      "habilita_a": [
+        "E05",
+        "E18",
+        "E22"
+      ],
+      "conteos": {
+        "tablas": 5,
+        "endpoints": 5,
+        "tareas": 8,
+        "criterios": 4,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-16.01",
+        "AC-16.02",
+        "AC-16.03",
+        "AC-16.04"
+      ],
+      "tareas": [
+        "Configurar app de Meta, número y credenciales.",
+        "Implementar verificación y recepción de webhook con firma.",
+        "Implementar deduplicación y persistencia de eventos.",
+        "Implementar adaptador de canal sobre el orquestador.",
+        "Implementar cola de salida con reintentos y dead letter.",
+        "Implementar plantillas y control de ventana de 24 h.",
+        "Implementar consentimiento y opt-out.",
+        "Pruebas de reentrega, ventana y carga de webhooks."
+      ],
+      "prompts": [
+        {
+          "id": "P-16-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E16/P-16-B.md"
+        },
+        {
+          "id": "P-16-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E16/P-16-H.md"
+        },
+        {
+          "id": "P-16-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E16/P-16-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E17",
+      "titulo": "Motor de asignación logística: geografía, capacidad y equidad",
+      "archivo": "E17_Motor_Asignacion_Logistica.html",
+      "plataforma": "Plataforma 2 · API",
+      "repositorio": "2-ThimpsonExpressAPI",
+      "fase": "Fase 5 · Automatización",
+      "sprint": "Sprints 36–38 (semanas 71–76)",
+      "criticidad": "Crítica · corazón operativo del servicio",
+      "depende_de": [
+        "E01",
+        "E13",
+        "E18"
+      ],
+      "habilita_a": [
+        "E05",
+        "E12",
+        "E23"
+      ],
+      "conteos": {
+        "tablas": 5,
+        "endpoints": 7,
+        "tareas": 9,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-17.01",
+        "AC-17.02",
+        "AC-17.03",
+        "AC-17.04",
+        "AC-17.05"
+      ],
+      "tareas": [
+        "Modelar reglas, candidatos, ofertas y eventos.",
+        "Implementar cálculo de candidatos con PostGIS.",
+        "Implementar puntuación explicable con pesos configurables.",
+        "Implementar emisión de ofertas y expiración.",
+        "Implementar aceptación, rechazo y reasignación.",
+        "Implementar forzado manual auditado desde el panel.",
+        "Implementar simulador de escenarios.",
+        "Instrumentar métricas y alertas de órdenes sin candidato.",
+        "Pruebas de concurrencia y de rendimiento con 500 riders."
+      ],
+      "prompts": [
+        {
+          "id": "P-17-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E17/P-17-B.md"
+        },
+        {
+          "id": "P-17-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E17/P-17-H.md"
+        },
+        {
+          "id": "P-17-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E17/P-17-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E18",
+      "titulo": "Tiempo real, colas y notificaciones",
+      "archivo": "E18_Tiempo_Real_Colas_Notificaciones.html",
+      "plataforma": "Transversal",
+      "repositorio": "2-ThimpsonExpressAPI",
+      "fase": "Fase 5 · Automatización",
+      "sprint": "Sprints 38–39 (semanas 75–78)",
+      "criticidad": "Alta · sin tiempo real no hay seguimiento",
+      "depende_de": [
+        "E02",
+        "E03"
+      ],
+      "habilita_a": [
+        "E12",
+        "E13",
+        "E17",
+        "E19"
+      ],
+      "conteos": {
+        "tablas": 6,
+        "endpoints": 6,
+        "tareas": 9,
+        "criterios": 4,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-18.01",
+        "AC-18.02",
+        "AC-18.03",
+        "AC-18.04"
+      ],
+      "tareas": [
+        "Implementar outbox transaccional y publicador.",
+        "Configurar Reverb y canales privados por tenant/orden/rider.",
+        "Implementar autorización de canales y reconexión.",
+        "Implementar sistema de notificaciones con plantillas.",
+        "Integrar push, correo, WhatsApp y SMS.",
+        "Implementar preferencias y opt-out.",
+        "Configurar Horizon, colas por dominio y prioridades.",
+        "Implementar dead letter y reenvío manual.",
+        "Pruebas de caída, carga y entrega multicanal."
+      ],
+      "prompts": [
+        {
+          "id": "P-18-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E18/P-18-B.md"
+        },
+        {
+          "id": "P-18-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E18/P-18-H.md"
+        },
+        {
+          "id": "P-18-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E18/P-18-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E19",
+      "titulo": "Planes, suscripciones y facturación",
+      "archivo": "E19_Planes_Suscripciones_Facturacion.html",
+      "plataforma": "Transversal · Monetización",
+      "repositorio": "2-ThimpsonExpressAPI + 8-ThimpsonExpressPanelNegocios",
+      "fase": "Fase 6 · Monetización",
+      "sprint": "Sprints 40–42 (semanas 79–84)",
+      "criticidad": "Crítica · aquí se cobra",
+      "depende_de": [
+        "E06",
+        "E09",
+        "E18"
+      ],
+      "habilita_a": [
+        "E04",
+        "E22"
+      ],
+      "conteos": {
+        "tablas": 9,
+        "endpoints": 8,
+        "tareas": 10,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-19.01",
+        "AC-19.02",
+        "AC-19.03",
+        "AC-19.04",
+        "AC-19.05"
+      ],
+      "tareas": [
+        "Modelar planes, features y límites.",
+        "Implementar suscripciones con estados y ciclo.",
+        "Implementar upgrade con prorrateo y downgrade programado.",
+        "Implementar generación de facturas con líneas e impuestos.",
+        "Implementar adaptador de pago y webhook idempotente.",
+        "Implementar reintentos, suspensión gradual y reactivación.",
+        "Implementar registro y ajuste de comisiones.",
+        "Implementar panel de facturación para negocio y admin.",
+        "Implementar conciliación mensual automatizada.",
+        "Pruebas de dinero, idempotencia y prorrateo."
+      ],
+      "prompts": [
+        {
+          "id": "P-19-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E19/P-19-B.md"
+        },
+        {
+          "id": "P-19-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E19/P-19-H.md"
+        },
+        {
+          "id": "P-19-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E19/P-19-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E20",
+      "titulo": "QA, testing y pruebas de estrés",
+      "archivo": "E20_QA_Testing_Estrés.html",
+      "plataforma": "Transversal",
+      "repositorio": "Todos los repos",
+      "fase": "Fase 6 · Calidad",
+      "sprint": "Sprints 42–44 (semanas 83–88)",
+      "criticidad": "Crítica · puerta de salida a producción",
+      "depende_de": [
+        "E02",
+        "E04",
+        "E09",
+        "E10",
+        "E17"
+      ],
+      "habilita_a": [
+        "E21",
+        "E23"
+      ],
+      "conteos": {
+        "tablas": 4,
+        "endpoints": 1,
+        "tareas": 9,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-20.01",
+        "AC-20.02",
+        "AC-20.03",
+        "AC-20.04",
+        "AC-20.05"
+      ],
+      "tareas": [
+        "Definir la pirámide y la política por tipo de código.",
+        "Configurar PHPUnit, Jest y Playwright en los repos.",
+        "Configurar PHPStan nivel 8 y ESLint estricto.",
+        "Implementar gate de cobertura en CI.",
+        "Escribir pruebas de concurrencia para pujas, asignación, pagos y stock.",
+        "Diseñar y ejecutar pruebas de estrés con k6.",
+        "Configurar auditoría de dependencias en CI.",
+        "Publicar reporte de calidad por release.",
+        "Capacitar al equipo en la política de QA."
+      ],
+      "prompts": [
+        {
+          "id": "P-20-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E20/P-20-B.md"
+        },
+        {
+          "id": "P-20-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E20/P-20-H.md"
+        },
+        {
+          "id": "P-20-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E20/P-20-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E21",
+      "titulo": "CI/CD, DevOps y observabilidad",
+      "archivo": "E21_CI_CD_DevOps_Observabilidad.html",
+      "plataforma": "Transversal",
+      "repositorio": "Todos los repos",
+      "fase": "Fase 6 · Plataforma",
+      "sprint": "Sprints 44–46 (semanas 87–92)",
+      "criticidad": "Alta · sin esto no se despliega con confianza",
+      "depende_de": [
+        "E20"
+      ],
+      "habilita_a": [
+        "E22",
+        "E23"
+      ],
+      "conteos": {
+        "tablas": 4,
+        "endpoints": 4,
+        "tareas": 9,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-21.01",
+        "AC-21.02",
+        "AC-21.03",
+        "AC-21.04",
+        "AC-21.05"
+      ],
+      "tareas": [
+        "Diseñar la topología de entornos y el plan de capacidad.",
+        "Implementar pipelines de CI por repositorio.",
+        "Implementar CD con despliegue a staging y producción.",
+        "Codificar la infraestructura con Docker Compose.",
+        "Configurar gestión de secretos por entorno.",
+        "Implementar respaldos automatizados y prueba de restauración.",
+        "Implementar OpenTelemetry, Sentry y Prometheus/Grafana.",
+        "Configurar alertas con runbooks y guardias.",
+        "Probar rollback de extremo a extremo."
+      ],
+      "prompts": [
+        {
+          "id": "P-21-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E21/P-21-B.md"
+        },
+        {
+          "id": "P-21-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E21/P-21-H.md"
+        },
+        {
+          "id": "P-21-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E21/P-21-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E22",
+      "titulo": "Seguridad, privacidad y cumplimiento",
+      "archivo": "E22_Seguridad_Privacidad_Cumplimiento.html",
+      "plataforma": "Transversal",
+      "repositorio": "Todos los repos",
+      "fase": "Fase 6 · Cumplimiento",
+      "sprint": "Sprints 46–48 (semanas 91–96)",
+      "criticidad": "Crítica · sin esto no se opera legalmente",
+      "depende_de": [
+        "E03",
+        "E19",
+        "E21"
+      ],
+      "habilita_a": [
+        "E23"
+      ],
+      "conteos": {
+        "tablas": 5,
+        "endpoints": 5,
+        "tareas": 9,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-22.01",
+        "AC-22.02",
+        "AC-22.03",
+        "AC-22.04",
+        "AC-22.05"
+      ],
+      "tareas": [
+        "Clasificar todos los datos del ecosistema.",
+        "Implementar cifrado de columna para datos sensibles.",
+        "Implementar políticas de retención y borrado.",
+        "Implementar derechos del titular.",
+        "Implementar respuesta a incidentes y simulacro.",
+        "Configurar SAST y DAST en CI.",
+        "Ejecutar prueba de penetración y corregir hallazgos.",
+        "Redactar términos, privacidad y acuerdos de licencia.",
+        "Publicar informe de cumplimiento."
+      ],
+      "prompts": [
+        {
+          "id": "P-22-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E22/P-22-B.md"
+        },
+        {
+          "id": "P-22-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E22/P-22-H.md"
+        },
+        {
+          "id": "P-22-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E22/P-22-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    },
+    {
+      "id": "E23",
+      "titulo": "Operación, piloto y lanzamiento en Ocotal",
+      "archivo": "E23_Operacion_Lanzamiento_Ocotal.html",
+      "plataforma": "Transversal",
+      "repositorio": "Todos los repos",
+      "fase": "Fase 7 · Lanzamiento",
+      "sprint": "Sprints 48–52 (semanas 95–104)",
+      "criticidad": "Crítica · aquí se valida con clientes reales",
+      "depende_de": [
+        "E04",
+        "E05",
+        "E09",
+        "E10",
+        "E13",
+        "E17",
+        "E21",
+        "E22"
+      ],
+      "habilita_a": [],
+      "conteos": {
+        "tablas": 4,
+        "endpoints": 1,
+        "tareas": 10,
+        "criterios": 5,
+        "prompts": 3
+      },
+      "criterios": [
+        "AC-23.01",
+        "AC-23.02",
+        "AC-23.03",
+        "AC-23.04",
+        "AC-23.05"
+      ],
+      "tareas": [
+        "Definir plan de piloto con alcance, duración y criterios.",
+        "Construir checklist de lanzamiento por plataforma.",
+        "Preparar materiales y sesiones de capacitación.",
+        "Ejecutar capacitación de riders y negocios.",
+        "Configurar métricas diarias y dashboard del piloto.",
+        "Ejecutar el piloto de 4 semanas con revisión diaria.",
+        "Gestionar incidencias y mantener el SLA.",
+        "Elaborar plan de mejora con hallazgos y dueños.",
+        "Preparar lanzamiento comercial y comunicación local.",
+        "Transición a operación sostenida con guardias."
+      ],
+      "prompts": [
+        {
+          "id": "P-23-B",
+          "tipo": "construccion",
+          "ruta": "prompts/E23/P-23-B.md"
+        },
+        {
+          "id": "P-23-H",
+          "tipo": "endurecimiento",
+          "ruta": "prompts/E23/P-23-H.md"
+        },
+        {
+          "id": "P-23-A",
+          "tipo": "auditoria",
+          "ruta": "prompts/E23/P-23-A.md"
+        }
+      ],
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Ficha de control"
+        ],
+        [
+          "s01",
+          "01",
+          "Frontera de responsabilidad"
+        ],
+        [
+          "s02",
+          "02",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s03",
+          "03",
+          "Objetivos y resultados clave"
+        ],
+        [
+          "s04",
+          "04",
+          "Arquitectura de la etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Modelo de datos involucrado"
+        ],
+        [
+          "s06",
+          "06",
+          "Contratos de API y superficie expuesta"
+        ],
+        [
+          "s07",
+          "07",
+          "Reglas de negocio y casos límite"
+        ],
+        [
+          "s08",
+          "08",
+          "Plan de ejecución"
+        ],
+        [
+          "s09",
+          "09",
+          "Prompts quirúrgicos para OpenCode"
+        ],
+        [
+          "s10",
+          "10",
+          "Estrategia de pruebas y aceptación"
+        ],
+        [
+          "s11",
+          "11",
+          "Seguridad y cumplimiento de la etapa"
+        ],
+        [
+          "s12",
+          "12",
+          "Observabilidad, métricas y SLO"
+        ],
+        [
+          "s13",
+          "13",
+          "Riesgos y mitigaciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Definición de Terminado (DoD)"
+        ],
+        [
+          "s15",
+          "15",
+          "Artefactos, evidencias y bitácora"
+        ],
+        [
+          "s16",
+          "16",
+          "Navegación y continuidad"
+        ]
+      ]
+    }
+  ],
+  "referencias": [
+    {
+      "id": "R00",
+      "archivo": "R00_Mapa_Mental_Ecosistema.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Cómo usar este mapa"
+        ],
+        [
+          "s01",
+          "01",
+          "Mapa mental del ecosistema"
+        ],
+        [
+          "s07",
+          "07",
+          "Mapa mental visual (Mermaid)"
+        ],
+        [
+          "s02",
+          "02",
+          "Mapa de plataformas"
+        ],
+        [
+          "s03",
+          "03",
+          "Stack decidido"
+        ],
+        [
+          "s04",
+          "04",
+          "Flujo de datos de un pedido"
+        ],
+        [
+          "s05",
+          "05",
+          "Dependencias entre etapas"
+        ],
+        [
+          "s06",
+          "06",
+          "Lectura recomendada por rol"
+        ],
+        [
+          "s08",
+          "08",
+          "Mapa de dependencia entre plataformas (Mermaid)"
+        ]
+      ]
+    },
+    {
+      "id": "R01",
+      "archivo": "R01_Matriz_Trazabilidad.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Cómo usar la matriz"
+        ],
+        [
+          "s01",
+          "01",
+          "Matriz por etapa"
+        ],
+        [
+          "s02",
+          "02",
+          "Cobertura por repositorio"
+        ],
+        [
+          "s03",
+          "03",
+          "Regla de actualización"
+        ]
+      ]
+    },
+    {
+      "id": "R02",
+      "archivo": "R02_Contratos_API.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Envelope de respuesta"
+        ],
+        [
+          "s01",
+          "01",
+          "Códigos de error estables"
+        ],
+        [
+          "s02",
+          "02",
+          "Reglas de contrato"
+        ],
+        [
+          "s03",
+          "03",
+          "Autenticación y autorización"
+        ],
+        [
+          "s04",
+          "04",
+          "Catálogo de endpoints por etapa"
+        ],
+        [
+          "s05",
+          "05",
+          "Canales de tiempo real (Reverb)"
+        ],
+        [
+          "s06",
+          "06",
+          "Rate limiting"
+        ]
+      ]
+    },
+    {
+      "id": "R03",
+      "archivo": "R03_Diccionario_Datos.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Cómo usar el diccionario"
+        ],
+        [
+          "s01",
+          "01",
+          "Tablas por etapa"
+        ],
+        [
+          "s02",
+          "02",
+          "Esquemas de la base de datos"
+        ],
+        [
+          "s03",
+          "03",
+          "Invariantes globales"
+        ],
+        [
+          "s04",
+          "04",
+          "Columnas y tipos por tabla (modelo completo)"
+        ],
+        [
+          "s05",
+          "05",
+          "Compatibilidad con base de datos existente"
+        ],
+        [
+          "s06",
+          "06",
+          "Convención de nombres de tablas y campos"
+        ],
+        [
+          "s07",
+          "07",
+          "Relaciones (claves foráneas)"
+        ]
+      ]
+    },
+    {
+      "id": "R04",
+      "archivo": "R04_ADR_Decisiones.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Cómo usar los ADRs"
+        ],
+        [
+          "s01",
+          "01",
+          "ADR-001 · Monolito modular en lugar de microservicios"
+        ],
+        [
+          "s02",
+          "02",
+          "ADR-002 · Multi-tenancy de esquema compartido con tenant_id y RLS"
+        ],
+        [
+          "s03",
+          "03",
+          "ADR-003 · Una sola API para todas las plataformas"
+        ],
+        [
+          "s04",
+          "04",
+          "ADR-004 · Laravel 13.45 + PHP 8.5.12 para backend"
+        ],
+        [
+          "s05",
+          "05",
+          "ADR-005 · PostgreSQL 16 + PostGIS"
+        ],
+        [
+          "s06",
+          "06",
+          "ADR-006 · React Native + Expo para móvil"
+        ],
+        [
+          "s07",
+          "07",
+          "ADR-007 · WhatsApp Cloud API de Meta"
+        ],
+        [
+          "s08",
+          "08",
+          "ADR-008 · Laravel Reverb para tiempo real"
+        ],
+        [
+          "s09",
+          "09",
+          "ADR-009 · Laravel Horizon + Redis para colas"
+        ],
+        [
+          "s10",
+          "10",
+          "ADR-010 · Moneda en centavos (bigint)"
+        ],
+        [
+          "s11",
+          "11",
+          "ADR-011 · Render en servidor para la web pública"
+        ],
+        [
+          "s12",
+          "12",
+          "ADR-012 · Subastas sin extensión automática (anti-sniping) en v1"
+        ],
+        [
+          "s13",
+          "13",
+          "ADR-013 · PHP 8.5.12 + Laravel 13.45 con sintaxis moderna y seguridad estricta"
+        ],
+        [
+          "s14",
+          "14",
+          "ADR-014 · Un solo mapa operativo con actividades en tiempo real acotadas"
+        ],
+        [
+          "s15",
+          "15",
+          "ADR-015 · Asignación por IA con restricciones duras no negociables"
+        ],
+        [
+          "s16",
+          "16",
+          "ADR-016 · Compatibilidad aditiva con la tabla users existente"
+        ],
+        [
+          "s17",
+          "17",
+          "ADR-017 · Web pública renderizada en servidor (Blade/Livewire) por SEO y rendimiento"
+        ],
+        [
+          "s18",
+          "18",
+          "ADR-018 · Arquitectura de 4 capas por módulo"
+        ],
+        [
+          "s19",
+          "19",
+          "ADR-019 · Extensibilidad por registro + interfaz, sin switch en el núcleo"
+        ],
+        [
+          "s20",
+          "20",
+          "ADR-020 · Evolución aditiva: expand/contract, eventos versionados y feature flags"
+        ],
+        [
+          "s21",
+          "21",
+          "ADR-021 · Diagramas del corpus en Mermaid/ASCII, sin imágenes"
+        ],
+        [
+          "s22",
+          "22",
+          "ADR-022 · Modelo de datos centralizado en schema/model.yaml"
+        ],
+        [
+          "s23",
+          "23",
+          "ADR-023 · Auditoría crítica: modelo como fuente de verdad, config para registros, verificador blindado"
+        ],
+        [
+          "s24",
+          "24",
+          "ADR-024 · Convención de idioma: español de Nicaragua en código y base de datos"
+        ]
+      ]
+    },
+    {
+      "id": "R05",
+      "archivo": "R05_Glosario_Convenciones.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Glosario del dominio"
+        ],
+        [
+          "s01",
+          "01",
+          "Convenciones del proyecto"
+        ],
+        [
+          "s02",
+          "02",
+          "Reglas de estilo de código"
+        ],
+        [
+          "s03",
+          "03",
+          "Reglas de nombres de tablas y columnas"
+        ],
+        [
+          "s04",
+          "04",
+          "Estándares PHP modernos"
+        ],
+        [
+          "s05",
+          "05",
+          "Política de mapas y tiempo real"
+        ],
+        [
+          "s06",
+          "06",
+          "Política de asignación por IA"
+        ]
+      ]
+    },
+    {
+      "id": "R06",
+      "archivo": "R06_Playbook_Prompts.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Por qué este documento es un contrato"
+        ],
+        [
+          "s01",
+          "01",
+          "Anatomía obligatoria (14 bloques, en orden)"
+        ],
+        [
+          "s02",
+          "02",
+          "De frase vaga a instrucción verificable"
+        ],
+        [
+          "s03",
+          "03",
+          "Economía de tokens"
+        ],
+        [
+          "s04",
+          "04",
+          "Anti-patrones y su corrección"
+        ],
+        [
+          "s05",
+          "05",
+          "Protocolo de sesión con OpenCode"
+        ],
+        [
+          "s06",
+          "06",
+          "Plantillas canónicas (copiar y adaptar)"
+        ],
+        [
+          "s07",
+          "07",
+          "Checklist antes de enviar un prompt"
+        ],
+        [
+          "s08",
+          "08",
+          "Índice de packs por etapa"
+        ]
+      ]
+    },
+    {
+      "id": "R07",
+      "archivo": "R07_Memoria_Contexto.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Por qué existe la memoria del proyecto"
+        ],
+        [
+          "s01",
+          "01",
+          "Archivos de memoria"
+        ],
+        [
+          "s02",
+          "02",
+          "Formato de PROJECT_MEMORY.md"
+        ],
+        [
+          "s03",
+          "03",
+          "Protocolo de sesión"
+        ],
+        [
+          "s04",
+          "04",
+          "Onboarding en 30 minutos"
+        ]
+      ]
+    },
+    {
+      "id": "R08",
+      "archivo": "R08_Runbooks_SRE.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Cómo usar los runbooks"
+        ],
+        [
+          "s01",
+          "01",
+          "RB-01 · API devuelve 5xx sostenido"
+        ],
+        [
+          "s02",
+          "02",
+          "RB-02 · Base de datos sin conexiones disponibles"
+        ],
+        [
+          "s03",
+          "03",
+          "RB-03 · Cola de Horizon con profundidad creciente"
+        ],
+        [
+          "s04",
+          "04",
+          "RB-04 · WebSocket (Reverb) caído"
+        ],
+        [
+          "s05",
+          "05",
+          "RB-05 · Webhook de WhatsApp fallando"
+        ],
+        [
+          "s06",
+          "06",
+          "RB-06 · Job de cierre de subasta no ejecutado"
+        ],
+        [
+          "s07",
+          "07",
+          "RB-07 · Motor de asignación sin candidatos"
+        ],
+        [
+          "s08",
+          "08",
+          "RB-08 · Webhook de pago no procesado"
+        ],
+        [
+          "s09",
+          "09",
+          "RB-09 · Espacio en disco crítico"
+        ],
+        [
+          "s10",
+          "10",
+          "RB-10 · Despliegue fallido"
+        ]
+      ]
+    },
+    {
+      "id": "R09",
+      "archivo": "R09_Plan_Maestro_Roadmap.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Resumen del plan"
+        ],
+        [
+          "s01",
+          "01",
+          "Fases y etapas"
+        ],
+        [
+          "s02",
+          "02",
+          "Roles y responsabilidades (RACI resumido)"
+        ],
+        [
+          "s03",
+          "03",
+          "Criterios de salida por fase"
+        ],
+        [
+          "s04",
+          "04",
+          "Riesgos del plan"
+        ],
+        [
+          "s05",
+          "05",
+          "Roadmap visual (Mermaid Gantt)"
+        ],
+        [
+          "s06",
+          "06",
+          "Secuencia de fases y puertas de salida (Mermaid)"
+        ]
+      ]
+    },
+    {
+      "id": "R10",
+      "archivo": "R10_Reporte_Intervencion.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Resumen ejecutivo"
+        ],
+        [
+          "s01",
+          "01",
+          "Inventario antes / después"
+        ],
+        [
+          "s02",
+          "02",
+          "Problemas detectados en la v1"
+        ],
+        [
+          "s03",
+          "03",
+          "Qué se hizo"
+        ],
+        [
+          "s04",
+          "04",
+          "Archivos generados"
+        ],
+        [
+          "s05",
+          "05",
+          "Reglas de calidad aplicadas al corpus"
+        ],
+        [
+          "s06",
+          "06",
+          "Lo que NO se hizo (y por qué)"
+        ],
+        [
+          "s07",
+          "07",
+          "Extensiones de esteroides (v2.1)"
+        ],
+        [
+          "s08",
+          "08",
+          "Intervención v2.2.0 (escaneo estructural)"
+        ],
+        [
+          "s09",
+          "09",
+          "Intervención v2.3.0 (modelo de datos unificado)"
+        ],
+        [
+          "s10",
+          "10",
+          "Próximos pasos recomendados"
+        ]
+      ]
+    },
+    {
+      "id": "R11",
+      "archivo": "R11_Blueprint_Ingenieria_Extensibilidad.html",
+      "secciones": [
+        [
+          "s00",
+          "00",
+          "Diagnóstico del escaneo estructural"
+        ],
+        [
+          "s01",
+          "01",
+          "Principios y reglas duras"
+        ],
+        [
+          "s02",
+          "02",
+          "Estructura canónica de repositorios"
+        ],
+        [
+          "s03",
+          "03",
+          "Reglas de dependencia y fronteras"
+        ],
+        [
+          "s04",
+          "04",
+          "Contextos delimitados (módulos y esquemas)"
+        ],
+        [
+          "s05",
+          "05",
+          "Catálogo de puntos de extensión"
+        ],
+        [
+          "s06",
+          "06",
+          "Evolución sin ruptura (API, datos, eventos, flags)"
+        ],
+        [
+          "s07",
+          "07",
+          "Contratos transversales"
+        ],
+        [
+          "s08",
+          "08",
+          "NFR y presupuestos medibles"
+        ],
+        [
+          "s09",
+          "09",
+          "Infraestructura, entornos y continuidad"
+        ],
+        [
+          "s10",
+          "10",
+          "Modelo de datos canónico (legible por máquina)"
+        ],
+        [
+          "s11",
+          "11",
+          "Playbook: agregar funcionalidad después de la v1"
+        ],
+        [
+          "s12",
+          "12",
+          "Definition of Ready y Definition of Done de funcionalidad"
+        ],
+        [
+          "s13",
+          "13",
+          "Escalabilidad: señales, umbrales y acciones"
+        ],
+        [
+          "s14",
+          "14",
+          "Cómo consumir este corpus con OpenCode"
+        ],
+        [
+          "s15",
+          "15",
+          "Gate legal del Definition of Done (DoR y DoD)"
+        ]
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "P-00-B",
+      "etapa": "E00",
+      "tipo": "construccion",
+      "ruta": "prompts/E00/P-00-B.md",
+      "palabras": 715
+    },
+    {
+      "id": "P-00-H",
+      "etapa": "E00",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E00/P-00-H.md",
+      "palabras": 711
+    },
+    {
+      "id": "P-00-A",
+      "etapa": "E00",
+      "tipo": "auditoria",
+      "ruta": "prompts/E00/P-00-A.md",
+      "palabras": 617
+    },
+    {
+      "id": "P-01-B",
+      "etapa": "E01",
+      "tipo": "construccion",
+      "ruta": "prompts/E01/P-01-B.md",
+      "palabras": 679
+    },
+    {
+      "id": "P-01-H",
+      "etapa": "E01",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E01/P-01-H.md",
+      "palabras": 690
+    },
+    {
+      "id": "P-01-A",
+      "etapa": "E01",
+      "tipo": "auditoria",
+      "ruta": "prompts/E01/P-01-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-02-B",
+      "etapa": "E02",
+      "tipo": "construccion",
+      "ruta": "prompts/E02/P-02-B.md",
+      "palabras": 653
+    },
+    {
+      "id": "P-02-H",
+      "etapa": "E02",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E02/P-02-H.md",
+      "palabras": 687
+    },
+    {
+      "id": "P-02-A",
+      "etapa": "E02",
+      "tipo": "auditoria",
+      "ruta": "prompts/E02/P-02-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-03-B",
+      "etapa": "E03",
+      "tipo": "construccion",
+      "ruta": "prompts/E03/P-03-B.md",
+      "palabras": 629
+    },
+    {
+      "id": "P-03-H",
+      "etapa": "E03",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E03/P-03-H.md",
+      "palabras": 684
+    },
+    {
+      "id": "P-03-A",
+      "etapa": "E03",
+      "tipo": "auditoria",
+      "ruta": "prompts/E03/P-03-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-04-B",
+      "etapa": "E04",
+      "tipo": "construccion",
+      "ruta": "prompts/E04/P-04-B.md",
+      "palabras": 619
+    },
+    {
+      "id": "P-04-H",
+      "etapa": "E04",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E04/P-04-H.md",
+      "palabras": 692
+    },
+    {
+      "id": "P-04-A",
+      "etapa": "E04",
+      "tipo": "auditoria",
+      "ruta": "prompts/E04/P-04-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-05-B",
+      "etapa": "E05",
+      "tipo": "construccion",
+      "ruta": "prompts/E05/P-05-B.md",
+      "palabras": 603
+    },
+    {
+      "id": "P-05-H",
+      "etapa": "E05",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E05/P-05-H.md",
+      "palabras": 682
+    },
+    {
+      "id": "P-05-A",
+      "etapa": "E05",
+      "tipo": "auditoria",
+      "ruta": "prompts/E05/P-05-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-06-B",
+      "etapa": "E06",
+      "tipo": "construccion",
+      "ruta": "prompts/E06/P-06-B.md",
+      "palabras": 623
+    },
+    {
+      "id": "P-06-H",
+      "etapa": "E06",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E06/P-06-H.md",
+      "palabras": 680
+    },
+    {
+      "id": "P-06-A",
+      "etapa": "E06",
+      "tipo": "auditoria",
+      "ruta": "prompts/E06/P-06-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-07-B",
+      "etapa": "E07",
+      "tipo": "construccion",
+      "ruta": "prompts/E07/P-07-B.md",
+      "palabras": 559
+    },
+    {
+      "id": "P-07-H",
+      "etapa": "E07",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E07/P-07-H.md",
+      "palabras": 667
+    },
+    {
+      "id": "P-07-A",
+      "etapa": "E07",
+      "tipo": "auditoria",
+      "ruta": "prompts/E07/P-07-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-08-B",
+      "etapa": "E08",
+      "tipo": "construccion",
+      "ruta": "prompts/E08/P-08-B.md",
+      "palabras": 611
+    },
+    {
+      "id": "P-08-H",
+      "etapa": "E08",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E08/P-08-H.md",
+      "palabras": 673
+    },
+    {
+      "id": "P-08-A",
+      "etapa": "E08",
+      "tipo": "auditoria",
+      "ruta": "prompts/E08/P-08-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-09-B",
+      "etapa": "E09",
+      "tipo": "construccion",
+      "ruta": "prompts/E09/P-09-B.md",
+      "palabras": 593
+    },
+    {
+      "id": "P-09-H",
+      "etapa": "E09",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E09/P-09-H.md",
+      "palabras": 664
+    },
+    {
+      "id": "P-09-A",
+      "etapa": "E09",
+      "tipo": "auditoria",
+      "ruta": "prompts/E09/P-09-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-10-B",
+      "etapa": "E10",
+      "tipo": "construccion",
+      "ruta": "prompts/E10/P-10-B.md",
+      "palabras": 586
+    },
+    {
+      "id": "P-10-H",
+      "etapa": "E10",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E10/P-10-H.md",
+      "palabras": 669
+    },
+    {
+      "id": "P-10-A",
+      "etapa": "E10",
+      "tipo": "auditoria",
+      "ruta": "prompts/E10/P-10-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-11-B",
+      "etapa": "E11",
+      "tipo": "construccion",
+      "ruta": "prompts/E11/P-11-B.md",
+      "palabras": 568
+    },
+    {
+      "id": "P-11-H",
+      "etapa": "E11",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E11/P-11-H.md",
+      "palabras": 671
+    },
+    {
+      "id": "P-11-A",
+      "etapa": "E11",
+      "tipo": "auditoria",
+      "ruta": "prompts/E11/P-11-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-12-B",
+      "etapa": "E12",
+      "tipo": "construccion",
+      "ruta": "prompts/E12/P-12-B.md",
+      "palabras": 584
+    },
+    {
+      "id": "P-12-H",
+      "etapa": "E12",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E12/P-12-H.md",
+      "palabras": 667
+    },
+    {
+      "id": "P-12-A",
+      "etapa": "E12",
+      "tipo": "auditoria",
+      "ruta": "prompts/E12/P-12-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-13-B",
+      "etapa": "E13",
+      "tipo": "construccion",
+      "ruta": "prompts/E13/P-13-B.md",
+      "palabras": 583
+    },
+    {
+      "id": "P-13-H",
+      "etapa": "E13",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E13/P-13-H.md",
+      "palabras": 672
+    },
+    {
+      "id": "P-13-A",
+      "etapa": "E13",
+      "tipo": "auditoria",
+      "ruta": "prompts/E13/P-13-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-14-B",
+      "etapa": "E14",
+      "tipo": "construccion",
+      "ruta": "prompts/E14/P-14-B.md",
+      "palabras": 570
+    },
+    {
+      "id": "P-14-H",
+      "etapa": "E14",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E14/P-14-H.md",
+      "palabras": 655
+    },
+    {
+      "id": "P-14-A",
+      "etapa": "E14",
+      "tipo": "auditoria",
+      "ruta": "prompts/E14/P-14-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-15-B",
+      "etapa": "E15",
+      "tipo": "construccion",
+      "ruta": "prompts/E15/P-15-B.md",
+      "palabras": 607
+    },
+    {
+      "id": "P-15-H",
+      "etapa": "E15",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E15/P-15-H.md",
+      "palabras": 673
+    },
+    {
+      "id": "P-15-A",
+      "etapa": "E15",
+      "tipo": "auditoria",
+      "ruta": "prompts/E15/P-15-A.md",
+      "palabras": 616
+    },
+    {
+      "id": "P-16-B",
+      "etapa": "E16",
+      "tipo": "construccion",
+      "ruta": "prompts/E16/P-16-B.md",
+      "palabras": 554
+    },
+    {
+      "id": "P-16-H",
+      "etapa": "E16",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E16/P-16-H.md",
+      "palabras": 662
+    },
+    {
+      "id": "P-16-A",
+      "etapa": "E16",
+      "tipo": "auditoria",
+      "ruta": "prompts/E16/P-16-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-17-B",
+      "etapa": "E17",
+      "tipo": "construccion",
+      "ruta": "prompts/E17/P-17-B.md",
+      "palabras": 569
+    },
+    {
+      "id": "P-17-H",
+      "etapa": "E17",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E17/P-17-H.md",
+      "palabras": 663
+    },
+    {
+      "id": "P-17-A",
+      "etapa": "E17",
+      "tipo": "auditoria",
+      "ruta": "prompts/E17/P-17-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-18-B",
+      "etapa": "E18",
+      "tipo": "construccion",
+      "ruta": "prompts/E18/P-18-B.md",
+      "palabras": 562
+    },
+    {
+      "id": "P-18-H",
+      "etapa": "E18",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E18/P-18-H.md",
+      "palabras": 655
+    },
+    {
+      "id": "P-18-A",
+      "etapa": "E18",
+      "tipo": "auditoria",
+      "ruta": "prompts/E18/P-18-A.md",
+      "palabras": 614
+    },
+    {
+      "id": "P-19-B",
+      "etapa": "E19",
+      "tipo": "construccion",
+      "ruta": "prompts/E19/P-19-B.md",
+      "palabras": 535
+    },
+    {
+      "id": "P-19-H",
+      "etapa": "E19",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E19/P-19-H.md",
+      "palabras": 667
+    },
+    {
+      "id": "P-19-A",
+      "etapa": "E19",
+      "tipo": "auditoria",
+      "ruta": "prompts/E19/P-19-A.md",
+      "palabras": 616
+    },
+    {
+      "id": "P-20-B",
+      "etapa": "E20",
+      "tipo": "construccion",
+      "ruta": "prompts/E20/P-20-B.md",
+      "palabras": 560
+    },
+    {
+      "id": "P-20-H",
+      "etapa": "E20",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E20/P-20-H.md",
+      "palabras": 678
+    },
+    {
+      "id": "P-20-A",
+      "etapa": "E20",
+      "tipo": "auditoria",
+      "ruta": "prompts/E20/P-20-A.md",
+      "palabras": 616
+    },
+    {
+      "id": "P-21-B",
+      "etapa": "E21",
+      "tipo": "construccion",
+      "ruta": "prompts/E21/P-21-B.md",
+      "palabras": 537
+    },
+    {
+      "id": "P-21-H",
+      "etapa": "E21",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E21/P-21-H.md",
+      "palabras": 668
+    },
+    {
+      "id": "P-21-A",
+      "etapa": "E21",
+      "tipo": "auditoria",
+      "ruta": "prompts/E21/P-21-A.md",
+      "palabras": 616
+    },
+    {
+      "id": "P-22-B",
+      "etapa": "E22",
+      "tipo": "construccion",
+      "ruta": "prompts/E22/P-22-B.md",
+      "palabras": 548
+    },
+    {
+      "id": "P-22-H",
+      "etapa": "E22",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E22/P-22-H.md",
+      "palabras": 669
+    },
+    {
+      "id": "P-22-A",
+      "etapa": "E22",
+      "tipo": "auditoria",
+      "ruta": "prompts/E22/P-22-A.md",
+      "palabras": 616
+    },
+    {
+      "id": "P-23-B",
+      "etapa": "E23",
+      "tipo": "construccion",
+      "ruta": "prompts/E23/P-23-B.md",
+      "palabras": 562
+    },
+    {
+      "id": "P-23-H",
+      "etapa": "E23",
+      "tipo": "endurecimiento",
+      "ruta": "prompts/E23/P-23-H.md",
+      "palabras": 673
+    },
+    {
+      "id": "P-23-A",
+      "etapa": "E23",
+      "tipo": "auditoria",
+      "ruta": "prompts/E23/P-23-A.md",
+      "palabras": 616
+    }
+  ],
+  "endpoints": [
+    {
+      "etapa": "E01",
+      "metodo": "SQL",
+      "ruta": "Vistas de reporte",
+      "proposito": "analytics.v_order_daily, analytics.v_rider_earnings",
+      "autorizacion": "Solo lectura para paneles"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/login",
+      "proposito": "Autenticación de apps y paneles",
+      "autorizacion": "Pública + throttle 5/min por IP"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/refresh",
+      "proposito": "Renovar token",
+      "autorizacion": "Token válido"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/logout",
+      "proposito": "Revocar token actual",
+      "autorizacion": "Token válido"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "GET",
+      "ruta": "/api/v1/me",
+      "proposito": "Perfil y permisos del actor",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "GET",
+      "ruta": "/api/v1/services",
+      "proposito": "Catálogo de servicios con precios base",
+      "autorizacion": "Autenticado o público según canal"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/orders",
+      "proposito": "Crear orden de servicio",
+      "autorizacion": "Cliente + Idempotency-Key"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "GET",
+      "ruta": "/api/v1/orders",
+      "proposito": "Listar órdenes del actor",
+      "autorizacion": "Autenticado (filtrado por rol)"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "GET",
+      "ruta": "/api/v1/orders/{id}",
+      "proposito": "Detalle con paradas e historial",
+      "autorizacion": "Dueño, rider asignado o staff"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "PATCH",
+      "ruta": "/api/v1/orders/{id}/status",
+      "proposito": "Transición de estado",
+      "autorizacion": "Rider asignado o staff"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/orders/{id}/proofs",
+      "proposito": "Evidencia de entrega",
+      "autorizacion": "Rider asignado"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "GET",
+      "ruta": "/api/v1/businesses/{id}/catalog",
+      "proposito": "Catálogo público de negocio",
+      "autorizacion": "Público"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/businesses/{id}/products",
+      "proposito": "Crear producto",
+      "autorizacion": "Dueño del negocio + plan que lo permita"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "GET",
+      "ruta": "/api/v1/auctions",
+      "proposito": "Subastas activas",
+      "autorizacion": "Público"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/auctions/{id}/bids",
+      "proposito": "Registrar puja",
+      "autorizacion": "Usuario verificado + Idempotency-Key"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "GET",
+      "ruta": "/api/v1/cms/blocks",
+      "proposito": "Bloques vigentes por fecha",
+      "autorizacion": "Público"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/forms/{slug}/submissions",
+      "proposito": "Enviar formulario dinámico",
+      "autorizacion": "Público + throttle"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/metrics/overview",
+      "proposito": "KPIs del panel",
+      "autorizacion": "Staff con permiso analytics.view"
+    },
+    {
+      "etapa": "E02",
+      "metodo": "POST",
+      "ruta": "/api/v1/webhooks/{provider}",
+      "proposito": "Recepción de webhooks externos",
+      "autorizacion": "Firma HMAC verificada"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/register",
+      "proposito": "Registro de cliente",
+      "autorizacion": "Pública, throttle 3/h por IP"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/otp/request",
+      "proposito": "Solicitar código",
+      "autorizacion": "Pública, throttle 3/10 min"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/otp/verify",
+      "proposito": "Verificar código",
+      "autorizacion": "Pública, 5 intentos"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/password/forgot",
+      "proposito": "Recuperación",
+      "autorizacion": "Pública, throttle 3/h"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/password/reset",
+      "proposito": "Nueva contraseña",
+      "autorizacion": "Token de un solo uso"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "GET",
+      "ruta": "/api/v1/auth/sessions",
+      "proposito": "Sesiones activas",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "DELETE",
+      "ruta": "/api/v1/auth/sessions/{id}",
+      "proposito": "Cerrar sesión remota",
+      "autorizacion": "Dueño del token"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/security/revoke-all",
+      "proposito": "Revocación masiva",
+      "autorizacion": "Super admin + confirmación"
+    },
+    {
+      "etapa": "E03",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/security/access-logs",
+      "proposito": "Consulta de accesos",
+      "autorizacion": "Permiso security.audit"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/dashboard",
+      "proposito": "KPIs y series del día",
+      "autorizacion": "Permiso dashboard.view"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/users",
+      "proposito": "Listado de usuarios con filtros",
+      "autorizacion": "Permiso users.view"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/users",
+      "proposito": "Alta de usuario staff",
+      "autorizacion": "Permiso users.create"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "PATCH",
+      "ruta": "/api/v1/admin/users/{id}",
+      "proposito": "Edición con auditoría",
+      "autorizacion": "Permiso users.update"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/businesses",
+      "proposito": "Negocios y estado de aprobación",
+      "autorizacion": "Permiso businesses.view"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/riders",
+      "proposito": "Riders, documentos y estado",
+      "autorizacion": "Permiso riders.view"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "PUT",
+      "ruta": "/api/v1/admin/services/{id}/price",
+      "proposito": "Precio manual de servicio",
+      "autorizacion": "Permiso services.pricing"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/audit",
+      "proposito": "Consulta de auditoría",
+      "autorizacion": "Permiso audit.view"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/requests",
+      "proposito": "Solicitudes entrantes",
+      "autorizacion": "Permiso requests.view"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/map/state",
+      "proposito": "Estado del mapa en vivo (riders, órdenes activas, zonas, incidentes)",
+      "autorizacion": "Permiso dispatch.view"
+    },
+    {
+      "etapa": "E04",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/map/rider/{id}/trail",
+      "proposito": "Traza reciente de un rider (bajo demanda)",
+      "autorizacion": "Permiso dispatch.view"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/ops/board",
+      "proposito": "Órdenes activas por estado",
+      "autorizacion": "Permiso ops.view"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/ops/riders",
+      "proposito": "Riders con posición y carga",
+      "autorizacion": "Permiso ops.view"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/orders/{id}/assign",
+      "proposito": "Asignación manual",
+      "autorizacion": "Permiso ops.dispatch"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/orders/{id}/reassign",
+      "proposito": "Reasignación con motivo",
+      "autorizacion": "Permiso ops.dispatch"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/orders/{id}/incidents",
+      "proposito": "Registrar incidencia",
+      "autorizacion": "Permiso ops.incidents"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/conversations",
+      "proposito": "Bandeja unificada",
+      "autorizacion": "Permiso support.view"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/conversations/{id}/handoff",
+      "proposito": "Tomar conversación",
+      "autorizacion": "Permiso support.reply"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/ai/tasks",
+      "proposito": "Solicitar tarea al agente",
+      "autorizacion": "Permiso ai.use"
+    },
+    {
+      "etapa": "E05",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/ai/audit",
+      "proposito": "Auditoría del agente",
+      "autorizacion": "Permiso ai.audit"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/apply",
+      "proposito": "Solicitud de afiliación",
+      "autorizacion": "Pública + throttle + verificación de correo"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/application",
+      "proposito": "Estado de la solicitud",
+      "autorizacion": "Dueño de la solicitud"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/documents",
+      "proposito": "Cargar documentos",
+      "autorizacion": "Solicitud en borrador o enviada"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/me",
+      "proposito": "Perfil del negocio",
+      "autorizacion": "Miembro autenticado"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "PATCH",
+      "ruta": "/api/v1/business/me",
+      "proposito": "Editar perfil público",
+      "autorizacion": "Rol propietario"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/products",
+      "proposito": "Catálogo propio",
+      "autorizacion": "Miembro autenticado"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/products",
+      "proposito": "Crear producto",
+      "autorizacion": "Permiso catalog.write + límite de plan"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "PATCH",
+      "ruta": "/api/v1/business/products/{id}",
+      "proposito": "Editar producto",
+      "autorizacion": "Dueño del producto"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/orders",
+      "proposito": "Pedidos recibidos",
+      "autorizacion": "Miembro autenticado"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/orders/{id}/accept",
+      "proposito": "Aceptar pedido",
+      "autorizacion": "Permiso orders.manage"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/orders/{id}/reject",
+      "proposito": "Rechazar con motivo",
+      "autorizacion": "Permiso orders.manage"
+    },
+    {
+      "etapa": "E06",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/members",
+      "proposito": "Invitar miembro",
+      "autorizacion": "Rol propietario"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/inventory",
+      "proposito": "Stock por variante y sucursal",
+      "autorizacion": "Permiso inventory.view"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/inventory/movements",
+      "proposito": "Registrar movimiento",
+      "autorizacion": "Permiso inventory.manage"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/inventory/alerts",
+      "proposito": "Alertas de mínimo",
+      "autorizacion": "Permiso inventory.view"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/promotions",
+      "proposito": "Promociones vigentes",
+      "autorizacion": "Permiso promotions.view"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/promotions",
+      "proposito": "Crear promoción",
+      "autorizacion": "Permiso promotions.manage + plan"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/branches",
+      "proposito": "Sucursales",
+      "autorizacion": "Permiso branches.view"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/branches/{id}/transfer",
+      "proposito": "Traspaso entre sucursales",
+      "autorizacion": "Permiso inventory.manage"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/reports/sales",
+      "proposito": "Reporte de ventas",
+      "autorizacion": "Permiso reports.view"
+    },
+    {
+      "etapa": "E07",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/reports/export",
+      "proposito": "Exportación asíncrona",
+      "autorizacion": "Permiso reports.export"
+    },
+    {
+      "etapa": "E08",
+      "metodo": "GET",
+      "ruta": "/",
+      "proposito": "Home con servicios y precios",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E08",
+      "metodo": "GET",
+      "ruta": "/servicios/{slug}",
+      "proposito": "Detalle de servicio",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E08",
+      "metodo": "GET",
+      "ruta": "/cobertura",
+      "proposito": "Zonas de operación",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E08",
+      "metodo": "POST",
+      "ruta": "/registro",
+      "proposito": "Crear cuenta",
+      "autorizacion": "Pública + throttle"
+    },
+    {
+      "etapa": "E08",
+      "metodo": "GET",
+      "ruta": "/verificar/{token}",
+      "proposito": "Verificar correo",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E08",
+      "metodo": "POST",
+      "ruta": "/contacto",
+      "proposito": "Formulario de contacto",
+      "autorizacion": "Pública + anti-spam"
+    },
+    {
+      "etapa": "E08",
+      "metodo": "GET",
+      "ruta": "/afiliacion",
+      "proposito": "Formulario de negocio",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E08",
+      "metodo": "GET",
+      "ruta": "/sitemap.xml",
+      "proposito": "Mapa del sitio",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "GET",
+      "ruta": "/marketplace",
+      "proposito": "Listado con filtros",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "GET",
+      "ruta": "/marketplace/buscar",
+      "proposito": "Búsqueda con relevancia",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "GET",
+      "ruta": "/negocio/{slug}",
+      "proposito": "Página del negocio",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "GET",
+      "ruta": "/producto/{slug}",
+      "proposito": "Detalle de producto",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "POST",
+      "ruta": "/carrito/items",
+      "proposito": "Agregar al carrito",
+      "autorizacion": "Pública con sesión"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "PATCH",
+      "ruta": "/carrito/items/{id}",
+      "proposito": "Actualizar cantidad",
+      "autorizacion": "Dueño del carrito"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "POST",
+      "ruta": "/checkout/confirm",
+      "proposito": "Confirmar pedido",
+      "autorizacion": "Autenticado + Idempotency-Key"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "POST",
+      "ruta": "/checkout/payment/webhook",
+      "proposito": "Webhook de pasarela",
+      "autorizacion": "Firma verificada"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "GET",
+      "ruta": "/pedido/{code}",
+      "proposito": "Seguimiento",
+      "autorizacion": "Dueño o código + verificación"
+    },
+    {
+      "etapa": "E09",
+      "metodo": "POST",
+      "ruta": "/pedido/{code}/review",
+      "proposito": "Crear reseña",
+      "autorizacion": "Cliente del pedido entregado"
+    },
+    {
+      "etapa": "E10",
+      "metodo": "GET",
+      "ruta": "/subastas",
+      "proposito": "Listado con filtros y orden",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E10",
+      "metodo": "GET",
+      "ruta": "/subastas/{slug}",
+      "proposito": "Detalle con historial",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E10",
+      "metodo": "POST",
+      "ruta": "/subastas",
+      "proposito": "Publicar artículo",
+      "autorizacion": "Usuario verificado + verificación de identidad"
+    },
+    {
+      "etapa": "E10",
+      "metodo": "POST",
+      "ruta": "/subastas/{id}/bids",
+      "proposito": "Registrar puja",
+      "autorizacion": "Usuario verificado + Idempotency-Key"
+    },
+    {
+      "etapa": "E10",
+      "metodo": "GET",
+      "ruta": "/subastas/{id}/bids",
+      "proposito": "Historial de pujas",
+      "autorizacion": "Pública (datos mínimos del postor)"
+    },
+    {
+      "etapa": "E10",
+      "metodo": "POST",
+      "ruta": "/subastas/{id}/relist",
+      "proposito": "Republicar con descuento",
+      "autorizacion": "Dueño + regla de intentos"
+    },
+    {
+      "etapa": "E10",
+      "metodo": "POST",
+      "ruta": "/admin/subastas/{id}/moderate",
+      "proposito": "Aprobar o rechazar",
+      "autorizacion": "Permiso auctions.moderate"
+    },
+    {
+      "etapa": "E10",
+      "metodo": "GET",
+      "ruta": "/mis-subastas",
+      "proposito": "Panel del subastador",
+      "autorizacion": "Dueño"
+    },
+    {
+      "etapa": "E11",
+      "metodo": "GET",
+      "ruta": "/api/v1/cms/blocks",
+      "proposito": "Bloques vigentes",
+      "autorizacion": "Pública (cacheada)"
+    },
+    {
+      "etapa": "E11",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/cms/blocks",
+      "proposito": "Crear bloque",
+      "autorizacion": "Permiso cms.manage"
+    },
+    {
+      "etapa": "E11",
+      "metodo": "PUT",
+      "ruta": "/api/v1/admin/cms/blocks/{id}",
+      "proposito": "Editar bloque",
+      "autorizacion": "Permiso cms.manage"
+    },
+    {
+      "etapa": "E11",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/cms/blocks/{id}/schedule",
+      "proposito": "Programar vigencia",
+      "autorizacion": "Permiso cms.manage"
+    },
+    {
+      "etapa": "E11",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/cms/blocks/{id}/preview",
+      "proposito": "Generar vista previa",
+      "autorizacion": "Permiso cms.manage"
+    },
+    {
+      "etapa": "E11",
+      "metodo": "GET",
+      "ruta": "/api/v1/cms/forms/{slug}",
+      "proposito": "Esquema del formulario",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E11",
+      "metodo": "POST",
+      "ruta": "/api/v1/forms/{slug}/submissions",
+      "proposito": "Enviar formulario",
+      "autorizacion": "Pública + throttle + anti-spam"
+    },
+    {
+      "etapa": "E11",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/forms/submissions",
+      "proposito": "Bandeja de envíos",
+      "autorizacion": "Permiso requests.view"
+    },
+    {
+      "etapa": "E12",
+      "metodo": "GET",
+      "ruta": "/api/v1/services",
+      "proposito": "Catálogo de servicios",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E12",
+      "metodo": "POST",
+      "ruta": "/api/v1/quotes",
+      "proposito": "Cotización de un pedido",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E12",
+      "metodo": "POST",
+      "ruta": "/api/v1/orders",
+      "proposito": "Crear pedido",
+      "autorizacion": "Autenticado + Idempotency-Key"
+    },
+    {
+      "etapa": "E12",
+      "metodo": "GET",
+      "ruta": "/api/v1/orders/{id}",
+      "proposito": "Detalle y seguimiento",
+      "autorizacion": "Dueño"
+    },
+    {
+      "etapa": "E12",
+      "metodo": "GET",
+      "ruta": "/api/v1/marketplace",
+      "proposito": "Catálogo del marketplace",
+      "autorizacion": "Autenticado o público"
+    },
+    {
+      "etapa": "E12",
+      "metodo": "POST",
+      "ruta": "/api/v1/auctions/{id}/bids",
+      "proposito": "Puja móvil",
+      "autorizacion": "Autenticado + Idempotency-Key"
+    },
+    {
+      "etapa": "E12",
+      "metodo": "GET",
+      "ruta": "/api/v1/me/addresses",
+      "proposito": "Direcciones guardadas",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E12",
+      "metodo": "POST",
+      "ruta": "/api/v1/devices",
+      "proposito": "Registrar push token",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/shift/start",
+      "proposito": "Iniciar turno",
+      "autorizacion": "Rider verificado"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/shift/end",
+      "proposito": "Cerrar turno",
+      "autorizacion": "Rider con turno activo"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/location",
+      "proposito": "Reportar ubicación",
+      "autorizacion": "Rider en turno"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "GET",
+      "ruta": "/api/v1/rider/offers",
+      "proposito": "Ofertas pendientes",
+      "autorizacion": "Rider disponible"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/offers/{id}/accept",
+      "proposito": "Aceptar oferta",
+      "autorizacion": "Rider con capacidad"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/orders/{id}/status",
+      "proposito": "Actualizar estado",
+      "autorizacion": "Rider asignado + evento idempotente"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/orders/{id}/proof",
+      "proposito": "Subir evidencia",
+      "autorizacion": "Rider asignado"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "GET",
+      "ruta": "/api/v1/rider/earnings",
+      "proposito": "Ganancias por período",
+      "autorizacion": "Rider autenticado"
+    },
+    {
+      "etapa": "E13",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/incidents",
+      "proposito": "Reportar incidencia",
+      "autorizacion": "Rider asignado"
+    },
+    {
+      "etapa": "E14",
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/login",
+      "proposito": "Login del negocio",
+      "autorizacion": "Credenciales del panel"
+    },
+    {
+      "etapa": "E14",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/products",
+      "proposito": "Catálogo propio",
+      "autorizacion": "Miembro autenticado"
+    },
+    {
+      "etapa": "E14",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/products",
+      "proposito": "Crear producto con foto",
+      "autorizacion": "Permiso + plan"
+    },
+    {
+      "etapa": "E14",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/orders",
+      "proposito": "Pedidos recibidos",
+      "autorizacion": "Miembro autenticado"
+    },
+    {
+      "etapa": "E14",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/orders/{id}/accept",
+      "proposito": "Aceptar pedido",
+      "autorizacion": "Permiso orders.manage"
+    },
+    {
+      "etapa": "E14",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/inventory/movements",
+      "proposito": "Movimiento rápido de stock",
+      "autorizacion": "Permiso inventory.manage"
+    },
+    {
+      "etapa": "E14",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/metrics/today",
+      "proposito": "Métricas del día",
+      "autorizacion": "Permiso reports.view"
+    },
+    {
+      "etapa": "E14",
+      "metodo": "POST",
+      "ruta": "/api/v1/devices",
+      "proposito": "Registrar push token",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E15",
+      "metodo": "POST",
+      "ruta": "/api/v1/chat/sessions",
+      "proposito": "Iniciar conversación",
+      "autorizacion": "Pública + anti-bot"
+    },
+    {
+      "etapa": "E15",
+      "metodo": "POST",
+      "ruta": "/api/v1/chat/sessions/{id}/messages",
+      "proposito": "Enviar mensaje",
+      "autorizacion": "Sesión válida + throttle"
+    },
+    {
+      "etapa": "E15",
+      "metodo": "GET",
+      "ruta": "/api/v1/chat/sessions/{id}/stream",
+      "proposito": "Streaming de respuesta",
+      "autorizacion": "Sesión válida (SSE)"
+    },
+    {
+      "etapa": "E15",
+      "metodo": "POST",
+      "ruta": "/api/v1/chat/sessions/{id}/handoff",
+      "proposito": "Escalar a humano",
+      "autorizacion": "Sesión válida"
+    },
+    {
+      "etapa": "E15",
+      "metodo": "POST",
+      "ruta": "/api/v1/chat/sessions/{id}/order",
+      "proposito": "Crear solicitud desde el chat",
+      "autorizacion": "Sesión verificada"
+    },
+    {
+      "etapa": "E15",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/chat/metrics",
+      "proposito": "Métricas del embudo",
+      "autorizacion": "Permiso ai.audit"
+    },
+    {
+      "etapa": "E16",
+      "metodo": "GET",
+      "ruta": "/api/v1/webhooks/whatsapp",
+      "proposito": "Verificación de webhook",
+      "autorizacion": "Token de verificación de Meta"
+    },
+    {
+      "etapa": "E16",
+      "metodo": "POST",
+      "ruta": "/api/v1/webhooks/whatsapp",
+      "proposito": "Recepción de mensajes",
+      "autorizacion": "Firma HMAC de Meta"
+    },
+    {
+      "etapa": "E16",
+      "metodo": "POST",
+      "ruta": "/api/v1/chat/whatsapp/send",
+      "proposito": "Envío interno (pruebas)",
+      "autorizacion": "Servicio autenticado"
+    },
+    {
+      "etapa": "E16",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/whatsapp/templates",
+      "proposito": "Estado de plantillas",
+      "autorizacion": "Permiso ai.audit"
+    },
+    {
+      "etapa": "E16",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/whatsapp/deliveries",
+      "proposito": "Entregas y errores",
+      "autorizacion": "Permiso ai.audit"
+    },
+    {
+      "etapa": "E17",
+      "metodo": "POST",
+      "ruta": "/api/v1/dispatch/orders/{id}/assign",
+      "proposito": "Asignación automática",
+      "autorizacion": "Servicio interno / staff"
+    },
+    {
+      "etapa": "E17",
+      "metodo": "POST",
+      "ruta": "/api/v1/dispatch/orders/{id}/force",
+      "proposito": "Forzar asignación",
+      "autorizacion": "Staff + motivo obligatorio"
+    },
+    {
+      "etapa": "E17",
+      "metodo": "GET",
+      "ruta": "/api/v1/dispatch/orders/{id}/candidates",
+      "proposito": "Candidatos evaluados",
+      "autorizacion": "Staff con permiso"
+    },
+    {
+      "etapa": "E17",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/offers/{id}/accept",
+      "proposito": "Aceptar oferta",
+      "autorizacion": "Rider destinatario"
+    },
+    {
+      "etapa": "E17",
+      "metodo": "POST",
+      "ruta": "/api/v1/rider/offers/{id}/reject",
+      "proposito": "Rechazar oferta",
+      "autorizacion": "Rider destinatario"
+    },
+    {
+      "etapa": "E17",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/dispatch/metrics",
+      "proposito": "Métricas del motor",
+      "autorizacion": "Permiso ops.view"
+    },
+    {
+      "etapa": "E17",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/dispatch/rules",
+      "proposito": "Actualizar pesos",
+      "autorizacion": "Super admin + auditoría"
+    },
+    {
+      "etapa": "E18",
+      "metodo": "GET",
+      "ruta": "/api/v1/broadcasting/auth",
+      "proposito": "Autorización de canal",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E18",
+      "metodo": "GET",
+      "ruta": "/api/v1/me/notification-preferences",
+      "proposito": "Preferencias",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E18",
+      "metodo": "PUT",
+      "ruta": "/api/v1/me/notification-preferences",
+      "proposito": "Actualizar preferencias",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E18",
+      "metodo": "POST",
+      "ruta": "/api/v1/devices",
+      "proposito": "Registrar push token",
+      "autorizacion": "Autenticado"
+    },
+    {
+      "etapa": "E18",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/notifications/metrics",
+      "proposito": "Métricas de entrega",
+      "autorizacion": "Permiso ops.view"
+    },
+    {
+      "etapa": "E18",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/notifications/replay",
+      "proposito": "Reenviar notificación",
+      "autorizacion": "Permiso ops.manage"
+    },
+    {
+      "etapa": "E19",
+      "metodo": "GET",
+      "ruta": "/api/v1/billing/plans",
+      "proposito": "Planes disponibles",
+      "autorizacion": "Pública"
+    },
+    {
+      "etapa": "E19",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/subscription",
+      "proposito": "Suscripción actual",
+      "autorizacion": "Negocio autenticado"
+    },
+    {
+      "etapa": "E19",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/subscription/upgrade",
+      "proposito": "Upgrade de plan",
+      "autorizacion": "Propietario"
+    },
+    {
+      "etapa": "E19",
+      "metodo": "POST",
+      "ruta": "/api/v1/business/subscription/cancel",
+      "proposito": "Cancelación",
+      "autorizacion": "Propietario"
+    },
+    {
+      "etapa": "E19",
+      "metodo": "GET",
+      "ruta": "/api/v1/business/invoices",
+      "proposito": "Facturas del negocio",
+      "autorizacion": "Negocio autenticado"
+    },
+    {
+      "etapa": "E19",
+      "metodo": "POST",
+      "ruta": "/api/v1/webhooks/payments/{provider}",
+      "proposito": "Webhook de pago",
+      "autorizacion": "Firma verificada"
+    },
+    {
+      "etapa": "E19",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/billing/overview",
+      "proposito": "Ingresos y cobros",
+      "autorizacion": "Permiso billing.view"
+    },
+    {
+      "etapa": "E19",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/billing/reconciliation",
+      "proposito": "Conciliación",
+      "autorizacion": "Permiso billing.audit"
+    },
+    {
+      "etapa": "E20",
+      "metodo": "CI",
+      "ruta": "Pipeline",
+      "proposito": "GitHub Actions por repositorio",
+      "autorizacion": "Gate de cobertura y análisis estático"
+    },
+    {
+      "etapa": "E21",
+      "metodo": "GET",
+      "ruta": "/health",
+      "proposito": "Salud del servicio",
+      "autorizacion": "Pública (sin datos)"
+    },
+    {
+      "etapa": "E21",
+      "metodo": "GET",
+      "ruta": "/ready",
+      "proposito": "Listo para tráfico",
+      "autorizacion": "Pública (sin datos)"
+    },
+    {
+      "etapa": "E21",
+      "metodo": "GET",
+      "ruta": "/metrics",
+      "proposito": "Métricas Prometheus",
+      "autorizacion": "Red interna"
+    },
+    {
+      "etapa": "E21",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/ops/deployments",
+      "proposito": "Registrar despliegue",
+      "autorizacion": "Servicio autenticado"
+    },
+    {
+      "etapa": "E22",
+      "metodo": "POST",
+      "ruta": "/api/v1/privacy/requests",
+      "proposito": "Solicitar acceso/rectificación/supresión",
+      "autorizacion": "Titular autenticado"
+    },
+    {
+      "etapa": "E22",
+      "metodo": "GET",
+      "ruta": "/api/v1/privacy/requests/{id}",
+      "proposito": "Estado de la solicitud",
+      "autorizacion": "Titular o staff"
+    },
+    {
+      "etapa": "E22",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/security/incidents",
+      "proposito": "Incidentes",
+      "autorizacion": "Permiso security.audit"
+    },
+    {
+      "etapa": "E22",
+      "metodo": "POST",
+      "ruta": "/api/v1/admin/security/incidents",
+      "proposito": "Registrar incidente",
+      "autorizacion": "Staff autorizado"
+    },
+    {
+      "etapa": "E22",
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/security/audit-report",
+      "proposito": "Informe de cumplimiento",
+      "autorizacion": "Super admin"
+    },
+    {
+      "etapa": "E23",
+      "metodo": "Ops",
+      "ruta": "Métricas del piloto",
+      "proposito": "Dashboard administrativo",
+      "autorizacion": "Permiso ops.view"
+    }
+  ],
+  "tablas": [
+    {
+      "nombre": "core.tenants",
+      "proposito": "Inquilino raiz del ecosistema",
+      "etapas": [
+        "01"
+      ],
+      "columnas": 11,
+      "retencion": "permanente",
+      "tenant": false,
+      "notas": "slug unico; estado; plan vigente"
+    },
+    {
+      "nombre": "core.users",
+      "proposito": "Identidad unica para clientes, riders, negocios y staff",
+      "etapas": [
+        "01",
+        "04",
+        "08",
+        "12"
+      ],
+      "columnas": 16,
+      "retencion": "5 anos tras cierre de cuenta",
+      "tenant": true,
+      "notas": "Compatibilidad con tabla users existente; migracion aditiva"
+    },
+    {
+      "nombre": "core.roles",
+      "proposito": "Roles RBAC por tenant",
+      "etapas": [
+        "01",
+        "04"
+      ],
+      "columnas": 8,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Spatie Permission; scope por tenant"
+    },
+    {
+      "nombre": "core.permissions",
+      "proposito": "Permisos granulares",
+      "etapas": [
+        "01"
+      ],
+      "columnas": 7,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Nombre {recurso}.{accion}: orders.view, billing.audit"
+    },
+    {
+      "nombre": "core.audit_logs",
+      "proposito": "Trazabilidad de acciones",
+      "etapas": [
+        "01",
+        "04"
+      ],
+      "columnas": 13,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Particionada por mes; indice (tenant_id, created_at)"
+    },
+    {
+      "nombre": "core.outbox_events",
+      "proposito": "Eventos pendientes de publicar",
+      "etapas": [
+        "01",
+        "02",
+        "18"
+      ],
+      "columnas": 12,
+      "retencion": "30 dias tras publicacion",
+      "tenant": true,
+      "notas": "Publicacion al menos una vez; consumidores idempotentes"
+    },
+    {
+      "nombre": "core.idempotency_keys",
+      "proposito": "Registro de claves idempotentes",
+      "etapas": [
+        "02"
+      ],
+      "columnas": 10,
+      "retencion": "24 horas",
+      "tenant": true,
+      "notas": "Unica por (tenant, key)"
+    },
+    {
+      "nombre": "core.personal_access_tokens",
+      "proposito": "Tokens de apps y paneles",
+      "etapas": [
+        "02"
+      ],
+      "columnas": 12,
+      "retencion": "hasta revocacion + 90 dias",
+      "tenant": true,
+      "notas": "Solo hash; nunca el token en claro"
+    },
+    {
+      "nombre": "core.webhook_endpoints",
+      "proposito": "Suscriptores externos",
+      "etapas": [
+        "02"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Secreto HMAC, estado, reintentos"
+    },
+    {
+      "nombre": "core.webhook_deliveries",
+      "proposito": "Intentos de entrega de webhooks",
+      "etapas": [
+        "02"
+      ],
+      "columnas": 12,
+      "retencion": "90 dias",
+      "tenant": true,
+      "notas": "Respuesta truncada; latencia medida"
+    },
+    {
+      "nombre": "core.failed_jobs",
+      "proposito": "Trabajos de cola fallidos",
+      "etapas": [
+        "02"
+      ],
+      "columnas": 9,
+      "retencion": "30 dias",
+      "tenant": false,
+      "notas": "Revision diaria obligatoria; alerta a R08"
+    },
+    {
+      "nombre": "core.login_attempts",
+      "proposito": "Intentos fallidos por identificador e IP",
+      "etapas": [
+        "03"
+      ],
+      "columnas": 9,
+      "retencion": "30 dias",
+      "tenant": true,
+      "notas": "Indice (identifier, created_at); purga automatica"
+    },
+    {
+      "nombre": "core.otp_codes",
+      "proposito": "Codigos de verificacion",
+      "etapas": [
+        "03"
+      ],
+      "columnas": 11,
+      "retencion": "24 horas",
+      "tenant": true,
+      "notas": "Solo hash del codigo; contador de intentos"
+    },
+    {
+      "nombre": "core.devices",
+      "proposito": "Dispositivos y push tokens",
+      "etapas": [
+        "03",
+        "12",
+        "14"
+      ],
+      "columnas": 10,
+      "retencion": "180 dias tras ultima actividad",
+      "tenant": true,
+      "notas": "Unico por push_token; limpieza en error del proveedor"
+    },
+    {
+      "nombre": "core.access_logs",
+      "proposito": "Registro de acceso sin datos personales",
+      "etapas": [
+        "03"
+      ],
+      "columnas": 10,
+      "retencion": "90 dias",
+      "tenant": true,
+      "notas": "Particionada por dia; IP seudonimizada a los 30 dias"
+    },
+    {
+      "nombre": "core.blocked_identities",
+      "proposito": "Bloqueos temporales de identidad",
+      "etapas": [
+        "03"
+      ],
+      "columnas": 9,
+      "retencion": "hasta expiracion + 30 dias",
+      "tenant": true,
+      "notas": "Motivo obligatorio; actor que bloqueo"
+    },
+    {
+      "nombre": "core.user_preferences",
+      "proposito": "Preferencias de interfaz del staff",
+      "etapas": [
+        "04"
+      ],
+      "columnas": 9,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Tema, columnas visibles, filtros guardados"
+    },
+    {
+      "nombre": "core.saved_views",
+      "proposito": "Vistas guardadas de listados",
+      "etapas": [
+        "04"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Compartibles por rol"
+    },
+    {
+      "nombre": "analytics.kpi_snapshots",
+      "proposito": "Foto diaria de KPIs para dashboard rapido",
+      "etapas": [
+        "04",
+        "05"
+      ],
+      "columnas": 9,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Refresco programado; evita agregacion en vivo"
+    },
+    {
+      "nombre": "support.tickets",
+      "proposito": "Incidencias y casos de soporte",
+      "etapas": [
+        "05"
+      ],
+      "columnas": 12,
+      "retencion": "3 anos",
+      "tenant": true,
+      "notas": "Prioridad, SLA y responsable"
+    },
+    {
+      "nombre": "chat.chat_sessions",
+      "proposito": "Sesion de conversacion por canal",
+      "etapas": [
+        "05",
+        "15",
+        "16"
+      ],
+      "columnas": 11,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Canal web o whatsapp; estado y agente asignado"
+    },
+    {
+      "nombre": "dispatch.dispatch_events",
+      "proposito": "Historial inmutable de decisiones de despacho",
+      "etapas": [
+        "05",
+        "17"
+      ],
+      "columnas": 11,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Actor, motivo y resultado; solo INSERT"
+    },
+    {
+      "nombre": "business.businesses",
+      "proposito": "Negocio afiliado",
+      "etapas": [
+        "01",
+        "06"
+      ],
+      "columnas": 16,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Estado de aprobacion; unicidad de RUC; plan vigente"
+    },
+    {
+      "nombre": "business.business_members",
+      "proposito": "Usuarios del negocio y su rol",
+      "etapas": [
+        "06",
+        "14"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Unico (business_id, user_id)"
+    },
+    {
+      "nombre": "business.business_documents",
+      "proposito": "Documentos de afiliacion",
+      "etapas": [
+        "06"
+      ],
+      "columnas": 11,
+      "retencion": "mientras dure la relacion + 5 anos",
+      "tenant": true,
+      "notas": "Archivo cifrado; estado de verificacion"
+    },
+    {
+      "nombre": "business.business_hours",
+      "proposito": "Horarios de atencion",
+      "etapas": [
+        "06"
+      ],
+      "columnas": 9,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Exclusion de solapamiento por dia"
+    },
+    {
+      "nombre": "business.branches",
+      "proposito": "Sucursales del negocio",
+      "etapas": [
+        "07"
+      ],
+      "columnas": 10,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Limite por plan aplicado en servicio"
+    },
+    {
+      "nombre": "catalog.categories",
+      "proposito": "Arbol de categorias del catalogo",
+      "etapas": [
+        "01"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "parent_id self-FK; slug unico por tenant"
+    },
+    {
+      "nombre": "catalog.products",
+      "proposito": "Producto del marketplace",
+      "etapas": [
+        "01",
+        "06",
+        "14"
+      ],
+      "columnas": 17,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "stock CHECK >= 0; search_vector tsvector"
+    },
+    {
+      "nombre": "catalog.product_variants",
+      "proposito": "Variantes y precios",
+      "etapas": [
+        "06"
+      ],
+      "columnas": 10,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "SKU unico por negocio"
+    },
+    {
+      "nombre": "catalog.stock_levels",
+      "proposito": "Stock por variante y sucursal",
+      "etapas": [
+        "07",
+        "14"
+      ],
+      "columnas": 9,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "CHECK >= 0; actualizacion transaccional con bloqueo"
+    },
+    {
+      "nombre": "catalog.inventory_movements",
+      "proposito": "Kardex de inventario inmutable",
+      "etapas": [
+        "01",
+        "07"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Solo INSERT; tipo entrada/salida/ajuste"
+    },
+    {
+      "nombre": "catalog.promotions",
+      "proposito": "Promociones con vigencia y tope de uso",
+      "etapas": [
+        "07"
+      ],
+      "columnas": 13,
+      "retencion": "3 anos",
+      "tenant": true,
+      "notas": "Vigencia y tope de uso"
+    },
+    {
+      "nombre": "catalog.promotion_redemptions",
+      "proposito": "Usos de promocion",
+      "etapas": [
+        "07"
+      ],
+      "columnas": 8,
+      "retencion": "3 anos",
+      "tenant": true,
+      "notas": "Unico por (order_id, promotion_id)"
+    },
+    {
+      "nombre": "analytics.sales_daily",
+      "proposito": "Agregado diario de ventas",
+      "etapas": [
+        "07"
+      ],
+      "columnas": 10,
+      "retencion": "3 anos",
+      "tenant": true,
+      "notas": "Vista materializada refrescada por scheduler"
+    },
+    {
+      "nombre": "cms.cms_pages",
+      "proposito": "Paginas y metadatos SEO",
+      "etapas": [
+        "08"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Slug unico; estado; metadatos SEO"
+    },
+    {
+      "nombre": "cms.cms_blocks",
+      "proposito": "Contenido versionado por bloque",
+      "etapas": [
+        "11"
+      ],
+      "columnas": 11,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Slug, tipo, payload JSON, estado"
+    },
+    {
+      "nombre": "cms.cms_block_versions",
+      "proposito": "Historial de versiones de bloque",
+      "etapas": [
+        "11"
+      ],
+      "columnas": 9,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Restauracion por version"
+    },
+    {
+      "nombre": "cms.cms_schedules",
+      "proposito": "Programacion de contenido por fechas",
+      "etapas": [
+        "01",
+        "11"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "EXCLUDE para evitar solapamientos por bloque"
+    },
+    {
+      "nombre": "cms.form_templates",
+      "proposito": "Plantilla de formulario",
+      "etapas": [
+        "08",
+        "11"
+      ],
+      "columnas": 9,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Slug y version de esquema"
+    },
+    {
+      "nombre": "cms.form_fields",
+      "proposito": "Campos y validaciones del formulario",
+      "etapas": [
+        "11"
+      ],
+      "columnas": 12,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Orden, condicionales y obligatoriedad"
+    },
+    {
+      "nombre": "cms.form_submissions",
+      "proposito": "Envios de formularios",
+      "etapas": [
+        "08",
+        "11"
+      ],
+      "columnas": 10,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Estado, origen y asignacion"
+    },
+    {
+      "nombre": "cms.form_submission_values",
+      "proposito": "Respuestas tipadas por campo",
+      "etapas": [
+        "11"
+      ],
+      "columnas": 8,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Una fila por campo"
+    },
+    {
+      "nombre": "core.consents",
+      "proposito": "Consentimientos de politicas",
+      "etapas": [
+        "08"
+      ],
+      "columnas": 9,
+      "retencion": "mientras haya base legal + 5 anos",
+      "tenant": true,
+      "notas": "Version de politica y fecha"
+    },
+    {
+      "nombre": "orders.orders",
+      "proposito": "Solicitud de servicio o pedido",
+      "etapas": [
+        "01",
+        "05",
+        "06",
+        "09",
+        "12",
+        "14"
+      ],
+      "columnas": 24,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Particionada por created_at; estado enum; totales en centavos"
+    },
+    {
+      "nombre": "orders.order_stops",
+      "proposito": "Paradas origen/destino de la orden",
+      "etapas": [
+        "01"
+      ],
+      "columnas": 12,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Orden secuencial unico por orden; geom geography(Point,4326)"
+    },
+    {
+      "nombre": "orders.addresses",
+      "proposito": "Direcciones guardadas del cliente",
+      "etapas": [
+        "12"
+      ],
+      "columnas": 13,
+      "retencion": "mientras la cuenta exista",
+      "tenant": true,
+      "notas": "Maximo configurable por usuario; geom para ruteo"
+    },
+    {
+      "nombre": "orders.carts",
+      "proposito": "Carrito de compra del marketplace",
+      "etapas": [
+        "09"
+      ],
+      "columnas": 9,
+      "retencion": "7 dias tras ultima actividad",
+      "tenant": true,
+      "notas": "Expira a los 7 dias"
+    },
+    {
+      "nombre": "orders.cart_items",
+      "proposito": "Lineas del carrito",
+      "etapas": [
+        "09"
+      ],
+      "columnas": 9,
+      "retencion": "7 dias",
+      "tenant": true,
+      "notas": "Precio referencial; el precio se congela al confirmar"
+    },
+    {
+      "nombre": "orders.order_items",
+      "proposito": "Lineas del pedido con precio congelado",
+      "etapas": [
+        "09"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Guarda precio unitario y total del momento de compra"
+    },
+    {
+      "nombre": "orders.order_status_history",
+      "proposito": "Historial inmutable de transiciones de estado",
+      "etapas": [
+        "01"
+      ],
+      "columnas": 10,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Solo INSERT; from_status/to_status/actor"
+    },
+    {
+      "nombre": "orders.payments",
+      "proposito": "Pagos y estados del pedido",
+      "etapas": [
+        "09"
+      ],
+      "columnas": 12,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Idempotente por referencia externa"
+    },
+    {
+      "nombre": "orders.delivery_orders",
+      "proposito": "Vinculo entre pedido de marketplace y orden logistica",
+      "etapas": [
+        "09"
+      ],
+      "columnas": 9,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Unico por pedido"
+    },
+    {
+      "nombre": "orders.reviews",
+      "proposito": "Resenas verificadas",
+      "etapas": [
+        "09"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Solo tras entrega; una por pedido"
+    },
+    {
+      "nombre": "orders.order_assignments",
+      "proposito": "Asignaciones, ofertas y rechazos",
+      "etapas": [
+        "13"
+      ],
+      "columnas": 11,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Oferta, aceptacion, rechazo y motivo"
+    },
+    {
+      "nombre": "orders.order_proofs",
+      "proposito": "Evidencia de entrega",
+      "etapas": [
+        "13"
+      ],
+      "columnas": 10,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Tipo, archivo y hash de integridad"
+    },
+    {
+      "nombre": "fleet.rider_locations",
+      "proposito": "Ultima posicion y traza del rider",
+      "etapas": [
+        "01",
+        "05",
+        "13",
+        "17"
+      ],
+      "columnas": 15,
+      "retencion": "90 dias",
+      "tenant": true,
+      "notas": "Particionada por dia; indice GiST; solo se comparte con el cliente mientras la orden esta activa"
+    },
+    {
+      "nombre": "fleet.rider_shifts",
+      "proposito": "Turnos de trabajo del rider",
+      "etapas": [
+        "13"
+      ],
+      "columnas": 10,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Inicio, fin, ubicacion y duracion"
+    },
+    {
+      "nombre": "fleet.rider_earnings",
+      "proposito": "Ganancias por orden",
+      "etapas": [
+        "13"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Monto en centavos; estado de liquidacion"
+    },
+    {
+      "nombre": "fleet.rider_penalties",
+      "proposito": "Penalizaciones y apelaciones",
+      "etapas": [
+        "13"
+      ],
+      "columnas": 11,
+      "retencion": "3 anos",
+      "tenant": true,
+      "notas": "Motivo, monto y estado de apelacion"
+    },
+    {
+      "nombre": "billing.commissions",
+      "proposito": "Comision por pedido segun plan",
+      "etapas": [
+        "09",
+        "19"
+      ],
+      "columnas": 10,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Porcentaje congelado al momento del pedido"
+    },
+    {
+      "nombre": "auction.auctions",
+      "proposito": "Subasta y su estado",
+      "etapas": [
+        "10"
+      ],
+      "columnas": 12,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Indice (status, ends_at); precio base en centavos"
+    },
+    {
+      "nombre": "auction.auction_lots",
+      "proposito": "Articulo subastado y su evidencia",
+      "etapas": [
+        "10"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Fotos, categoria y condicion"
+    },
+    {
+      "nombre": "auction.auction_bids",
+      "proposito": "Pujas inmutables",
+      "etapas": [
+        "01",
+        "10"
+      ],
+      "columnas": 13,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Solo INSERT; indice (auction_id, amount_cents DESC); CHECK monto > base"
+    },
+    {
+      "nombre": "auction.auction_closures",
+      "proposito": "Resultado del cierre",
+      "etapas": [
+        "10"
+      ],
+      "columnas": 9,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Unico por subasta; idempotente"
+    },
+    {
+      "nombre": "auction.auction_relistings",
+      "proposito": "Republicaciones con descuento",
+      "etapas": [
+        "10"
+      ],
+      "columnas": 9,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Maximo 2; guarda precio base original"
+    },
+    {
+      "nombre": "auction.moderation_actions",
+      "proposito": "Aprobaciones y rechazos de subastas",
+      "etapas": [
+        "10"
+      ],
+      "columnas": 9,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Motivo obligatorio"
+    },
+    {
+      "nombre": "chat.chat_messages",
+      "proposito": "Mensajes y metadatos de la conversacion",
+      "etapas": [
+        "15"
+      ],
+      "columnas": 11,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Rol, tokens y herramienta usada; sin PII en texto de log"
+    },
+    {
+      "nombre": "chat.chat_intents",
+      "proposito": "Intenciones detectadas por el modelo",
+      "etapas": [
+        "15"
+      ],
+      "columnas": 9,
+      "retencion": "1 ano",
+      "tenant": true,
+      "notas": "Confianza y resultado"
+    },
+    {
+      "nombre": "chat.chat_handoffs",
+      "proposito": "Escalamientos a humano",
+      "etapas": [
+        "15"
+      ],
+      "columnas": 10,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Motivo, agente y tiempos"
+    },
+    {
+      "nombre": "chat.conversation_metrics",
+      "proposito": "Embudo de conversion del chatbot",
+      "etapas": [
+        "15"
+      ],
+      "columnas": 9,
+      "retencion": "1 ano",
+      "tenant": true,
+      "notas": "Inicio, servicio elegido y solicitud creada"
+    },
+    {
+      "nombre": "chat.wa_webhook_events",
+      "proposito": "Eventos crudos de Meta",
+      "etapas": [
+        "16"
+      ],
+      "columnas": 9,
+      "retencion": "90 dias",
+      "tenant": true,
+      "notas": "Unico por id de mensaje; reintentos idempotentes"
+    },
+    {
+      "nombre": "chat.wa_templates",
+      "proposito": "Plantillas aprobadas por Meta",
+      "etapas": [
+        "16"
+      ],
+      "columnas": 9,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Estado y version de plantilla"
+    },
+    {
+      "nombre": "chat.wa_consents",
+      "proposito": "Consentimiento y opt-out de WhatsApp",
+      "etapas": [
+        "16"
+      ],
+      "columnas": 9,
+      "retencion": "mientras exista base legal",
+      "tenant": true,
+      "notas": "Fecha, origen y estado"
+    },
+    {
+      "nombre": "chat.outbound_messages",
+      "proposito": "Cola de salida hacia Meta",
+      "etapas": [
+        "16"
+      ],
+      "columnas": 11,
+      "retencion": "90 dias",
+      "tenant": true,
+      "notas": "Estado, intentos y error"
+    },
+    {
+      "nombre": "dispatch.dispatch_rules",
+      "proposito": "Pesos y umbrales del motor",
+      "etapas": [
+        "17"
+      ],
+      "columnas": 10,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Versionado; cambios auditados"
+    },
+    {
+      "nombre": "dispatch.dispatch_candidates",
+      "proposito": "Candidatos evaluados por el motor",
+      "etapas": [
+        "17"
+      ],
+      "columnas": 11,
+      "retencion": "90 dias",
+      "tenant": true,
+      "notas": "Distancia, carga y puntaje por orden"
+    },
+    {
+      "nombre": "dispatch.dispatch_offers",
+      "proposito": "Ofertas emitidas al rider",
+      "etapas": [
+        "17"
+      ],
+      "columnas": 12,
+      "retencion": "1 ano",
+      "tenant": true,
+      "notas": "Estado y expiracion; auditoria de asignacion"
+    },
+    {
+      "nombre": "notifications.notifications",
+      "proposito": "Notificaciones generadas",
+      "etapas": [
+        "18"
+      ],
+      "columnas": 11,
+      "retencion": "1 ano",
+      "tenant": true,
+      "notas": "Estado, canal e intentos"
+    },
+    {
+      "nombre": "notifications.notification_preferences",
+      "proposito": "Preferencias por usuario y tipo",
+      "etapas": [
+        "18"
+      ],
+      "columnas": 9,
+      "retencion": "mientras la cuenta exista",
+      "tenant": true,
+      "notas": "Unico (user_id, type, channel)"
+    },
+    {
+      "nombre": "notifications.push_tokens",
+      "proposito": "Tokens de dispositivo para push",
+      "etapas": [
+        "18"
+      ],
+      "columnas": 9,
+      "retencion": "180 dias",
+      "tenant": true,
+      "notas": "Plataforma y limpieza en error"
+    },
+    {
+      "nombre": "notifications.notification_deliveries",
+      "proposito": "Intentos de envio por proveedor",
+      "etapas": [
+        "18"
+      ],
+      "columnas": 9,
+      "retencion": "90 dias",
+      "tenant": true,
+      "notas": "Proveedor, codigo y latencia"
+    },
+    {
+      "nombre": "core.channel_subscriptions",
+      "proposito": "Suscripciones a canales de tiempo real",
+      "etapas": [
+        "18"
+      ],
+      "columnas": 9,
+      "retencion": "30 dias",
+      "tenant": true,
+      "notas": "Autorizacion de canal por usuario y conexion"
+    },
+    {
+      "nombre": "billing.plans",
+      "proposito": "Planes Free, Pro, Premium y Gold",
+      "etapas": [
+        "19"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": false,
+      "notas": "Catalogo global; precios en centavos"
+    },
+    {
+      "nombre": "billing.plan_features",
+      "proposito": "Features y limites por plan",
+      "etapas": [
+        "19"
+      ],
+      "columnas": 8,
+      "retencion": "permanente",
+      "tenant": false,
+      "notas": "Limite numerico o booleano"
+    },
+    {
+      "nombre": "billing.subscriptions",
+      "proposito": "Suscripcion del negocio",
+      "etapas": [
+        "19"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Estado, ciclo y fechas; una activa por negocio"
+    },
+    {
+      "nombre": "billing.invoices",
+      "proposito": "Documento fiscal",
+      "etapas": [
+        "01",
+        "19"
+      ],
+      "columnas": 16,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Serie + correlativo unico por tenant; totales en centavos"
+    },
+    {
+      "nombre": "billing.invoice_lines",
+      "proposito": "Lineas de factura",
+      "etapas": [
+        "19"
+      ],
+      "columnas": 10,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Cantidad, precio e impuesto"
+    },
+    {
+      "nombre": "billing.payments",
+      "proposito": "Cobros y estados",
+      "etapas": [
+        "19"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Proveedor, referencia y estado"
+    },
+    {
+      "nombre": "billing.payment_methods",
+      "proposito": "Metodos guardados del negocio",
+      "etapas": [
+        "19"
+      ],
+      "columnas": 11,
+      "retencion": "hasta revocacion",
+      "tenant": true,
+      "notas": "Solo token del proveedor; nunca datos crudos de tarjeta"
+    },
+    {
+      "nombre": "billing.tax_rates",
+      "proposito": "Impuestos por tipo y jurisdiccion",
+      "etapas": [
+        "19"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Vigencia por fecha"
+    },
+    {
+      "nombre": "qa.test_runs",
+      "proposito": "Ejecuciones de prueba",
+      "etapas": [
+        "20"
+      ],
+      "columnas": 9,
+      "retencion": "1 ano",
+      "tenant": false,
+      "notas": "Commit, resultado y duracion"
+    },
+    {
+      "nombre": "qa.coverage_snapshots",
+      "proposito": "Cobertura por modulo y release",
+      "etapas": [
+        "20"
+      ],
+      "columnas": 7,
+      "retencion": "2 anos",
+      "tenant": false,
+      "notas": "Por release; piso 85%"
+    },
+    {
+      "nombre": "qa.stress_reports",
+      "proposito": "Resultados de pruebas de estres",
+      "etapas": [
+        "20"
+      ],
+      "columnas": 10,
+      "retencion": "2 anos",
+      "tenant": false,
+      "notas": "Umbral y medicion real, nunca estimada"
+    },
+    {
+      "nombre": "qa.defect_log",
+      "proposito": "Defectos y regresiones",
+      "etapas": [
+        "20"
+      ],
+      "columnas": 8,
+      "retencion": "5 anos",
+      "tenant": false,
+      "notas": "ID, severidad y estado; enlaza la prueba de regresion"
+    },
+    {
+      "nombre": "ops.deployments",
+      "proposito": "Historial de despliegues",
+      "etapas": [
+        "21"
+      ],
+      "columnas": 9,
+      "retencion": "2 anos",
+      "tenant": false,
+      "notas": "Commit, entorno, resultado y duracion"
+    },
+    {
+      "nombre": "ops.backups",
+      "proposito": "Respaldos y su verificacion",
+      "etapas": [
+        "21"
+      ],
+      "columnas": 8,
+      "retencion": "1 ano",
+      "tenant": false,
+      "notas": "Tipo, fecha y verificacion de restauracion"
+    },
+    {
+      "nombre": "ops.incidents",
+      "proposito": "Incidentes operativos",
+      "etapas": [
+        "21",
+        "23"
+      ],
+      "columnas": 10,
+      "retencion": "5 anos",
+      "tenant": false,
+      "notas": "Severidad, duracion y causa raiz"
+    },
+    {
+      "nombre": "ops.runbooks",
+      "proposito": "Runbooks enlazados a alertas",
+      "etapas": [
+        "21"
+      ],
+      "columnas": 7,
+      "retencion": "permanente",
+      "tenant": false,
+      "notas": "Toda alerta apunta a un runbook"
+    },
+    {
+      "nombre": "ops.pilot_metrics",
+      "proposito": "Metricas diarias del piloto",
+      "etapas": [
+        "23"
+      ],
+      "columnas": 10,
+      "retencion": "2 anos",
+      "tenant": true,
+      "notas": "Por dia y por zona de Ocotal"
+    },
+    {
+      "nombre": "ops.training_sessions",
+      "proposito": "Capacitaciones al equipo y riders",
+      "etapas": [
+        "23"
+      ],
+      "columnas": 9,
+      "retencion": "3 anos",
+      "tenant": true,
+      "notas": "Asistentes y material"
+    },
+    {
+      "nombre": "ops.launch_checklist",
+      "proposito": "Checklist de lanzamiento",
+      "etapas": [
+        "23"
+      ],
+      "columnas": 9,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Item, responsable y estado"
+    },
+    {
+      "nombre": "core.data_classifications",
+      "proposito": "Clasificacion por campo",
+      "etapas": [
+        "22"
+      ],
+      "columnas": 8,
+      "retencion": "permanente",
+      "tenant": false,
+      "notas": "Nivel y justificacion por columna"
+    },
+    {
+      "nombre": "core.consent_records",
+      "proposito": "Registro detallado de consentimientos",
+      "etapas": [
+        "22"
+      ],
+      "columnas": 10,
+      "retencion": "mientras exista base legal + 5 anos",
+      "tenant": true,
+      "notas": "Version de politica y fecha"
+    },
+    {
+      "nombre": "core.data_subject_requests",
+      "proposito": "Solicitudes del titular de los datos",
+      "etapas": [
+        "22"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Tipo, estado y SLA de respuesta"
+    },
+    {
+      "nombre": "core.incident_log",
+      "proposito": "Incidentes de seguridad",
+      "etapas": [
+        "22"
+      ],
+      "columnas": 11,
+      "retencion": "5 anos",
+      "tenant": false,
+      "notas": "Severidad, causa raiz y lecciones"
+    },
+    {
+      "nombre": "core.retention_policies",
+      "proposito": "Retencion por tipo de dato",
+      "etapas": [
+        "22"
+      ],
+      "columnas": 8,
+      "retencion": "permanente",
+      "tenant": false,
+      "notas": "Plazo y accion al vencer"
+    }
+  ]
+}

@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Especificación de nivel empresarial de la etapa 01: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizad">
+<meta name="generator" content="Thimpson Docs Engine v2.3.2">
+<title>Etapa 01 · Dinero y cumplimiento · Servicio Express Thimpson</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<!-- Design System -->
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrapper">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-lg-5 col-md-6">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-mark">TE</span>
+              <span class="logo-copy">
+                <span class="logo-title">Thimpson Express</span>
+                <span class="logo-sub">Documentación de ingeniería · v2.3.2</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-7 col-md-6 d-none d-md-block">
+          <div class="row justify-content-end g-0">
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-layer-group"></i></div>
+                <div class="top-bar-text">
+                  <h3>24 etapas · 12 referencias</h3>
+                  <p>Corpus documental completo</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-code-branch"></i></div>
+                <div class="top-bar-text">
+                  <h3>v2.3.2 · 2026-12-08</h3>
+                  <p>Última revisión publicada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Nav Bar -->
+  <div class="nav-bar">
+    <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="index.html">Menú</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCorpus" aria-controls="navbarCorpus" aria-expanded="false" aria-label="Mostrar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCorpus">
+          <div class="navbar-nav">
+            <a class="nav-link" href="index.html">Inicio</a>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Etapas</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="E00_Gobierno_Arquitectura_Ecosistema.html"><span class="code-tag">E00</span>Gobierno, arquitectura y decisiones del ecosistema</a>
+              <a class="dropdown-item active" href="E01_Base_Datos_PostgreSQL.html"><span class="code-tag">E01</span>Base de datos PostgreSQL, multi-tenancy y modelo relacional</a>
+              <a class="dropdown-item" href="E02_API_REST_Core.html"><span class="code-tag">E02</span>API REST core: dominio, capas y contratos</a>
+              <a class="dropdown-item" href="E03_API_Gateway_Seguridad.html"><span class="code-tag">E03</span>API Gateway, autenticación y seguridad perimetral</a>
+              <a class="dropdown-item" href="E04_Panel_Administrativo_Laravel.html"><span class="code-tag">E04</span>Panel administrativo Laravel: migración y núcleo operativo</a>
+              <a class="dropdown-item" href="E05_Panel_Administrativo_Modulos_Operativos.html"><span class="code-tag">E05</span>Panel administrativo: módulos operativos, despacho y agente de IA</a>
+              <a class="dropdown-item" href="E06_Panel_Negocios_Laravel.html"><span class="code-tag">E06</span>Panel de negocios Laravel: núcleo multi-tenant</a>
+              <a class="dropdown-item" href="E07_Panel_Negocios_Modulos_Avanzados.html"><span class="code-tag">E07</span>Panel de negocios: inventario avanzado, promociones y reportes</a>
+              <a class="dropdown-item" href="E08_App_Web_Publica_Base.html"><span class="code-tag">E08</span>App Web Pública: base, SEO, accesibilidad y suscripción</a>
+              <a class="dropdown-item" href="E09_App_Web_Publica_Marketplace.html"><span class="code-tag">E09</span>App Web Pública: marketplace y checkout con delivery obligatorio</a>
+              <a class="dropdown-item" href="E10_App_Web_Publica_Subastas.html"><span class="code-tag">E10</span>App Web Pública: subastas, pujas y republicación</a>
+              <a class="dropdown-item" href="E11_App_Web_Publica_CMS_Formularios.html"><span class="code-tag">E11</span>App Web Pública: CMS programable y formularios inteligentes</a>
+              <a class="dropdown-item" href="E12_App_Cliente_React_Native.html"><span class="code-tag">E12</span>App Cliente React Native: paridad móvil y experiencia de pedido</a>
+              <a class="dropdown-item" href="E13_App_Conductor_React_Native.html"><span class="code-tag">E13</span>App Conductor React Native: carga de trabajo y ganancias</a>
+              <a class="dropdown-item" href="E14_App_Negocios_React_Native.html"><span class="code-tag">E14</span>App Negocios React Native: gestión móvil del negocio</a>
+              <a class="dropdown-item" href="E15_Chatbot_Web_IA.html"><span class="code-tag">E15</span>Chatbot web con IA: captación y creación de solicitudes</a>
+              <a class="dropdown-item" href="E16_Chatbot_WhatsApp_Cloud_API.html"><span class="code-tag">E16</span>Chatbot WhatsApp Cloud API: mismo cerebro, otro canal</a>
+              <a class="dropdown-item" href="E17_Motor_Asignacion_Logistica.html"><span class="code-tag">E17</span>Motor de asignación logística: geografía, capacidad y equidad</a>
+              <a class="dropdown-item" href="E18_Tiempo_Real_Colas_Notificaciones.html"><span class="code-tag">E18</span>Tiempo real, colas y notificaciones</a>
+              <a class="dropdown-item" href="E19_Planes_Suscripciones_Facturacion.html"><span class="code-tag">E19</span>Planes, suscripciones y facturación</a>
+              <a class="dropdown-item" href="E20_QA_Testing_Estrés.html"><span class="code-tag">E20</span>QA, testing y pruebas de estrés</a>
+              <a class="dropdown-item" href="E21_CI_CD_DevOps_Observabilidad.html"><span class="code-tag">E21</span>CI/CD, DevOps y observabilidad</a>
+              <a class="dropdown-item" href="E22_Seguridad_Privacidad_Cumplimiento.html"><span class="code-tag">E22</span>Seguridad, privacidad y cumplimiento</a>
+              <a class="dropdown-item" href="E23_Operacion_Lanzamiento_Ocotal.html"><span class="code-tag">E23</span>Operación, piloto y lanzamiento en Ocotal</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Referencias</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="R00_Mapa_Mental_Ecosistema.html"><span class="code-tag">R00</span>Mapa mental del ecosistema</a>
+              <a class="dropdown-item" href="R01_Matriz_Trazabilidad.html"><span class="code-tag">R01</span>Matriz de trazabilidad</a>
+              <a class="dropdown-item" href="R02_Contratos_API.html"><span class="code-tag">R02</span>Contratos de API</a>
+              <a class="dropdown-item" href="R03_Diccionario_Datos.html"><span class="code-tag">R03</span>Diccionario de datos</a>
+              <a class="dropdown-item" href="R04_ADR_Decisiones.html"><span class="code-tag">R04</span>ADRs</a>
+              <a class="dropdown-item" href="R05_Glosario_Convenciones.html"><span class="code-tag">R05</span>Glosario y convenciones</a>
+              <a class="dropdown-item" href="R06_Playbook_Prompts.html"><span class="code-tag">R06</span>Playbook de prompts</a>
+              <a class="dropdown-item" href="R07_Memoria_Contexto.html"><span class="code-tag">R07</span>Memoria y contexto</a>
+              <a class="dropdown-item" href="R08_Runbooks_SRE.html"><span class="code-tag">R08</span>Runbooks</a>
+              <a class="dropdown-item" href="R09_Plan_Maestro_Roadmap.html"><span class="code-tag">R09</span>Plan maestro y roadmap</a>
+              <a class="dropdown-item" href="R10_Reporte_Intervencion.html"><span class="code-tag">R10</span>Reporte de intervención</a>
+              <a class="dropdown-item" href="R11_Blueprint_Ingenieria_Extensibilidad.html"><span class="code-tag">R11</span>Blueprint de ingeniería y extensibilidad</a>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="navbar-nav">
+            <a class="btn-nav" href="R01_Matriz_Trazabilidad.html"><i class="fa fa-sitemap"></i>Matriz de trazabilidad</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <!-- Page Header -->
+  <div class="page-header page-header-hero">
+    <div class="container-fluid">
+      <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
+      <h1>Etapa 01 · Dinero y cumplimiento</h1>
+      <p class="lead">Especificación de nivel empresarial de la etapa 01: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizados para OpenCode. Plataforma: Plataforma 1 · Base de Datos.</p>
+      <div class="badges"><span class="badge">Etapa 01</span><span class="badge info">Plataforma 1 · Base de Datos</span><span class="badge">1-ThimpsonExpressDB</span><span class="badge warn">Crítica · un error aquí cuesta meses</span><span class="badge ok">Documento vivo</span></div>
+      <div class="crumbs"><a href="index.html">Índice</a> / <a href="index.html#s01">Etapas</a> / E01</div>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="single">
+    <div class="container-fluid">
+      <div class="row g-4">
+        <!-- Main -->
+        <div class="col-lg-9">
+          <main id="contenido">
+<section class="block" id="s00"><h2><span class="n">00</span>Ficha de control</h2><div class="table-wrap"><table><thead><tr><th>Atributo</th><th>Valor</th></tr></thead><tbody><tr><td>Identificador</td><td><code>E01</code> · prompt pack <code>P-01-B</code>, <code>P-01-H</code>, <code>P-01-A</code></td></tr><tr><td>Plataforma</td><td><span class="pill p1">Plataforma 1 · Base de Datos</span></td></tr><tr><td>Repositorio</td><td><code>1-ThimpsonExpressDB</code></td></tr><tr><td>Fase / Sprint</td><td>Fase 1 · Núcleo de datos · Sprints 1–2 (semanas 2–5)</td></tr><tr><td>Criticidad</td><td>Crítica · un error aquí cuesta meses</td></tr><tr><td>Responsable</td><td>DBA + Backend Senior</td></tr><tr><td>Depende de</td><td>E00</td></tr><tr><td>Habilita a</td><td>E02, E09, E10, E17, E19</td></tr><tr><td>Entorno de referencia</td><td>Local → Staging → Producción (Ocotal)</td></tr><tr><td>Estado</td><td>Abierto · documentación viva</td></tr></tbody></table></div><div class="kpi"><div class="box"><div class="v">≥ 45</div><div class="l">tablas en 95+ migraciones</div></div><div class="box"><div class="v">&lt; 80 ms</div><div class="l">p95 de consultas de catálogo</div></div><div class="box"><div class="v">15</div><div class="l">tareas atómicas</div></div><div class="box"><div class="v">6</div><div class="l">criterios de aceptación</div></div></div><div class="callout rule"><b>Regla.</b> Esta ficha es el contrato operativo de la etapa. Si cambia el repositorio, el responsable o la criticidad, se actualiza aquí y en la matriz de trazabilidad (<code>R01</code>) en el mismo commit.</div></section><section class="block hi" id="s01"><h2><span class="n">01</span>Frontera de responsabilidad</h2>
+<div class="callout rule"><b>Regla de oro de la etapa.</b> La base de datos es la fuente única de verdad y el último guardián de la integridad. Aquí se define el esquema completo del ecosistema, pero NO se implementa lógica de negocio: las reglas viven en la API y se protegen con constraints, transacciones e índices.</div>
+<h3>Qué entra en esta etapa</h3><ul><li>Esquema <code>core</code>: tenants, users, roles, permissions, audit_logs, outbox_events, idempotency_keys, access_logs.</li><li>Esquema <code>business</code>: businesses, business_members, business_documents, business_hours, business_locations.</li><li>Esquema <code>catalog</code>: categories, products, product_variants, stock_levels, inventory_movements, promotions, promotion_redemptions.</li><li>Esquema <code>orders</code>: orders, order_stops, order_items, order_status_history, order_proofs, order_assignments, payments, addresses, carts, cart_items, delivery_orders, reviews.</li><li>Esquema <code>fleet</code>: rider_shifts, rider_locations, rider_earnings, rider_penalties.</li><li>Esquema <code>auction</code>: auctions, auction_lots, auction_bids, auction_closures, auction_relistings.</li><li>Esquema <code>cms</code>: cms_pages, cms_blocks, cms_block_versions, cms_schedules, form_templates, form_fields, form_submissions, form_submission_values.</li><li>Esquema <code>chat</code>: chat_sessions, chat_messages, chat_intents, chat_handoffs, conversation_metrics, wa_templates, wa_consents, outbound_messages.</li><li>Esquema <code>billing</code>: plans, plan_features, subscriptions, invoices, invoice_lines, payments, payment_methods, tax_rates, commissions.</li><li>Índices, constraints, triggers de auditoría, particiones, RLS y seeds deterministas.</li></ul>
+<h3>Qué queda explícitamente fuera</h3><ul><li>Endpoints, controladores y reglas de aplicación (E02).</li><li>Pantallas de cualquier tipo.</li><li>Reportes analíticos materializados (E05 y E19 los consumen, no los crean aquí).</li></ul>
+<h3>Contratos con otras etapas</h3>
+<div class="table-wrap"><table><thead><tr><th>Etapa / Plataforma</th><th>Tipo de relación</th><th>Contrato</th></tr></thead><tbody><tr><td>E02</td><td>Provee</td><td>Esquema, constraints y repositorios base</td></tr><tr><td>E10</td><td>Provee</td><td>Tablas de subastas con bloqueo optimista y pujas inmutables</td></tr><tr><td>E17</td><td>Provee</td><td>Índice geoespacial GiST en <code>rider_locations</code> y <code>orders</code></td></tr><tr><td>E19</td><td>Provee</td><td>Tablas de planes, suscripciones y facturas</td></tr></tbody></table></div>
+<div class="callout warn"><b>Frontera dura.</b> Ninguna plataforma lee ni escribe tablas de otra por fuera de la API. Toda frontera se cruza con un contrato versionado y un actor autenticado. Si una tarea exige romper esta regla, la tarea está mal definida: se corrige el diseño, no la regla.</div>
+</section><section class="block" id="s02"><h2><span class="n">02</span>Resumen ejecutivo</h2>
+El esquema es el activo más caro de cambiar del proyecto. Un <code>tenant_id</code> olvidado o un índice ausente se descubren con el sistema en producción y con clientes reales. Esta etapa construye el modelo por dominios (identidad, geografía, negocios, catálogo, órdenes, flota, subastas, contenido, conversaciones, facturación, auditoría), aplica RLS, particiona las tablas que crecen sin límite y deja un diccionario de datos que cualquiera puede leer sin abrir PostgreSQL. Se incluye el diseño de concurrencia para pujas y asignación, que es donde el sistema puede perder dinero si se hace mal.
+<h3>Diagrama de flujo de la etapa</h3>
+<pre>core (tenants, users, roles)
+  |
+  +--&gt; business ---&gt; catalog ---&gt; orders ---&gt; fleet
+  |                    |            |           |
+  |                    |            +--&gt; payments / invoices
+  |                    +--&gt; auction_lots --&gt; auction_bids
+  |                                          |
+  +--&gt; cms (pages, blocks, schedules)         +--&gt; auction_closures
+  |
+  +--&gt; chat (sessions, messages) --&gt; wa_webhook_events
+  |
+  +--&gt; billing (plans, subscriptions, invoices)
+  |
+  +--&gt; auditoría: audit_logs + outbox_events (particionados)</pre>
+
+<div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
+</section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>
+<p><strong>Objetivo específico.</strong> Construir el esquema PostgreSQL normalizado, multi-tenant, particionado e indexado que soporte las 8 plataformas con integridad total, consultas rápidas y capacidad de crecer diez veces sin rediseño.</p>
+<h3>Resultados clave medibles (KR)</h3><ul><li>Esquema completo en migraciones Laravel reproducibles desde cero en menos de 3 minutos.</li><li>RLS activo en el 100% de tablas con <code>tenant_id</code>, con pruebas que demuestran aislamiento.</li><li>Particiones mensuales en <code>orders</code>, <code>order_status_history</code>, <code>rider_locations</code>, <code>audit_logs</code> y <code>outbox_events</code>.</li><li>Índices que cubren el 100% de las consultas de los listados operativos con p95 &lt; 80 ms sobre 1 M de filas.</li><li>Diccionario de datos con tipo, nulabilidad, default, índices y política de retención por columna.</li><li>Pruebas de concurrencia que demuestran cero pujas perdidas y cero doble asignación.</li></ul>
+<h3>Fuera de objetivo</h3>
+<p class="small">Todo lo que no esté en los KR de arriba no se implementa en esta etapa, aunque sea
+útil. Se registra como idea en el backlog del proyecto para no contaminar el alcance.</p>
+</section><section class="block" id="s04"><h2><span class="n">04</span>Arquitectura de la etapa</h2>
+<div class="table-wrap"><table><thead><tr><th>Componente</th><th>Responsabilidad única</th><th>Tecnología</th><th>Notas de diseño</th></tr></thead><tbody><tr><td>PostgreSQL 16</td><td>Motor relacional único</td><td>—</td><td>Extensiones: postgis, pg_trgm, pgcrypto, unaccent</td></tr><tr><td>PgBouncer</td><td>Pool de conexiones en modo transaction</td><td>—</td><td>Evita agotar conexiones con 8 servicios</td></tr><tr><td>Migraciones Laravel</td><td>Versionado del esquema</td><td>Artisan</td><td>Una migración por cambio lógico; nunca editar una migración ya aplicada en staging</td></tr><tr><td>RLS</td><td>Aislamiento por tenant a nivel de motor</td><td>Políticas SQL</td><td>Segunda línea de defensa tras la política de aplicación</td></tr><tr><td>Particiones</td><td>Control del crecimiento</td><td>PARTITION BY RANGE</td><td>Mantenimiento mensual automatizado</td></tr><tr><td>Outbox</td><td>Publicación confiable de eventos</td><td>Tabla + worker</td><td>Evita eventos perdidos entre transacción y cola</td></tr></tbody></table></div>
+<h3>Decisiones que condicionan la implementación</h3><ul><li><strong>UUID v7 como clave pública.</strong> Ordenable por tiempo, sin filtrar volumen de negocio.</li><li><strong>Dinero en <code>bigint</code> de centavos.</strong> Cero errores de redondeo.</li><li><strong>Estados como enums nativos de PostgreSQL.</strong> Validación en el motor, no solo en PHP.</li><li><strong>Borrado lógico solo donde hay valor legal o contable.</strong> El resto se borra de verdad para no arrastrar basura.</li><li><strong>Historial inmutable</strong> en <code>order_status_history</code> y <code>auction_bids</code>: solo INSERT, nunca UPDATE.</li></ul>
+<div class="callout rule"><b>Sesgo arquitectónico.</b> Preferimos monolito modular sobre microservicios en esta fase: un solo despliegue por repositorio, límites por módulo y contratos internos explícitos. La extracción a servicios solo se justifica cuando exista una medición que demuestre el cuello de botella.</div>
+
+<h3>Reglas de extensibilidad (obligatorias en toda etapa)</h3>
+<p>Estas reglas existen para que la plataforma crezca por adición y no por reescritura. Se verifican en
+revisión de código; un PR que las viola se rechaza aunque funcione.</p>
+<ol>
+<li><strong>Abierto/cerrado.</strong> Agregar un tipo de servicio, un proveedor de pago, un canal de
+ notificación o un tipo de bloque de CMS no puede exigir modificar el núcleo: se registra en un
+ <em>registro de extensión</em> (config o tabla de códigos) y se implementa contra una interfaz.</li>
+<li><strong>Dependencias en una sola dirección.</strong> Presentación → Aplicación → Dominio ←
+ Infraestructura. El Dominio no conoce Laravel, HTTP, Eloquent ni el mapa. La infraestructura
+ implementa interfaces del dominio; nunca al revés.</li>
+<li><strong>Un módulo, un dueño del dato.</strong> Solo el módulo propietario escribe sus tablas. Los
+ demás leen a través de su contrato (servicio de aplicación o evento).</li>
+<li><strong>Contratos antes que implementación.</strong> Toda funcionalidad nueva define primero su
+ contrato de entrada/salida (DTO + evento) y después el código.</li>
+<li><strong>Aditivo por defecto.</strong> Cambios de esquema, API y eventos son aditivos. Si requieren
+ ruptura: migración expand/contract, versión nueva y periodo de coexistencia.</li>
+<li><strong>Sin lógica de negocio en controladores, componentes de UI ni jobs.</strong> Controladores
+ orquestan; jobs encolan; la regla vive en el dominio y tiene prueba propia.</li>
+<li><strong>Idempotencia y reintento.</strong> Todo consumidor de webhook, job de cola y operación que
+ mueva dinero debe ser idempotente por clave explícita.</li>
+<li><strong>Observabilidad por defecto.</strong> Cada caso de uso emite log estructurado con
+ <code>request_id</code>, <code>tenant_id</code> y resultado; sin datos personales.</li>
+<li><strong>Feature flag para lo incompleto.</strong> Lo que no está listo se despliega apagado
+ (<code>config/flags.php</code>), nunca en rama eterna.</li>
+<li><strong>Presupuesto de cambio.</strong> Si una tarea obliga a tocar más de 3 módulos, el diseño está
+ mal: se replantea antes de escribir código.</li>
+</ol>
+
+
+
+</section><section class="block" id="s05"><h2><span class="n">05</span>Modelo de datos involucrado</h2>
+<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>core.tenants</code></td><td>Inquilino raíz del ecosistema</td><td>PK uuid; <code>slug</code> único; estado; plan vigente</td></tr><tr><td><code>core.users</code></td><td>Identidad única para clientes, riders, negocios y staff</td><td>Columnas: id, uuid, tenant_id, email, phone_e164, password_hash, status, locale, timezone, legacy_user_id, last_login_at, created_at, updated_at, deleted_at. Índice único en <code>lower(email)</code>; teléfono E.164</td></tr><tr><td><code>core.roles</code> / <code>core.permissions</code></td><td>Autorización RBAC</td><td>Spatie Permission; roles por tenant con scope</td></tr><tr><td><code>core.audit_logs</code></td><td>Trazabilidad de acciones</td><td>Particionada por mes; índice (tenant_id, created_at)</td></tr><tr><td><code>core.outbox_events</code></td><td>Eventos pendientes de publicar</td><td>Particionada; índice parcial <code>WHERE published_at IS NULL</code></td></tr><tr><td><code>business.businesses</code></td><td>Negocio afiliado</td><td>Estado de aprobación; <code>plan_id</code>; unicidad de RUC</td></tr><tr><td><code>catalog.categories</code></td><td>Árbol de categorías</td><td>parent_id self-FK; slug único por tenant</td></tr><tr><td><code>catalog.products</code></td><td>Producto del marketplace</td><td>FK negocio; <code>stock</code> con CHECK &gt;= 0; <code>search_vector</code></td></tr><tr><td><code>catalog.inventory_movements</code></td><td>Kardex de inventario</td><td>Solo INSERT; tipo entrada/salida/ajuste</td></tr><tr><td><code>orders.orders</code></td><td>Solicitud de servicio o pedido</td><td>Columnas: id, uuid, tenant_id, customer_id, service_type, status, origin_address_id, destination_address_id, vehicle_type, passengers, notes, price_cents, tip_cents, currency, scheduled_at, accepted_at, picked_up_at, delivered_at, cancelled_at, cancellation_reason, rating, created_at, updated_at. Particionada por created_at; estado enum; totales en centavos</td></tr><tr><td><code>orders.order_stops</code></td><td>Paradas origen/destino</td><td>Orden secuencial único por orden; <code>geom geography(Point,4326)</code></td></tr><tr><td><code>orders.order_status_history</code></td><td>Historial inmutable de estados</td><td>Solo INSERT; from/to/actor</td></tr><tr><td><code>fleet.rider_locations</code></td><td>Última posición y traza del rider</td><td>Columnas: id, rider_id, order_id, lat, lng, geom geography(Point,4326), accuracy_m, speed_mps, heading_deg, battery_pct, recorded_at. Particionada por día; índice GiST; retención 90 días</td></tr><tr><td><code>auction.auction_bids</code></td><td>Pujas inmutables</td><td>Columnas: id, uuid, auction_id, bidder_id, amount_cents, currency, placed_at, withdrawn_at, withdraw_reason. Índice (auction_id, amount_cents DESC); CHECK monto &gt; base; inmutable (solo INSERT)</td></tr><tr><td><code>cms.cms_schedules</code></td><td>Programación de contenido por fechas</td><td>EXCLUDE para evitar solapamientos por bloque</td></tr><tr><td><code>billing.invoices</code></td><td>Documento fiscal</td><td>Serie + correlativo único por tenant; estado; totales en centavos</td></tr></tbody></table></div>
+
+<h3>Convención de nombres de tablas y campos (obligatoria)</h3>
+<ul>
+<li><strong>Esquema por dominio</strong> (core, geo, business, catalog, orders, fleet, auction, cms, chat,
+ billing, notifications, dispatch, analytics, support, ops).</li>
+<li><strong>Tablas:</strong> plural, snake_case (<code>order_stops</code>, <code>rider_locations</code>).</li>
+<li><strong>PK:</strong> <code>id</code> bigint interno; <code>uuid</code> UUID v7 público.</li>
+<li><strong>FK:</strong> <code>{tabla_singular}_id</code>.</li>
+<li><strong>Tenant:</strong> <code>tenant_id</code> UUID NOT NULL + RLS.</li>
+<li><strong>Dinero:</strong> <code>{concepto}_cents</code> bigint.</li>
+<li><strong>Estados:</strong> enum nativo PG snake_case.</li>
+<li><strong>Fechas:</strong> created_at, updated_at, deleted_at, published_at, expires_at (timestamptz).</li>
+<li><strong>Geo:</strong> <code>geom geography(Point,4326)</code> + GiST.</li>
+<li><strong>Auditoría:</strong> created_by, updated_by (uuid).</li>
+<li><strong>Índices:</strong> idx_{tabla}_{columnas}; únicos uq_{tabla}_{columnas}.</li>
+<li><strong>Constraints:</strong> chk_{tabla}_{regla}.</li>
+</ul>
+
+<h3>Compatibilidad con la tabla <code>users</code> existente</h3>
+<ul>
+<li><strong>Regla:</strong> no se renombra ni se elimina la tabla <code>users</code> existente; se migra por
+ adición de columnas (additive migration) y se conserva el ID original como <code>legacy_user_id</code>
+ cuando difiera del nuevo UUID.</li>
+<li><strong>Columnas a agregar (si no existen):</strong> <code>uuid</code> (UUID v7, único),
+ <code>tenant_id</code> (FK), <code>phone_e164</code>, <code>locale</code>, <code>timezone</code>,
+ <code>status</code> (enum), <code>last_login_at</code>, <code>deleted_at</code>, <code>created_at</code>,
+ <code>updated_at</code>.</li>
+<li><strong>Mapeo de roles:</strong> los roles existentes se migran a Spatie Permission; se mantiene una tabla
+ de mapeo <code>user_role_mappings</code> para auditoría de la migración.</li>
+<li><strong>Contraseñas:</strong> se conservan los hashes si usan bcrypt/argon2; si usan MD5/SHA1 se fuerza
+ reset de contraseña con notificación.</li>
+<li><strong>Verificación:</strong> prueba de migración en staging con copia anonimizada de producción antes
+ de aplicar en producción; rollback documentado.</li>
+<li><strong>Si hay que cambiar la tabla:</strong> se hace en una migración dedicada con ventana de mantenimiento,
+ respaldo previo y script de reversión; nunca se edita una migración ya aplicada.</li>
+</ul>
+
+<h3>Diagrama entidad-relación (ER) simplificado</h3>
+<pre>MAPA DEL MODELO (105 tablas, 16 esquemas)
+
+  core ── tenants, users, roles, permissions, audit_logs, outbox_events
+   ├─ business ── businesses, members, documents, hours, branches
+   ├─ catalog ── products, variants, stock_levels, movements, promotions
+   ├─ orders ── orders, order_stops, order_items, carts, payments, proofs
+   ├─ fleet ── rider_locations, rider_shifts, earnings, penalties
+   ├─ auction ── auctions, lots, bids, closures, relistings
+   ├─ chat ── sessions, messages, intents, handoffs, wa_*
+   ├─ dispatch ── rules, candidates, offers, events
+   ├─ billing ── plans, subscriptions, invoices, payments, tax_rates
+   ├─ notifications ── notifications, preferences, push_tokens, deliveries
+   ├─ analytics / support / ops / qa ── agregados y operacion
+   └─ geo ── departamentos, municipios, zonas, direcciones
+
+Toda relacion se cruza por FK con indice; ninguna tabla de negocio
+existe sin tenant_id, salvo los catalogos globales (planes, impuestos).</pre>
+<h3>Entidades principales</h3>
+<div class="table-wrap"><table><thead><tr><th>Entidad</th><th>Atributos clave</th><th>Notas</th></tr></thead><tbody><tr><td>core.tenants</td><td>id, uuid, slug, plan_id</td><td>slug unico; estado; plan vigente · retención: permanente</td></tr><tr><td>core.users</td><td>id, uuid, tenant_id, email, legacy_user_id</td><td>Compatibilidad con tabla users existente; migracion aditiva · retención: 5 anos tras cierre de cuenta</td></tr><tr><td>core.roles</td><td>id, uuid, tenant_id</td><td>Spatie Permission; scope por tenant · retención: permanente</td></tr><tr><td>core.permissions</td><td>id, uuid, tenant_id</td><td>Nombre {recurso}.{accion}: orders.view, billing.audit · retención: permanente</td></tr><tr><td>core.audit_logs</td><td>id, uuid, tenant_id, actor_id</td><td>Particionada por mes; indice (tenant_id, created_at) · retención: 5 anos</td></tr><tr><td>core.outbox_events</td><td>id, uuid, tenant_id</td><td>Publicacion al menos una vez; consumidores idempotentes · retención: 30 dias tras publicacion</td></tr><tr><td>core.idempotency_keys</td><td>id, uuid, tenant_id</td><td>Unica por (tenant, key) · retención: 24 horas</td></tr><tr><td>core.personal_access_tokens</td><td>id, uuid, tenant_id, token_hash</td><td>Solo hash; nunca el token en claro · retención: hasta revocacion + 90 dias</td></tr><tr><td>core.webhook_endpoints</td><td>id, uuid, tenant_id</td><td>Secreto HMAC, estado, reintentos · retención: permanente</td></tr><tr><td>core.webhook_deliveries</td><td>id, uuid, tenant_id, endpoint_id</td><td>Respuesta truncada; latencia medida · retención: 90 dias</td></tr><tr><td>core.failed_jobs</td><td>id, uuid</td><td>Revision diaria obligatoria; alerta a R08 · retención: 30 dias</td></tr><tr><td>core.login_attempts</td><td>id, uuid, tenant_id</td><td>Indice (identifier, created_at); purga automatica · retención: 30 dias</td></tr><tr><td>core.otp_codes</td><td>id, uuid, tenant_id</td><td>Solo hash del codigo; contador de intentos · retención: 24 horas</td></tr><tr><td>core.devices</td><td>id, uuid, tenant_id, user_id, push_token</td><td>Unico por push_token; limpieza en error del proveedor · retención: 180 dias tras ultima actividad</td></tr><tr><td>core.access_logs</td><td>id, uuid, tenant_id, user_id</td><td>Particionada por dia; IP seudonimizada a los 30 dias · retención: 90 dias</td></tr><tr><td>core.blocked_identities</td><td>id, uuid, tenant_id, blocked_by</td><td>Motivo obligatorio; actor que bloqueo · retención: hasta expiracion + 30 dias</td></tr><tr><td>core.user_preferences</td><td>id, uuid, tenant_id, user_id</td><td>Tema, columnas visibles, filtros guardados · retención: permanente</td></tr><tr><td>core.saved_views</td><td>id, uuid, tenant_id, user_id</td><td>Compartibles por rol · retención: permanente</td></tr><tr><td>analytics.kpi_snapshots</td><td>id, uuid, tenant_id</td><td>Refresco programado; evita agregacion en vivo · retención: 2 anos</td></tr><tr><td>support.tickets</td><td>id, uuid, tenant_id, order_id, opened_by, assigned_to</td><td>Prioridad, SLA y responsable · retención: 3 anos</td></tr><tr><td>chat.chat_sessions</td><td>id, uuid, tenant_id, user_id, assigned_to</td><td>Canal web o whatsapp; estado y agente asignado · retención: 2 anos</td></tr><tr><td>dispatch.dispatch_events</td><td>id, uuid, tenant_id, order_id</td><td>Actor, motivo y resultado; solo INSERT · retención: 2 anos</td></tr><tr><td>business.businesses</td><td>id, uuid, tenant_id, ruc, slug, plan_id</td><td>Estado de aprobacion; unicidad de RUC; plan vigente · retención: permanente</td></tr><tr><td>business.business_members</td><td>id, uuid, tenant_id, business_id, user_id</td><td>Unico (business_id, user_id) · retención: permanente</td></tr><tr><td>business.business_documents</td><td>id, uuid, tenant_id, business_id, reviewed_by</td><td>Archivo cifrado; estado de verificacion · retención: mientras dure la relacion + 5 anos</td></tr><tr><td>business.business_hours</td><td>id, uuid, tenant_id, business_id</td><td>Exclusion de solapamiento por dia · retención: permanente</td></tr><tr><td>business.branches</td><td>id, uuid, tenant_id, business_id, address_id</td><td>Limite por plan aplicado en servicio · retención: 5 anos</td></tr><tr><td>catalog.categories</td><td>id, uuid, tenant_id, parent_id, slug</td><td>parent_id self-FK; slug unico por tenant · retención: permanente</td></tr><tr><td>catalog.products</td><td>id, uuid, tenant_id, business_id, category_id</td><td>stock CHECK >= 0; search_vector tsvector · retención: 5 anos</td></tr><tr><td>catalog.product_variants</td><td>id, uuid, tenant_id, product_id</td><td>SKU unico por negocio · retención: 5 anos</td></tr><tr><td>catalog.stock_levels</td><td>id, uuid, tenant_id, variant_id, branch_id</td><td>CHECK >= 0; actualizacion transaccional con bloqueo · retención: 5 anos</td></tr><tr><td>catalog.inventory_movements</td><td>id, uuid, tenant_id, variant_id, created_by</td><td>Solo INSERT; tipo entrada/salida/ajuste · retención: 5 anos</td></tr><tr><td>catalog.promotions</td><td>id, uuid, tenant_id, business_id</td><td>Vigencia y tope de uso · retención: 3 anos</td></tr><tr><td>catalog.promotion_redemptions</td><td>id, uuid, tenant_id, promotion_id, order_id</td><td>Unico por (order_id, promotion_id) · retención: 3 anos</td></tr><tr><td>analytics.sales_daily</td><td>id, uuid, tenant_id, business_id</td><td>Vista materializada refrescada por scheduler · retención: 3 anos</td></tr><tr><td>cms.cms_pages</td><td>id, uuid, tenant_id, slug</td><td>Slug unico; estado; metadatos SEO · retención: permanente</td></tr><tr><td>cms.cms_blocks</td><td>id, uuid, tenant_id, page_id</td><td>Slug, tipo, payload JSON, estado · retención: permanente</td></tr><tr><td>cms.cms_block_versions</td><td>id, uuid, tenant_id, block_id, created_by</td><td>Restauracion por version · retención: 2 anos</td></tr><tr><td>cms.cms_schedules</td><td>id, uuid, tenant_id, block_id</td><td>EXCLUDE para evitar solapamientos por bloque · retención: permanente</td></tr><tr><td>cms.form_templates</td><td>id, uuid, tenant_id, slug</td><td>Slug y version de esquema · retención: permanente</td></tr><tr><td>cms.form_fields</td><td>id, uuid, tenant_id, template_id</td><td>Orden, condicionales y obligatoriedad · retención: permanente</td></tr><tr><td>cms.form_submissions</td><td>id, uuid, tenant_id, template_id, assigned_to</td><td>Estado, origen y asignacion · retención: 2 anos</td></tr><tr><td>cms.form_submission_values</td><td>id, uuid, tenant_id, submission_id, field_id</td><td>Una fila por campo · retención: 2 anos</td></tr><tr><td>core.consents</td><td>id, uuid, tenant_id, user_id</td><td>Version de politica y fecha · retención: mientras haya base legal + 5 anos</td></tr><tr><td>orders.orders</td><td>id, uuid, tenant_id, customer_id, business_id, origin_address_id, destination_address_id</td><td>Particionada por created_at; estado enum; totales en centavos · retención: 5 anos</td></tr><tr><td>orders.order_stops</td><td>id, uuid, tenant_id, order_id, address_id</td><td>Orden secuencial unico por orden; geom geography(Point,4326) · retención: 5 anos</td></tr><tr><td>orders.addresses</td><td>id, uuid, tenant_id, user_id</td><td>Maximo configurable por usuario; geom para ruteo · retención: mientras la cuenta exista</td></tr><tr><td>orders.carts</td><td>id, uuid, tenant_id, user_id, session_token, business_id</td><td>Expira a los 7 dias · retención: 7 dias tras ultima actividad</td></tr><tr><td>orders.cart_items</td><td>id, uuid, tenant_id, cart_id, variant_id</td><td>Precio referencial; el precio se congela al confirmar · retención: 7 dias</td></tr><tr><td>orders.order_items</td><td>id, uuid, tenant_id, order_id, variant_id</td><td>Guarda precio unitario y total del momento de compra · retención: 5 anos</td></tr><tr><td>orders.order_status_history</td><td>id, uuid, tenant_id, order_id, actor_id</td><td>Solo INSERT; from_status/to_status/actor · retención: 5 anos</td></tr><tr><td>orders.payments</td><td>id, uuid, tenant_id, order_id, external_reference</td><td>Idempotente por referencia externa · retención: 5 anos</td></tr><tr><td>orders.delivery_orders</td><td>id, uuid, tenant_id, order_id, logistics_order_id</td><td>Unico por pedido · retención: 5 anos</td></tr><tr><td>orders.reviews</td><td>id, uuid, tenant_id, order_id, author_id, subject_id</td><td>Solo tras entrega; una por pedido · retención: 5 anos</td></tr><tr><td>orders.order_assignments</td><td>id, uuid, tenant_id, order_id, rider_id</td><td>Oferta, aceptacion, rechazo y motivo · retención: 2 anos</td></tr><tr><td>orders.order_proofs</td><td>id, uuid, tenant_id, order_id</td><td>Tipo, archivo y hash de integridad · retención: 5 anos</td></tr><tr><td>fleet.rider_locations</td><td>id, uuid, tenant_id, rider_id, order_id</td><td>Particionada por dia; indice GiST; solo se comparte con el cliente mientras la orden esta activa · retención: 90 dias</td></tr><tr><td>fleet.rider_shifts</td><td>id, uuid, tenant_id, rider_id</td><td>Inicio, fin, ubicacion y duracion · retención: 2 anos</td></tr><tr><td>fleet.rider_earnings</td><td>id, uuid, tenant_id, rider_id, order_id</td><td>Monto en centavos; estado de liquidacion · retención: 5 anos</td></tr><tr><td>fleet.rider_penalties</td><td>id, uuid, tenant_id, rider_id, order_id</td><td>Motivo, monto y estado de apelacion · retención: 3 anos</td></tr><tr><td>billing.commissions</td><td>id, uuid, tenant_id, order_id, business_id</td><td>Porcentaje congelado al momento del pedido · retención: 5 anos</td></tr><tr><td>auction.auctions</td><td>id, uuid, tenant_id, lot_id</td><td>Indice (status, ends_at); precio base en centavos · retención: 5 anos</td></tr><tr><td>auction.auction_lots</td><td>id, uuid, tenant_id, seller_id</td><td>Fotos, categoria y condicion · retención: 5 anos</td></tr><tr><td>auction.auction_bids</td><td>id, uuid, tenant_id, auction_id, bidder_id</td><td>Solo INSERT; indice (auction_id, amount_cents DESC); CHECK monto > base · retención: 5 anos</td></tr><tr><td>auction.auction_closures</td><td>id, uuid, tenant_id, auction_id, winner_id, winning_bid_id</td><td>Unico por subasta; idempotente · retención: 5 anos</td></tr><tr><td>auction.auction_relistings</td><td>id, uuid, tenant_id, auction_id</td><td>Maximo 2; guarda precio base original · retención: 5 anos</td></tr><tr><td>auction.moderation_actions</td><td>id, uuid, tenant_id, auction_id, moderator_id</td><td>Motivo obligatorio · retención: 5 anos</td></tr><tr><td>chat.chat_messages</td><td>id, uuid, tenant_id, session_id</td><td>Rol, tokens y herramienta usada; sin PII en texto de log · retención: 2 anos</td></tr><tr><td>chat.chat_intents</td><td>id, uuid, tenant_id, session_id</td><td>Confianza y resultado · retención: 1 ano</td></tr><tr><td>chat.chat_handoffs</td><td>id, uuid, tenant_id, session_id, agent_id</td><td>Motivo, agente y tiempos · retención: 2 anos</td></tr><tr><td>chat.conversation_metrics</td><td>id, uuid, tenant_id, session_id</td><td>Inicio, servicio elegido y solicitud creada · retención: 1 ano</td></tr><tr><td>chat.wa_webhook_events</td><td>id, uuid, tenant_id, wa_message_id</td><td>Unico por id de mensaje; reintentos idempotentes · retención: 90 dias</td></tr><tr><td>chat.wa_templates</td><td>id, uuid, tenant_id</td><td>Estado y version de plantilla · retención: permanente</td></tr><tr><td>chat.wa_consents</td><td>id, uuid, tenant_id</td><td>Fecha, origen y estado · retención: mientras exista base legal</td></tr><tr><td>chat.outbound_messages</td><td>id, uuid, tenant_id</td><td>Estado, intentos y error · retención: 90 dias</td></tr><tr><td>dispatch.dispatch_rules</td><td>id, uuid, tenant_id</td><td>Versionado; cambios auditados · retención: 5 anos</td></tr><tr><td>dispatch.dispatch_candidates</td><td>id, uuid, tenant_id, order_id, rider_id</td><td>Distancia, carga y puntaje por orden · retención: 90 dias</td></tr><tr><td>dispatch.dispatch_offers</td><td>id, uuid, tenant_id, order_id, rider_id</td><td>Estado y expiracion; auditoria de asignacion · retención: 1 ano</td></tr><tr><td>notifications.notifications</td><td>id, uuid, tenant_id, user_id</td><td>Estado, canal e intentos · retención: 1 ano</td></tr><tr><td>notifications.notification_preferences</td><td>id, uuid, tenant_id, user_id</td><td>Unico (user_id, type, channel) · retención: mientras la cuenta exista</td></tr><tr><td>notifications.push_tokens</td><td>id, uuid, tenant_id, user_id, token</td><td>Plataforma y limpieza en error · retención: 180 dias</td></tr><tr><td>notifications.notification_deliveries</td><td>id, uuid, tenant_id, notification_id</td><td>Proveedor, codigo y latencia · retención: 90 dias</td></tr><tr><td>core.channel_subscriptions</td><td>id, uuid, tenant_id, user_id</td><td>Autorizacion de canal por usuario y conexion · retención: 30 dias</td></tr><tr><td>billing.plans</td><td>id, uuid, code</td><td>Catalogo global; precios en centavos · retención: permanente</td></tr><tr><td>billing.plan_features</td><td>id, uuid, plan_id</td><td>Limite numerico o booleano · retención: permanente</td></tr><tr><td>billing.subscriptions</td><td>id, uuid, tenant_id, business_id, plan_id</td><td>Estado, ciclo y fechas; una activa por negocio · retención: 5 anos</td></tr><tr><td>billing.invoices</td><td>id, uuid, tenant_id, business_id</td><td>Serie + correlativo unico por tenant; totales en centavos · retención: 5 anos</td></tr><tr><td>billing.invoice_lines</td><td>id, uuid, tenant_id, invoice_id</td><td>Cantidad, precio e impuesto · retención: 5 anos</td></tr><tr><td>billing.payments</td><td>id, uuid, tenant_id, invoice_id, external_reference</td><td>Proveedor, referencia y estado · retención: 5 anos</td></tr><tr><td>billing.payment_methods</td><td>id, uuid, tenant_id, business_id</td><td>Solo token del proveedor; nunca datos crudos de tarjeta · retención: hasta revocacion</td></tr><tr><td>billing.tax_rates</td><td>id, uuid, tenant_id</td><td>Vigencia por fecha · retención: permanente</td></tr><tr><td>qa.test_runs</td><td>id, uuid</td><td>Commit, resultado y duracion · retención: 1 ano</td></tr><tr><td>qa.coverage_snapshots</td><td>id, uuid</td><td>Por release; piso 85% · retención: 2 anos</td></tr><tr><td>qa.stress_reports</td><td>id, uuid</td><td>Umbral y medicion real, nunca estimada · retención: 2 anos</td></tr><tr><td>qa.defect_log</td><td>id, uuid, code</td><td>ID, severidad y estado; enlaza la prueba de regresion · retención: 5 anos</td></tr><tr><td>ops.deployments</td><td>id, uuid</td><td>Commit, entorno, resultado y duracion · retención: 2 anos</td></tr><tr><td>ops.backups</td><td>id, uuid</td><td>Tipo, fecha y verificacion de restauracion · retención: 1 ano</td></tr><tr><td>ops.incidents</td><td>id, uuid, runbook_id</td><td>Severidad, duracion y causa raiz · retención: 5 anos</td></tr><tr><td>ops.runbooks</td><td>id, uuid, code</td><td>Toda alerta apunta a un runbook · retención: permanente</td></tr><tr><td>ops.pilot_metrics</td><td>id, uuid, tenant_id</td><td>Por dia y por zona de Ocotal · retención: 2 anos</td></tr><tr><td>ops.training_sessions</td><td>id, uuid, tenant_id</td><td>Asistentes y material · retención: 3 anos</td></tr><tr><td>ops.launch_checklist</td><td>id, uuid, tenant_id</td><td>Item, responsable y estado · retención: 5 anos</td></tr><tr><td>core.data_classifications</td><td>id, uuid</td><td>Nivel y justificacion por columna · retención: permanente</td></tr><tr><td>core.consent_records</td><td>id, uuid, tenant_id, subject_id</td><td>Version de politica y fecha · retención: mientras exista base legal + 5 anos</td></tr><tr><td>core.data_subject_requests</td><td>id, uuid, tenant_id, subject_id</td><td>Tipo, estado y SLA de respuesta · retención: 5 anos</td></tr></tbody></table></div>
+<h3>Relaciones entre entidades</h3>
+<div class="table-wrap"><table><thead><tr><th>Relación</th><th>Cardinalidad</th><th>FK / ON DELETE</th></tr></thead><tbody><tr><td>core.tenants.plan_id → billing.plans</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.users.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.roles.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.permissions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.audit_logs.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.audit_logs.actor_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.outbox_events.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.idempotency_keys.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.personal_access_tokens.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.webhook_endpoints.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.webhook_deliveries.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.webhook_deliveries.endpoint_id → core.webhook_endpoints</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.login_attempts.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.otp_codes.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.devices.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.devices.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.access_logs.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.access_logs.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.blocked_identities.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.blocked_identities.blocked_by → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.user_preferences.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.user_preferences.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.saved_views.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.saved_views.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.kpi_snapshots.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tickets.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tickets.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tickets.opened_by → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>support.tickets.assigned_to → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_sessions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_sessions.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_sessions.assigned_to → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_events.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_events.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.businesses.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.businesses.plan_id → billing.plans</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.business_members.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.business_members.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.business_members.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.business_documents.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.business_documents.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.business_documents.reviewed_by → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.business_hours.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.business_hours.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.branches.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.branches.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>business.branches.address_id → orders.addresses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.categories.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.categories.parent_id → catalog.categories</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.products.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.products.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.products.category_id → catalog.categories</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.product_variants.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.product_variants.product_id → catalog.products</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.stock_levels.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.stock_levels.variant_id → catalog.product_variants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.stock_levels.branch_id → business.branches</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.inventory_movements.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.inventory_movements.variant_id → catalog.product_variants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.inventory_movements.created_by → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promotions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promotions.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promotion_redemptions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promotion_redemptions.promotion_id → catalog.promotions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>catalog.promotion_redemptions.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.sales_daily.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>analytics.sales_daily.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.cms_pages.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.cms_blocks.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.cms_blocks.page_id → cms.cms_pages</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.cms_block_versions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.cms_block_versions.block_id → cms.cms_blocks</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.cms_block_versions.created_by → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.cms_schedules.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.cms_schedules.block_id → cms.cms_blocks</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_templates.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_fields.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_fields.template_id → cms.form_templates</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_submissions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_submissions.template_id → cms.form_templates</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_submissions.assigned_to → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_submission_values.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_submission_values.submission_id → cms.form_submissions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>cms.form_submission_values.field_id → cms.form_fields</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.consents.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.consents.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.orders.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.orders.customer_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.orders.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.orders.origin_address_id → orders.addresses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.orders.destination_address_id → orders.addresses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_stops.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_stops.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_stops.address_id → orders.addresses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.addresses.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.addresses.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carts.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carts.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.carts.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.cart_items.tenant_id → core.tenants</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.cart_items.cart_id → orders.carts</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.cart_items.variant_id → catalog.product_variants</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.order_items.tenant_id → core.tenants</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.order_items.order_id → orders.orders</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.order_items.variant_id → catalog.product_variants</td><td>N:1 opcional</td><td>CASCADE</td></tr><tr><td>orders.order_status_history.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_status_history.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_status_history.actor_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.payments.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.payments.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.delivery_orders.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.delivery_orders.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.delivery_orders.logistics_order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.reviews.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.reviews.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.reviews.author_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.reviews.subject_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_assignments.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_assignments.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_assignments.rider_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_proofs.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>orders.order_proofs.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_locations.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_locations.rider_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_locations.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_shifts.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_shifts.rider_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_earnings.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_earnings.rider_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_earnings.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_penalties.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_penalties.rider_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>fleet.rider_penalties.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.commissions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.commissions.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.commissions.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auctions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auctions.lot_id → auction.auction_lots</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_lots.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_lots.seller_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_bids.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_bids.auction_id → auction.auctions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_bids.bidder_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_closures.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_closures.auction_id → auction.auctions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_closures.winner_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_closures.winning_bid_id → auction.auction_bids</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_relistings.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.auction_relistings.auction_id → auction.auctions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.moderation_actions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.moderation_actions.auction_id → auction.auctions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>auction.moderation_actions.moderator_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_messages.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_messages.session_id → chat.chat_sessions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_intents.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_intents.session_id → chat.chat_sessions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_handoffs.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_handoffs.session_id → chat.chat_sessions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.chat_handoffs.agent_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.conversation_metrics.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.conversation_metrics.session_id → chat.chat_sessions</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.wa_webhook_events.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.wa_templates.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.wa_consents.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>chat.outbound_messages.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_rules.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_candidates.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_candidates.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_candidates.rider_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_offers.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_offers.order_id → orders.orders</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>dispatch.dispatch_offers.rider_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notifications.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notifications.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notification_preferences.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notification_preferences.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.push_tokens.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.push_tokens.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notification_deliveries.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>notifications.notification_deliveries.notification_id → notifications.notifications</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.channel_subscriptions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.channel_subscriptions.user_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.plan_features.plan_id → billing.plans</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.subscriptions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.subscriptions.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.subscriptions.plan_id → billing.plans</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.invoices.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.invoices.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.invoice_lines.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.invoice_lines.invoice_id → billing.invoices</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.payments.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.payments.invoice_id → billing.invoices</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.payment_methods.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.payment_methods.business_id → business.businesses</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>billing.tax_rates.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.incidents.runbook_id → ops.runbooks</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.pilot_metrics.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.training_sessions.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>ops.launch_checklist.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.consent_records.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.consent_records.subject_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.data_subject_requests.tenant_id → core.tenants</td><td>N:1 opcional</td><td>RESTRICT</td></tr><tr><td>core.data_subject_requests.subject_id → core.users</td><td>N:1 opcional</td><td>RESTRICT</td></tr></tbody></table></div>
+<h3>Normalización aplicada</h3>
+<ul><li>Tercera forma normal en identidad, pedidos y facturacion: ningun dato repetido entre tablas.</li><li>Desnormalizacion deliberada y documentada en <code>analytics.*</code> (agregados) y en <code>orders.order_items</code> (precio congelado).</li><li>Estados como enum nativo de PostgreSQL: no hay tablas de catalogo de estados ni strings libres.</li><li>Dinero siempre en <code>bigint</code> de centavos: nunca <code>float</code> ni <code>numeric</code> para montos.</li><li>Historial inmutable por diseño en <code>auction.auction_bids</code>, <code>catalog.inventory_movements</code>, <code>core.audit_logs</code> y <code>dispatch.dispatch_events</code>.</li></ul>
+<h3>Diagrama ER legible por maquina (Mermaid)</h3>
+<figure class="diagram"><pre class="mermaid">erDiagram
+  core_users {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    citext email UK
+    bigint legacy_user_id UK
+  }
+  orders_orders {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint customer_id FK
+    bigint business_id FK
+    bigint origin_address_id FK
+  }
+  orders_order_stops {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+    bigint address_id FK
+  }
+  orders_addresses {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint user_id FK
+  }
+  orders_order_assignments {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+    bigint rider_id FK
+  }
+  orders_order_proofs {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+  }
+  fleet_rider_shifts {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint rider_id FK
+  }
+  fleet_rider_locations {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint rider_id FK
+    bigint order_id FK
+  }
+  dispatch_dispatch_offers {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+    bigint rider_id FK
+  }
+  support_tickets {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+    bigint opened_by FK
+    bigint assigned_to FK
+  }
+  core_users ||--o{ orders_orders : "customer_id"
+  orders_addresses ||--o{ orders_orders : "origin_address_id"
+  orders_addresses ||--o{ orders_orders : "destination_address_id"
+  orders_orders ||--o{ orders_order_stops : "order_id"
+  orders_addresses ||--o{ orders_order_stops : "address_id"
+  core_users ||--o{ orders_addresses : "user_id"
+  orders_orders ||--o{ orders_order_assignments : "order_id"
+  core_users ||--o{ orders_order_assignments : "rider_id"
+  orders_orders ||--o{ orders_order_proofs : "order_id"
+  core_users ||--o{ fleet_rider_shifts : "rider_id"
+  core_users ||--o{ fleet_rider_locations : "rider_id"
+  orders_orders ||--o{ fleet_rider_locations : "order_id"
+  orders_orders ||--o{ dispatch_dispatch_offers : "order_id"
+  core_users ||--o{ dispatch_dispatch_offers : "rider_id"
+  orders_orders ||--o{ support_tickets : "order_id"
+  core_users ||--o{ support_tickets : "opened_by"
+  core_users ||--o{ support_tickets : "assigned_to"</pre><figcaption>Mismo modelo que el ER de arriba, en DSL Mermaid: editable, versionable y legible por OpenCode sin interpretar imagenes.</figcaption></figure>
+<h3>Diagrama ER · Comercio, catalogo y subastas (Mermaid)</h3>
+<figure class="diagram"><pre class="mermaid">erDiagram
+  business_businesses {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    text ruc UK
+    citext slug UK
+    bigint plan_id FK
+  }
+  business_business_members {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint business_id FK
+    bigint user_id FK
+  }
+  catalog_products {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint business_id FK
+    bigint category_id FK
+  }
+  catalog_product_variants {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint product_id FK
+  }
+  catalog_stock_levels {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint variant_id FK
+    bigint branch_id FK
+  }
+  catalog_inventory_movements {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint variant_id FK
+    bigint created_by FK
+  }
+  catalog_promotions {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint business_id FK
+  }
+  auction_auctions {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint lot_id FK
+  }
+  auction_auction_lots {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint seller_id FK
+  }
+  auction_auction_bids {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint auction_id FK
+    bigint bidder_id FK
+  }
+  orders_carts {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint user_id FK
+    text session_token UK
+    bigint business_id FK
+  }
+  orders_cart_items {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint cart_id FK
+    bigint variant_id FK
+  }
+  orders_order_items {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+    bigint variant_id FK
+  }
+  business_businesses ||--o{ business_business_members : "business_id"
+  business_businesses ||--o{ catalog_products : "business_id"
+  catalog_products ||--o{ catalog_product_variants : "product_id"
+  catalog_product_variants ||--o{ catalog_stock_levels : "variant_id"
+  catalog_product_variants ||--o{ catalog_inventory_movements : "variant_id"
+  business_businesses ||--o{ catalog_promotions : "business_id"
+  auction_auction_lots ||--o{ auction_auctions : "lot_id"
+  auction_auctions ||--o{ auction_auction_bids : "auction_id"
+  business_businesses ||--o{ orders_carts : "business_id"
+  orders_carts ||--o{ orders_cart_items : "cart_id"
+  catalog_product_variants ||--o{ orders_cart_items : "variant_id"
+  catalog_product_variants ||--o{ orders_order_items : "variant_id"</pre><figcaption>Subconjunto del modelo: Comercio, catalogo y subastas.</figcaption></figure>
+<h3>Diagrama ER · Operacion, conversacion y notificaciones (Mermaid)</h3>
+<figure class="diagram"><pre class="mermaid">erDiagram
+  orders_orders {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint customer_id FK
+    bigint business_id FK
+    bigint origin_address_id FK
+  }
+  dispatch_dispatch_rules {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+  }
+  dispatch_dispatch_candidates {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+    bigint rider_id FK
+  }
+  dispatch_dispatch_events {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+  }
+  chat_chat_sessions {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint user_id FK
+    bigint assigned_to FK
+  }
+  chat_chat_messages {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint session_id FK
+  }
+  chat_chat_handoffs {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint session_id FK
+    bigint agent_id FK
+  }
+  notifications_notifications {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint user_id FK
+  }
+  notifications_notification_preferences {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint user_id FK
+  }
+  notifications_push_tokens {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint user_id FK
+    text token UK
+  }
+  core_outbox_events {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+  }
+  core_audit_logs {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    uuid actor_id FK
+  }
+  orders_orders ||--o{ dispatch_dispatch_candidates : "order_id"
+  orders_orders ||--o{ dispatch_dispatch_events : "order_id"
+  chat_chat_sessions ||--o{ chat_chat_messages : "session_id"
+  chat_chat_sessions ||--o{ chat_chat_handoffs : "session_id"</pre><figcaption>Subconjunto del modelo: Operacion, conversacion y notificaciones.</figcaption></figure>
+<h3>Diagrama ER · Dinero y cumplimiento (Mermaid)</h3>
+<figure class="diagram"><pre class="mermaid">erDiagram
+  billing_plans {
+    bigint id PK
+    uuid uuid UK
+    text code UK
+  }
+  billing_plan_features {
+    bigint id PK
+    uuid uuid UK
+    bigint plan_id FK
+  }
+  billing_subscriptions {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint business_id FK
+    bigint plan_id FK
+  }
+  billing_invoices {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint business_id FK
+  }
+  billing_invoice_lines {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint invoice_id FK
+  }
+  billing_payments {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint invoice_id FK
+    text external_reference UK
+  }
+  billing_commissions {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint order_id FK
+    bigint business_id FK
+  }
+  business_businesses {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    text ruc UK
+    citext slug UK
+    bigint plan_id FK
+  }
+  orders_orders {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint customer_id FK
+    bigint business_id FK
+    bigint origin_address_id FK
+  }
+  core_data_subject_requests {
+    bigint id PK
+    uuid uuid UK
+    uuid tenant_id FK
+    bigint subject_id FK
+  }
+  core_retention_policies {
+    bigint id PK
+    uuid uuid UK
+    text data_type UK
+  }
+  billing_plans ||--o{ billing_plan_features : "plan_id"
+  business_businesses ||--o{ billing_subscriptions : "business_id"
+  billing_plans ||--o{ billing_subscriptions : "plan_id"
+  business_businesses ||--o{ billing_invoices : "business_id"
+  billing_invoices ||--o{ billing_invoice_lines : "invoice_id"
+  billing_invoices ||--o{ billing_payments : "invoice_id"
+  orders_orders ||--o{ billing_commissions : "order_id"
+  business_businesses ||--o{ billing_commissions : "business_id"
+  billing_plans ||--o{ business_businesses : "plan_id"
+  business_businesses ||--o{ orders_orders : "business_id"</pre><figcaption>Subconjunto del modelo: Dinero y cumplimiento.</figcaption></figure>
+
+<h3>Invariantes de datos</h3><ul><li>Toda tabla multi-tenant tiene <code>tenant_id NOT NULL</code> y política RLS <code>USING (tenant_id = current_setting('app.tenant_id')::uuid)</code>.</li><li>Los totales de una orden son la suma de sus líneas y paradas; se recalculan en la API y se validan con trigger.</li><li>Una puja nunca se actualiza ni se borra: se inserta y, si aplica, se marca como retirada en tabla aparte.</li><li>El stock nunca baja de cero: CHECK a nivel de columna y transacción con bloqueo de fila.</li><li>Las fechas de negocio usan <code>timestamptz</code>; las fechas de calendario, <code>date</code>.</li></ul>
+<div class="callout rule">El diccionario completo de columnas, tipos y políticas de retención vive en <code>R03_Diccionario_Datos.html</code>. Este documento define solo lo que la etapa toca.</div>
+</section><section class="block" id="s06"><h2><span class="n">06</span>Contratos de API y superficie expuesta</h2>
+<div class="table-wrap"><table><thead><tr><th>Método</th><th>Ruta</th><th>Propósito</th><th>Autorización</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>Esta etapa no expone endpoints. Entrega repositorios y modelos a E02.</td><td>—</td></tr><tr><td>SQL</td><td>Vistas de reporte</td><td><code>analytics.v_order_daily</code>, <code>analytics.v_rider_earnings</code></td><td>Solo lectura para paneles</td></tr></tbody></table></div>
+<h3>Formato de error esperado</h3>
+<pre>{
+  "error": {
+    "code": "ORDER_STATE_INVALID",
+    "message": "La orden no permite esta transición.",
+    "details": { "from": "delivered", "to": "in_transit" },
+    "request_id": "req_01J8Z8Q9K2"
+  }
+}</pre>
+<h3>Reglas de contrato</h3><ul><li>Versionado en la ruta: <code>/api/v1/...</code>. Nunca se rompe un contrato existente.</li><li>Paginación por cursor, no por offset, en colecciones grandes.</li><li>Idempotency-Key obligatorio en POST que crean dinero, órdenes o pujas.</li><li>Toda respuesta incluye <code>request_id</code> para trazabilidad.</li></ul>
+</section><section class="block" id="s07"><h2><span class="n">07</span>Reglas de negocio y casos límite</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regla</th><th>Verificación</th></tr></thead><tbody><tr><td>DB-01</td><td>Ninguna tabla de negocio se crea sin <code>tenant_id</code>.</td><td>Prueba que lista tablas sin la columna y debe devolver cero</td></tr><tr><td>DB-02</td><td>Toda FK tiene índice.</td><td>Consulta a <code>pg_indexes</code> en CI</td></tr><tr><td>DB-03</td><td>Toda columna usada en <code>WHERE</code> de un listado tiene índice que la cubra.</td><td>EXPLAIN de las 20 consultas más frecuentes</td></tr><tr><td>DB-04</td><td>Las migraciones son idempotentes en entorno limpio y reversibles cuando es seguro.</td><td><code>migrate:fresh --seed</code> en CI</td></tr><tr><td>DB-05</td><td>Ningún borrado físico en <code>invoices</code>, <code>payments</code> ni <code>audit_logs</code>.</td><td>Trigger que bloquea DELETE</td></tr><tr><td>DB-06</td><td>Los enums no se alteran destructivamente: se agrega valor, nunca se elimina uno en uso.</td><td>Revisión de migración</td></tr></tbody></table></div>
+<h3>Casos límite que deben estar cubiertos</h3><ul><li>Dos pujas con el mismo monto en el mismo milisegundo: gana la de <code>id</code> menor (UUIDv7), definido por contrato.</li><li>Un rider se mueve entre zonas de servicio: la asignación usa distancia real, no zona.</li><li>Un negocio se desafilia con órdenes abiertas: las órdenes se completan, el catálogo se despublica.</li><li>Cambio de plan a mitad de mes: la suscripción anterior se cierra con fecha, no se sobrescribe.</li><li>Zona horaria en el cambio de día: los cortes de caja se calculan en America/Managua, no en UTC.</li></ul>
+
+
+<div class="callout warn"><b>Cierre de brecha.</b> Un caso límite sin prueba es una promesa, no una garantía. Cada elemento de esta lista debe aparecer como prueba en la sección 10 con su identificador.</div>
+</section><section class="block" id="s08"><h2><span class="n">08</span>Plan de ejecución</h2>
+<p class="small">Orden de ejecución quirúrgico: cada tarea deja el repositorio en estado desplegable.
+No se abre la siguiente sin verificación de la anterior.</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tarea</th><th>Salida verificable</th><th>Estimación</th><th>Depende de</th></tr></thead><tbody><tr><td><code>T-01.01</code></td><td>Crear la estructura de esquemas y extensiones (postgis, pg_trgm, pgcrypto).</td><td>Migración base aplicada</td><td>0.5 d</td><td>—</td></tr><tr><td><code>T-01.02</code></td><td>Modelar identidad: tenants, users, roles, permissions, sessions.</td><td>5 migraciones + factories</td><td>1.5 d</td><td>T-01.01</td></tr><tr><td><code>T-01.03</code></td><td>Modelar geografía y direcciones con PostGIS.</td><td>Migraciones geo + seeds de Ocotal</td><td>1 d</td><td>T-01.01</td></tr><tr><td><code>T-01.04</code></td><td>Modelar negocios, miembros y documentos.</td><td>Migraciones business</td><td>1 d</td><td>T-01.02</td></tr><tr><td><code>T-01.05</code></td><td>Modelar catálogo, variantes e inventario con kardex.</td><td>Migraciones catalog</td><td>1.5 d</td><td>T-01.04</td></tr><tr><td><code>T-01.06</code></td><td>Modelar órdenes, paradas, ítems, historial y pruebas de entrega.</td><td>Migraciones orders + particiones</td><td>2 d</td><td>T-01.04</td></tr><tr><td><code>T-01.07</code></td><td>Modelar flota: perfiles, turnos, ubicaciones particionadas, ganancias.</td><td>Migraciones fleet + índice GiST</td><td>1.5 d</td><td>T-01.03</td></tr><tr><td><code>T-01.08</code></td><td>Modelar subastas, pujas y republicaciones.</td><td>Migraciones auction</td><td>1.5 d</td><td>T-01.06</td></tr><tr><td><code>T-01.09</code></td><td>Modelar CMS, programación y formularios dinámicos.</td><td>Migraciones cms</td><td>1.5 d</td><td>T-01.02</td></tr><tr><td><code>T-01.10</code></td><td>Modelar conversaciones, mensajes e intenciones de chatbot.</td><td>Migraciones chat</td><td>1 d</td><td>T-01.02</td></tr><tr><td><code>T-01.11</code></td><td>Modelar planes, suscripciones, facturas y pagos.</td><td>Migraciones billing</td><td>1.5 d</td><td>T-01.04</td></tr><tr><td><code>T-01.12</code></td><td>Aplicar RLS, triggers de auditoría y políticas de retención.</td><td>Migraciones de seguridad</td><td>2 d</td><td>T-01.05</td></tr><tr><td><code>T-01.13</code></td><td>Construir seeds deterministas y dataset de 1 M de órdenes para pruebas.</td><td>Seeder + script de carga</td><td>1.5 d</td><td>T-01.06</td></tr><tr><td><code>T-01.14</code></td><td>Escribir pruebas de aislamiento, concurrencia y EXPLAIN de consultas críticas.</td><td>Suite de base de datos</td><td>2 d</td><td>T-01.12</td></tr><tr><td><code>T-01.15</code></td><td>Publicar diccionario de datos y ERD.</td><td>R03 + diagrama</td><td>1.5 d</td><td>T-01.12</td></tr></tbody></table></div>
+<h3>Puertas de calidad por tarea</h3><ul><li>La tarea compila y pasa el análisis estático antes de cerrarse.</li><li>Cada tarea termina con commit atómico y mensaje Conventional Commits.</li><li>La bitácora (sección 15) se actualiza en el mismo commit que el código.</li><li>Si una tarea crece más de 1.5 días, se parte: el tamaño es un riesgo, no un mérito.</li></ul>
+</section><section class="block hi" id="s09"><h2><span class="n">09</span>Prompts quirúrgicos para OpenCode</h2>
+<div class="callout warn"><b>Protocolo de uso.</b> Orden de uso: <strong>construcción → endurecimiento → auditoría</strong>. Un prompt por sesión. No encadenar los tres en la misma conversación: el contexto acumulado degrada la precisión y multiplica el costo en tokens.</div>
+
+<h3>Protocolo de sesión con OpenCode</h3>
+<ol>
+<li><strong>Una etapa por sesión.</strong> Abre una sesión nueva por prompt. El historial largo es
+el principal enemigo de la precisión y el principal consumidor de tokens.</li>
+<li><strong>Contexto por referencia, no por pegado.</strong> Indica archivos concretos
+(<code>@app/Services/...</code>) en lugar de pegar código. El agente lee lo que necesita; pegar
+código duplica el contexto y lo desactualiza.</li>
+<li><strong>Primero reconocimiento, después escritura.</strong> Exige un breve plan (máximo 10
+líneas) y la lista de archivos que se tocarán antes de cualquier edición.</li>
+<li><strong>Un prompt, un objetivo.</strong> Si necesitas dos cosas distintas, son dos prompts.
+Mezclar "implementa" con "refactoriza" produce diffs inrevisables.</li>
+<li><strong>Verificación al final del prompt.</strong> Todo prompt termina con comandos exactos
+que el agente debe ejecutar y con el formato del resumen final.</li>
+<li><strong>Si el agente se desvía, se detiene.</strong> No se corrige sobre la marcha con diez
+mensajes: se cierra la sesión y se relanza el prompt con el alcance más estrecho.</li>
+</ol>
+
+
+<h3>Economía de tokens (reglas para escribir prompts)</h3>
+<ul>
+<li><strong>Regla del 60/40.</strong> El prompt debe ser 60% restricciones y contratos, 40% contexto.
+El relleno narrativo es lo primero que sobra.</li>
+<li><strong>Prohibido pegar el documento completo.</strong> Se pasan identificadores, rutas y
+contratos; nunca las 15 secciones del documento.</li>
+<li><strong>Vocabulario estable.</strong> Usa los mismos nombres que el modelo de datos
+(<code>orders</code>, <code>order_stops</code>, <code>dispatch_offers</code>). La ambigüedad de
+nombres cuesta tokens en correcciones.</li>
+<li><strong>Presupuesto declarado.</strong> Fija un techo (por ejemplo, "no más de 400 líneas
+netas nuevas"). Los límites explícitos reducen la sobreproducción.</li>
+<li><strong>Salida acotada.</strong> Pide diff y resumen, no la reimpresión de archivos completos.</li>
+<li><strong>Sin duplicar reglas.</strong> Las reglas globales viven en <code>AGENTS.md</code>; en el
+prompt solo se citan las que esta tarea necesita.</li>
+</ul>
+
+<h3>Pack de prompts de la etapa</h3>
+<div class="prompt"><div class="ph"><span class="id">P-01-B</span><span class="name">Modelo relacional completo y migraciones</span><span class="when">etapa 01, sesión de diseño de datos</span><span class="spacer"></span><button type="button" data-copy="pre-P-01-B">Copiar</button></div><pre id="pre-P-01-B">## ROL
+Arquitecto de Datos Senior especializado en PostgreSQL para plataformas logísticas multi-tenant.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E01 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Dominios: identidad, geografía, negocios, catálogo, órdenes, flota, subastas, CMS, chat, facturación, auditoría.
+- Reglas del negocio: mandado/delivery/encomienda C$40 por parada; viaje expreso, transporte, acarreo y mudanza con precio manual; subastas de 20 días con republicación al 40% y luego al 50% del precio base original; rider a máximo 3.5 km con máximo 3 órdenes asignadas.
+- Stack: PostgreSQL 16 + PostGIS, Laravel 13.45 migrate, PgBouncer.
+
+## OBJETIVO
+Entregar el esquema completo por dominios con constraints, índices, particiones, RLS y seeds, sin lógica de aplicación.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- database/migrations/
+- database/seeders/
+- database/factories/
+- docs/01-datos/
+
+## PROHIBIDO
+- Escribir controladores o endpoints
+- Usar floats para dinero
+- Crear tablas sin tenant_id
+- Editar migraciones ya publicadas
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Una migración por cambio lógico, nombre descriptivo y down() implementado.
+- Toda FK indexada; todo listado operativo con índice compuesto (tenant_id, estado, fecha).
+- Particionar por rango mensual lo que crezca sin techo: órdenes, historial, ubicaciones, auditoría, outbox.
+- Enums nativos para estados; CHECK para invariantes numéricos.
+- RLS en todas las tablas con tenant_id, con prueba de aislamiento entre dos tenants.
+
+## PASOS
+1. Crea la migración base con extensiones y esquemas.
+2. Implementa identidad y autorización (users, roles, permissions, sessions, password_reset_tokens).
+3. Implementa geografía (departamentos, municipios, zonas, direcciones, geo_points) y carga Ocotal.
+4. Implementa negocios, catálogo, inventario y kardex.
+5. Implementa órdenes, paradas, ítems, historial, pruebas y asignaciones; agrega particiones.
+6. Implementa flota, subastas, CMS, chat y facturación.
+7. Agrega triggers de auditoría, políticas RLS, retención y seeds deterministas.
+8. Ejecuta migrate:fresh --seed y entrega el conteo de tablas, índices y políticas creadas.
+
+## VERIFICACIÓN OBLIGATORIA
+- php artisan migrate:fresh --seed termina sin errores
+- SELECT count(*) FROM pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema')
+- Prueba de aislamiento RLS entre tenant A y B
+- EXPLAIN ANALYZE de las 10 consultas de listado principales
+
+## CRITERIOS DE ACEPTACIÓN
+- Cero tablas sin tenant_id cuando corresponda.
+- Cero FK sin índice.
+- migrate:fresh completa en menos de 3 minutos.
+- RLS probado con dos tenants.
+
+## FORMATO DE ENTREGA
+Lista de migraciones, conteo de objetos y resultados de verificación.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Sin controladores ni vistas. Máximo 95 migraciones.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div><div class="prompt"><div class="ph"><span class="id">P-01-H</span><span class="name">Endurecimiento, pruebas y observabilidad</span><span class="when">misma sesión, inmediatamente después del prompt de construcción</span><span class="spacer"></span><button type="button" data-copy="pre-P-01-H">Copiar</button></div><pre id="pre-P-01-H">## ROL
+Ingeniero de Calidad y SRE Senior con criterio de producción.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E01 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Etapa 01 ya implementada en 1-ThimpsonExpressDB.
+- No agregues funcionalidad de negocio: solo robustez, pruebas y evidencia.
+- Toda prueba nueva debe fallar si se rompe la regla que protege.
+
+## OBJETIVO
+Cerrar la etapa 01 con pruebas ejecutables, métricas y evidencia verificable.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- tests/ de 1-ThimpsonExpressDB
+- config/ y .env.example
+- docs/ de la etapa
+
+## PROHIBIDO
+- Eliminar o debilitar aserciones para que pasen las pruebas
+- Silenciar excepciones con try/catch vacíos o @ts-ignore
+- Agregar dependencias sin justificar peso y mantenimiento
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Una prueba por criterio de aceptación, nombrada con el ID del criterio.
+- Los casos límite de la sección 8 se convierten en pruebas de regresión.
+- Las pruebas de estrés declaran usuarios concurrentes, duración y umbral de error.
+
+## PASOS
+1. Lista los criterios de aceptación y mapéalos a archivos de prueba existentes o nuevos.
+2. Escribe pruebas unitarias de las reglas de negocio centrales de la etapa.
+3. Escribe pruebas de integración contra PostgreSQL real, nunca contra mocks de la base de datos.
+4. Agrega la prueba de estrés con umbral explícito y registra el resultado en la bitácora.
+5. Instrumenta las métricas de la sección 13 (SLI) y deja un panel o consulta documentada.
+6. Registra riesgos residuales que no se pudieron cerrar.
+
+## VERIFICACIÓN OBLIGATORIA
+- Suite unitaria en verde con cobertura de las reglas críticas.
+- Suite de integración en verde contra base de datos real.
+- Prueba de estrés ejecutada y resultado anexado (no estimado).
+- php artisan test / npm test / flutter test según corresponda, sin omisiones.
+
+## CRITERIOS DE ACEPTACIÓN
+- ('Esquema completo y reproducible.', 'Salida de migrate:fresh --seed')
+- ('Aislamiento entre tenants demostrado.', 'Prueba de integración RLS')
+- ('Consultas críticas bajo el umbral.', '10 archivos EXPLAIN ANALYZE')
+- ('Concurrencia de pujas sin pérdida.', 'Reporte de prueba de carga')
+- ('Diccionario de datos publicado.', 'R03 generado desde el esquema')
+- ('Particiones creadas y mantenimiento documentado.', 'Listado de particiones + job de mantenimiento')
+
+## FORMATO DE ENTREGA
+Matriz criterio → prueba → resultado y archivo de evidencia.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Máximo 12 archivos tocados y 400 líneas netas nuevas. Si el trabajo excede cualquiera de los dos limites, divide la tarea y pide confirmacion.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div><div class="prompt"><div class="ph"><span class="id">P-01-A</span><span class="name">Auditoría de cierre de etapa</span><span class="when">antes de marcar la etapa como cerrada y antes de cada release</span><span class="spacer"></span><button type="button" data-copy="pre-P-01-A">Copiar</button></div><pre id="pre-P-01-A">## ROL
+Tech Lead Auditor y Red Team. Tono implacable, sin cortesías.
+
+## BASE DE LECTURA OBLIGATORIA
+- AGENTS.md (reglas permanentes: stack, convenciones, prohibiciones).
+- memory/PROJECT_MEMORY.md y memory/OPEN_QUESTIONS.md (estado y supuestos).
+- Documento de la etapa E01 de este corpus (contrato de la tarea).
+- R03_Diccionario_Datos.html para nombres de tablas y R02_Contratos_API.html para rutas ya existentes.
+- R11_Blueprint_Ingenieria_Extensibilidad.html: estructura de carpetas, capas y puntos de extensión.
+
+## CONTEXTO PERMANENTE
+- Revisa exclusivamente la etapa 01 y sus fronteras.
+- No reescribas la solución completa: entrega hallazgos priorizados y parches mínimos.
+- Si algo no puede verificarse, se reporta como NO VERIFICADO, nunca como correcto.
+
+## OBJETIVO
+Demostrar que la etapa es segura, mantenible y operable, o bloquear el cierre.
+
+## ALCANCE Y ARCHIVOS AUTORIZADOS
+- todo el árbol de 1-ThimpsonExpressDB
+- este documento como contrato
+
+## PROHIBIDO
+- Aprobar por cortesía
+- Reportar como probado algo solo compilado
+- Sugerir refactors fuera del alcance de la etapa
+
+## REGLAS DE FRONTERA
+- Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.
+- No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.
+- No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).
+- No cambies contratos de API existentes: agrega campos opcionales o una ruta versionada.
+- No alteres migraciones ya aplicadas ni el historial de git.
+
+## REGLAS DE EJECUCIÓN
+- Cada hallazgo lleva severidad (Bloqueante/Alta/Media/Baja), evidencia y parche propuesto.
+- Verifica autorización por tenant en cada endpoint listado en la sección 6.
+- Busca N+1, consultas sin índice, escrituras sin transacción y carreras de concurrencia.
+- Contrasta el resultado contra la Definición de Terminado de la sección 14.
+
+## PASOS
+1. Recorre la lista de verificación de seguridad de la sección 11.
+2. Ejecuta las consultas de EXPLAIN sobre las operaciones de mayor volumen.
+3. Revisa idempotencia, reintentos y manejo de errores de cada contrato externo.
+4. Compara la bitácora contra el repositorio: todo cambio debe tener evidencia.
+5. Emite veredicto: APTO, APTO CON CONDICIONES o NO APTO, con la lista de bloqueantes.
+
+## VERIFICACIÓN OBLIGATORIA
+- Salida de EXPLAIN anexada
+- Lista de endpoints y su control de tenant
+- Veredicto firmado con fecha
+
+## CRITERIOS DE ACEPTACIÓN
+- Cero hallazgos bloqueantes abiertos.
+- Todos los riesgos de severidad alta tienen mitigación verificada.
+- La bitácora refleja el estado real del repositorio.
+
+## FORMATO DE ENTREGA
+Informe de auditoría en tabla: Gravedad | Ubicación | Hallazgo | Solución | Estado.
+
+## CONDICIONES DE PARADA
+- Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.
+- Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.
+- Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.
+- No inventes requisitos: registra la duda como pregunta abierta y aplica el supuesto mas conservador.
+
+## POST-TAREA OBLIGATORIA
+- Actualiza memory/PROJECT_MEMORY.md en el mismo commit que el código.
+- Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.
+- Si cambio el alcance, actualiza R01_Matriz_Trazabilidad.html.
+- Deja el arbol en estado desplegable: sin TODOs en rutas criticas ni código comentado.
+
+## PRESUPUESTO
+Máximo 12 archivos tocados y 400 líneas netas nuevas. Si el trabajo excede cualquiera de los dos limites, divide la tarea y pide confirmacion.
+
+## CIERRE
+Al terminar: resume en 10 lineas que cambio, que comandos ejecutaste y con que resultado, y que quedo fuera de alcance. No declares una tarea terminada sin evidencia de verificacion.</pre></div>
+</section><section class="block" id="s10"><h2><span class="n">10</span>Estrategia de pruebas y aceptación</h2>
+<div class="grid"><div class="card"><h4>Unitarias</h4><ul><li>Modelos con casts correctos (fechas, dinero, enums).</li><li>Scopes de tenant aplicados por defecto.</li><li>Mutadores de teléfono a E.164 y de correo a minúsculas.</li></ul></div><div class="card"><h4>Integración</h4><ul><li>Aislamiento RLS: usuario de tenant A no ve datos de B ni con consulta directa.</li><li>migrate:fresh --seed reproducible y sin warnings.</li><li>Trigger de auditoría registra actor y cambios.</li><li>Kardex mantiene stock consistente tras 1 000 movimientos aleatorios.</li></ul></div><div class="card"><h4>Estrés y concurrencia</h4><ul><li>1 M de órdenes y 5 M de eventos: listados operativos con p95 &lt; 80 ms.</li><li>200 pujas simultáneas sobre una subasta: cero pujas perdidas, orden consistente.</li><li>10 000 inserciones/segundo en <code>rider_locations</code> durante 5 minutos sin degradar.</li></ul></div></div>
+<h3>Criterios de aceptación (verificables)</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Criterio</th><th>Evidencia esperada</th></tr></thead><tbody><tr><td><code>AC-01.01</code></td><td>Esquema completo y reproducible.</td><td>Salida de <code>migrate:fresh --seed</code></td></tr><tr><td><code>AC-01.02</code></td><td>Aislamiento entre tenants demostrado.</td><td>Prueba de integración RLS</td></tr><tr><td><code>AC-01.03</code></td><td>Consultas críticas bajo el umbral.</td><td>10 archivos EXPLAIN ANALYZE</td></tr><tr><td><code>AC-01.04</code></td><td>Concurrencia de pujas sin pérdida.</td><td>Reporte de prueba de carga</td></tr><tr><td><code>AC-01.05</code></td><td>Diccionario de datos publicado.</td><td><code>R03</code> generado desde el esquema</td></tr><tr><td><code>AC-01.06</code></td><td>Particiones creadas y mantenimiento documentado.</td><td>Listado de particiones + job de mantenimiento</td></tr></tbody></table></div>
+
+<h3>Política de pruebas del ecosistema</h3>
+<ul>
+<li><strong>Pirámide invertida controlada:</strong> muchas pruebas de regla de negocio (rápidas), pruebas
+de integración contra PostgreSQL real para repositorios y transacciones, y pocas pruebas E2E de los
+flujos que mueven dinero o estados.</li>
+<li><strong>Prohibido mockear la base de datos</strong> en pruebas de integración: los errores
+reales aparecen en constraints, transacciones y bloqueos, no en el mock.</li>
+<li><strong>Cada bug corregido deja una prueba de regresión</strong> nombrada con el ID del incidente.</li>
+<li><strong>Pruebas de concurrencia obligatorias</strong> en: pujas, asignación de órdenes, webhooks de
+pago, creación de órdenes y cualquier contador de inventario.</li>
+<li><strong>Umbral de calidad:</strong> 85% de cobertura global, 90% en lógica financiera y acceso a
+datos. La cobertura es un piso, no una meta.</li>
+<li><strong>Datos de prueba deterministas</strong> con factories y seeds versionados; nada de datos
+reales de clientes en entornos de prueba.</li>
+</ul>
+
+
+<div class="callout warn"><b>Lo que no se acepta como prueba.</b> "Debería funcionar", una captura sin
+fecha, un test comentado, un <code>skip</code> sin issue asociado, o un resultado de estrés estimado
+en lugar de medido. Si no hay medición, se reporta como no verificado.</div>
+
+</section><section class="block" id="s11"><h2><span class="n">11</span>Seguridad y cumplimiento de la etapa</h2>
+<ul><li>Cifrado en reposo del volumen y en tránsito con TLS obligatorio.</li><li>Roles de base de datos separados: aplicación, solo lectura para reportes, migraciones, respaldo.</li><li>RLS como segunda línea; la API sigue filtrando por tenant en cada consulta.</li><li>Datos sensibles (documento de identidad, licencia) cifrados a nivel de columna con pgcrypto.</li><li>Respaldo diario completo + WAL archivado; restauración probada mensualmente.</li></ul>
+<h3>Controles mínimos heredados del ecosistema</h3><ul><li>Autorización por política en cada endpoint, jamás por ocultamiento en la interfaz.</li><li>Validación de entrada con FormRequest / zod / class-validator; nunca confiar en el cliente.</li><li>Secretos solo en variables de entorno; prohibido en el repositorio y en logs.</li><li>Consultas parametrizadas vía ORM o Query Builder; SQL crudo solo con bindings.</li><li>Registro de auditoría para toda acción administrativa o que mueva dinero.</li></ul>
+<div class="callout rule">El marco completo de privacidad y cumplimiento (Ley 787 de Protección de Datos Personales, Ley 822 de Concertación Tributaria, Ley 185 - Código del Trabajo y reglas de conservación contable) se desarrolla en <code>E22_Seguridad_Privacidad_Cumplimiento.html</code>.</div>
+</section><section class="block" id="s12"><h2><span class="n">12</span>Observabilidad, métricas y SLO</h2>
+<div class="table-wrap"><table><thead><tr><th>Indicador (SLI)</th><th>Objetivo (SLO)</th><th>Cómo se mide</th></tr></thead><tbody><tr><td>Latencia de consultas críticas</td><td>p95 &lt; 80 ms</td><td>pg_stat_statements + panel</td></tr><tr><td>Uso de conexiones</td><td>&lt; 70% del pool</td><td>PgBouncer stats</td></tr><tr><td>Crecimiento de tabla</td><td>&lt; 20% mensual no planificado</td><td>Reporte de tamaño por tabla</td></tr><tr><td>Deadlocks</td><td>0 por día</td><td>Log de PostgreSQL + alerta</td></tr><tr><td>Lag de réplica</td><td>&lt; 2 s</td><td>pg_stat_replication</td></tr></tbody></table></div>
+
+<h3>Reglas de observabilidad</h3>
+<ul>
+<li><strong>Todo request tiene <code>request_id</code></strong> y aparece en logs estructurados JSON.</li>
+<li><strong>Logs con nivel correcto:</strong> <code>error</code> solo para fallos que requieren acción
+humana; el resto es ruido que encarece el diagnóstico.</li>
+<li><strong>Sin datos personales en logs</strong> (teléfono, correo, dirección, documento). Se enmascaran.</li>
+<li><strong>Alertas accionables:</strong> cada alerta apunta a un runbook de <code>R08</code>. Alerta sin
+runbook se elimina o se documenta.</li>
+<li><strong>Retención:</strong> métricas 90 días, logs 30 días, trazas 7 días, auditoría 5 años.</li>
+</ul>
+
+<h3>Métricas de negocio de la etapa</h3><ul><li>Órdenes almacenadas por día</li><li>Pujas registradas</li><li>Movimientos de inventario</li></ul>
+</section><section class="block" id="s13"><h2><span class="n">13</span>Riesgos y mitigaciones</h2>
+<div class="table-wrap"><table><thead><tr><th>Riesgo</th><th>Severidad</th><th>Impacto si ocurre</th><th>Mitigación y disparador</th></tr></thead><tbody><tr><td>Falta de tenant_id en una tabla</td><td><span class="tag-bad">Alta</span></td><td>Fuga de datos entre clientes</td><td>Prueba automatizada que falla si aparece una tabla sin la columna</td></tr><tr><td>Índices insuficientes</td><td><span class="tag-bad">Alta</span></td><td>Listados lentos con crecimiento y caída en hora pico</td><td>EXPLAIN obligatorio antes de cerrar cada consulta</td></tr><tr><td>Particiones sin mantenimiento</td><td><span class="tag-warn">Media</span></td><td>Inserciones fallan al no existir la partición del mes</td><td>Job mensual con alerta a 7 días</td></tr><tr><td>Migración destructiva</td><td><span class="tag-bad">Alta</span></td><td>Pérdida de datos irreversible</td><td>Revisión obligatoria de <code>down()</code> y respaldo previo</td></tr></tbody></table></div>
+<div class="callout warn">Un riesgo sin disparador definido no se monitorea. Si el disparador se activa, se abre incidente y se actualiza esta tabla el mismo día.</div>
+</section><section class="block" id="s14"><h2><span class="n">14</span>Definición de Terminado (DoD)</h2>
+<ul><li>95+ migraciones aplican desde cero sin error.</li><li>RLS probado con dos tenants y documentado.</li><li>Particiones y job de mantenimiento operativos.</li><li>Diccionario de datos y ERD publicados.</li><li>Seeds deterministas y dataset de estrés disponibles.</li><li>Respaldo y restauración probados al menos una vez.</li></ul>
+<h3>Lo que NO cuenta como terminado</h3><ul><li>Compila pero no tiene pruebas de la regla de negocio.</li><li>Funciona en local sin evidencia en staging.</li><li>La bitácora o la matriz de trazabilidad quedaron desactualizadas.</li><li>Hay TODOs en rutas críticas o código comentado sin referencia a un issue.</li></ul>
+</section><section class="block" id="s15"><h2><span class="n">15</span>Artefactos, evidencias y bitácora</h2>
+<h3>Artefactos obligatorios</h3><ul><li>Migraciones</li><li>Seeders y factories</li><li>ERD</li><li>R03 Diccionario de datos</li><li>Reportes EXPLAIN</li><li>Script de carga de 1 M de órdenes</li></ul>
+
+<h3>Regla de evidencia</h3>
+<p>Una afirmación sin evidencia se trata como falsa. Cada entregable se acompaña de: ruta del archivo,
+comando ejecutado y salida (o captura) que demuestra el resultado. La bitácora registra commit,
+fecha, responsable y estado. La documentación se actualiza en el mismo commit que el código: si la
+documentación va después, no va.</p>
+
+<h3>Bitácora de avance</h3>
+<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cambio</th><th>Responsable</th><th>Evidencia (commit / artefacto)</th><th>Estado</th></tr></thead><tbody><tr><td>2026-12-05</td><td>Reescritura de élite del documento E01 (v2.0.0).</td><td>Equipo Thimpson Express</td><td>Commit documental</td><td>Vigente</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</section><section class="block" id="s16"><h2><span class="n">16</span>Navegación y continuidad</h2><div class="table-wrap"><table><thead><tr><th>Siguiente paso</th><th>Documento</th></tr></thead><tbody><tr><td>E02 · API core</td><td>E02_API_REST_Core.html</td></tr><tr><td>R03 · Diccionario de datos</td><td>R03_Diccionario_Datos.html</td></tr><tr><td>E17 · Motor de asignación</td><td>E17_Motor_Asignacion_Logistica.html</td></tr></tbody></table></div><div class="callout ok">Al cerrar esta etapa, actualiza <code>R07_Memoria_Contexto.html</code> y <code>R01_Matriz_Trazabilidad.html</code>. Ese es el mecanismo que permite que otra persona —o tú en tres meses— retome el proyecto sin reconstruir el contexto desde cero.</div></section>
+    <!-- Continuidad del corpus -->
+    <nav class="doc-pager" aria-label="Documentos anterior y siguiente">
+      <a class="pager-btn pager-prev" href="E00_Gobierno_Arquitectura_Ecosistema.html">
+        <span class="pager-label">Anterior · E00</span>
+        <span class="pager-title">Gobierno, arquitectura y decisiones del ecosistema</span>
+      </a>
+      <a class="pager-btn pager-center" href="index.html"><span class="pager-label">Corpus</span><span class="pager-title">Índice general</span></a>
+      <a class="pager-btn pager-next" href="E02_API_REST_Core.html">
+        <span class="pager-label">Siguiente · E02</span>
+        <span class="pager-title">API REST core: dominio, capas y contratos</span>
+      </a>
+    </nav>
+
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+          </main>
+        </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="sidebar sidebar-sticky">
+          <div class="sidebar-widget">
+            <h2 class="widget-title">En este documento</h2>
+            <nav class="toc" aria-label="Índice del documento">
+              <ol><li><a href="#s00">Ficha de control</a></li><li><a href="#s01">Frontera de responsabilidad</a></li><li><a href="#s02">Resumen ejecutivo</a></li><li><a href="#s03">Objetivos y KR</a></li><li><a href="#s04">Arquitectura</a></li><li><a href="#s05">Modelo de datos</a></li><li><a href="#s06">Contratos de API</a></li><li><a href="#s07">Reglas y casos límite</a></li><li><a href="#s08">Plan de ejecución</a></li><li><a href="#s09">Prompts OpenCode</a></li><li><a href="#s10">Pruebas y aceptación</a></li><li><a href="#s11">Seguridad</a></li><li><a href="#s12">Observabilidad</a></li><li><a href="#s13">Riesgos</a></li><li><a href="#s14">Definición de Terminado</a></li><li><a href="#s15">Artefactos y bitácora</a></li><li><a href="#s16">Navegación</a></li></ol>
+            </nav>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Accesos directos</h2>
+            <ul class="sidebar-quick-links">
+              <li><a href="index.html"><i class="fa fa-angle-right"></i>Índice del corpus</a></li>
+              <li><a href="E00_Gobierno_Arquitectura_Ecosistema.html"><i class="fa fa-angle-right"></i>E00 · Gobierno y arquitectura</a></li>
+              <li><a href="R01_Matriz_Trazabilidad.html"><i class="fa fa-angle-right"></i>R01 · Matriz de trazabilidad</a></li>
+              <li><a href="R06_Playbook_Prompts.html"><i class="fa fa-angle-right"></i>R06 · Playbook de prompts</a></li>
+              <li><a href="R11_Blueprint_Ingenieria_Extensibilidad.html"><i class="fa fa-angle-right"></i>R11 · Blueprint de extensibilidad</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Estado del corpus</h2>
+            <ul class="meta-list">
+              <li><span>Versión</span><strong>v2.3.2</strong></li>
+              <li><span>Revisión</span><strong>2026-12-08</strong></li>
+              <li><span>Etapas</span><strong>24</strong></li>
+              <li><span>Referencias</span><strong>12</strong></li>
+              <li><span>Estado</span><strong class="ok">Documento vivo</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-contact">
+            <h2>Thimpson Express</h2>
+            <p>Corpus documental de ingeniería del ecosistema logístico, marketplace, subastas y SaaS multi-tenant con operación inicial en Ocotal.</p>
+            <p><i class="fa fa-code-branch"></i> v2.3.2 · revisión 2026-12-08</p>
+            <p><i class="fa fa-file-alt"></i> 24 etapas · 12 referencias · 36 documentos</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-link">
+            <h2>Etapas</h2>
+            <a href="E00_Gobierno_Arquitectura_Ecosistema.html">E00 · Gobierno y arquitectura</a>
+            <a href="E01_Base_Datos_PostgreSQL.html">E01 · Base de datos</a>
+            <a href="E02_API_REST_Core.html">E02 · API REST core</a>
+            <a href="E04_Panel_Administrativo_Laravel.html">E04 · Panel administrativo</a>
+            <a href="E08_App_Web_Publica_Base.html">E08 · App Web pública</a>
+            <a href="E12_App_Cliente_React_Native.html">E12 · App Cliente</a>
+            <a href="E20_QA_Testing_Estrés.html">E20 · QA y pruebas</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-link">
+            <h2>Referencias</h2>
+            <a href="R00_Mapa_Mental_Ecosistema.html">R00 · Mapa mental</a>
+            <a href="R01_Matriz_Trazabilidad.html">R01 · Matriz de trazabilidad</a>
+            <a href="R02_Contratos_API.html">R02 · Contratos de API</a>
+            <a href="R06_Playbook_Prompts.html">R06 · Playbook de prompts</a>
+            <a href="R09_Plan_Maestro_Roadmap.html">R09 · Plan maestro</a>
+            <a href="R11_Blueprint_Ingenieria_Extensibilidad.html">R11 · Blueprint de ingeniería</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-contact">
+            <h2>Regla de oro</h2>
+            <p>Si una etapa no aparece en la matriz de trazabilidad (R01), no existe para el resto del equipo.</p>
+            <p><i class="fa fa-shield-alt"></i> Documento vivo: se actualiza, no se elimina.</p>
+            <p><i class="fa fa-users"></i> Equipo Thimpson Express</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-menu">
+      <div class="f-menu">
+        <a href="index.html">Inicio</a>
+        <a href="E00_Gobierno_Arquitectura_Ecosistema.html">Gobierno</a>
+        <a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a>
+        <a href="R02_Contratos_API.html">Contratos</a>
+        <a href="R06_Playbook_Prompts.html">Prompts</a>
+        <a href="R09_Plan_Maestro_Roadmap.html">Roadmap</a>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>&copy; 2026 Servicio Express Thimpson · Corpus documental v2.3.2. Documento vivo: se actualiza, no se elimina.</p>
+    </div>
+  </div>
+</div><!-- /wrapper -->
+
+<a class="back-to-top" href="#" aria-label="Volver arriba"><i class="fa fa-angle-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/mermaid-init.js"></script>
+</body>
+</html>

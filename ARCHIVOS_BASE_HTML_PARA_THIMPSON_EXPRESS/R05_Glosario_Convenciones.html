@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Glosario del dominio logístico y convenciones de código, datos y commits del ecosistema.">
+<meta name="generator" content="Thimpson Docs Engine v2.3.2">
+<title>R05 · Glosario y convenciones · Servicio Express Thimpson</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<!-- Design System -->
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrapper">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-lg-5 col-md-6">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-mark">TE</span>
+              <span class="logo-copy">
+                <span class="logo-title">Thimpson Express</span>
+                <span class="logo-sub">Documentación de ingeniería · v2.3.2</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-7 col-md-6 d-none d-md-block">
+          <div class="row justify-content-end g-0">
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-layer-group"></i></div>
+                <div class="top-bar-text">
+                  <h3>24 etapas · 12 referencias</h3>
+                  <p>Corpus documental completo</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-code-branch"></i></div>
+                <div class="top-bar-text">
+                  <h3>v2.3.2 · 2026-12-08</h3>
+                  <p>Última revisión publicada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Nav Bar -->
+  <div class="nav-bar">
+    <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="index.html">Menú</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCorpus" aria-controls="navbarCorpus" aria-expanded="false" aria-label="Mostrar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCorpus">
+          <div class="navbar-nav">
+            <a class="nav-link" href="index.html">Inicio</a>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Etapas</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="E00_Gobierno_Arquitectura_Ecosistema.html"><span class="code-tag">E00</span>Gobierno, arquitectura y decisiones del ecosistema</a>
+              <a class="dropdown-item" href="E01_Base_Datos_PostgreSQL.html"><span class="code-tag">E01</span>Base de datos PostgreSQL, multi-tenancy y modelo relacional</a>
+              <a class="dropdown-item" href="E02_API_REST_Core.html"><span class="code-tag">E02</span>API REST core: dominio, capas y contratos</a>
+              <a class="dropdown-item" href="E03_API_Gateway_Seguridad.html"><span class="code-tag">E03</span>API Gateway, autenticación y seguridad perimetral</a>
+              <a class="dropdown-item" href="E04_Panel_Administrativo_Laravel.html"><span class="code-tag">E04</span>Panel administrativo Laravel: migración y núcleo operativo</a>
+              <a class="dropdown-item" href="E05_Panel_Administrativo_Modulos_Operativos.html"><span class="code-tag">E05</span>Panel administrativo: módulos operativos, despacho y agente de IA</a>
+              <a class="dropdown-item" href="E06_Panel_Negocios_Laravel.html"><span class="code-tag">E06</span>Panel de negocios Laravel: núcleo multi-tenant</a>
+              <a class="dropdown-item" href="E07_Panel_Negocios_Modulos_Avanzados.html"><span class="code-tag">E07</span>Panel de negocios: inventario avanzado, promociones y reportes</a>
+              <a class="dropdown-item" href="E08_App_Web_Publica_Base.html"><span class="code-tag">E08</span>App Web Pública: base, SEO, accesibilidad y suscripción</a>
+              <a class="dropdown-item" href="E09_App_Web_Publica_Marketplace.html"><span class="code-tag">E09</span>App Web Pública: marketplace y checkout con delivery obligatorio</a>
+              <a class="dropdown-item" href="E10_App_Web_Publica_Subastas.html"><span class="code-tag">E10</span>App Web Pública: subastas, pujas y republicación</a>
+              <a class="dropdown-item" href="E11_App_Web_Publica_CMS_Formularios.html"><span class="code-tag">E11</span>App Web Pública: CMS programable y formularios inteligentes</a>
+              <a class="dropdown-item" href="E12_App_Cliente_React_Native.html"><span class="code-tag">E12</span>App Cliente React Native: paridad móvil y experiencia de pedido</a>
+              <a class="dropdown-item" href="E13_App_Conductor_React_Native.html"><span class="code-tag">E13</span>App Conductor React Native: carga de trabajo y ganancias</a>
+              <a class="dropdown-item" href="E14_App_Negocios_React_Native.html"><span class="code-tag">E14</span>App Negocios React Native: gestión móvil del negocio</a>
+              <a class="dropdown-item" href="E15_Chatbot_Web_IA.html"><span class="code-tag">E15</span>Chatbot web con IA: captación y creación de solicitudes</a>
+              <a class="dropdown-item" href="E16_Chatbot_WhatsApp_Cloud_API.html"><span class="code-tag">E16</span>Chatbot WhatsApp Cloud API: mismo cerebro, otro canal</a>
+              <a class="dropdown-item" href="E17_Motor_Asignacion_Logistica.html"><span class="code-tag">E17</span>Motor de asignación logística: geografía, capacidad y equidad</a>
+              <a class="dropdown-item" href="E18_Tiempo_Real_Colas_Notificaciones.html"><span class="code-tag">E18</span>Tiempo real, colas y notificaciones</a>
+              <a class="dropdown-item" href="E19_Planes_Suscripciones_Facturacion.html"><span class="code-tag">E19</span>Planes, suscripciones y facturación</a>
+              <a class="dropdown-item" href="E20_QA_Testing_Estrés.html"><span class="code-tag">E20</span>QA, testing y pruebas de estrés</a>
+              <a class="dropdown-item" href="E21_CI_CD_DevOps_Observabilidad.html"><span class="code-tag">E21</span>CI/CD, DevOps y observabilidad</a>
+              <a class="dropdown-item" href="E22_Seguridad_Privacidad_Cumplimiento.html"><span class="code-tag">E22</span>Seguridad, privacidad y cumplimiento</a>
+              <a class="dropdown-item" href="E23_Operacion_Lanzamiento_Ocotal.html"><span class="code-tag">E23</span>Operación, piloto y lanzamiento en Ocotal</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Referencias</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="R00_Mapa_Mental_Ecosistema.html"><span class="code-tag">R00</span>Mapa mental del ecosistema</a>
+              <a class="dropdown-item" href="R01_Matriz_Trazabilidad.html"><span class="code-tag">R01</span>Matriz de trazabilidad</a>
+              <a class="dropdown-item" href="R02_Contratos_API.html"><span class="code-tag">R02</span>Contratos de API</a>
+              <a class="dropdown-item" href="R03_Diccionario_Datos.html"><span class="code-tag">R03</span>Diccionario de datos</a>
+              <a class="dropdown-item" href="R04_ADR_Decisiones.html"><span class="code-tag">R04</span>ADRs</a>
+              <a class="dropdown-item active" href="R05_Glosario_Convenciones.html"><span class="code-tag">R05</span>Glosario y convenciones</a>
+              <a class="dropdown-item" href="R06_Playbook_Prompts.html"><span class="code-tag">R06</span>Playbook de prompts</a>
+              <a class="dropdown-item" href="R07_Memoria_Contexto.html"><span class="code-tag">R07</span>Memoria y contexto</a>
+              <a class="dropdown-item" href="R08_Runbooks_SRE.html"><span class="code-tag">R08</span>Runbooks</a>
+              <a class="dropdown-item" href="R09_Plan_Maestro_Roadmap.html"><span class="code-tag">R09</span>Plan maestro y roadmap</a>
+              <a class="dropdown-item" href="R10_Reporte_Intervencion.html"><span class="code-tag">R10</span>Reporte de intervención</a>
+              <a class="dropdown-item" href="R11_Blueprint_Ingenieria_Extensibilidad.html"><span class="code-tag">R11</span>Blueprint de ingeniería y extensibilidad</a>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="navbar-nav">
+            <a class="btn-nav" href="R01_Matriz_Trazabilidad.html"><i class="fa fa-sitemap"></i>Matriz de trazabilidad</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <!-- Page Header -->
+  <div class="page-header page-header-hero">
+    <div class="container-fluid">
+      <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
+      <h1>R05 · Glosario y convenciones</h1>
+      <p class="lead">Glosario del dominio logístico y convenciones de código, datos y commits del ecosistema.</p>
+      <div class="badges"><span class="badge">Referencia</span><span class="badge info">Glosario</span></div>
+      <div class="crumbs"><a href="index.html">Índice</a> / Referencias / R05</div>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="single">
+    <div class="container-fluid">
+      <div class="row g-4">
+        <!-- Main -->
+        <div class="col-lg-9">
+          <main id="contenido">
+<section class="block" id="s00"><h2><span class="n">00</span>Glosario del dominio</h2><div class="table-wrap"><table><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody><tr><td>Tenant</td><td>Inquilino lógico del ecosistema; un negocio o el propio Thimpson.</td></tr><tr><td>SaaS</td><td>Software como servicio con múltiples inquilinos compartiendo la misma instancia.</td></tr><tr><td>RLS</td><td>Row Level Security: políticas de PostgreSQL que filtran filas por tenant.</td></tr><tr><td>Outbox</td><td>Tabla de eventos pendientes de publicar, escrita en la misma transacción del negocio.</td></tr><tr><td>Idempotencia</td><td>Propiedad por la que repetir una operación produce el mismo resultado.</td></tr><tr><td>Puja</td><td>Oferta económica sobre un artículo en subasta.</td></tr><tr><td>Rider</td><td>Conductor/repartidor (motorizado) de la flota.</td></tr><tr><td>Mandado</td><td>Servicio de diligencia o compra por encargo; C$40 por parada.</td></tr><tr><td>Delivery</td><td>Entrega de un paquete de un punto a otro; C$40 por parada.</td></tr><tr><td>Encomienda</td><td>Envío de paquete entre ciudades o zonas; C$40 por parada.</td></tr><tr><td>Kardex</td><td>Registro inmutable de movimientos de inventario.</td></tr><tr><td>CMS</td><td>Sistema de gestión de contenido programable.</td></tr><tr><td>RAG</td><td>Retrieval Augmented Generation: respuestas ancladas a datos reales.</td></tr><tr><td>Handoff</td><td>Transferencia de una conversación del bot a un humano.</td></tr><tr><td>DoD</td><td>Definition of Done: criterios para cerrar una etapa.</td></tr><tr><td>SLI/SLO</td><td>Indicador y objetivo de nivel de servicio.</td></tr><tr><td>p95</td><td>Percentil 95 de una distribución de latencias.</td></tr><tr><td>ADR</td><td>Architecture Decisión Record.</td></tr><tr><td>NIO</td><td>Córdoba nicaragüense, moneda del ecosistema.</td></tr><tr><td>Ocotal</td><td>Ciudad de operación inicial: Ocotal, Nueva Segovia, Nicaragua.</td></tr></tbody></table></div></section><section class="block" id="s01"><h2><span class="n">01</span>Convenciones del proyecto</h2><div class="table-wrap"><table><thead><tr><th>Ámbito</th><th>Convención</th></tr></thead><tbody><tr><td>Código y base de datos</td><td>Español de Nicaragua en camelCase (ADR-024); las tablas y columnas ya publicadas en schema/model.yaml siguen en inglés hasta la migración aditiva de E01.</td></tr><tr><td>Interfaz y documentación</td><td>Español de Nicaragua.</td></tr><tr><td>Moneda</td><td>NIO en centavos (bigint) en toda la cadena.</td></tr><tr><td>Zona horaria</td><td>Almacenamiento en UTC, presentación en America/Managua.</td></tr><tr><td>Commits</td><td>Conventional Commits: feat, fix, docs, refactor, test, chore.</td></tr><tr><td>Ramas</td><td>trunk-based: ramas cortas (< 2 días) desde main.</td></tr><tr><td>Versionado</td><td>Semver para releases; rutas de API versionadas (/api/v1).</td></tr><tr><td>Identificadores</td><td>UUID v7 públicos; bigint internos.</td></tr><tr><td>Teléfonos</td><td>E.164 (+505...).</td></tr><tr><td>Correos</td><td>Minúsculas y validados.</td></tr><tr><td>Archivos</td><td>kebab-case para archivos, PascalCase para clases.</td></tr><tr><td>Tests</td><td>Un test por criterio de aceptación, nombrado con su ID.</td></tr></tbody></table></div></section><section class="block" id="s02"><h2><span class="n">02</span>Reglas de estilo de código</h2><ul><li>PSR-12 para PHP; Laravel Pint como formateador obligatorio.</li><li>PHPStan nivel 8 sin errores ni warnings.</li><li>ESLint con configuración estricta y Prettier para JS/TS.</li><li>TypeScript en modo strict, sin <code>any</code> implícito.</li><li>Máximo 15 líneas por método de controlador; la lógica va en acciones de dominio.</li><li>Sin consultas en vistas ni en componentes de UI.</li></ul></section><section class="block" id="s03"><h2><span class="n">03</span>Reglas de nombres de tablas y columnas</h2><ul><li>Esquema por dominio: <code>core</code>, <code>business</code>, <code>catalog</code>, <code>orders</code>, <code>fleet</code>, <code>auction</code>, <code>cms</code>, <code>chat</code>, <code>billing</code>, <code>notifications</code>, <code>dispatch</code>, <code>analytics</code>, <code>support</code>.</li><li>Tablas en plural y snake_case: <code>order_stops</code>, <code>rider_locations</code>.</li><li>Claves foráneas: <code>{tabla_singular}_id</code>.</li><li>Timestamps: <code>created_at</code>, <code>updated_at</code>, <code>deleted_at</code> (si aplica).</li><li>Dinero: <code>{concepto}_cents</code> en bigint.</li><li>Estados: enum nativo de PostgreSQL con valores en snake_case.</li></ul></section><section class="block" id="s04"><h2><span class="n">04</span>Estándares PHP modernos</h2>
+<h3>Estándares PHP modernos (Laravel 13.45 / PHP 8.5.12)</h3>
+<ul>
+<li><strong>PHP 8.5.12:</strong> readonly classes, typed class constants, json_validate, Random/Randomizer;
+ usar atributos (<code>#[...]</code>) en lugar de docblocks cuando exista equivalente.</li>
+<li><strong>Laravel 13.45:</strong> estructura esbelta (sin Kernel.php), middleware en bootstrap/app.php,
+ comandos en routes/console.php, health check en /up, configuración por defecto mínima.</li>
+<li><strong>Tipado estricto:</strong> <code>declare(strict_types=1)</code> en todo archivo PHP; sin
+ <code>mixed</code> salvo casos justificados; DTOs con constructor promotion y readonly.</li>
+<li><strong>Seguridad:</strong> FormRequest para toda entrada; políticas (Policies) y Gates; hashing con
+ Argon2id; CSRF en web; Sanctum para API; CORS explícito; rate limiting por ruta.</li>
+<li><strong>Base de datos:</strong> Eloquent con casts (AsEnumCollection, AsArrayObject), scopes, transacciones
+ con <code>DB::transaction</code>, bloqueo pesimista cuando haya concurrencia.</li>
+<li><strong>Colas:</strong> jobs con <code>$tries</code>, <code>$backoff</code>, <code>$timeout</code> y
+ middleware de rate limit; jobs idempotentes; Horizon supervisa.</li>
+<li><strong>Observabilidad:</strong> logs estructurados JSON con contexto (request_id, tenant_id, user_id);
+ sin datos personales; OpenTelemetry para trazas.</li>
+<li><strong>Calidad:</strong> PHPStan nivel 8/9, Laravel Pint, Pest o PHPUnit, cobertura mínima 85%.</li>
+</ul>
+</section><section class="block" id="s05"><h2><span class="n">05</span>Política de mapas y tiempo real</h2>
+<h3>Política de mapas y tiempo real (transversal)</h3>
+<ul>
+<li><strong>Un solo mapa por vista operativa.</strong> No se duplican mapas en el mismo panel: el mapa principal
+es el de <code>dispatch</code> y los demás consumen su estado por canales.</li>
+<li><strong>Dónde se muestra mapa en el panel administrativo (solo estas vistas):</strong>
+  (1) Despacho en vivo (riders, órdenes activas, ofertas, zonas, incidentes);
+  (2) Detalle de orden (origen/destino, rider asignado, traza bajo demanda);
+  (3) Perfil de rider (última posición, historial de la jornada bajo demanda);
+  (4) Cobertura/zonas de servicio (configuración, solo lectura + edición de polígonos);
+  (5) Incidentes (ubicación del incidente y del rider).
+  En el resto del panel (usuarios, negocios, catálogo, facturación, CMS, métricas) NO hay mapa.</li>
+<li><strong>Actividades que SÍ se pintan en tiempo real:</strong> posición de riders/socios conductores
+ (cada 5 s o al moverse &gt; 20 m), estado de órdenes activas, ofertas de despacho pendientes,
+ zonas de servicio y alertas de incidente.</li>
+<li><strong>Actividades que NO se pintan en tiempo real (costo/batería):</strong> historial completo de traza
+ (se consulta bajo demanda), métricas agregadas (polling cada 30 s), catálogo y CMS.</li>
+<li><strong>Tecnología de mapa:</strong> MapLibre GL JS (web) y react-native-maps con proveedor OSM/Mapbox
+ según costo; clusters por densidad, WebGL, sin tiles propietarios cuando no sea necesario.</li>
+<li><strong>Privacidad:</strong> la posición del rider solo se comparte con el cliente mientras la orden está
+ activa; se deja de compartir al entregar; se retiene 90 días y luego se agrega/anonimiza.</li>
+<li><strong>Fallback sin conexión:</strong> última posición conocida + ETA recalculado al reconectar; nunca se
+ bloquea la UI por falta de tiles.</li>
+</ul>
+</section><section class="block" id="s06"><h2><span class="n">06</span>Política de asignación por IA</h2>
+<h3>Política de asignación por IA (motor de despacho)</h3>
+<ul>
+<li><strong>Objetivo del modelo:</strong> minimizar tiempo de entrega y balancear carga, no maximizar
+ throughput a costa del rider.</li>
+<li><strong>Señales de entrada:</strong> distancia real (PostGIS), carga activa del rider, rating, historial
+ de aceptación, tipo de vehículo, zona, hora del día, clima (opcional), prioridad del servicio.</li>
+<li><strong>Restricciones duras (no negociables):</strong> rider a &lt;= 3.5 km del origen; máximo 3 órdenes
+ activas por rider; solo riders en turno; solo riders con documentos vigentes.</li>
+<li><strong>Estrategia:</strong> filtro duro por restricciones → scoring heurístico (v1) → modelo ML (v2 con
+ datos del piloto). El modelo ML nunca reemplaza las restricciones duras.</li>
+<li><strong>Oferta al rider:</strong> push con tiempo de aceptación (60 s); si rechaza o expira, se ofrece al
+ siguiente candidato; máximo 3 ofertas por orden antes de escalar a humano.</li>
+<li><strong>Auditoría:</strong> cada decisión de asignación se registra con el score y las features usadas,
+ para explicabilidad y reentrenamiento.</li>
+<li><strong>Fairness:</strong> rotación para evitar que un rider acumule toda la carga; penalización suave por
+ rechazo, no bloqueo.</li>
+</ul>
+</section>
+    <!-- Continuidad del corpus -->
+    <nav class="doc-pager" aria-label="Documentos anterior y siguiente">
+      <a class="pager-btn pager-prev" href="R04_ADR_Decisiones.html">
+        <span class="pager-label">Anterior · R04</span>
+        <span class="pager-title">ADRs</span>
+      </a>
+      <a class="pager-btn pager-center" href="index.html"><span class="pager-label">Corpus</span><span class="pager-title">Índice general</span></a>
+      <a class="pager-btn pager-next" href="R06_Playbook_Prompts.html">
+        <span class="pager-label">Siguiente · R06</span>
+        <span class="pager-title">Playbook de prompts</span>
+      </a>
+    </nav>
+
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.3.2 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-08.</footer>
+          </main>
+        </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="sidebar sidebar-sticky">
+          <div class="sidebar-widget">
+            <h2 class="widget-title">En este documento</h2>
+            <nav class="toc" aria-label="Índice del documento">
+              <ol><li><a href="#s00">Glosario</a></li><li><a href="#s01">Convenciones</a></li><li><a href="#s02">Estilo de código</a></li><li><a href="#s03">Nombres de datos</a></li><li><a href="#s04">PHP moderno</a></li><li><a href="#s05">Mapas y tiempo real</a></li><li><a href="#s06">Asignación IA</a></li></ol>
+            </nav>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Accesos directos</h2>
+            <ul class="sidebar-quick-links">
+              <li><a href="index.html"><i class="fa fa-angle-right"></i>Índice del corpus</a></li>
+              <li><a href="E00_Gobierno_Arquitectura_Ecosistema.html"><i class="fa fa-angle-right"></i>E00 · Gobierno y arquitectura</a></li>
+              <li><a href="R01_Matriz_Trazabilidad.html"><i class="fa fa-angle-right"></i>R01 · Matriz de trazabilidad</a></li>
+              <li><a href="R06_Playbook_Prompts.html"><i class="fa fa-angle-right"></i>R06 · Playbook de prompts</a></li>
+              <li><a href="R11_Blueprint_Ingenieria_Extensibilidad.html"><i class="fa fa-angle-right"></i>R11 · Blueprint de extensibilidad</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Estado del corpus</h2>
+            <ul class="meta-list">
+              <li><span>Versión</span><strong>v2.3.2</strong></li>
+              <li><span>Revisión</span><strong>2026-12-08</strong></li>
+              <li><span>Etapas</span><strong>24</strong></li>
+              <li><span>Referencias</span><strong>12</strong></li>
+              <li><span>Estado</span><strong class="ok">Documento vivo</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-contact">
+            <h2>Thimpson Express</h2>
+            <p>Corpus documental de ingeniería del ecosistema logístico, marketplace, subastas y SaaS multi-tenant con operación inicial en Ocotal.</p>
+            <p><i class="fa fa-code-branch"></i> v2.3.2 · revisión 2026-12-08</p>
+            <p><i class="fa fa-file-alt"></i> 24 etapas · 12 referencias · 36 documentos</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-link">
+            <h2>Etapas</h2>
+            <a href="E00_Gobierno_Arquitectura_Ecosistema.html">E00 · Gobierno y arquitectura</a>
+            <a href="E01_Base_Datos_PostgreSQL.html">E01 · Base de datos</a>
+            <a href="E02_API_REST_Core.html">E02 · API REST core</a>
+            <a href="E04_Panel_Administrativo_Laravel.html">E04 · Panel administrativo</a>
+            <a href="E08_App_Web_Publica_Base.html">E08 · App Web pública</a>
+            <a href="E12_App_Cliente_React_Native.html">E12 · App Cliente</a>
+            <a href="E20_QA_Testing_Estrés.html">E20 · QA y pruebas</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-link">
+            <h2>Referencias</h2>
+            <a href="R00_Mapa_Mental_Ecosistema.html">R00 · Mapa mental</a>
+            <a href="R01_Matriz_Trazabilidad.html">R01 · Matriz de trazabilidad</a>
+            <a href="R02_Contratos_API.html">R02 · Contratos de API</a>
+            <a href="R06_Playbook_Prompts.html">R06 · Playbook de prompts</a>
+            <a href="R09_Plan_Maestro_Roadmap.html">R09 · Plan maestro</a>
+            <a href="R11_Blueprint_Ingenieria_Extensibilidad.html">R11 · Blueprint de ingeniería</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-contact">
+            <h2>Regla de oro</h2>
+            <p>Si una etapa no aparece en la matriz de trazabilidad (R01), no existe para el resto del equipo.</p>
+            <p><i class="fa fa-shield-alt"></i> Documento vivo: se actualiza, no se elimina.</p>
+            <p><i class="fa fa-users"></i> Equipo Thimpson Express</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-menu">
+      <div class="f-menu">
+        <a href="index.html">Inicio</a>
+        <a href="E00_Gobierno_Arquitectura_Ecosistema.html">Gobierno</a>
+        <a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a>
+        <a href="R02_Contratos_API.html">Contratos</a>
+        <a href="R06_Playbook_Prompts.html">Prompts</a>
+        <a href="R09_Plan_Maestro_Roadmap.html">Roadmap</a>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>&copy; 2026 Servicio Express Thimpson · Corpus documental v2.3.2. Documento vivo: se actualiza, no se elimina.</p>
+    </div>
+  </div>
+</div><!-- /wrapper -->
+
+<a class="back-to-top" href="#" aria-label="Volver arriba"><i class="fa fa-angle-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

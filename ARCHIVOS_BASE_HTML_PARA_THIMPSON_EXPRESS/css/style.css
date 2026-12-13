@@ -1,0 +1,1666 @@
+/* ==========================================================================
+   THIMPSON EXPRESS — Corpus Documental v2.3.2
+   Sistema de diseño unificado inspirado en Builderz
+   Paleta principal: #030f27 (Navy) · #fdbe33 (Amber Gold) · #121518 (Dark)
+                     #ffffff (Canvas) · #f3f6ff (Surface Tint)
+   ========================================================================== */
+
+:root {
+    --bz-navy: #030f27;
+    --bz-navy-mid: #0a1d42;
+    --bz-amber: #fdbe33;
+    --bz-amber-dark: #e0a31b;
+    --bz-amber-soft: #fff9e6;
+    --bz-dark: #121518;
+    --bz-white: #ffffff;
+    --bz-surface: #f3f6ff;
+    --bz-surface-alt: #f8f9fc;
+    --bz-border: #dce3f0;
+    --bz-text: #444b57;
+    --bz-text-muted: #666666;
+    --bz-heading: #030f27;
+    --bz-ok: #15803d;
+    --bz-ok-bg: #f0fdf4;
+    --bz-warn: #b45309;
+    --bz-warn-bg: #fffbeb;
+    --bz-bad: #b91c1c;
+    --bz-bad-bg: #fef2f2;
+    --bz-info: #1d4ed8;
+    --bz-info-bg: #eff6ff;
+    --bz-font: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --bz-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+}
+
+/* ==========================================================================
+   Base & Typography
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    color: var(--bz-text);
+    background: var(--bz-surface);
+    font-family: var(--bz-font);
+    font-weight: 400;
+    font-size: 15.5px;
+    line-height: 1.72;
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--bz-heading);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+a {
+    color: var(--bz-navy);
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+a:hover,
+a:active,
+a:focus {
+    color: var(--bz-amber-dark);
+    outline: none;
+    text-decoration: none;
+}
+
+main a:not(.btn):not(.doc-card-link):not(.pager-btn):not(.nav-pill-link) {
+    color: #0b3b8c;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(253, 190, 51, 0.75);
+}
+
+main a:not(.btn):not(.doc-card-link):not(.pager-btn):not(.nav-pill-link):hover {
+    color: var(--bz-navy);
+    background-color: var(--bz-amber-soft);
+    border-bottom-color: var(--bz-navy);
+}
+
+code {
+    font-family: var(--bz-mono);
+    font-size: 0.87em;
+    background: var(--bz-surface);
+    color: var(--bz-navy);
+    padding: 2px 6px;
+    border: 1px solid var(--bz-border);
+    word-break: break-word;
+}
+
+pre {
+    font-family: var(--bz-mono);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    background: var(--bz-navy);
+    color: #e8eef8;
+    padding: 20px 22px;
+    border-left: 4px solid var(--bz-amber);
+    margin: 16px 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+pre.tree {
+    background: #071633;
+    color: #f1f5f9;
+    line-height: 1.5;
+}
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    background: var(--bz-white);
+    box-shadow: 0 0 35px rgba(3, 15, 39, 0.08);
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+    padding: 10px 18px;
+    font-weight: 700;
+    z-index: 9999;
+}
+
+.skip:focus {
+    left: 12px;
+    top: 12px;
+}
+
+.small {
+    font-size: 0.86rem;
+    color: var(--bz-text-muted);
+}
+
+/* ==========================================================================
+   Top Bar (Builderz Signature Amber Banner)
+   ========================================================================== */
+.top-bar {
+    position: relative;
+    min-height: 88px;
+    background: var(--bz-amber);
+    padding: 10px 0;
+}
+
+@media (min-width: 992px) {
+    .top-bar {
+        padding: 10px 45px;
+    }
+}
+
+.top-bar .logo {
+    padding: 6px 0;
+    text-align: left;
+}
+
+.top-bar .logo a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    border: none;
+}
+
+.top-bar .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+}
+
+.top-bar .logo-title {
+    margin: 0;
+    color: var(--bz-navy);
+    font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.top-bar .logo-sub {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--bz-navy);
+    opacity: 0.82;
+    margin-top: 2px;
+}
+
+.top-bar .top-bar-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.top-bar .top-bar-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(3, 15, 39, 0.25);
+    color: var(--bz-navy);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.top-bar .top-bar-text h3 {
+    margin: 0 0 2px 0;
+    color: var(--bz-navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.top-bar .top-bar-text p {
+    margin: 0;
+    color: var(--bz-navy);
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0.88;
+}
+
+@media (max-width: 991.98px) {
+    .top-bar .logo {
+        text-align: center;
+    }
+    .top-bar .logo a {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Nav Bar (Builderz Framed Navy Navbar + Sticky Behavior)
+   ========================================================================== */
+.nav-bar {
+    position: relative;
+    background: var(--bz-amber);
+    transition: 0.3s;
+    z-index: 990;
+}
+
+@media (min-width: 992px) {
+    .nav-bar {
+        padding: 0 45px;
+    }
+    .nav-bar.nav-sticky {
+        padding: 0;
+    }
+}
+
+.nav-bar .container-fluid {
+    padding: 0;
+}
+
+.nav-bar.nav-sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    max-width: 1600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 16px rgba(3, 15, 39, 0.28);
+    z-index: 999;
+}
+
+.nav-bar .navbar {
+    background: var(--bz-navy) !important;
+    padding: 12px 20px;
+    border-radius: 0;
+}
+
+.nav-bar .navbar-brand {
+    color: var(--bz-amber);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+}
+
+@media (min-width: 992px) {
+    .nav-bar .navbar-brand {
+        display: none;
+    }
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--bz-white);
+    padding: 8px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: none;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .show > .nav-link {
+    color: var(--bz-amber);
+}
+
+.nav-bar .dropdown-menu {
+    margin-top: 0;
+    border: 1px solid var(--bz-border);
+    border-top: 3px solid var(--bz-amber);
+    border-radius: 0;
+    background: var(--bz-white);
+    box-shadow: 0 12px 30px rgba(3, 15, 39, 0.16);
+    padding: 8px 0;
+}
+
+.nav-bar .dropdown-menu.dropdown-stages {
+    min-width: 560px;
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+@media (max-width: 991.98px) {
+    .nav-bar .dropdown-menu.dropdown-stages {
+        min-width: 100%;
+    }
+}
+
+.dropdown-stages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+}
+
+@media (max-width: 767.98px) {
+    .dropdown-stages-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.nav-bar .dropdown-item {
+    font-size: 13px;
+    color: var(--bz-navy);
+    padding: 6px 14px;
+    white-space: normal;
+    line-height: 1.35;
+    border-radius: 0;
+}
+
+.nav-bar .dropdown-item .code-tag {
+    display: inline-block;
+    min-width: 34px;
+    font-family: var(--bz-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--bz-navy);
+    background: var(--bz-amber);
+    padding: 1px 5px;
+    margin-right: 6px;
+    text-align: center;
+}
+
+.nav-bar .dropdown-item:hover,
+.nav-bar .dropdown-item.active {
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+}
+
+.nav-bar .btn-nav {
+    color: var(--bz-white);
+    border: 2px solid var(--bz-white);
+    border-radius: 0;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-bar .btn-nav:hover {
+    color: var(--bz-navy);
+    background: var(--bz-amber);
+    border-color: var(--bz-amber);
+}
+
+/* ==========================================================================
+   Page Header & Index Hero (Builderz Page Header / Hero Aesthetic)
+   ========================================================================== */
+.page-header {
+    position: relative;
+    margin-bottom: 35px;
+    padding: 46px 0 40px;
+    background: var(--bz-amber);
+    color: var(--bz-navy);
+}
+
+.page-header.page-header-hero {
+    background: linear-gradient(135deg, var(--bz-navy) 0%, #09204d 100%);
+    color: var(--bz-white);
+    padding: 58px 0 52px;
+    margin-bottom: 0;
+}
+
+.page-header .kicker {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--bz-navy);
+    opacity: 0.82;
+    margin-bottom: 8px;
+}
+
+.page-header.page-header-hero .kicker {
+    color: var(--bz-amber);
+    opacity: 1;
+}
+
+.page-header h1 {
+    position: relative;
+    color: var(--bz-navy);
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 800;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+}
+
+.page-header h1::after {
+    position: absolute;
+    content: "";
+    width: 90px;
+    height: 3px;
+    left: 0;
+    bottom: 0;
+    background: var(--bz-navy);
+}
+
+.page-header.page-header-hero h1 {
+    color: var(--bz-white);
+}
+
+.page-header.page-header-hero h1::after {
+    background: var(--bz-amber);
+}
+
+.page-header .lead {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--bz-navy);
+    opacity: 0.92;
+    max-width: 900px;
+    margin-bottom: 16px;
+}
+
+.page-header.page-header-hero .lead {
+    color: #dbe6f7;
+    opacity: 1;
+}
+
+.page-header .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.page-header .crumbs a {
+    color: var(--bz-navy);
+    border-bottom: 1px solid rgba(3, 15, 39, 0.35);
+}
+
+.page-header .crumbs a:hover {
+    color: var(--bz-white);
+    border-bottom-color: var(--bz-white);
+}
+
+.page-header .crumbs .sep {
+    opacity: 0.55;
+    padding: 0 2px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 0;
+    background: var(--bz-navy);
+    color: var(--bz-white);
+    letter-spacing: 0.02em;
+}
+
+.badge.info {
+    background: #1d4ed8;
+    color: var(--bz-white);
+}
+
+.badge.warn {
+    background: #9a3412;
+    color: var(--bz-white);
+}
+
+.badge.ok {
+    background: #166534;
+    color: var(--bz-white);
+}
+
+.page-header-hero .badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(253, 190, 51, 0.45);
+    color: var(--bz-amber);
+}
+
+.page-header-hero .badge.ok {
+    background: #166534;
+    border-color: #22c55e;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Index Feature & Fact Bars (Builderz Signature Alternating Strips)
+   ========================================================================== */
+.feature {
+    position: relative;
+    margin-bottom: 0;
+}
+
+.feature .feature-col-dark {
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+}
+
+.feature .feature-col-amber {
+    background: var(--bz-amber);
+    color: var(--bz-navy);
+}
+
+.feature .feature-item {
+    min-height: 155px;
+    padding: 28px 26px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.feature .feature-icon {
+    width: 64px;
+    height: 64px;
+    border: 2px dotted currentColor;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.feature .feature-text h3 {
+    margin: 0 0 6px 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: inherit;
+}
+
+.feature .feature-text p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: inherit;
+    opacity: 0.92;
+}
+
+.fact {
+    position: relative;
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.fact .fact-left {
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+    padding: 28px 30px;
+}
+
+.fact .fact-right {
+    background: var(--bz-amber);
+    color: var(--bz-navy);
+    padding: 28px 30px;
+}
+
+.fact .fact-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.fact .fact-icon {
+    font-size: 32px;
+    opacity: 0.9;
+}
+
+.fact .fact-text h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0;
+    color: inherit;
+    line-height: 1.1;
+}
+
+.fact .fact-text p {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: inherit;
+}
+
+/* ==========================================================================
+   Main Two-Column Document Layout (Builderz .single + .sidebar)
+   ========================================================================== */
+.single {
+    position: relative;
+    padding: 25px 0 45px;
+}
+
+.section-header {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.section-header p {
+    color: var(--bz-amber-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--bz-navy);
+}
+
+/* Document Sections (.block) */
+section.block {
+    background: var(--bz-white);
+    border: 1px solid var(--bz-border);
+    border-top: 3px solid var(--bz-navy);
+    padding: 28px 30px;
+    margin-bottom: 26px;
+}
+
+section.block.hi {
+    border-top: 4px solid var(--bz-amber);
+    background: linear-gradient(180deg, #fffdf7 0%, #ffffff 65px);
+}
+
+section.block > h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--bz-navy);
+    margin: 0 0 18px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--bz-border);
+}
+
+section.block > h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 72px;
+    height: 3px;
+    background: var(--bz-amber);
+}
+
+section.block > h2 .n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 32px;
+    padding: 0 8px;
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+    font-family: var(--bz-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+section.block h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--bz-navy);
+    margin: 22px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--bz-amber);
+}
+
+section.block h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--bz-navy);
+    margin: 14px 0 8px;
+}
+
+section.block p {
+    margin-bottom: 12px;
+}
+
+section.block ul,
+section.block ol {
+    padding-left: 22px;
+    margin-bottom: 14px;
+}
+
+section.block li {
+    margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   KPI Boxes inside sections
+   ========================================================================== */
+.kpi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.kpi .box {
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+    border-top: 3px solid var(--bz-amber);
+    padding: 16px 14px;
+    text-align: center;
+}
+
+.kpi .box .v {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--bz-navy);
+    line-height: 1.2;
+}
+
+.kpi .box .l {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--bz-text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Tables (.table-wrap)
+   ========================================================================== */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 16px 0;
+    border: 1px solid var(--bz-border);
+}
+
+.table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.89rem;
+    margin: 0;
+    background: var(--bz-white);
+}
+
+.table-wrap caption {
+    caption-side: top;
+    background: var(--bz-surface);
+    color: var(--bz-navy);
+    font-weight: 600;
+    border-bottom: 1px solid var(--bz-border);
+}
+
+.table-wrap thead th {
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--bz-amber);
+    white-space: nowrap;
+}
+
+.table-wrap tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--bz-border);
+    vertical-align: top;
+}
+
+.table-wrap tbody tr:nth-child(even) {
+    background: var(--bz-surface-alt);
+}
+
+.table-wrap tbody tr:hover {
+    background: var(--bz-amber-soft);
+}
+
+/* ==========================================================================
+   Callouts & Status Tags
+   ========================================================================== */
+.callout {
+    padding: 14px 18px;
+    margin: 16px 0;
+    border: 1px solid var(--bz-border);
+    border-left: 5px solid var(--bz-navy);
+    background: var(--bz-surface);
+    font-size: 0.93rem;
+}
+
+.callout.rule {
+    border-left-color: var(--bz-amber);
+    background: var(--bz-amber-soft);
+    color: var(--bz-navy);
+}
+
+.callout.info {
+    border-left-color: var(--bz-info);
+    background: var(--bz-info-bg);
+}
+
+.callout.ok {
+    border-left-color: var(--bz-ok);
+    background: var(--bz-ok-bg);
+}
+
+.callout.warn {
+    border-left-color: #d97706;
+    background: var(--bz-warn-bg);
+}
+
+.callout.bad {
+    border-left-color: var(--bz-bad);
+    background: var(--bz-bad-bg);
+}
+
+.pill {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.pill.p1, .pill.p2 { background: #030f27; color: #fdbe33; }
+.pill.p3, .pill.p8 { background: #1e3a8a; color: #ffffff; }
+.pill.p4 { background: #fdbe33; color: #030f27; }
+.pill.p5, .pill.p6, .pill.p7 { background: #121518; color: #fdbe33; }
+.pill.tr { background: #0f294a; color: #fdbe33; }
+
+.tag-bad,
+.tag-warn {
+    display: inline-block;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tag-bad {
+    background: var(--bz-bad-bg);
+    color: var(--bz-bad);
+    border: 1px solid #fca5a5;
+}
+
+.tag-warn {
+    background: var(--bz-warn-bg);
+    color: var(--bz-warn);
+    border: 1px solid #fcd34d;
+}
+
+/* ==========================================================================
+   Grid Cards (.grid / .card)
+   ========================================================================== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.grid .card {
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+    border-top: 3px solid var(--bz-amber);
+    border-radius: 0;
+    padding: 18px 18px 14px;
+}
+
+.grid .card h4 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: var(--bz-navy);
+    border-bottom: 1px solid var(--bz-border);
+    padding-bottom: 6px;
+}
+
+.grid .card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.89rem;
+}
+
+/* ==========================================================================
+   Prompt Boxes (.prompt)
+   ========================================================================== */
+.prompt {
+    margin: 20px 0;
+    border: 1px solid var(--bz-navy);
+    background: var(--bz-white);
+}
+
+.prompt .ph {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bz-navy);
+    color: var(--bz-white);
+    border-bottom: 2px solid var(--bz-amber);
+}
+
+.prompt .ph .id {
+    background: var(--bz-amber);
+    color: var(--bz-navy);
+    font-family: var(--bz-mono);
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 2px 9px;
+}
+
+.prompt .ph .name {
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--bz-white);
+}
+
+.prompt .ph .when {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    font-style: italic;
+}
+
+.prompt .ph .spacer {
+    flex: 1 1 auto;
+}
+
+.prompt .ph button[data-copy] {
+    background: var(--bz-amber);
+    color: var(--bz-navy);
+    border: none;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.prompt .ph button[data-copy]:hover {
+    background: var(--bz-white);
+    color: var(--bz-navy);
+}
+
+.prompt pre {
+    margin: 0;
+    border-left: none;
+    background: #07142b;
+    color: #e2e8f0;
+    max-height: 440px;
+    overflow-y: auto;
+}
+
+/* ==========================================================================
+   Mermaid Diagrams (.diagram)
+   ========================================================================== */
+figure.diagram {
+    margin: 18px 0;
+    padding: 18px;
+    background: var(--bz-white);
+    border: 1px solid var(--bz-border);
+    border-left: 4px solid var(--bz-amber);
+    overflow-x: auto;
+}
+
+figure.diagram pre.mermaid {
+    background: var(--bz-white);
+    color: var(--bz-navy);
+    border-left: none;
+    padding: 8px 0;
+    margin: 0;
+    text-align: center;
+}
+
+figure.diagram figcaption {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--bz-border);
+    font-size: 0.83rem;
+    color: var(--bz-text-muted);
+    font-style: italic;
+}
+
+/* ==========================================================================
+   Index Linklist Cards (.linklist) & Search Bar
+   ========================================================================== */
+.corpus-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 14px;
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+}
+
+.corpus-filter-bar input {
+    flex: 1 1 260px;
+    height: 44px;
+    border: 1px solid var(--bz-border);
+    border-radius: 0;
+    padding: 8px 14px;
+    font-size: 0.92rem;
+    font-family: var(--bz-font);
+}
+
+.corpus-filter-bar input:focus {
+    outline: none;
+    border-color: var(--bz-navy);
+    box-shadow: 0 0 0 2px rgba(253, 190, 51, 0.4);
+}
+
+.corpus-filter-count {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--bz-navy);
+    background: var(--bz-amber);
+    padding: 6px 12px;
+}
+
+.linklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+}
+
+.linklist a {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+    border-left: 4px solid var(--bz-navy);
+    color: var(--bz-navy) !important;
+    font-weight: 600;
+    font-size: 0.91rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.linklist a:hover {
+    background: var(--bz-navy);
+    color: var(--bz-white) !important;
+    border-left-color: var(--bz-amber);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(3, 15, 39, 0.12);
+}
+
+.linklist a .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 28px;
+    background: var(--bz-amber);
+    color: var(--bz-navy);
+    font-family: var(--bz-mono);
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.linklist a .small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--bz-text-muted);
+    margin-top: 3px;
+}
+
+.linklist a:hover .small {
+    color: #cbd5e1;
+}
+
+/* ==========================================================================
+   Sidebar & Table of Contents (Builderz .sidebar)
+   ========================================================================== */
+.sidebar {
+    position: relative;
+    width: 100%;
+}
+
+@media (min-width: 992px) {
+    .sidebar-sticky {
+        position: sticky;
+        top: 82px;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+}
+
+.sidebar .sidebar-widget {
+    background: var(--bz-white);
+    border: 1px solid var(--bz-border);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.sidebar .sidebar-widget .widget-title {
+    position: relative;
+    margin: 0 0 18px 0;
+    padding-bottom: 8px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--bz-navy);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.sidebar .sidebar-widget .widget-title::after {
+    position: absolute;
+    content: "";
+    width: 55px;
+    height: 2.5px;
+    bottom: 0;
+    left: 0;
+    background: var(--bz-amber);
+}
+
+nav.toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav.toc ol li {
+    position: relative;
+    margin-bottom: 7px;
+    padding-left: 16px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+nav.toc ol li::before {
+    position: absolute;
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    color: var(--bz-amber-dark);
+    left: 0;
+    top: 0;
+}
+
+nav.toc ol li a {
+    color: var(--bz-text);
+    display: block;
+    padding: 2px 4px;
+    border-bottom: none;
+}
+
+nav.toc ol li a:hover,
+nav.toc ol li a.active-toc {
+    color: var(--bz-navy);
+    background: var(--bz-amber-soft);
+    font-weight: 600;
+}
+
+.sidebar-quick-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-quick-links li {
+    margin-bottom: 8px;
+    font-size: 0.84rem;
+}
+
+.sidebar-quick-links li a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+    color: var(--bz-navy);
+    font-weight: 500;
+}
+
+.sidebar-quick-links li a:hover {
+    background: var(--bz-navy);
+    color: var(--bz-amber);
+    border-color: var(--bz-navy);
+}
+
+/* ==========================================================================
+   Document Continuity Pager (.doc-pager)
+   ========================================================================== */
+.doc-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 12px;
+    margin: 26px 0 18px;
+}
+
+.doc-pager .pager-btn {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px;
+    background: var(--bz-white);
+    border: 1px solid var(--bz-border);
+    border-bottom: 3px solid var(--bz-amber);
+    color: var(--bz-navy);
+    text-decoration: none;
+}
+
+.doc-pager .pager-btn.pager-center {
+    flex: 0 1 180px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--bz-amber);
+    border-bottom-color: var(--bz-navy);
+    font-weight: 700;
+}
+
+.doc-pager .pager-btn.pager-next {
+    text-align: right;
+    align-items: flex-end;
+}
+
+.doc-pager .pager-btn:hover {
+    background: var(--bz-navy);
+    color: var(--bz-white);
+    border-color: var(--bz-navy);
+}
+
+.doc-pager .pager-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--bz-text-muted);
+    font-weight: 600;
+}
+
+.doc-pager .pager-btn:hover .pager-label {
+    color: var(--bz-amber);
+}
+
+.doc-pager .pager-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Doc Status Bar & Builderz Footer
+   ========================================================================== */
+footer.doc {
+    padding: 14px 18px;
+    background: var(--bz-surface);
+    border: 1px solid var(--bz-border);
+    border-left: 4px solid var(--bz-navy);
+    font-size: 0.84rem;
+    color: var(--bz-text-muted);
+    margin-top: 10px;
+}
+
+.footer {
+    position: relative;
+    margin-top: 30px;
+    padding-top: 55px;
+    background: var(--bz-navy);
+    color: var(--bz-white);
+}
+
+.footer .footer-contact,
+.footer .footer-link {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.footer h2 {
+    position: relative;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--bz-amber);
+}
+
+.footer h2::after {
+    position: absolute;
+    content: "";
+    width: 55px;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background: var(--bz-amber);
+}
+
+.footer .footer-contact p {
+    font-size: 13.5px;
+    color: #dbe6f7;
+    margin-bottom: 8px;
+}
+
+.footer .footer-contact p i {
+    width: 22px;
+    color: var(--bz-amber);
+}
+
+.footer .footer-link a {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    color: #e2e8f0;
+    transition: 0.25s;
+}
+
+.footer .footer-link a::before {
+    position: relative;
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 9px;
+    color: var(--bz-amber);
+}
+
+.footer .footer-link a:hover {
+    color: var(--bz-amber);
+    letter-spacing: 0.5px;
+}
+
+.footer .footer-menu .f-menu {
+    padding: 14px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer .footer-menu .f-menu a {
+    color: #e2e8f0;
+    font-size: 13.5px;
+    margin-right: 14px;
+    padding-right: 14px;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    display: inline-block;
+}
+
+.footer .footer-menu .f-menu a:last-child {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: none;
+}
+
+.footer .footer-menu .f-menu a:hover {
+    color: var(--bz-amber);
+}
+
+.footer .copyright {
+    padding: 20px 15px;
+    font-size: 13px;
+}
+
+.footer .copyright p {
+    margin: 0;
+    color: #cbd5e1;
+}
+
+.footer .copyright p a {
+    color: var(--bz-amber);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Back To Top (Builderz exact square button)
+   ========================================================================== */
+.back-to-top {
+    position: fixed;
+    display: none;
+    background: var(--bz-amber);
+    color: var(--bz-dark);
+    width: 44px;
+    height: 44px;
+    text-align: center;
+    line-height: 44px;
+    font-size: 18px;
+    right: 18px;
+    bottom: 18px;
+    transition: background 0.25s, color 0.25s;
+    z-index: 995;
+    box-shadow: 0 4px 12px rgba(3, 15, 39, 0.25);
+}
+
+.back-to-top:hover {
+    color: var(--bz-amber);
+    background: var(--bz-dark);
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+@media print {
+    .top-bar, .nav-bar, .sidebar, .back-to-top, .doc-pager, .footer, .corpus-filter-bar {
+        display: none !important;
+    }
+    .wrapper {
+        box-shadow: none;
+    }
+    .col-lg-9 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    section.block {
+        break-inside: avoid-page;
+    }
+}
+
+/* ==========================================================================
+   Integración del layout Builderz en el corpus
+   (top bar, hero, sidebar, pager, filtro y footer)
+   ========================================================================== */
+
+/* --- Marca del top bar --- */
+.top-bar .logo-copy {
+    display: block;
+}
+
+.top-bar .logo-title {
+    display: block;
+}
+
+.top-bar .top-bar-item {
+    margin: 6px 0 6px 30px;
+}
+
+@media (max-width: 1199.98px) {
+    .top-bar .top-bar-item {
+        margin-left: 18px;
+    }
+}
+
+/* --- Nav bar --- */
+.navbar-nav .btn-nav {
+    margin: 6px 0;
+}
+
+.nav-bar .navbar-toggler {
+    border-color: rgba(253, 190, 51, 0.6);
+    border-radius: 0;
+    padding: 6px 10px;
+}
+
+.nav-bar .navbar-toggler:focus {
+    box-shadow: 0 0 0 2px rgba(253, 190, 51, 0.45);
+}
+
+/* --- Page header hero --- */
+.page-header.page-header-hero .crumbs {
+    margin: 16px 0 0;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.page-header.page-header-hero .crumbs a {
+    color: #ffffff;
+    border-bottom: 1px solid rgba(253, 190, 51, 0.6);
+}
+
+.page-header.page-header-hero .crumbs a:hover {
+    color: var(--bz-amber);
+    border-bottom-color: var(--bz-amber);
+}
+
+.page-header.page-header-hero .crumbs .sep {
+    color: var(--bz-amber);
+    opacity: 1;
+}
+
+.page-header .lead {
+    max-width: 980px;
+}
+
+/* --- Layout principal --- */
+.single .row > [class*="col-"] {
+    min-width: 0;
+}
+
+main > section.block:last-of-type {
+    margin-bottom: 8px;
+}
+
+main .linklist a {
+    border: 1px solid var(--bz-border);
+    border-left: 4px solid var(--bz-navy);
+}
+
+main .linklist a:hover {
+    border-color: var(--bz-navy);
+    border-left-color: var(--bz-amber);
+}
+
+main .corpus-filter-bar {
+    margin-top: 0;
+}
+
+/* --- Sidebar --- */
+.sidebar .meta-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.84rem;
+}
+
+.sidebar .meta-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--bz-border);
+}
+
+.sidebar .meta-list li:last-child {
+    border-bottom: none;
+}
+
+.sidebar .meta-list li span {
+    color: var(--bz-text-muted);
+}
+
+.sidebar .meta-list li strong {
+    color: var(--bz-navy);
+    font-weight: 700;
+}
+
+.sidebar .meta-list li strong.ok {
+    color: var(--bz-ok);
+}
+
+.sidebar .sidebar-widget .toc ol li:last-child {
+    margin-bottom: 0;
+}
+
+/* --- Pager de continuidad --- */
+.doc-pager .pager-title {
+    display: block;
+}
+
+@media (max-width: 575.98px) {
+    .doc-pager .pager-btn {
+        flex: 1 1 100%;
+        text-align: left;
+        align-items: flex-start;
+    }
+    .doc-pager .pager-btn.pager-next {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+/* --- Filtro del índice --- */
+.corpus-filter-bar input::placeholder {
+    color: #8a93a3;
+}
+
+/* --- Footer Builderz --- */
+.footer .footer-contact p {
+    line-height: 1.6;
+}
+
+.footer .footer-link a {
+    line-height: 1.45;
+}
+
+.footer .footer-menu .f-menu a {
+    margin-bottom: 6px;
+}
+
+@media (max-width: 767.98px) {
+    .footer .copyright {
+        text-align: center;
+    }
+    .footer .footer-menu .f-menu a {
+        border-right: none;
+        padding-right: 0;
+        margin-right: 0;
+        display: block;
+    }
+}
+
+/* --- Pager: extremo izquierdo explícito --- */
+.doc-pager .pager-btn.pager-prev {
+    text-align: left;
+    align-items: flex-start;
+}

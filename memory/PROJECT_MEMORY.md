@@ -1,0 +1,108 @@
+# Memoria del proyecto — Thimpson Express
+
+Última actualización: 2026-12-09
+Estado general: Corpus documental v2.3.2 (auditoría crítica + verificador blindado + guía de inicio OpenCode) completado. Código de aplicación no iniciado.
+
+## Convención de idioma actualizada (v2.3.2)
+- Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua, con notación camelCase (PascalCase para clases).
+- La interfaz y la documentación también en español de Nicaragua.
+- Excepción de compatibilidad: los nombres ya publicados en `schema/model.yaml` y en el corpus v2.3.1 permanecen en inglés hasta que la etapa E01 los migre a español de forma aditiva (expand/contract). Las tablas y columnas NUEVAS se crean directamente en español.
+- Directorios y repositorios existentes NO se recrean; se validan y complementan.
+
+## Hecho
+- Auditoría de consistencia del corpus (2026-12-09): convención de idioma alineada a español de Nicaragua en generador y prompts; reglas de versiones seguras (PHP parcheado contra php2shell, Laravel/stack compatibles) y de orquestación de agentes/skills/plugins de OpenCode reflejadas en `AGENTS.md`, `INICIO_OPENCODE.md` y `PROMPT_OPENCODE.md`.
+- Corpus documental de nivel empresarial (24 etapas + 12 referencias R00–R11 + índice).
+- Sistema de diseño único y generador reproducible (`tools/build_docs.py`).
+- Memoria y convenciones instaladas.
+- v2.2.0 — escaneo estructural profundo (ver detalle en R10).
+- v2.3.0 — modelo de datos unificado (107 tablas).
+- v2.3.1 — auditoría crítica:
+  - Se agregaron `catalog.categories` y `orders.order_status_history`; se eliminó el esquema vacío `geo`.
+  - Se recortó E01 para que no prometa tablas inexistentes; se eliminó el ER estático duplicado.
+  - R11 y EXTENSIBILITY ahora usan `config/extensions.php` y `config/flags.php`.
+  - Se renderizan los 4 grupos ER en Mermaid.
+  - Bloque I en `verify_links.py` + 3 pruebas de regresión en `tests/test_verify_links.py`.
+  - Reporte de auditoría en `reportes/auditoria_critica_v2.3.1.html`.
+
+## Higiene del directorio (2026-12-12)
+- Se eliminaron 23 scripts de una sola vez en la raíz (`add_*.py`, `update_*.py`, `fix_*.py`, `verify_no_hardcoded.py`): tenían rutas absolutas de Windows y su cambio ya estaba aplicado.
+- Se eliminaron `cambio-a-local.md` y `RESUMEN_FINAL.md`: bitácoras de la migración Neon→local, ya superadas, y contenían una credencial de base de datos en claro.
+- Se eliminó `trazas/`: registros de trabajo de la era Neon (abandonada).
+- Se eliminaron los `__pycache__` de `tests/` y `tools/` (regenerables, ya en `.gitignore`).
+- Se movieron a `_archivo/` el `.docx` maestro y el `.vsdx` del boceto de base de datos: el corpus HTML es la fuente vigente.
+- No se tocaron `tools/`, `prompts/`, `schema/`, `memory/`, `adr/`, `docs/`, `reportes/` ni el corpus.
+
+## Reparación de la cadena de generación (2026-12-12)
+- `tools/stage_common.py` no compilaba: faltaba `from ds import table` y sobraba un corchete en `GLOBAL_STACK`. Reparado.
+- Los 72 prompts perdieron su front-matter YAML (lo sustituyó una nota del 2026-12-10). Se reconstruyó el front-matter desde `tools/export_corpus.py` y se conservó el cuerpo de cada pack.
+- `tools/verify_links.py` no aceptaba rutas en subcarpetas (`css/style.css`, `img/favicon.svg`) ni el cargador `js/mermaid-init.js`. Corregido; el verificador da 0 hallazgos.
+- `python -m pytest tests/test_verify_links.py` → 7/7.
+
+## Nota de sincronía (2026-12-10, conservada de los prompts)
+- El corpus HTML usa tema claro editorial (fondo `#fafafa`, radio 0, texto base 18px) y menú pegajoso.
+- Regla: si cambia un HTML, se actualizan su prompt y `PROMPT_OPENCODE.md` en la misma tarea.
+- No regenerar con `tools/build_docs.py` hasta parchear su CSS oscuro (`.linklist`): el tema actual lo aplica `tools/rebuild-corpus-html.js`.
+
+## Resuelto el 2026-12-12
+- Stack único decidido por el dueño: `Laravel 13.45 + PHP 8.5.12` para API, panel administrativo y panel de negocios. Se alinearon `AGENTS.md`, `INICIO_OPENCODE.md`, `PROMPT_OPENCODE.md`, `memory/DECISIONS_LOG.md` y 14 HTML.
+- Web pública: se mantiene Blade + Livewire 4 + Alpine + Tailwind, render en servidor, un solo despliegue. La decisión es reversible porque todos los canales usan `/api/v1`.
+
+## En curso
+- Ninguna etapa de código iniciada.
+
+## Siguiente
+- E00: gobierno, arquitectura y decisiones del ecosistema (usar `P-00-B` de R06).
+
+## Decisiones vigentes
+- Monolito modular (ADR-001).
+- Multi-tenancy con tenant_id + RLS (ADR-002).
+- Una sola API (ADR-003).
+- Laravel 13.45 + PHP 8.5.12 (ADR-004).
+- PHP 8.5.12 + Laravel 13.45 sintaxis moderna (ADR-013).
+- Un solo mapa operativo con actividades en vivo acotadas (ADR-014).
+- Asignación por IA con restricciones duras (ADR-015).
+- Compatibilidad aditiva con tabla users existente (ADR-016).
+- Web pública SSR (ADR-017).
+- Arquitectura de 4 capas por módulo (ADR-018).
+- Extensibilidad por registro + interfaz, sin switch en el núcleo (ADR-019).
+- Evolución aditiva: expand/contract, versionado de eventos y feature flags (ADR-020).
+- Diagramas del corpus en Mermaid/ASCII, sin imágenes (ADR-021).
+
+## Riesgos abiertos
+- Selección de pasarela de pago local (bloquea E19; el punto de extensión ya existe).
+- Disponibilidad de riders en Ocotal.
+- Presupuesto de infraestructura del piloto sin cotización cerrada.
+
+## Preguntas al CEO
+- ¿Se permite pago contra entrega sin límite?
+- ¿Las subastas permiten puja automática (proxy bid) en v1?
+
+## Arranque único para OpenCode (2026-12-12)
+- Se creó `PROMPT_ARRANQUE.md` v1.0.0 con los 14 bloques del playbook R06: rol, base de
+  lectura, contexto, objetivo, alcance, prohibido, fronteras, reglas, pasos, verificación,
+  aceptación, entrega, presupuesto, parada y post-tarea. Incluye el orden de lectura de los
+  11 `.md` de la raíz, la tabla de propagación tema → etapa → fuente y su bitácora.
+- Se reflejó en E00: un bullet en «Qué entra en esta etapa» y `PROMPT_ARRANQUE.md` como
+  artefacto obligatorio. Se editó `tools/stages_a.py` y se regeneró solo ese HTML.
+- No se fusionaron los `.md` de la raíz: tratan temas distintos y E00 los exige separados.
+  La superposición medida entre `INICIO_OPENCODE.md` y `PROMPT_OPENCODE.md` es del 7 %.
+- Para reflejar el cambio en E00 se usó una copia de trabajo; se trajo solo el HTML de E00.
+  Los otros 36 HTML no se tocaron. Esto ya no hace falta: la regeneración es idempotente.
+- Stack único decidido el 2026-12-12: `Laravel 13.45 + PHP 8.5.12`. Se alinearon los `.md`
+  de raíz, `AGENTS.md`, `memory/` y 14 HTML con reemplazo de texto, sin regenerar.
+
+## Regeneración limpia (2026-12-12)
+- Se cerraron los tres bloqueos del generador y se regeneró el corpus completo:
+  1. Nombres legales de E22 corregidos en `tools/render_stage.py` y `tools/stages_g.py`
+     (Ley 787 de Protección de Datos Personales, Ley 822 de Concertación Tributaria,
+     Ley 185 - Código del Trabajo).
+  2. ADRs 018 a 024 escritos en `tools/reference_a.py` según `memory/DECISIONS_LOG.md`.
+     El R04 anterior traía otros ADRs 018 a 024, ya derogados en la línea del 2026-12-08.
+  3. El gate legal de R11 pasó a ser la sección 15 de `tools/reference_r11.py`.
+- Otras incoherencias corregidas: `Livewire 4` en todo el corpus (VERSIONES ya decía 4.4.11),
+  `Tailwind 4` en E08, `docs/index.json` reporta 156 endpoints únicos y 171 filas declaradas
+  (antes decía 171 y `verify_links.py` contaba 156), y R05 ya declara español camelCase en
+  código y base de datos, como ADR-024.
+- `tools/corpus_meta.py`: ADRS sube de 17 a 24 y `ENDPOINTS_INDEX_JSON` queda en 156.
+- Prueba de idempotencia: dos corridas de `build_docs.py` más `rebuild-corpus-html.js` dejan
+  los 37 HTML idénticos por md5.

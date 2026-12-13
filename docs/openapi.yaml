@@ -1,0 +1,5713 @@
+openapi: 3.1.0
+info:
+  title: Servicio Express Thimpson · API v1
+  version: 2.3.2
+  description: Contrato unico del ecosistema. Generado desde schema/model.yaml y los endpoints de las 24 etapas. No editar
+    a mano.
+  x-generated: '2026-12-08'
+servers:
+- url: https://api.thimpson.example/api/v1
+  description: Produccion (Ocotal)
+- url: https://staging-api.thimpson.example/api/v1
+  description: Staging
+- url: http://localhost:8000/api/v1
+  description: Local
+tags:
+- name: E00
+  description: Gobierno, arquitectura y decisiones del ecosistema
+- name: E01
+  description: Base de datos PostgreSQL, multi-tenancy y modelo relacional
+- name: E02
+  description: 'API REST core: dominio, capas y contratos'
+- name: E03
+  description: API Gateway, autenticación y seguridad perimetral
+- name: E04
+  description: 'Panel administrativo Laravel: migración y núcleo operativo'
+- name: E05
+  description: 'Panel administrativo: módulos operativos, despacho y agente de IA'
+- name: E06
+  description: 'Panel de negocios Laravel: núcleo multi-tenant'
+- name: E07
+  description: 'Panel de negocios: inventario avanzado, promociones y reportes'
+- name: E08
+  description: 'App Web Pública: base, SEO, accesibilidad y suscripción'
+- name: E09
+  description: 'App Web Pública: marketplace y checkout con delivery obligatorio'
+- name: E10
+  description: 'App Web Pública: subastas, pujas y republicación'
+- name: E11
+  description: 'App Web Pública: CMS programable y formularios inteligentes'
+- name: E12
+  description: 'App Cliente React Native: paridad móvil y experiencia de pedido'
+- name: E13
+  description: 'App Conductor React Native: carga de trabajo y ganancias'
+- name: E14
+  description: 'App Negocios React Native: gestión móvil del negocio'
+- name: E15
+  description: 'Chatbot web con IA: captación y creación de solicitudes'
+- name: E16
+  description: 'Chatbot WhatsApp Cloud API: mismo cerebro, otro canal'
+- name: E17
+  description: 'Motor de asignación logística: geografía, capacidad y equidad'
+- name: E18
+  description: Tiempo real, colas y notificaciones
+- name: E19
+  description: Planes, suscripciones y facturación
+- name: E20
+  description: QA, testing y pruebas de estrés
+- name: E21
+  description: CI/CD, DevOps y observabilidad
+- name: E22
+  description: Seguridad, privacidad y cumplimiento
+- name: E23
+  description: Operación, piloto y lanzamiento en Ocotal
+components:
+  securitySchemes:
+    sanctum:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum personal access token
+  schemas:
+    Addresse:
+      type: object
+      description: Direcciones guardadas del cliente
+      x-table: orders.addresses
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - user_id
+      - label
+      - line1
+      - reference
+      - municipality_id
+      - lat
+      - lng
+      - geom
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        user_id:
+          type: integer
+          format: int64
+        label:
+          type: string
+        line1:
+          type: string
+        reference:
+          type: string
+        municipality_id:
+          type: integer
+          format: int64
+        lat:
+          type: string
+        lng:
+          type: string
+        geom:
+          type: object
+          description: GeoJSON Point (SRID 4326)
+    Auction:
+      type: object
+      description: Subasta y su estado
+      x-table: auction.auctions
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - lot_id
+      - status
+      - base_cents
+      - min_increment_cents
+      - starts_at
+      - ends_at
+      - currency
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        lot_id:
+          type: integer
+          format: int64
+        status:
+          type: string
+          enum:
+          - draft
+          - scheduled
+          - active
+          - closed
+          - settled
+          - cancelled
+          - rejected
+        base_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        min_increment_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+          default: 1000
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        currency:
+          type: string
+          default: NIO
+    AuctionBid:
+      type: object
+      description: Pujas inmutables
+      x-table: auction.auction_bids
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - auction_id
+      - bidder_id
+      - amount_cents
+      - currency
+      - status
+      - placed_at
+      - withdrawn_at
+      - withdraw_reason
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        auction_id:
+          type: integer
+          format: int64
+        bidder_id:
+          type: integer
+          format: int64
+        amount_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        currency:
+          type: string
+          default: NIO
+        status:
+          type: string
+          enum:
+          - active
+          - winning
+          - outbid
+          - withdrawn
+          - rejected
+        placed_at:
+          type: string
+          format: date-time
+          default: now()
+        withdrawn_at:
+          type: string
+          format: date-time
+        withdraw_reason:
+          type: string
+    AuctionLot:
+      type: object
+      description: Articulo subastado y su evidencia
+      x-table: auction.auction_lots
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - seller_id
+      - title
+      - description
+      - category
+      - condition
+      - photos
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        seller_id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        condition:
+          type: string
+        photos:
+          type: object
+          default: '[]'
+    Businesse:
+      type: object
+      description: Negocio afiliado
+      x-table: business.businesses
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - legal_name
+      - trade_name
+      - ruc
+      - slug
+      - status
+      - plan_id
+      - email
+      - phone_e164
+      - logo_path
+      - rating_avg
+      - approved_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        legal_name:
+          type: string
+        trade_name:
+          type: string
+        ruc:
+          type: string
+        slug:
+          type: string
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - in_review
+          - approved
+          - rejected
+          - suspended
+        plan_id:
+          type: integer
+          format: int64
+        email:
+          type: string
+        phone_e164:
+          type: string
+        logo_path:
+          type: string
+        rating_avg:
+          type: string
+          default: 0
+        approved_at:
+          type: string
+          format: date-time
+    Cart:
+      type: object
+      description: Carrito de compra del marketplace
+      x-table: orders.carts
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - user_id
+      - session_token
+      - business_id
+      - expires_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        user_id:
+          type: integer
+          format: int64
+        session_token:
+          type: string
+        business_id:
+          type: integer
+          format: int64
+        expires_at:
+          type: string
+          format: date-time
+    CartItem:
+      type: object
+      description: Lineas del carrito
+      x-table: orders.cart_items
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - cart_id
+      - variant_id
+      - quantity
+      - unit_price_cents
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        cart_id:
+          type: integer
+          format: int64
+        variant_id:
+          type: integer
+          format: int64
+        quantity:
+          type: integer
+          format: int32
+          default: 1
+        unit_price_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+    ChatMessage:
+      type: object
+      description: Mensajes y metadatos de la conversacion
+      x-table: chat.chat_messages
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - session_id
+      - role
+      - content
+      - tokens_in
+      - tokens_out
+      - tool_used
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        session_id:
+          type: integer
+          format: int64
+        role:
+          type: string
+        content:
+          type: string
+        tokens_in:
+          type: integer
+          format: int32
+        tokens_out:
+          type: integer
+          format: int32
+        tool_used:
+          type: string
+    ChatSession:
+      type: object
+      description: Sesion de conversacion por canal
+      x-table: chat.chat_sessions
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - channel
+      - user_id
+      - external_id
+      - status
+      - assigned_to
+      - closed_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        channel:
+          type: string
+        user_id:
+          type: integer
+          format: int64
+        external_id:
+          type: string
+        status:
+          type: string
+          default: open
+        assigned_to:
+          type: integer
+          format: int64
+        closed_at:
+          type: string
+          format: date-time
+    CmsPage:
+      type: object
+      description: Paginas y metadatos SEO
+      x-table: cms.cms_pages
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - slug
+      - title
+      - meta_description
+      - status
+      - published_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        slug:
+          type: string
+        title:
+          type: string
+        meta_description:
+          type: string
+        status:
+          type: string
+          enum: &id001
+          - draft
+          - scheduled
+          - published
+          - archived
+        published_at:
+          type: string
+          format: date-time
+    DispatchOffer:
+      type: object
+      description: Ofertas emitidas al rider
+      x-table: dispatch.dispatch_offers
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - order_id
+      - rider_id
+      - status
+      - score
+      - offered_at
+      - expires_at
+      - responded_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        order_id:
+          type: integer
+          format: int64
+        rider_id:
+          type: integer
+          format: int64
+        status:
+          type: string
+          enum:
+          - offered
+          - accepted
+          - rejected
+          - expired
+          - cancelled
+        score:
+          type: string
+        offered_at:
+          type: string
+          format: date-time
+          default: now()
+        expires_at:
+          type: string
+          format: date-time
+        responded_at:
+          type: string
+          format: date-time
+    ErrorEnvelope:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          - request_id
+          properties:
+            code:
+              type: string
+              enum:
+              - UNAUTHENTICATED
+              - FORBIDDEN
+              - NOT_FOUND
+              - VALIDATION_FAILED
+              - CONFLICT
+              - RATE_LIMITED
+              - IDEMPOTENCY_REPLAY
+              - INTERNAL_ERROR
+            message:
+              type: string
+            details:
+              type: object
+            request_id:
+              type: string
+    FormSubmission:
+      type: object
+      description: Envios de formularios
+      x-table: cms.form_submissions
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - template_id
+      - status
+      - source
+      - ip_hash
+      - assigned_to
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        template_id:
+          type: integer
+          format: int64
+        status:
+          type: string
+          default: received
+        source:
+          type: string
+        ip_hash:
+          type: string
+        assigned_to:
+          type: integer
+          format: int64
+    FormTemplate:
+      type: object
+      description: Plantilla de formulario
+      x-table: cms.form_templates
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - slug
+      - name
+      - version
+      - status
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        slug:
+          type: string
+        name:
+          type: string
+        version:
+          type: integer
+          format: int32
+          default: 1
+        status:
+          type: string
+          enum: *id001
+    Invoice:
+      type: object
+      description: Documento fiscal
+      x-table: billing.invoices
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - deleted_at
+      - business_id
+      - series
+      - number
+      - status
+      - subtotal_cents
+      - tax_cents
+      - total_cents
+      - issued_at
+      - due_at
+      - paid_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        deleted_at:
+          type: string
+          format: date-time
+        business_id:
+          type: integer
+          format: int64
+        series:
+          type: string
+        number:
+          type: string
+        status:
+          type: string
+          enum:
+          - draft
+          - issued
+          - paid
+          - void
+          - overdue
+        subtotal_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        tax_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        total_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        issued_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+        paid_at:
+          type: string
+          format: date-time
+    Notification:
+      type: object
+      description: Notificaciones generadas
+      x-table: notifications.notifications
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - user_id
+      - type
+      - channel
+      - status
+      - payload
+      - read_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        user_id:
+          type: integer
+          format: int64
+        type:
+          type: string
+        channel:
+          type: string
+        status:
+          type: string
+          enum:
+          - queued
+          - sent
+          - delivered
+          - failed
+          - read
+        payload:
+          type: object
+          default: '{}'
+        read_at:
+          type: string
+          format: date-time
+    Order:
+      type: object
+      description: Solicitud de servicio o pedido
+      x-table: orders.orders
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - customer_id
+      - business_id
+      - service_type
+      - status
+      - origin_address_id
+      - destination_address_id
+      - vehicle_type
+      - passengers
+      - notes
+      - price_cents
+      - tip_cents
+      - currency
+      - scheduled_at
+      - accepted_at
+      - picked_up_at
+      - delivered_at
+      - cancelled_at
+      - cancellation_reason
+      - rating
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        customer_id:
+          type: integer
+          format: int64
+        business_id:
+          type: integer
+          format: int64
+        service_type:
+          type: string
+          enum:
+          - mandado
+          - delivery
+          - encomienda
+          - viaje_expreso
+          - transporte
+          - acarreo
+          - mudanza
+        status:
+          type: string
+          enum:
+          - draft
+          - quoted
+          - pending
+          - assigned
+          - accepted
+          - picked_up
+          - in_transit
+          - delivered
+          - cancelled
+          - failed
+          - refunded
+        origin_address_id:
+          type: integer
+          format: int64
+        destination_address_id:
+          type: integer
+          format: int64
+        vehicle_type:
+          type: string
+          enum:
+          - moto
+          - auto
+          - camioneta
+          - camion
+          - furgon
+        passengers:
+          type: integer
+          format: int32
+        notes:
+          type: string
+        price_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+          default: 0
+        tip_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+          default: 0
+        currency:
+          type: string
+          default: NIO
+        scheduled_at:
+          type: string
+          format: date-time
+        accepted_at:
+          type: string
+          format: date-time
+        picked_up_at:
+          type: string
+          format: date-time
+        delivered_at:
+          type: string
+          format: date-time
+        cancelled_at:
+          type: string
+          format: date-time
+        cancellation_reason:
+          type: string
+        rating:
+          type: integer
+          format: int32
+    OrderItem:
+      type: object
+      description: Lineas del pedido con precio congelado
+      x-table: orders.order_items
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - order_id
+      - variant_id
+      - name
+      - quantity
+      - unit_price_cents
+      - total_cents
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        order_id:
+          type: integer
+          format: int64
+        variant_id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        quantity:
+          type: integer
+          format: int32
+        unit_price_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        total_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+    OrderStop:
+      type: object
+      description: Paradas origen/destino de la orden
+      x-table: orders.order_stops
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - order_id
+      - sequence
+      - kind
+      - address_id
+      - geom
+      - notes
+      - completed_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        order_id:
+          type: integer
+          format: int64
+        sequence:
+          type: integer
+          format: int32
+        kind:
+          type: string
+        address_id:
+          type: integer
+          format: int64
+        geom:
+          type: object
+          description: GeoJSON Point (SRID 4326)
+        notes:
+          type: string
+        completed_at:
+          type: string
+          format: date-time
+    Payment:
+      type: object
+      description: Pagos y estados del pedido
+      x-table: orders.payments
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - order_id
+      - provider
+      - external_reference
+      - status
+      - amount_cents
+      - currency
+      - captured_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        order_id:
+          type: integer
+          format: int64
+        provider:
+          type: string
+        external_reference:
+          type: string
+        status:
+          type: string
+          enum:
+          - pending
+          - authorized
+          - captured
+          - failed
+          - refunded
+          - chargeback
+        amount_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        currency:
+          type: string
+          default: NIO
+        captured_at:
+          type: string
+          format: date-time
+    Plan:
+      type: object
+      description: Planes Free, Pro, Premium y Gold
+      x-table: billing.plans
+      required:
+      - uuid
+      - created_at
+      - updated_at
+      - code
+      - name
+      - price_cents
+      - currency
+      - interval
+      - active
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        code:
+          type: string
+        name:
+          type: string
+        price_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+          default: 0
+        currency:
+          type: string
+          default: NIO
+        interval:
+          type: string
+          default: monthly
+        active:
+          type: boolean
+          default: true
+    Product:
+      type: object
+      description: Producto del marketplace
+      x-table: catalog.products
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - business_id
+      - category_id
+      - name
+      - slug
+      - sku
+      - description
+      - price_cents
+      - currency
+      - stock
+      - status
+      - images
+      - search_vector
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        business_id:
+          type: integer
+          format: int64
+        category_id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        slug:
+          type: string
+        sku:
+          type: string
+        description:
+          type: string
+        price_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        currency:
+          type: string
+          default: NIO
+        stock:
+          type: integer
+          format: int32
+          default: 0
+        status:
+          type: string
+          default: active
+        images:
+          type: object
+          default: '[]'
+        search_vector:
+          type: string
+    ProductVariant:
+      type: object
+      description: Variantes y precios
+      x-table: catalog.product_variants
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - product_id
+      - sku
+      - name
+      - price_cents
+      - attributes
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        product_id:
+          type: integer
+          format: int64
+        sku:
+          type: string
+        name:
+          type: string
+        price_cents:
+          type: integer
+          format: int64
+          description: Monto en centavos de NIO
+        attributes:
+          type: object
+          default: '{}'
+    Review:
+      type: object
+      description: Resenas verificadas
+      x-table: orders.reviews
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - order_id
+      - author_id
+      - subject_id
+      - rating
+      - comment
+      - status
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        order_id:
+          type: integer
+          format: int64
+        author_id:
+          type: integer
+          format: int64
+        subject_id:
+          type: integer
+          format: int64
+        rating:
+          type: integer
+          format: int32
+        comment:
+          type: string
+        status:
+          type: string
+          default: published
+    RiderLocation:
+      type: object
+      description: Ultima posicion y traza del rider
+      x-table: fleet.rider_locations
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - rider_id
+      - order_id
+      - lat
+      - lng
+      - geom
+      - accuracy_m
+      - speed_mps
+      - heading_deg
+      - battery_pct
+      - recorded_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        rider_id:
+          type: integer
+          format: int64
+        order_id:
+          type: integer
+          format: int64
+        lat:
+          type: string
+        lng:
+          type: string
+        geom:
+          type: object
+          description: GeoJSON Point (SRID 4326)
+        accuracy_m:
+          type: string
+        speed_mps:
+          type: string
+        heading_deg:
+          type: integer
+          format: int32
+        battery_pct:
+          type: integer
+          format: int32
+        recorded_at:
+          type: string
+          format: date-time
+          default: now()
+    Subscription:
+      type: object
+      description: Suscripcion del negocio
+      x-table: billing.subscriptions
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - business_id
+      - plan_id
+      - status
+      - current_period_start
+      - current_period_end
+      - cancelled_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        business_id:
+          type: integer
+          format: int64
+        plan_id:
+          type: integer
+          format: int64
+        status:
+          type: string
+          enum:
+          - trialing
+          - active
+          - past_due
+          - cancelled
+          - suspended
+        current_period_start:
+          type: string
+          format: date-time
+        current_period_end:
+          type: string
+          format: date-time
+        cancelled_at:
+          type: string
+          format: date-time
+    SuccessEnvelope:
+      type: object
+      required:
+      - data
+      - request_id
+      properties:
+        data: {}
+        meta:
+          type: object
+          properties:
+            cursor:
+              type: string
+            per_page:
+              type: integer
+              maximum: 100
+            total:
+              type: integer
+        links:
+          type: object
+          properties:
+            self:
+              type: string
+              format: uri
+            next:
+              type: string
+              format: uri
+            prev:
+              type: string
+              format: uri
+        request_id:
+          type: string
+          example: req_01J8Z8Q9K2
+    User:
+      type: object
+      description: Identidad unica para clientes, riders, negocios y staff
+      x-table: core.users
+      required:
+      - uuid
+      - tenant_id
+      - created_at
+      - updated_at
+      - deleted_at
+      - email
+      - phone_e164
+      - password_hash
+      - status
+      - locale
+      - timezone
+      - legacy_user_id
+      - email_verified_at
+      - phone_verified_at
+      - last_login_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          default: now()
+        updated_at:
+          type: string
+          format: date-time
+          default: now()
+        deleted_at:
+          type: string
+          format: date-time
+        email:
+          type: string
+        phone_e164:
+          type: string
+        password_hash:
+          type: string
+        status:
+          type: string
+          enum:
+          - pending
+          - active
+          - suspended
+          - blocked
+          - deleted
+        locale:
+          type: string
+          default: es-NI
+        timezone:
+          type: string
+          default: America/Managua
+        legacy_user_id:
+          type: integer
+          format: int64
+        email_verified_at:
+          type: string
+          format: date-time
+        phone_verified_at:
+          type: string
+          format: date-time
+        last_login_at:
+          type: string
+          format: date-time
+paths:
+  /api/v1/admin/ai/audit:
+    get:
+      tags:
+      - E05
+      summary: Auditoría del agente
+      operationId: e05_get_api_v1_admin_ai_audit
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/ai/tasks:
+    post:
+      tags:
+      - E05
+      summary: Solicitar tarea al agente
+      operationId: e05_post_api_v1_admin_ai_tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/audit:
+    get:
+      tags:
+      - E04
+      summary: Consulta de auditoría
+      operationId: e04_get_api_v1_admin_audit
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/billing/overview:
+    get:
+      tags:
+      - E19
+      summary: Ingresos y cobros
+      operationId: e19_get_api_v1_admin_billing_overview
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/billing/reconciliation:
+    get:
+      tags:
+      - E19
+      summary: Conciliación
+      operationId: e19_get_api_v1_admin_billing_reconciliation
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/businesses:
+    get:
+      tags:
+      - E04
+      summary: Negocios y estado de aprobación
+      operationId: e04_get_api_v1_admin_businesses
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/chat/metrics:
+    get:
+      tags:
+      - E15
+      summary: Métricas del embudo
+      operationId: e15_get_api_v1_admin_chat_metrics
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/cms/blocks:
+    post:
+      tags:
+      - E11
+      summary: Crear bloque
+      operationId: e11_post_api_v1_admin_cms_blocks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/cms/blocks/{id}:
+    put:
+      tags:
+      - E11
+      summary: Editar bloque
+      operationId: e11_put_api_v1_admin_cms_blocks_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/cms/blocks/{id}/preview:
+    post:
+      tags:
+      - E11
+      summary: Generar vista previa
+      operationId: e11_post_api_v1_admin_cms_blocks_id_preview
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/cms/blocks/{id}/schedule:
+    post:
+      tags:
+      - E11
+      summary: Programar vigencia
+      operationId: e11_post_api_v1_admin_cms_blocks_id_schedule
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/conversations:
+    get:
+      tags:
+      - E05
+      summary: Bandeja unificada
+      operationId: e05_get_api_v1_admin_conversations
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/conversations/{id}/handoff:
+    post:
+      tags:
+      - E05
+      summary: Tomar conversación
+      operationId: e05_post_api_v1_admin_conversations_id_handoff
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/dashboard:
+    get:
+      tags:
+      - E04
+      summary: KPIs y series del día
+      operationId: e04_get_api_v1_admin_dashboard
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/dispatch/metrics:
+    get:
+      tags:
+      - E17
+      summary: Métricas del motor
+      operationId: e17_get_api_v1_admin_dispatch_metrics
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/dispatch/rules:
+    post:
+      tags:
+      - E17
+      summary: Actualizar pesos
+      operationId: e17_post_api_v1_admin_dispatch_rules
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/forms/submissions:
+    get:
+      tags:
+      - E11
+      summary: Bandeja de envíos
+      operationId: e11_get_api_v1_admin_forms_submissions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/map/rider/{id}/trail:
+    get:
+      tags:
+      - E04
+      summary: Traza reciente de un rider (bajo demanda)
+      operationId: e04_get_api_v1_admin_map_rider_id_trail
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v1/admin/map/state:
+    get:
+      tags:
+      - E04
+      summary: Estado del mapa en vivo (riders, órdenes activas, zonas, incidentes)
+      operationId: e04_get_api_v1_admin_map_state
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/metrics/overview:
+    get:
+      tags:
+      - E02
+      summary: KPIs del panel
+      operationId: e02_get_api_v1_admin_metrics_overview
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/notifications/metrics:
+    get:
+      tags:
+      - E18
+      summary: Métricas de entrega
+      operationId: e18_get_api_v1_admin_notifications_metrics
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/notifications/replay:
+    post:
+      tags:
+      - E18
+      summary: Reenviar notificación
+      operationId: e18_post_api_v1_admin_notifications_replay
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/ops/board:
+    get:
+      tags:
+      - E05
+      summary: Órdenes activas por estado
+      operationId: e05_get_api_v1_admin_ops_board
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/ops/deployments:
+    post:
+      tags:
+      - E21
+      summary: Registrar despliegue
+      operationId: e21_post_api_v1_admin_ops_deployments
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/ops/riders:
+    get:
+      tags:
+      - E05
+      summary: Riders con posición y carga
+      operationId: e05_get_api_v1_admin_ops_riders
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/orders/{id}/assign:
+    post:
+      tags:
+      - E05
+      summary: Asignación manual
+      operationId: e05_post_api_v1_admin_orders_id_assign
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/orders/{id}/incidents:
+    post:
+      tags:
+      - E05
+      summary: Registrar incidencia
+      operationId: e05_post_api_v1_admin_orders_id_incidents
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/orders/{id}/reassign:
+    post:
+      tags:
+      - E05
+      summary: Reasignación con motivo
+      operationId: e05_post_api_v1_admin_orders_id_reassign
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/requests:
+    get:
+      tags:
+      - E04
+      summary: Solicitudes entrantes
+      operationId: e04_get_api_v1_admin_requests
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/riders:
+    get:
+      tags:
+      - E04
+      summary: Riders, documentos y estado
+      operationId: e04_get_api_v1_admin_riders
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/security/access-logs:
+    get:
+      tags:
+      - E03
+      summary: Consulta de accesos
+      operationId: e03_get_api_v1_admin_security_access_logs
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/security/audit-report:
+    get:
+      tags:
+      - E22
+      summary: Informe de cumplimiento
+      operationId: e22_get_api_v1_admin_security_audit_report
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/security/incidents:
+    get:
+      tags:
+      - E22
+      summary: Incidentes
+      operationId: e22_get_api_v1_admin_security_incidents
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+    post:
+      tags:
+      - E22
+      summary: Registrar incidente
+      operationId: e22_post_api_v1_admin_security_incidents
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/security/revoke-all:
+    post:
+      tags:
+      - E03
+      summary: Revocación masiva
+      operationId: e03_post_api_v1_admin_security_revoke_all
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/services/{id}/price:
+    put:
+      tags:
+      - E04
+      summary: Precio manual de servicio
+      operationId: e04_put_api_v1_admin_services_id_price
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/users:
+    get:
+      tags:
+      - E04
+      summary: Listado de usuarios con filtros
+      operationId: e04_get_api_v1_admin_users
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+    post:
+      tags:
+      - E04
+      summary: Alta de usuario staff
+      operationId: e04_post_api_v1_admin_users
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/users/{id}:
+    patch:
+      tags:
+      - E04
+      summary: Edición con auditoría
+      operationId: e04_patch_api_v1_admin_users_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/admin/whatsapp/deliveries:
+    get:
+      tags:
+      - E16
+      summary: Entregas y errores
+      operationId: e16_get_api_v1_admin_whatsapp_deliveries
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/admin/whatsapp/templates:
+    get:
+      tags:
+      - E16
+      summary: Estado de plantillas
+      operationId: e16_get_api_v1_admin_whatsapp_templates
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/auctions:
+    get:
+      tags:
+      - E02
+      summary: Subastas activas
+      operationId: e02_get_api_v1_auctions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+  /api/v1/auctions/{id}/bids:
+    post:
+      tags:
+      - E02
+      - E12
+      summary: Registrar puja
+      operationId: e02_post_api_v1_auctions_id_bids
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/login:
+    post:
+      tags:
+      - E02
+      - E14
+      summary: Autenticación de apps y paneles
+      operationId: e02_post_api_v1_auth_login
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/logout:
+    post:
+      tags:
+      - E02
+      summary: Revocar token actual
+      operationId: e02_post_api_v1_auth_logout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/otp/request:
+    post:
+      tags:
+      - E03
+      summary: Solicitar código
+      operationId: e03_post_api_v1_auth_otp_request
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/otp/verify:
+    post:
+      tags:
+      - E03
+      summary: Verificar código
+      operationId: e03_post_api_v1_auth_otp_verify
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/password/forgot:
+    post:
+      tags:
+      - E03
+      summary: Recuperación
+      operationId: e03_post_api_v1_auth_password_forgot
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/password/reset:
+    post:
+      tags:
+      - E03
+      summary: Nueva contraseña
+      operationId: e03_post_api_v1_auth_password_reset
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/refresh:
+    post:
+      tags:
+      - E02
+      summary: Renovar token
+      operationId: e02_post_api_v1_auth_refresh
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/register:
+    post:
+      tags:
+      - E03
+      summary: Registro de cliente
+      operationId: e03_post_api_v1_auth_register
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/auth/sessions:
+    get:
+      tags:
+      - E03
+      summary: Sesiones activas
+      operationId: e03_get_api_v1_auth_sessions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/auth/sessions/{id}:
+    delete:
+      tags:
+      - E03
+      summary: Cerrar sesión remota
+      operationId: e03_delete_api_v1_auth_sessions_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v1/billing/plans:
+    get:
+      tags:
+      - E19
+      summary: Planes disponibles
+      operationId: e19_get_api_v1_billing_plans
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+  /api/v1/broadcasting/auth:
+    get:
+      tags:
+      - E18
+      summary: Autorización de canal
+      operationId: e18_get_api_v1_broadcasting_auth
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/application:
+    get:
+      tags:
+      - E06
+      summary: Estado de la solicitud
+      operationId: e06_get_api_v1_business_application
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/apply:
+    post:
+      tags:
+      - E06
+      summary: Solicitud de afiliación
+      operationId: e06_post_api_v1_business_apply
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/branches:
+    get:
+      tags:
+      - E07
+      summary: Sucursales
+      operationId: e07_get_api_v1_business_branches
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/branches/{id}/transfer:
+    post:
+      tags:
+      - E07
+      summary: Traspaso entre sucursales
+      operationId: e07_post_api_v1_business_branches_id_transfer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/documents:
+    post:
+      tags:
+      - E06
+      summary: Cargar documentos
+      operationId: e06_post_api_v1_business_documents
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/inventory:
+    get:
+      tags:
+      - E07
+      summary: Stock por variante y sucursal
+      operationId: e07_get_api_v1_business_inventory
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/inventory/alerts:
+    get:
+      tags:
+      - E07
+      summary: Alertas de mínimo
+      operationId: e07_get_api_v1_business_inventory_alerts
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/inventory/movements:
+    post:
+      tags:
+      - E07
+      - E14
+      summary: Registrar movimiento
+      operationId: e07_post_api_v1_business_inventory_movements
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/invoices:
+    get:
+      tags:
+      - E19
+      summary: Facturas del negocio
+      operationId: e19_get_api_v1_business_invoices
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/me:
+    get:
+      tags:
+      - E06
+      summary: Perfil del negocio
+      operationId: e06_get_api_v1_business_me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+    patch:
+      tags:
+      - E06
+      summary: Editar perfil público
+      operationId: e06_patch_api_v1_business_me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/members:
+    post:
+      tags:
+      - E06
+      summary: Invitar miembro
+      operationId: e06_post_api_v1_business_members
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/metrics/today:
+    get:
+      tags:
+      - E14
+      summary: Métricas del día
+      operationId: e14_get_api_v1_business_metrics_today
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/orders:
+    get:
+      tags:
+      - E06
+      - E14
+      summary: Pedidos recibidos
+      operationId: e06_get_api_v1_business_orders
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/orders/{id}/accept:
+    post:
+      tags:
+      - E06
+      - E14
+      summary: Aceptar pedido
+      operationId: e06_post_api_v1_business_orders_id_accept
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/orders/{id}/reject:
+    post:
+      tags:
+      - E06
+      summary: Rechazar con motivo
+      operationId: e06_post_api_v1_business_orders_id_reject
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/products:
+    get:
+      tags:
+      - E06
+      - E14
+      summary: Catálogo propio
+      operationId: e06_get_api_v1_business_products
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+    post:
+      tags:
+      - E06
+      - E14
+      summary: Crear producto
+      operationId: e06_post_api_v1_business_products
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/products/{id}:
+    patch:
+      tags:
+      - E06
+      summary: Editar producto
+      operationId: e06_patch_api_v1_business_products_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/promotions:
+    get:
+      tags:
+      - E07
+      summary: Promociones vigentes
+      operationId: e07_get_api_v1_business_promotions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+    post:
+      tags:
+      - E07
+      summary: Crear promoción
+      operationId: e07_post_api_v1_business_promotions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/reports/export:
+    post:
+      tags:
+      - E07
+      summary: Exportación asíncrona
+      operationId: e07_post_api_v1_business_reports_export
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/reports/sales:
+    get:
+      tags:
+      - E07
+      summary: Reporte de ventas
+      operationId: e07_get_api_v1_business_reports_sales
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/subscription:
+    get:
+      tags:
+      - E19
+      summary: Suscripción actual
+      operationId: e19_get_api_v1_business_subscription
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/business/subscription/cancel:
+    post:
+      tags:
+      - E19
+      summary: Cancelación
+      operationId: e19_post_api_v1_business_subscription_cancel
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/business/subscription/upgrade:
+    post:
+      tags:
+      - E19
+      summary: Upgrade de plan
+      operationId: e19_post_api_v1_business_subscription_upgrade
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/businesses/{id}/catalog:
+    get:
+      tags:
+      - E02
+      summary: Catálogo público de negocio
+      operationId: e02_get_api_v1_businesses_id_catalog
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v1/businesses/{id}/products:
+    post:
+      tags:
+      - E02
+      summary: Crear producto
+      operationId: e02_post_api_v1_businesses_id_products
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/chat/sessions:
+    post:
+      tags:
+      - E15
+      summary: Iniciar conversación
+      operationId: e15_post_api_v1_chat_sessions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/chat/sessions/{id}/handoff:
+    post:
+      tags:
+      - E15
+      summary: Escalar a humano
+      operationId: e15_post_api_v1_chat_sessions_id_handoff
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/chat/sessions/{id}/messages:
+    post:
+      tags:
+      - E15
+      summary: Enviar mensaje
+      operationId: e15_post_api_v1_chat_sessions_id_messages
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/chat/sessions/{id}/order:
+    post:
+      tags:
+      - E15
+      summary: Crear solicitud desde el chat
+      operationId: e15_post_api_v1_chat_sessions_id_order
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/chat/sessions/{id}/stream:
+    get:
+      tags:
+      - E15
+      summary: Streaming de respuesta
+      operationId: e15_get_api_v1_chat_sessions_id_stream
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v1/chat/whatsapp/send:
+    post:
+      tags:
+      - E16
+      summary: Envío interno (pruebas)
+      operationId: e16_post_api_v1_chat_whatsapp_send
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/cms/blocks:
+    get:
+      tags:
+      - E02
+      - E11
+      summary: Bloques vigentes por fecha
+      operationId: e02_get_api_v1_cms_blocks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+  /api/v1/cms/forms/{slug}:
+    get:
+      tags:
+      - E11
+      summary: Esquema del formulario
+      operationId: e11_get_api_v1_cms_forms_slug
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v1/devices:
+    post:
+      tags:
+      - E12
+      - E14
+      - E18
+      summary: Registrar push token
+      operationId: e12_post_api_v1_devices
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/dispatch/orders/{id}/assign:
+    post:
+      tags:
+      - E17
+      summary: Asignación automática
+      operationId: e17_post_api_v1_dispatch_orders_id_assign
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/dispatch/orders/{id}/candidates:
+    get:
+      tags:
+      - E17
+      summary: Candidatos evaluados
+      operationId: e17_get_api_v1_dispatch_orders_id_candidates
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v1/dispatch/orders/{id}/force:
+    post:
+      tags:
+      - E17
+      summary: Forzar asignación
+      operationId: e17_post_api_v1_dispatch_orders_id_force
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/forms/{slug}/submissions:
+    post:
+      tags:
+      - E02
+      - E11
+      summary: Enviar formulario dinámico
+      operationId: e02_post_api_v1_forms_slug_submissions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/marketplace:
+    get:
+      tags:
+      - E12
+      summary: Catálogo del marketplace
+      operationId: e12_get_api_v1_marketplace
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+  /api/v1/me:
+    get:
+      tags:
+      - E02
+      summary: Perfil y permisos del actor
+      operationId: e02_get_api_v1_me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/me/addresses:
+    get:
+      tags:
+      - E12
+      summary: Direcciones guardadas
+      operationId: e12_get_api_v1_me_addresses
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/me/notification-preferences:
+    get:
+      tags:
+      - E18
+      summary: Preferencias
+      operationId: e18_get_api_v1_me_notification_preferences
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+    put:
+      tags:
+      - E18
+      summary: Actualizar preferencias
+      operationId: e18_put_api_v1_me_notification_preferences
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/orders:
+    post:
+      tags:
+      - E02
+      - E12
+      summary: Crear orden de servicio
+      operationId: e02_post_api_v1_orders
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+    get:
+      tags:
+      - E02
+      summary: Listar órdenes del actor
+      operationId: e02_get_api_v1_orders
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/orders/{id}:
+    get:
+      tags:
+      - E02
+      - E12
+      summary: Detalle con paradas e historial
+      operationId: e02_get_api_v1_orders_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v1/orders/{id}/proofs:
+    post:
+      tags:
+      - E02
+      summary: Evidencia de entrega
+      operationId: e02_post_api_v1_orders_id_proofs
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/orders/{id}/status:
+    patch:
+      tags:
+      - E02
+      summary: Transición de estado
+      operationId: e02_patch_api_v1_orders_id_status
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/privacy/requests:
+    post:
+      tags:
+      - E22
+      summary: Solicitar acceso/rectificación/supresión
+      operationId: e22_post_api_v1_privacy_requests
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/privacy/requests/{id}:
+    get:
+      tags:
+      - E22
+      summary: Estado de la solicitud
+      operationId: e22_get_api_v1_privacy_requests_id
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+  /api/v1/quotes:
+    post:
+      tags:
+      - E12
+      summary: Cotización de un pedido
+      operationId: e12_post_api_v1_quotes
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/rider/earnings:
+    get:
+      tags:
+      - E13
+      summary: Ganancias por período
+      operationId: e13_get_api_v1_rider_earnings
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/rider/incidents:
+    post:
+      tags:
+      - E13
+      summary: Reportar incidencia
+      operationId: e13_post_api_v1_rider_incidents
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/rider/location:
+    post:
+      tags:
+      - E13
+      summary: Reportar ubicación
+      operationId: e13_post_api_v1_rider_location
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/rider/offers:
+    get:
+      tags:
+      - E13
+      summary: Ofertas pendientes
+      operationId: e13_get_api_v1_rider_offers
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+  /api/v1/rider/offers/{id}/accept:
+    post:
+      tags:
+      - E13
+      - E17
+      summary: Aceptar oferta
+      operationId: e13_post_api_v1_rider_offers_id_accept
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/rider/offers/{id}/reject:
+    post:
+      tags:
+      - E17
+      summary: Rechazar oferta
+      operationId: e17_post_api_v1_rider_offers_id_reject
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/rider/orders/{id}/proof:
+    post:
+      tags:
+      - E13
+      summary: Subir evidencia
+      operationId: e13_post_api_v1_rider_orders_id_proof
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/rider/orders/{id}/status:
+    post:
+      tags:
+      - E13
+      summary: Actualizar estado
+      operationId: e13_post_api_v1_rider_orders_id_status
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/rider/shift/end:
+    post:
+      tags:
+      - E13
+      summary: Cerrar turno
+      operationId: e13_post_api_v1_rider_shift_end
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/rider/shift/start:
+    post:
+      tags:
+      - E13
+      summary: Iniciar turno
+      operationId: e13_post_api_v1_rider_shift_start
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/services:
+    get:
+      tags:
+      - E02
+      - E12
+      summary: Catálogo de servicios con precios base
+      operationId: e02_get_api_v1_services
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+  /api/v1/webhooks/payments/{provider}:
+    post:
+      tags:
+      - E19
+      summary: Webhook de pago
+      operationId: e19_post_api_v1_webhooks_payments_provider
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/webhooks/whatsapp:
+    get:
+      tags:
+      - E16
+      summary: Verificación de webhook
+      operationId: e16_get_api_v1_webhooks_whatsapp
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+    post:
+      tags:
+      - E16
+      summary: Recepción de mensajes
+      operationId: e16_post_api_v1_webhooks_whatsapp
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
+  /api/v1/webhooks/{provider}:
+    post:
+      tags:
+      - E02
+      summary: Recepción de webhooks externos
+      operationId: e02_post_api_v1_webhooks_provider
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+        4XX:
+          description: Error de cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error de servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - sanctum: []
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          maxLength: 64
+        description: Obligatoria en operaciones que crean dinero, ordenes o pujas.
