@@ -266,7 +266,7 @@ Reglas de uso (vienen del `AGENTS.md` global):
 | `supervision-senior` | Revisión senior continua de cada etapa |
 | `traza-objetivo` | Documenta CÓMO se escribió el software al cerrar cada objetivo |
 | `generar_documentacion` | Word/PDF/PPT, líneas de tiempo, mapas mentales, sitemaps |
-| `xampp-htdocs` | Navegación y operación de `C:\xampp`, prioridad `htdocs` |
+| `servidor-htdocs` | Navegación y operación de `C:\SERVIDOR\Apache24`, prioridad `htdocs` |
 | `archivos-abiertos-vscode` | Detecta pestañas/archivo activo de VS Code desde la terminal |
 | `asuntos-legales` | Checklist legal NI/EE.UU. |
 | `aprendizajecontinuo` | Investigación y actualización de prácticas |
@@ -298,7 +298,7 @@ su dominio; o explícitamente cuando el usuario nombra la skill. Toda skill se l
   - `shell *` → **ask**; `npm *`, `npx *`, `cargo *`, `expo *`, `git status/diff/log *` → allow;
     `python|python3 *opencode-vision-skill/tools/*` → allow.
   - `edit`, `read`, `glob`, `grep` sobre `*` → **allow**.
-  - `external_directory *` → **ask**, pero `C:/xampp/*` → **allow** (regla global de XAMPP).
+  - `external_directory *` → **ask**, pero `C:/SERVIDOR/Apache24/*` → **allow** (regla del servidor).
   - Acciones válidas v2: `shell`, `edit`, `read`, `glob`, `grep`, `subagent`, `skill`,
     `webfetch`, `websearch`, `external_directory`. **No existen `bash` ni `list`.**
 - **MCP** (`mcp.servers`, se apagan con `disabled: true`, variables en `environment`):
@@ -324,7 +324,7 @@ su dominio; o explícitamente cuando el usuario nombra la skill. Toda skill se l
   parafraseen el código (qué hace / vinculado a / si se altera / fecha / autor), `/** */` en PHP,
   `/* */` en cabeceras, identificadores en español aunque sean largos, **no renombrar** nada
   existente. Guardián: `scripts/validar-estilo.ps1 -Ruta <proyecto> -SoloNuevos`.
-- **XAMPP:** lectura/escritura/navegación sobre `C:\xampp` con prioridad en `htdocs`; cambios en
+- **Servidor:** lectura/escritura/navegación sobre `C:\SERVIDOR\Apache24` con prioridad en `htdocs`; cambios en
   `apache/conf`, `php/php.ini` o `mysql/` **solo si se piden**; smoke test
   `curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/<proyecto>/<ruta>`.
 
@@ -421,10 +421,10 @@ máx. 6 líneas de DETALLES, en español, con fecha y autor). Antes de cerrar:
   `supervisor-senior` como revisión, `asuntos-legales` antes de tocar datos/pagos/UGC/IA,
   `anfitrion-sesiones` para continuidad.
 - Usá las **skills** por dominio: `estilo-codigo` (siempre), `php-laravel-symfony`,
-  `bootstrap`, `patrones-gof`, `xampp-htdocs`, `generar_documentacion`, `traza-objetivo`.
+  `bootstrap`, `patrones-gof`, `servidor-htdocs`, `generar_documentacion`, `traza-objetivo`.
 - Confiá en los **plugins**: el enrutador activa la skill correcta, el fallback mantiene la sesión
   si se agota la cuota y el garante-calidad exige verificación real.
-- Permisos: shell pregunta salvo `npm/npx/cargo/expo/git status|diff|log`; `C:/xampp/*` está
+- Permisos: shell pregunta salvo `npm/npx/cargo/expo/git status|diff|log`; `C:/SERVIDOR/Apache24/*` está
   permitido. No debilites esas reglas.
 - Al terminar cada etapa: **handoff** en `~/.config/opencode/handoffs/` con hecho, pendiente y
   gotchas; sin handoff se considera olvidado.
