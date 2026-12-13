@@ -224,18 +224,18 @@ proveedor de mapas o la pasarela de pago sin tocar una regla de negocio.</p>
 <div class="callout warn">Si dos módulos necesitan el mismo dato en tiempo real, se pública un evento; no se comparte la tabla. Compartir tabla es acoplamiento disfrazado de eficiencia.</div>
 </section><section class="block" id="s04"><h2><span class="n">04</span>Contextos delimitados (módulos y esquemas)</h2>
 <figure class="diagram"><pre class="mermaid">flowchart LR
-  core[core&lt;br/&gt;tenants, users, roles]
-  business[business&lt;br/&gt;businesses, members]
-  catalog[catalog&lt;br/&gt;categories, products]
-  orders[orders&lt;br/&gt;orders, stops, items]
-  fleet[fleet&lt;br/&gt;riders, locations, shifts]
-  dispatch[dispatch&lt;br/&gt;offers, assignments]
-  auction[auction&lt;br/&gt;auctions, bids, closures]
-  cms[cms&lt;br/&gt;pages, blocks, schedules]
-  chat[chat&lt;br/&gt;sessions, messages]
-  billing[billing&lt;br/&gt;plans, subscriptions, invoices]
-  notify[notifications&lt;br/&gt;templates, deliveries]
-  ops[ops&lt;br/&gt;audit_logs, outbox_events, feature_flags]
+  core[core&lt;br/&gt;inquilinos, usuarios, roles]
+  business[business&lt;br/&gt;negocios, miembros]
+  catalog[catalog&lt;br/&gt;categorias, productos]
+  orders[orders&lt;br/&gt;pedidos, paradas, items]
+  fleet[fleet&lt;br/&gt;conductores, ubicaciones, turnos]
+  dispatch[dispatch&lt;br/&gt;ofertas, asignaciones]
+  auction[auction&lt;br/&gt;subastas, pujas, cierres]
+  cms[cms&lt;br/&gt;paginas, bloques, programaciones]
+  chat[chat&lt;br/&gt;sesiones, mensajes]
+  billing[billing&lt;br/&gt;planes, suscripciones, facturas]
+  notify[notifications&lt;br/&gt;plantillas, entregas]
+  ops[ops&lt;br/&gt;registros_auditoria, eventos_salida, feature_flags]
 
   core --&gt; business --&gt; catalog --&gt; orders
   orders --&gt; fleet --&gt; dispatch
@@ -351,7 +351,7 @@ para razonar sobre relaciones sin interpretar una imagen.</p>
     string status
     timestamptz published_at
   }</pre><figcaption>Agregados raiz y relaciones. Toda tabla de negocio lleva tenant_id con RLS.</figcaption></figure>
-<ul><li><strong>Fuente de nombres:</strong> R03. Si un nombre no esta en R03, no se crea la tabla.</li><li><strong>Propietario:</strong> cada tabla pertenece a un solo módulo (sección 04).</li><li><strong>Inmutables:</strong> bids, inventory_movements, order_status_history, audit_logs, outbox_events.</li><li><strong>Particionadas:</strong> rider_locations (mensual), outbox_events (mensual), audit_logs (mensual).</li><li><strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>legacy_user_id</code>.</li></ul>
+<ul><li><strong>Fuente de nombres:</strong> R03. Si un nombre no esta en R03, no se crea la tabla.</li><li><strong>Propietario:</strong> cada tabla pertenece a un solo módulo (sección 04).</li><li><strong>Inmutables:</strong> pujas, movimientos_inventario, historial_estado_pedido, registros_auditoria, eventos_salida.</li><li><strong>Particionadas:</strong> ubicaciones_conductor (mensual), eventos_salida (mensual), registros_auditoria (mensual).</li><li><strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>legacy_user_id</code>.</li></ul>
 </section><section class="block" id="s11"><h2><span class="n">11</span>Playbook: agregar funcionalidad después de la v1</h2>
 <p>Este es el procedimiento obligatorio para cualquier funcionalidad nueva una vez lanzada la v1. Existe
 para que crecer no rompa lo que ya funciona.</p>

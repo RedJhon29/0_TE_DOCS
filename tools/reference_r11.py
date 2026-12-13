@@ -39,18 +39,18 @@ DEPENDENCY_DSL = """flowchart LR
   EVT --> OUT[(Outbox)]"""
 
 SCHEMA_DSL = """flowchart LR
-  core[core<br/>tenants, users, roles]
-  business[business<br/>businesses, members]
-  catalog[catalog<br/>categories, products]
-  orders[orders<br/>orders, stops, items]
-  fleet[fleet<br/>riders, locations, shifts]
-  dispatch[dispatch<br/>offers, assignments]
-  auction[auction<br/>auctions, bids, closures]
-  cms[cms<br/>pages, blocks, schedules]
-  chat[chat<br/>sessions, messages]
-  billing[billing<br/>plans, subscriptions, invoices]
-  notify[notifications<br/>templates, deliveries]
-  ops[ops<br/>audit_logs, outbox_events, feature_flags]
+  core[core<br/>inquilinos, usuarios, roles]
+  business[business<br/>negocios, miembros]
+  catalog[catalog<br/>categorias, productos]
+  orders[orders<br/>pedidos, paradas, items]
+  fleet[fleet<br/>conductores, ubicaciones, turnos]
+  dispatch[dispatch<br/>ofertas, asignaciones]
+  auction[auction<br/>subastas, pujas, cierres]
+  cms[cms<br/>paginas, bloques, programaciones]
+  chat[chat<br/>sesiones, mensajes]
+  billing[billing<br/>planes, suscripciones, facturas]
+  notify[notifications<br/>plantillas, entregas]
+  ops[ops<br/>registros_auditoria, eventos_salida, feature_flags]
 
   core --> business --> catalog --> orders
   orders --> fleet --> dispatch
@@ -420,8 +420,8 @@ para razonar sobre relaciones sin interpretar una imagen.</p>
 {ul([
     "<strong>Fuente de nombres:</strong> R03. Si un nombre no esta en R03, no se crea la tabla.",
     "<strong>Propietario:</strong> cada tabla pertenece a un solo módulo (sección 04).",
-    "<strong>Inmutables:</strong> bids, inventory_movements, order_status_history, audit_logs, outbox_events.",
-    "<strong>Particionadas:</strong> rider_locations (mensual), outbox_events (mensual), audit_logs (mensual).",
+    "<strong>Inmutables:</strong> pujas, movimientos_inventario, historial_estado_pedido, registros_auditoria, eventos_salida.",
+        "<strong>Particionadas:</strong> ubicaciones_conductor (mensual), eventos_salida (mensual), registros_auditoria (mensual).",
     "<strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>legacy_user_id</code>.",
 ])}
 """)

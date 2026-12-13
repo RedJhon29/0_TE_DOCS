@@ -250,22 +250,22 @@ E01 = {
     "krs": [
         "Esquema completo en migraciones Laravel reproducibles desde cero en menos de 3 minutos.",
         "RLS activo en el 100% de tablas con <code>tenant_id</code>, con pruebas que demuestran aislamiento.",
-        "Particiones mensuales en <code>orders</code>, <code>order_status_history</code>, "
-        "<code>rider_locations</code>, <code>audit_logs</code> y <code>outbox_events</code>.",
+        "Particiones mensuales en <code>pedidos</code>, <code>historial_estado_pedido</code>, "
+        "<code>ubicaciones_conductor</code>, <code>registros_auditoria</code> y <code>eventos_salida</code>.",
         "Índices que cubren el 100% de las consultas de los listados operativos con p95 &lt; 80 ms sobre 1 M de filas.",
         "Diccionario de datos con tipo, nulabilidad, default, índices y política de retención por columna.",
         "Pruebas de concurrencia que demuestran cero pujas perdidas y cero doble asignación.",
     ],
     "in_scope": [
-        "Esquema <code>core</code>: tenants, users, roles, permissions, audit_logs, outbox_events, idempotency_keys, access_logs.",
-        "Esquema <code>business</code>: businesses, business_members, business_documents, business_hours, business_locations.",
-        "Esquema <code>catalog</code>: categories, products, product_variants, stock_levels, inventory_movements, promotions, promotion_redemptions.",
-        "Esquema <code>orders</code>: orders, order_stops, order_items, order_status_history, order_proofs, order_assignments, payments, addresses, carts, cart_items, delivery_orders, reviews.",
-        "Esquema <code>fleet</code>: rider_shifts, rider_locations, rider_earnings, rider_penalties.",
-        "Esquema <code>auction</code>: auctions, auction_lots, auction_bids, auction_closures, auction_relistings.",
-        "Esquema <code>cms</code>: cms_pages, cms_blocks, cms_block_versions, cms_schedules, form_templates, form_fields, form_submissions, form_submission_values.",
-        "Esquema <code>chat</code>: chat_sessions, chat_messages, chat_intents, chat_handoffs, conversation_metrics, wa_templates, wa_consents, outbound_messages.",
-        "Esquema <code>billing</code>: plans, plan_features, subscriptions, invoices, invoice_lines, payments, payment_methods, tax_rates, commissions.",
+        "Esquema <code>core</code>: inquilinos, usuarios, roles, permisos, registros_auditoria, eventos_salida, claves_idempotencia, registros_acceso.",
+        "Esquema <code>business</code>: negocios, miembros_negocio, documentos_negocio, horarios_negocio, sucursales.",
+        "Esquema <code>catalog</code>: categorias, productos, variantes_producto, niveles_stock, movimientos_inventario, promociones, canjes_promocion.",
+        "Esquema <code>orders</code>: pedidos, paradas_pedido, items_pedido, historial_estado_pedido, pruebas_pedido, asignaciones_pedido, pagos, direcciones, carritos, items_carrito, pedidos_entrega, resenas.",
+        "Esquema <code>fleet</code>: turnos_conductor, ubicaciones_conductor, ganancias_conductor, penalizaciones_conductor.",
+        "Esquema <code>auction</code>: subastas, lotes_subasta, pujas_subasta, cierres_subasta, republicaciones_subasta.",
+        "Esquema <code>cms</code>: paginas_cms, bloques_cms, versiones_bloque_cms, programaciones_cms, plantillas_formulario, campos_formulario, envios_formulario, valores_envio_formulario.",
+        "Esquema <code>chat</code>: sesiones_chat, mensajes_chat, intenciones_chat, transferencias_chat, metricas_conversacion, plantillas_wa, consentimientos_wa, mensajes_salientes.",
+        "Esquema <code>billing</code>: planes, caracteristicas_plan, suscripciones, facturas, lineas_factura, pagos, metodos_pago, tasas_impuesto, comisiones.",
         "Índices, constraints, triggers de auditoría, particiones, RLS y seeds deterministas.",
     ],
     "out_scope": [
@@ -276,10 +276,10 @@ E01 = {
     "interfaces": [
         ["E02", "Provee", "Esquema, constraints y repositorios base"],
         ["E10", "Provee", "Tablas de subastas con bloqueo optimista y pujas inmutables"],
-        ["E17", "Provee", "Índice geoespacial GiST en <code>rider_locations</code> y <code>orders</code>"],
+        ["E17", "Provee", "Índice geoespacial GiST en <code>ubicaciones_conductor</code> y <code>pedidos</code>"],
         ["E19", "Provee", "Tablas de planes, suscripciones y facturas"],
     ],
-    "diagram": """core (tenants, users, roles)
+    "diagram": """core (inquilinos, usuarios, roles)
   |
   +--> business ---> catalog ---> orders ---> fleet
   |                    |            |           |
@@ -292,7 +292,7 @@ E01 = {
   |
   +--> billing (plans, subscriptions, invoices)
   |
-  +--> auditoría: audit_logs + outbox_events (particionados)""",
+  +--> auditoría: registros_auditoria + eventos_salida (particionados)""",
     "er_diagram": """ER (simplificado, normalizado 3NF)
 
 core.inquilinos (1) ──< core.usuarios (N) ──< orders.pedidos (N) ──< orders.paradas_pedido (N)
@@ -300,7 +300,7 @@ core.inquilinos (1) ──< core.usuarios (N) ──< orders.pedidos (N) ──<
    │                      │                     ├──< orders.items_pedido (N) ──> catalog.productos (1)
    │                      │                     ├──< orders.historial_estado_pedido (N)
    │                      │                     ├──< orders.pruebas_pedido (N)
-   │                      │                     └──< payments (N)
+   │                      │                     └──< pagos (N)
    │                      │
    │                      └──< business.miembros_negocio (N) ──> business.negocios (1)
    │                                              │
@@ -497,7 +497,7 @@ chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)"
         ["DB-02", "Toda FK tiene índice.", "Consulta a <code>pg_indexes</code> en CI"],
         ["DB-03", "Toda columna usada en <code>WHERE</code> de un listado tiene índice que la cubra.", "EXPLAIN de las 20 consultas más frecuentes"],
         ["DB-04", "Las migraciones son idempotentes en entorno limpio y reversibles cuando es seguro.", "<code>migrate:fresh --seed</code> en CI"],
-        ["DB-05", "Ningún borrado físico en <code>invoices</code>, <code>payments</code> ni <code>audit_logs</code>.", "Trigger que bloquea DELETE"],
+        ["DB-05", "Ningún borrado físico en <code>facturas</code>, <code>pagos</code> ni <code>registros_auditoria</code>.", "Trigger que bloquea DELETE"],
         ["DB-06", "Los enums no se alteran destructivamente: se agrega valor, nunca se elimina uno en uso.", "Revisión de migración"],
     ],
     "edge": [
@@ -572,7 +572,7 @@ chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)"
                         "Kardex mantiene stock consistente tras 1 000 movimientos aleatorios."],
         "stress": ["1 M de órdenes y 5 M de eventos: listados operativos con p95 &lt; 80 ms.",
                    "200 pujas simultáneas sobre una subasta: cero pujas perdidas, orden consistente.",
-                   "10 000 inserciones/segundo en <code>rider_locations</code> durante 5 minutos sin degradar."],
+                   "10 000 inserciones/segundo en <code>ubicaciones_conductor</code> durante 5 minutos sin degradar."],
         "acceptance": [
             ("Esquema completo y reproducible.", "Salida de <code>migrate:fresh --seed</code>"),
             ("Aislamiento entre tenants demostrado.", "Prueba de integración RLS"),
