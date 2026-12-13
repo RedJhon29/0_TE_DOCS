@@ -72,7 +72,7 @@ E02 = {
 [Gateway E03] -- auth, rate limit, WAF, firma
    |
    v
-Ruta /api/v1/... --> Middleware (tenant, auth, idempotencia)
+Ruta /api/v1/... --> Middleware (inquilino, auth, idempotencia)
    |
    v
 FormRequest (validación) --> Controlador delgado
@@ -80,7 +80,7 @@ FormRequest (validación) --> Controlador delgado
    v
 Acción de dominio (transacción + reglas) --> Repositorio --> PostgreSQL
    |                                   |
-   +--> Evento de dominio --> outbox --> cola (Horizon) --> notificación / webhook
+   +--> Evento de dominio --> salida --> cola (Horizon) --> notificación / webhook
    |
    v
 Resource (JSON) + request_id""",
@@ -327,7 +327,7 @@ E03 = {
     "diagram": """Request
   |
   v
-[TLS / WAF] -> [Rate limit IP] -> [Tenant resolver] -> [Auth: token o sesión]
+[TLS / WAF] -> [Rate limit IP] -> [Resolver de inquilino] -> [Auth: token o sesión]
   |                                                        |
   |                                                   [Scopes / abilities]
   v                                                        v
@@ -553,7 +553,7 @@ Laravel 13.45 + AdminLTE (continuidad visual)
         |
         +--> Dashboard (API métricas)
         |
-        +--> Usuarios / Clientes / Negocios / Riders
+        +--> Usuarios / Clientes / Negocios / Conductores
         |
         +--> Servicios y precios
         |

@@ -63,7 +63,7 @@ E14 = {
    |
    +-- Catálogo --> foto --> publicación (5 pasos)
    +-- Stock --> movimientos
-   +-- Pedidos --> aceptar --> preparar --> entregar a rider
+   +-- Pedidos --> aceptar --> preparar --> entregar a conductor
    +-- Métricas del día
    |
    v
@@ -270,7 +270,7 @@ E15 = {
                 |                                |
         Transcripción + métricas          Asignación E17
                 |
-        Si no puede resolver --> handoff humano con contexto""",
+        Si no puede resolver --> transferencia humana con contexto""",
     "arch": [
         ["Widget", "Interfaz de conversación", "Web component + SSE", "Carga diferida; no bloquea la web"],
         ["Orquestador", "Máquina de estados del pedido", "Servicio backend", "Determinista y testeable"],
@@ -475,7 +475,7 @@ E16 = {
                           |
                   cola de salida --> Meta API --> usuario
                           |
-                  solicitud --> E17 --> rider
+                  solicitud --> E17 --> conductor
                           |
               ventana 24 h --> plantilla aprobada si expiró""",
     "arch": [
@@ -672,7 +672,7 @@ E17 = {
     "diagram": """Orden creada
    |
    v
-[Filtros duros] rider activo, en turno, <=3 órdenes, distancia <=3.5 km
+[Filtros duros] conductor activo, en turno, <=3 órdenes, distancia <=3.5 km
    |
    v
 [Candidatos] ST_DWithin con índice GiST (ordenados por distancia)

@@ -281,16 +281,16 @@ E01 = {
     ],
     "diagram": """core (inquilinos, usuarios, roles)
   |
-  +--> business ---> catalog ---> orders ---> fleet
+  +--> negocio ---> catalogo ---> pedidos ---> flota
   |                    |            |           |
-  |                    |            +--> payments / invoices
-  |                    +--> auction_lots --> auction_bids
+  |                    |            +--> pagos / facturas
+  |                    +--> lotes_subasta --> pujas_subasta
   |                                          |
-  +--> cms (pages, blocks, schedules)         +--> auction_closures
+  +--> cms (paginas, bloques, programaciones)         +--> cierres_subasta
   |
-  +--> chat (sessions, messages) --> wa_webhook_events
+  +--> chat (sesiones, mensajes) --> eventos_webhook_wa
   |
-  +--> billing (plans, subscriptions, invoices)
+  +--> billing (planes, suscripciones, facturas)
   |
   +--> auditoría: registros_auditoria + eventos_salida (particionados)""",
     "er_diagram": """ER (simplificado, normalizado 3NF)

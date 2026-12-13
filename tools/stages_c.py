@@ -74,7 +74,7 @@ E06 = {
         | Catálogo | Pedidos | Perfil | Equipo |
         +---------------+----------------+
                         |
-                  [API E02] --> PostgreSQL (tenant del negocio)""",
+                  [API E02] --> PostgreSQL (inquilino del negocio)""",
     "arch": [
         ["AdminLTE 3.2", "Interfaz del negocio", "Laravel Blade", "Misma plantilla base ya disponible en el proyecto"],
         ["Tenant scope", "Aislamiento por negocio", "Global scope + políticas", "Verificación doble: scope y policy"],
@@ -711,7 +711,7 @@ E09 = {
                                     5. registrar comisión
                                               |
                                               v
-                                    [Despacho E17] --> rider --> entrega --> reseña""",
+                                    [Despacho E17] --> conductor --> entrega --> reseña""",
     "arch": [
         ["Búsqueda", "Descubrimiento de productos", "PostgreSQL full-text + pg_trgm", "Índice GIN; sin motor externo en esta fase"],
         ["Carrito", "Persistencia del interés", "Sesión + tabla", "Se fusiona al iniciar sesión"],

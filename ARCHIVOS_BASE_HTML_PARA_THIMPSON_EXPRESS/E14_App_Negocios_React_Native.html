@@ -161,7 +161,7 @@
 Muchos negocios de Ocotal no tienen computadora, pero sí un teléfono. Si la gestión depende de un panel web, esos negocios no publican catálogo ni atienden pedidos con rapidez. Esta etapa construye la app móvil del negocio reutilizando la API y respetando los límites del plan: alta rápida de productos con foto, control de stock, bandeja de pedidos con alertas, y métricas básicas del día. La prioridad es velocidad de publicación y notificación confiable de pedidos nuevos, que es donde se pierde dinero.
 <h3>Diagrama de flujo de la etapa</h3>
 <figure class="diagram"><pre class="mermaid">flowchart TD
-  D["Negocio (móvil)<br/>   |<br/>   +-- Catálogo --> foto --> publicación (5 pasos)<br/>   +-- Stock --> movimientos<br/>   +-- Pedidos --> aceptar --> preparar --> entregar a rider<br/>   +-- Métricas del día<br/>   |<br/>   v<br/>API E02 (mismas reglas que el panel web)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
+  D["Negocio (móvil)<br/>   |<br/>   +-- Catálogo --> foto --> publicación (5 pasos)<br/>   +-- Stock --> movimientos<br/>   +-- Pedidos --> aceptar --> preparar --> entregar a conductor<br/>   +-- Métricas del día<br/>   |<br/>   v<br/>API E02 (mismas reglas que el panel web)"]</pre><figcaption>Flujo de la etapa, en Mermaid.</figcaption></figure>
 
 <div class="callout rule"><b>Por qué ahora.</b> Esta etapa se ejecuta en este orden porque desbloquea a las siguientes y su costo de corrección crece de forma no lineal si se pospone.</div>
 </section><section class="block" id="s03"><h2><span class="n">03</span>Objetivos y resultados clave</h2>

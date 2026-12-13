@@ -62,7 +62,7 @@ E18 = {
     ],
     "diagram": """Transacción de negocio
         |
-        +--> outbox_events (misma transacción)
+        +--> eventos_salida (misma transacción)
         |
         v
 Publicador (worker) --> Redis --> Reverb --> clientes suscritos
