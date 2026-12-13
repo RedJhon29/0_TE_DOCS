@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicio Express Thimpson — Plan de ejecucion por etapas</title>
+<style>
+  :root { --bg:#0f172a; --fg:#e2e8f0; --accent:#f59e0b; --card:#1e293b; --muted:#94a3b8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--fg); overflow:hidden; }
+  .deck { position:relative; width:100vw; height:100vh; }
+  .slide { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:6vh 8vw; opacity:0; transform:translateX(60px); transition:opacity .6s ease, transform .6s ease; pointer-events:none; }
+  .slide.active { opacity:1; transform:translateX(0); pointer-events:auto; }
+  .slide.prev { transform:translateX(-60px); }
+  h1 { font-size:clamp(2rem,4vw,3.2rem); color:var(--accent); margin-bottom:1rem; animation:fadeUp .8s ease; }
+  h2 { font-size:clamp(1.5rem,3vw,2.4rem); color:var(--accent); margin-bottom:.8rem; }
+  h3 { font-size:1.2rem; color:#60a5fa; margin:.6rem 0 .3rem; }
+  p, li { font-size:clamp(1rem,1.6vw,1.25rem); line-height:1.6; color:var(--fg); }
+  ul { margin-left:1.5rem; }
+  .badge { display:inline-block; padding:.2rem .6rem; border-radius:999px; background:var(--accent); color:#0f172a; font-weight:700; font-size:.85rem; margin-right:.4rem; }
+  .card { background:var(--card); border-radius:14px; padding:1.2rem 1.4rem; margin:.6rem 0; box-shadow:0 8px 24px rgba(0,0,0,.3); animation:fadeUp .9s ease; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+  .muted { color:var(--muted); font-size:.95rem; }
+  .nav { position:fixed; bottom:2vh; left:50%; transform:translateX(-50%); display:flex; gap:.6rem; z-index:10; }
+  .nav button { background:var(--card); color:var(--fg); border:1px solid #334155; padding:.5rem 1rem; border-radius:8px; cursor:pointer; }
+  .nav button:hover { background:var(--accent); color:#0f172a; }
+  .progress { position:fixed; top:0; left:0; height:4px; background:var(--accent); transition:width .4s; z-index:10; }
+  .counter { position:fixed; top:2vh; right:3vw; color:var(--muted); font-size:.9rem; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px);} to { opacity:1; transform:translateY(0);} }
+  .pulse { animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+  .contingency { border-left:4px solid #ef4444; padding-left:1rem; }
+  .ok { border-left:4px solid #22c55e; padding-left:1rem; }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="deck" id="deck">
+
+<section class="slide active">
+  <h1>Servicio Express Thimpson</h1>
+  <p>Plan de ejecucion por etapas, con contingencias y rollback.</p>
+  <p class="muted">24 etapas · 8 repositorios · operacion inicial en Ocotal, Nicaragua.</p>
+  <div class="card ok"><strong>Regla base:</strong> cambios aditivos, feature flags para lo incompleto, un solo mapa operativo por vista.</div>
+</section>
+
+<section class="slide">
+  <h2>Fases del proyecto</h2>
+  <div class="grid">
+    <div class="card"><h3>Fase 0 — Gobierno</h3><p>E00: arquitectura, ADR, convenciones.</p></div>
+    <div class="card"><h3>Fase 1 — Nucleo de datos</h3><p>E01 base de datos, E02 API, E03 gateway.</p></div>
+    <div class="card"><h3>Fase 2 — Paneles</h3><p>E04–E07: admin y negocios.</p></div>
+    <div class="card"><h3>Fase 3 — Web publica</h3><p>E08–E11: marketplace, subastas, CMS.</p></div>
+    <div class="card"><h3>Fase 4 — Movil</h3><p>E12–E14: cliente, conductor, negocios.</p></div>
+    <div class="card"><h3>Fase 5 — Canales y tiempo real</h3><p>E15–E18: chatbots, asignacion, tiempo real.</p></div>
+    <div class="card"><h3>Fase 6 — Facturacion</h3><p>E19: planes, suscripciones, facturas.</p></div>
+    <div class="card"><h3>Fase 7 — Calidad y despliegue</h3><p>E20–E23: QA, CI/CD, seguridad, lanzamiento.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>E00 — Gobierno y arquitectura</h2>
+  <p><span class="badge">Repo 0</span> Define ADR, convenciones, glosario y memoria.</p>
+  <div class="card ok"><strong>Entregable:</strong> AGENTS.md, memoria, decisiones.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> si cambia una decision, se escribe un ADR nuevo que deroga el anterior.</div>
+</section>
+
+<section class="slide">
+  <h2>E01 — Base de datos PostgreSQL</h2>
+  <p><span class="badge">Repo 1</span> 107 tablas en espanol, RLS, particiones.</p>
+  <div class="card ok"><strong>Entregable:</strong> schema/model.yaml, migraciones, seeds.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> migraciones expand/contract; nunca renombrar en caliente; backup antes de cada deploy.</div>
+</section>
+
+<section class="slide">
+  <h2>E02 — API REST Core</h2>
+  <p><span class="badge">Repo 2</span> Un solo /api/v1 para todas las plataformas.</p>
+  <div class="card ok"><strong>Entregable:</strong> auth, recursos, paginacion, errores.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> cambios aditivos; romper exige /api/v2 y 90 dias de coexistencia.</div>
+</section>
+
+<section class="slide">
+  <h2>E03 — Gateway y seguridad</h2>
+  <p><span class="badge">Repo 2</span> Rate limit, WAF, tokens, auditoria.</p>
+  <div class="card ok"><strong>Entregable:</strong> gateway, policies, logs.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> bloquear por tenant; probar con dos tenants; rollback de reglas de gateway.</div>
+</section>
+
+<section class="slide">
+  <h2>E04 — Panel administrativo (base)</h2>
+  <p><span class="badge">Repo 3</span> Laravel + Blade/Livewire para super admin.</p>
+  <div class="card ok"><strong>Entregable:</strong> login, dashboard, usuarios, roles.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> feature flag por modulo; si falla, desactivar el modulo sin afectar el resto.</div>
+</section>
+
+<section class="slide">
+  <h2>E05 — Panel administrativo (modulos operativos)</h2>
+  <p><span class="badge">Repo 3</span> Pedidos, negocios, conductores, soporte.</p>
+  <div class="card ok"><strong>Entregable:</strong> CRUD operativo, reportes.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> paginacion y filtros obligatorios; limites de consulta para evitar caidas.</div>
+</section>
+
+<section class="slide">
+  <h2>E06 — Panel de negocios (base)</h2>
+  <p><span class="badge">Repo 8</span> Portal para negocios afiliados.</p>
+  <div class="card ok"><strong>Entregable:</strong> onboarding, dashboard, stock.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> aprobacion manual de afiliacion; notificacion de rechazo.</div>
+</section>
+
+<section class="slide">
+  <h2>E07 — Panel de negocios (avanzado)</h2>
+  <p><span class="badge">Repo 8</span> Reportes, promociones, facturacion.</p>
+  <div class="card ok"><strong>Entregable:</strong> analytics por negocio.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> limites por plan; ocultar funciones no contratadas.</div>
+</section>
+
+<section class="slide">
+  <h2>E08 — App web publica (base)</h2>
+  <p><span class="badge">Repo 4</span> SSR, SEO, servicios disponibles.</p>
+  <div class="card ok"><strong>Entregable:</strong> landing, catalogo, carrito.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> cache de catalogo; degradacion elegante si falla la API.</div>
+</section>
+
+<section class="slide">
+  <h2>E09 — Marketplace</h2>
+  <p><span class="badge">Repo 4</span> Productos de negocios afiliados.</p>
+  <div class="card ok"><strong>Entregable:</strong> busqueda, filtros, checkout.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> stock en tiempo real; bloqueo optimista en compra.</div>
+</section>
+
+<section class="slide">
+  <h2>E10 — Subastas</h2>
+  <p><span class="badge">Repo 4</span> Subastas profesionales con pujas.</p>
+  <div class="card ok"><strong>Entregable:</strong> publicacion, pujas, cierre.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> bloqueo optimista; cero pujas perdidas; prueba de concurrencia.</div>
+</section>
+
+<section class="slide">
+  <h2>E11 — CMS y formularios</h2>
+  <p><span class="badge">Repo 4</span> Paginas, bloques, formularios dinamicos.</p>
+  <div class="card ok"><strong>Entregable:</strong> editor, versionado, programacion.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> versionado de bloques; rollback a version anterior.</div>
+</section>
+
+<section class="slide">
+  <h2>E12 — App cliente (React Native)</h2>
+  <p><span class="badge">Repo 5</span> Solicitar servicios, tracking.</p>
+  <div class="card ok"><strong>Entregable:</strong> login, pedido, seguimiento.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> modo offline basico; reintentos de red.</div>
+</section>
+
+<section class="slide">
+  <h2>E13 — App conductor (React Native)</h2>
+  <p><span class="badge">Repo 6</span> Recibir ofertas, navegar, ganar.</p>
+  <div class="card ok"><strong>Entregable:</strong> ofertas, turnos, ganancias.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> posicion solo compartida con cliente mientras la orden esta activa.</div>
+</section>
+
+<section class="slide">
+  <h2>E14 — App negocios (React Native)</h2>
+  <p><span class="badge">Repo 7</span> Version movil del panel de negocios.</p>
+  <div class="card ok"><strong>Entregable:</strong> stock, pedidos, notificaciones.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> sincronizacion eventual; conflictos resueltos por servidor.</div>
+</section>
+
+<section class="slide">
+  <h2>E15 — Chatbot web con IA</h2>
+  <p><span class="badge">Repo 4</span> Atencion y captura de solicitudes.</p>
+  <div class="card ok"><strong>Entregable:</strong> intents, handoffs, metricas.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> transferencia a humano; fallback si el modelo falla.</div>
+</section>
+
+<section class="slide">
+  <h2>E16 — Chatbot WhatsApp Cloud API</h2>
+  <p><span class="badge">Repo 2</span> Canal WhatsApp para clientes y negocios.</p>
+  <div class="card ok"><strong>Entregable:</strong> templates, consentimientos, outbound.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> idempotencia de webhooks; reintentos con backoff.</div>
+</section>
+
+<section class="slide">
+  <h2>E17 — Motor de asignacion logistica</h2>
+  <p><span class="badge">Repo 2</span> Asigna conductores a pedidos.</p>
+  <div class="card ok"><strong>Entregable:</strong> ofertas, scoring, aceptacion.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> cero doble asignacion; prueba de concurrencia.</div>
+</section>
+
+<section class="slide">
+  <h2>E18 — Tiempo real, colas y notificaciones</h2>
+  <p><span class="badge">Repo 2</span> Reverb, Horizon, notificaciones.</p>
+  <div class="card ok"><strong>Entregable:</strong> websockets, jobs, push.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> colas con reintentos; dead letter para fallos.</div>
+</section>
+
+<section class="slide">
+  <h2>E19 — Planes, suscripciones y facturacion</h2>
+  <p><span class="badge">Repo 2/8</span> Billing, comisiones, impuestos.</p>
+  <div class="card ok"><strong>Entregable:</strong> planes, facturas, pagos.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> dinero en centavos; idempotencia en pagos; conciliacion.</div>
+</section>
+
+<section class="slide">
+  <h2>E20 — QA y testing</h2>
+  <p><span class="badge">Todos</span> PHPStan, ESLint, PHPUnit, Playwright.</p>
+  <div class="card ok"><strong>Entregable:</strong> cobertura >= 85%.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> gate de cobertura en CI; no merge sin pruebas.</div>
+</section>
+
+<section class="slide">
+  <h2>E21 — CI/CD y observabilidad</h2>
+  <p><span class="badge">Todos</span> Pipelines, despliegue, monitoreo.</p>
+  <div class="card ok"><strong>Entregable:</strong> pipelines, dashboards, alertas.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> despliegue blue/green; rollback automatico.</div>
+</section>
+
+<section class="slide">
+  <h2>E22 — Seguridad y privacidad</h2>
+  <p><span class="badge">Todos</span> Cumplimiento, datos personales, RLS.</p>
+  <div class="card ok"><strong>Entregable:</strong> politicas, auditorias, reportes.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> sin datos personales en logs; cifrado en transito y reposo.</div>
+</section>
+
+<section class="slide">
+  <h2>E23 — Operacion y lanzamiento en Ocotal</h2>
+  <p><span class="badge">Todos</span> Go-live, runbooks, soporte.</p>
+  <div class="card ok"><strong>Entregable:</strong> runbooks, seeds, monitoreo.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> ventana de lanzamiento; plan de rollback y comunicacion.</div>
+</section>
+
+<section class="slide">
+  <h2>Contingencias transversales</h2>
+  <ul>
+    <li>Feature flags para todo lo incompleto.</li>
+    <li>Expand/contract para esquema y API.</li>
+    <li>Backups antes de cada despliegue.</li>
+    <li>Pruebas con dos tenants para RLS.</li>
+    <li>Un solo mapa operativo por vista.</li>
+    <li>Moneda en centavos (bigint), tiempo en UTC.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h1>Fin</h1>
+  <p>Avanzar etapa por etapa, verificando antes de seguir.</p>
+  <p class="muted">Servicio Express Thimpson — Ocotal, Nicaragua.</p>
+</section>
+
+</div>
+
+<div class="nav">
+  <button onclick="prev()">Anterior</button>
+  <button onclick="next()">Siguiente</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let idx = 0;
+function show(i){
+  slides.forEach((s,j)=>{ s.classList.remove('active','prev'); if(j<i) s.classList.add('prev'); });
+  slides[i].classList.add('active');
+  document.getElementById('progress').style.width = ((i+1)/slides.length*100)+'%';
+  document.getElementById('counter').textContent = (i+1)+' / '+slides.length;
+}
+function next(){ if(idx<slides.length-1){ idx++; show(idx);} }
+function prev(){ if(idx>0){ idx--; show(idx);} }
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight' || e.key===' ') next();
+  if(e.key==='ArrowLeft') prev();
+});
+show(0);
+</script>
+</body>
+</html>
