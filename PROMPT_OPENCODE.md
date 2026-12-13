@@ -137,9 +137,10 @@ Estás en el directorio `G:\Mi unidad\0_THIMPSON_EXPRESS_DOCUMENTACION\`. Este e
 - Contiene tabla `usuarios` (y posiblemente otras). Validar y complementar, no reemplazar. No ejecutar DROP/TRUNCATE.
 
 **DIRECTORIOS EXISTENTES (NO RECREAR — VALIDAR Y COMPLEMENTAR)**
-- `C:\xampp\htdocs\3-ThimpsonExpressPanelAdministrativo\` — panel admin (validar, mantener colores y UI existente).
-- `C:\xampp\htdocs\4-ThimpsonExpressAppWeb\` — app web (validar, mantener colores y UI existente).
-- `C:\xampp\htdocs\8-ThimpsonExpressPanelNegocios\` — panel de negocios (construir con `C:\xampp\htdocs\AdminLTE-3.2.0\`).
+- `C:\SERVIDOR\Apache24\htdocs\3-ThimpsonExpressPanelAdministrativo\` — panel admin (validar, mantener colores y UI existente).
+- `C:\SERVIDOR\Apache24\htdocs\4-ThimpsonExpressAppWeb\` — app web (validar, mantener colores y UI existente).
+- `C:\SERVIDOR\Apache24\htdocs\8-ThimpsonExpressPanelNegocios\` — panel de negocios (construir con `C:\SERVIDOR\Apache24\htdocs\Plantillas_Referencia\AdminLTE\`).
+- `C:\SERVIDOR\Apache24\htdocs\Plantillas_Referencia\` — plantillas de referencia (NO es repo); estilos/estructuras/paletas/tipografías. AdminLTE en `Plantillas_Referencia\AdminLTE\`.
 - UI: esquinas cuadradas (no redondeadas), aspecto profesional, excelente UI/UX, mantener paleta existente.
 
 **MIGRACIÓN Y ACTUALIZACIÓN DE STACK (OBLIGATORIO)**
@@ -340,8 +341,8 @@ Toda política de respaldos debe quedar registrada en el corpus y actualizarse c
   contiene estilos oscuros (`.linklist a{background:#0b1a2d...}`, `#102540`, `#0a1b31`) que
   regresarian el tema claro. Mientras no se parchee el generador, los HTML se editan directo
   y los prompts se sincronizan a mano con esta nota.
-- **Rutas vigentes:** corpus en `C:\xampp\htdocs\0_THIMPSON_EXPRESS_DOCUMENTACION\` (no `G:\...`).
-  Repos 1-8 en `C:\xampp\htdocs\<n>-ThimpsonExpress<...>`; de ellos solo quedan en disco
+- **Rutas vigentes:** corpus en `C:\SERVIDOR\Apache24\htdocs\0_TE_DOCS\` (no `G:\...` ni `C:\xampp\...`).
+  Repos 1-8 en `C:\SERVIDOR\Apache24\htdocs\<n>-ThimpsonExpress<...>`; de ellos solo quedan en disco
   `.env`, `.gitignore`, `README.md` (ver tarea de vaciado): la reconstruccion parte de cero
   siguiendo la secuencia E00→E23 / 1-DB → 2-API → 3-Panel → 4-Web → 5/6/7-apps → 8-PanelNegocios.
   El detalle completo del orden y las paletas vive en el prompt maestro del Escritorio:

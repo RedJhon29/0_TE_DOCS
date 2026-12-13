@@ -239,7 +239,7 @@ es el de <code>dispatch</code> y los demás consumen su estado por canales.</li>
 </ul>
 
 </section><section class="block" id="s05"><h2><span class="n">05</span>Modelo de datos involucrado</h2>
-<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>core.devices</code></td><td>Dispositivos y push tokens</td><td>Único por token; limpieza en error</td></tr><tr><td><code>core.users</code></td><td>Cuenta del cliente</td><td>Verificación de teléfono</td></tr><tr><td><code>orders.orders</code></td><td>Pedidos del cliente</td><td>Filtrado por usuario</td></tr><tr><td><code>orders.addresses</code></td><td>Direcciones favoritas</td><td>Máximo configurable por usuario</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>core.dispositivos</code></td><td>Dispositivos y push tokens</td><td>Único por token; limpieza en error</td></tr><tr><td><code>core.usuarios</code></td><td>Cuenta del cliente</td><td>Verificación de teléfono</td></tr><tr><td><code>orders.pedidos</code></td><td>Pedidos del cliente</td><td>Filtrado por usuario</td></tr><tr><td><code>orders.direcciones</code></td><td>Direcciones favoritas</td><td>Máximo configurable por usuario</td></tr></tbody></table></div>
 
 
 <h3>Invariantes de datos</h3><ul><li>La app nunca muestra un total calculado localmente.</li><li>Un pedido duplicado por reintento no se crea dos veces (Idempotency-Key persistida).</li><li>El token se elimina del dispositivo al cerrar sesión o al recibir 401 definitivo.</li></ul>

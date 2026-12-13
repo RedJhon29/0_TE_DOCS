@@ -22,29 +22,29 @@ MODEL_PATH = os.path.join(ROOT, "schema", "model.yaml")
 # esquema: quien lee el ER busca un flujo, no una carpeta.
 ER_GROUPS = {
     "Nucleo de identidad y pedidos": [
-        "core.users", "orders.orders", "orders.order_stops", "orders.addresses",
-        "orders.order_assignments", "orders.order_proofs", "fleet.rider_shifts",
-        "fleet.rider_locations", "dispatch.dispatch_offers", "support.tickets",
+        "core.usuarios", "orders.pedidos", "orders.paradas_pedido", "orders.direcciones",
+        "orders.asignaciones_pedido", "orders.pruebas_pedido", "fleet.turnos_conductor",
+        "fleet.ubicaciones_conductor", "dispatch.ofertas_despacho", "support.tiquetes",
     ],
     "Comercio, catalogo y subastas": [
-        "business.businesses", "business.business_members", "catalog.products",
-        "catalog.product_variants", "catalog.stock_levels",
-        "catalog.inventory_movements", "catalog.promotions",
-        "auction.auctions", "auction.auction_lots", "auction.auction_bids",
-        "orders.carts", "orders.cart_items", "orders.order_items",
+        "business.negocios", "business.miembros_negocio", "catalog.productos",
+        "catalog.variantes_producto", "catalog.niveles_stock",
+        "catalog.movimientos_inventario", "catalog.promociones",
+        "auction.subastas", "auction.lotes_subasta", "auction.pujas_subasta",
+        "orders.carritos", "orders.items_carrito", "orders.items_pedido",
     ],
     "Operacion, conversacion y notificaciones": [
-        "orders.orders", "dispatch.dispatch_rules", "dispatch.dispatch_candidates",
-        "dispatch.dispatch_events", "chat.chat_sessions", "chat.chat_messages",
-        "chat.chat_handoffs", "notifications.notifications",
-        "notifications.notification_preferences", "notifications.push_tokens",
-        "core.outbox_events", "core.audit_logs",
+        "orders.pedidos", "dispatch.reglas_despacho", "dispatch.candidatos_despacho",
+        "dispatch.eventos_despacho", "chat.sesiones_chat", "chat.mensajes_chat",
+        "chat.transferencias_chat", "notifications.notificaciones",
+        "notifications.preferencias_notificacion", "notifications.tokens_push",
+        "core.eventos_salida", "core.registros_auditoria",
     ],
     "Dinero y cumplimiento": [
-        "billing.plans", "billing.plan_features", "billing.subscriptions",
-        "billing.invoices", "billing.invoice_lines", "billing.payments",
-        "billing.commissions", "business.businesses", "orders.orders",
-        "core.data_subject_requests", "core.retention_policies",
+        "billing.planes", "billing.caracteristicas_plan", "billing.suscripciones",
+        "billing.facturas", "billing.lineas_factura", "billing.pagos",
+        "billing.comisiones", "business.negocios", "orders.pedidos",
+        "core.solicitudes_titular_datos", "core.politicas_retencion",
     ],
 }
 
@@ -247,10 +247,10 @@ def apply_to_stage(stage, model=None):
     stage["er_relationships"] = er_relationships(model)
     stage["er_normalization"] = [
         "Tercera forma normal en identidad, pedidos y facturacion: ningun dato repetido entre tablas.",
-        "Desnormalizacion deliberada y documentada en <code>analytics.*</code> (agregados) y en <code>orders.order_items</code> (precio congelado).",
+        "Desnormalizacion deliberada y documentada en <code>analytics.*</code> (agregados) y en <code>orders.items_pedido</code> (precio congelado).",
         "Estados como enum nativo de PostgreSQL: no hay tablas de catalogo de estados ni strings libres.",
         "Dinero siempre en <code>bigint</code> de centavos: nunca <code>float</code> ni <code>numeric</code> para montos.",
-        "Historial inmutable por diseño en <code>auction.auction_bids</code>, <code>catalog.inventory_movements</code>, <code>core.audit_logs</code> y <code>dispatch.dispatch_events</code>.",
+        "Historial inmutable por diseño en <code>auction.pujas_subasta</code>, <code>catalog.movimientos_inventario</code>, <code>core.registros_auditoria</code> y <code>dispatch.eventos_despacho</code>.",
     ]
     return stage
 
@@ -268,15 +268,15 @@ JSON_TYPES = {
 
 # Tablas que se publican como recurso de API. El resto son internas.
 RESOURCES = [
-    "core.users", "business.businesses", "catalog.products",
-    "catalog.product_variants", "orders.orders", "orders.order_stops",
-    "orders.addresses", "orders.carts", "orders.cart_items",
-    "orders.order_items", "orders.payments", "orders.reviews",
-    "auction.auctions", "auction.auction_lots", "auction.auction_bids",
-    "chat.chat_sessions", "chat.chat_messages", "dispatch.dispatch_offers",
-    "billing.plans", "billing.subscriptions", "billing.invoices",
-    "fleet.rider_locations", "notifications.notifications",
-    "cms.cms_pages", "cms.form_templates", "cms.form_submissions",
+    "core.usuarios", "business.negocios", "catalog.productos",
+    "catalog.variantes_producto", "orders.pedidos", "orders.paradas_pedido",
+    "orders.direcciones", "orders.carritos", "orders.items_carrito",
+    "orders.items_pedido", "orders.pagos", "orders.resenas",
+    "auction.subastas", "auction.lotes_subasta", "auction.pujas_subasta",
+    "chat.sesiones_chat", "chat.mensajes_chat", "dispatch.ofertas_despacho",
+    "billing.planes", "billing.suscripciones", "billing.facturas",
+    "fleet.ubicaciones_conductor", "notifications.notificaciones",
+    "cms.paginas_cms", "cms.plantillas_formulario", "cms.envios_formulario",
 ]
 
 

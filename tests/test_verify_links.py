@@ -55,7 +55,7 @@ class TestVerifyLinksNegative(unittest.TestCase):
             shutil.copyfile(verify_links.MODEL, bad_model)
             with open(bad_model, encoding="utf-8") as fh:
                 text = fh.read()
-            text = text.replace("fk: core.tenants", "fk: core.nope", 1)
+            text = text.replace("fk: core.inquilinos", "fk: core.nope", 1)
             with open(bad_model, "w", encoding="utf-8") as fh:
                 fh.write(text)
 

@@ -216,7 +216,7 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
 
 
 </section><section class="block" id="s05"><h2><span class="n">05</span>Modelo de datos involucrado</h2>
-<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>ops.pilot_metrics</code></td><td>Métricas diarias del piloto</td><td>Por día y por zona</td></tr><tr><td><code>ops.incidents</code></td><td>Incidencias</td><td>Severidad, SLA, resolución</td></tr><tr><td><code>ops.training_sessions</code></td><td>Capacitaciones</td><td>Asistentes y material</td></tr><tr><td><code>ops.launch_checklist</code></td><td>Checklist de lanzamiento</td><td>Ítem, responsable, estado</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>ops.metricas_piloto</code></td><td>Métricas diarias del piloto</td><td>Por día y por zona</td></tr><tr><td><code>ops.incidentes</code></td><td>Incidencias</td><td>Severidad, SLA, resolución</td></tr><tr><td><code>ops.sesiones_capacitacion</code></td><td>Capacitaciones</td><td>Asistentes y material</td></tr><tr><td><code>ops.lista_verificacion_lanzamiento</code></td><td>Checklist de lanzamiento</td><td>Ítem, responsable, estado</td></tr></tbody></table></div>
 
 
 <h3>Invariantes de datos</h3><ul><li>Toda incidencia se registra con severidad y fecha de resolución.</li><li>Toda métrica diaria se publica antes de la reunión matutina.</li><li>Ningún lanzamiento se declara sin checklist completo.</li></ul>

@@ -213,7 +213,7 @@ revisión de código; un PR que las viola se rechaza aunque funcione.</p>
 
 
 </section><section class="block" id="s05"><h2><span class="n">05</span>Modelo de datos involucrado</h2>
-<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>qa.test_runs</code></td><td>Ejecuciones de prueba</td><td>Commit, resultado, duración</td></tr><tr><td><code>qa.coverage_snapshots</code></td><td>Cobertura por módulo</td><td>Por release</td></tr><tr><td><code>qa.stress_reports</code></td><td>Resultados de estrés</td><td>Umbral y medición</td></tr><tr><td><code>qa.defect_log</code></td><td>Defectos y regresiones</td><td>ID, severidad, estado</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tabla / entidad</th><th>Propósito</th><th>Reglas e índices relevantes</th></tr></thead><tbody><tr><td><code>qa.ejecuciones_prueba</code></td><td>Ejecuciones de prueba</td><td>Commit, resultado, duración</td></tr><tr><td><code>qa.instantaneas_cobertura</code></td><td>Cobertura por módulo</td><td>Por release</td></tr><tr><td><code>qa.reportes_estres</code></td><td>Resultados de estrés</td><td>Umbral y medición</td></tr><tr><td><code>qa.registro_defectos</code></td><td>Defectos y regresiones</td><td>ID, severidad, estado</td></tr></tbody></table></div>
 
 
 <h3>Invariantes de datos</h3><ul><li>Toda regresión deja una prueba que falla sin la corrección.</li><li>Toda prueba de estrés declara usuarios, duración y umbral.</li><li>Ningún merge se fusiona con pruebas rojas.</li></ul>

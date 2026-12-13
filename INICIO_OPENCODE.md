@@ -74,17 +74,23 @@ El corpus documental (24 etapas, 12 referencias, 107 tablas, 156 endpoints, 72 p
 
 | Directorio | Rol | Acción |
 |---|---|---|
-| `C:\xampp\htdocs\3-ThimpsonExpressPanelAdministrativo\` | Panel admin (repos clonados) | Validar estructura, dependencias, colores, UI. Mantener interfaz existente. |
-| `C:\xampp\htdocs\4-ThimpsonExpressAppWeb\` | App web (repos clonados) | Validar estructura, dependencias, colores, UI. Mantener interfaz existente. |
-| `C:\xampp\htdocs\8-ThimpsonExpressPanelNegocios\` | Panel de negocios (NUEVO, Laravel) | Construir con plantilla `C:\xampp\htdocs\AdminLTE-3.2.0\`. |
-| `C:\xampp\htdocs\AdminLTE-3.2.0\` | Plantilla base | Usar como base para el panel de negocios. |
+| `C:\SERVIDOR\Apache24\htdocs\0_TE_DOCS\` | Corpus documental (este repo) | Fuente de verdad; no recrear. |
+| `C:\SERVIDOR\Apache24\htdocs\1-ThimpsonExpressDB\` | Base de datos | Migraciones, seeds, RLS. Validar y complementar. |
+| `C:\SERVIDOR\Apache24\htdocs\2-ThimpsonExpressAPI\` | API REST + Gateway | Contratos `/api/v1`. Validar y complementar. |
+| `C:\SERVIDOR\Apache24\htdocs\3-ThimpsonExpressPanelAdministrativo\` | Panel admin (repo clonado) | Validar estructura, dependencias, colores, UI. Mantener interfaz existente. |
+| `C:\SERVIDOR\Apache24\htdocs\4-ThimpsonExpressAppWeb\` | App web pública (repo clonado) | Validar estructura, dependencias, colores, UI. Mantener interfaz existente. |
+| `C:\SERVIDOR\Apache24\htdocs\5-ThimpsonExpressAppCliente\` | App cliente (React Native) | Validar y complementar. |
+| `C:\SERVIDOR\Apache24\htdocs\6-ThimpsonExpressAppConductor\` | App conductor (React Native) | Validar y complementar. |
+| `C:\SERVIDOR\Apache24\htdocs\7-ThimpsonExpressAppNegocios\` | App negocios (React Native) | Validar y complementar. |
+| `C:\SERVIDOR\Apache24\htdocs\8-ThimpsonExpressPanelNegocios\` | Panel de negocios (NUEVO, Laravel) | Construir con plantilla `C:\SERVIDOR\Apache24\htdocs\Plantillas_Referencia\AdminLTE\`. |
+| `C:\SERVIDOR\Apache24\htdocs\Plantillas_Referencia\` | Plantillas de referencia (NO es repo) | Fuente de estilos, estructuras, paletas, tipografías. AdminLTE en `Plantillas_Referencia\AdminLTE\`. |
 
 ### 4.1 Restricciones de UI/UX (OBLIGATORIAS)
 - Mantener el aspecto profesional existente en panel administrativo y app web.
 - **Esquinas cuadradas (no redondeadas)** en componentes, tarjetas, botones y modales.
 - Conservar los **colores ya definidos** en esos directorios (no redefinir paleta).
 - Excelente UI/UX: jerarquía visual clara, espaciado consistente, accesibilidad básica (contraste, foco visible).
-- Panel de negocios: AdminLTE 3.2.0 como base, adaptado a la paleta y a esquinas cuadradas.
+- Panel de negocios: plantilla AdminLTE de `C:\SERVIDOR\Apache24\htdocs\Plantillas_Referencia\AdminLTE\` como base, adaptada a la paleta y a esquinas cuadradas.
 
 ---
 

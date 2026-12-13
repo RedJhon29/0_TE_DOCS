@@ -85,9 +85,9 @@ E21 = {
         "<strong>Observabilidad desde el día uno</strong>, no como añadido final.",
     ],
     "tables": [
-        ["<code>ops.deployments</code>", "Historial de despliegues", "Commit, entorno, resultado, duración"],
-        ["<code>ops.backups</code>", "Respaldos", "Tipo, fecha, verificación"],
-        ["<code>ops.incidents</code>", "Incidentes", "Severidad, duración, causa raíz"],
+        ["<code>ops.despliegues</code>", "Historial de despliegues", "Commit, entorno, resultado, duración"],
+        ["<code>ops.respaldos</code>", "Respaldos", "Tipo, fecha, verificación"],
+        ["<code>ops.incidentes</code>", "Incidentes", "Severidad, duración, causa raíz"],
         ["<code>ops.runbooks</code>", "Runbooks", "Enlace por alerta"],
     ],
     "data_invariants": [
@@ -286,11 +286,11 @@ E22 = {
         "<strong>Derechos del titular con SLA de 15 días</strong> y registro de cada solicitud.",
     ],
     "tables": [
-        ["<code>core.data_classifications</code>", "Clasificación por campo", "Nivel y justificación"],
-        ["<code>core.consent_records</code>", "Consentimientos", "Versión de política y fecha"],
-        ["<code>core.data_subject_requests</code>", "Solicitudes del titular", "Tipo, estado, SLA"],
-        ["<code>core.incident_log</code>", "Incidentes de seguridad", "Severidad, causa raíz, lecciones"],
-        ["<code>core.retention_policies</code>", "Retención por tipo de dato", "Plazo y acción al vencer"],
+        ["<code>core.clasificaciones_datos</code>", "Clasificación por campo", "Nivel y justificación"],
+        ["<code>core.registros_consentimiento</code>", "Consentimientos", "Versión de política y fecha"],
+        ["<code>core.solicitudes_titular_datos</code>", "Solicitudes del titular", "Tipo, estado, SLA"],
+        ["<code>core.registro_incidentes</code>", "Incidentes de seguridad", "Severidad, causa raíz, lecciones"],
+        ["<code>core.politicas_retencion</code>", "Retención por tipo de dato", "Plazo y acción al vencer"],
     ],
     "data_invariants": [
         "Toda tabla con datos personales tiene clasificación documentada.",
@@ -488,10 +488,10 @@ E23 = {
         "<strong>Plan de contingencia</strong> documentado: riders de respaldo, canal alterno de atención.",
     ],
     "tables": [
-        ["<code>ops.pilot_metrics</code>", "Métricas diarias del piloto", "Por día y por zona"],
-        ["<code>ops.incidents</code>", "Incidencias", "Severidad, SLA, resolución"],
-        ["<code>ops.training_sessions</code>", "Capacitaciones", "Asistentes y material"],
-        ["<code>ops.launch_checklist</code>", "Checklist de lanzamiento", "Ítem, responsable, estado"],
+        ["<code>ops.metricas_piloto</code>", "Métricas diarias del piloto", "Por día y por zona"],
+        ["<code>ops.incidentes</code>", "Incidencias", "Severidad, SLA, resolución"],
+        ["<code>ops.sesiones_capacitacion</code>", "Capacitaciones", "Asistentes y material"],
+        ["<code>ops.lista_verificacion_lanzamiento</code>", "Checklist de lanzamiento", "Ítem, responsable, estado"],
     ],
     "data_invariants": [
         "Toda incidencia se registra con severidad y fecha de resolución.",

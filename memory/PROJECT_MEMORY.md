@@ -50,6 +50,10 @@ Estado general: Corpus documental v2.3.2 (auditoría crítica + verificador blin
 ## En curso
 - Ninguna etapa de código iniciada.
 
+## Ajuste 2026-12-13
+- Rutas de repositorios actualizadas a `C:\SERVIDOR\Apache24\htdocs\`; plantilla AdminLTE en `Plantillas_Referencia\AdminLTE\`.
+- Las 107 tablas de `schema/model.yaml` renombradas a español plural (tablas y referencias FK); corpus, prompts, OpenAPI y generadores regenerados. Columnas de dominio siguen en inglés por ahora (próxima fase).
+
 ## Siguiente
 - E00: gobierno, arquitectura y decisiones del ecosistema (usar `P-00-B` de R06).
 
