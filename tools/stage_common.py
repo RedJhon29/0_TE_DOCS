@@ -15,6 +15,7 @@ from ds import table
 PROMPT_PROTOCOL = """
 <h3>Protocolo de sesión con OpenCode</h3>
 <ol>
+<li><strong>Verifica la configuración de OpenCode del entorno antes de ejecutar.</strong> Lee su AGENTS.md, reglas de buenas prácticas, estilo de código y convenciones de comentarios de documentación, y respétalas además de las de este corpus; si contradicen, reporta la contradicción antes de continuar.</li>
 <li><strong>Una etapa por sesión.</strong> Abre una sesión nueva por prompt. El historial largo es
 el principal enemigo de la precisión y el principal consumidor de tokens.</li>
 <li><strong>Contexto por referencia, no por pegado.</strong> Indica archivos concretos

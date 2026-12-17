@@ -71,6 +71,7 @@ def _envolver(texto, ancho=34):
 # en cada archivo de datos. Se inyectan aquí para que las 24 etapas sean homogeneas.
 def _baseline(st):
     return [
+        "Configuración de OpenCode con la que se va a trabajar: lee su AGENTS.md, reglas de buenas prácticas, estilo de código y convenciones de comentarios de documentación, y respétalas además de las de este corpus.",
         f"<code>AGENTS.md</code> (reglas permanentes: stack, convenciones, prohibiciones).",
         f"<code>memory/PROJECT_MEMORY.md</code> y <code>memory/OPEN_QUESTIONS.md</code> (estado y supuestos).",
         f"Documento de la etapa E{st['num']} de este corpus (contrato de la tarea).",
@@ -81,6 +82,7 @@ def _baseline(st):
 
 def _boundary(st):
     return [
+        "Verifica y respeta la configuración de OpenCode del entorno (buenas prácticas, estilo de código, comentarios de documentación); si contradice estas fronteras, reporta la contradicción antes de continuar.",
         "Solo toca el repositorio y las rutas listadas en ALCANCE; cualquier otro archivo requiere autorizacion explicita.",
         "No leas ni escribas tablas de otro módulo por fuera de la API o de su servicio de aplicación.",
         "No renombres tablas ni columnas existentes; el cambio de esquema es aditivo (expand/contract).",
@@ -90,6 +92,7 @@ def _boundary(st):
 
 
 STOP_RULES = [
+    "Verifica la configuración de OpenCode del entorno antes de ejecutar; detente y reporta si sus reglas contradicen las de este corpus.",
     "Detente y reporta si un archivo requerido no existe, no compila o su contrato contradice el documento.",
     "Detente si el cambio exige tocar más de 3 módulos o más de 12 archivos: el diseño esta mal, propone el plan y espera.",
     "Detente si una prueba falla por una causa fuera del alcance: no la comentes ni la saltes, reporta el fallo.",
@@ -97,6 +100,7 @@ STOP_RULES = [
 ]
 
 POST_TASK = [
+    "Verifica que el código resultante respeta las reglas de OpenCode del entorno (estilo y comentarios de documentación) además de las de este corpus.",
     "Actualiza <code>memory/PROJECT_MEMORY.md</code> en el mismo commit que el código.",
     "Registra la bitácora de la etapa con fecha, cambio, evidencia (commit/comando) y estado.",
     "Si cambio el alcance, actualiza <code>R01_Matriz_Trazabilidad.html</code>.",
@@ -111,6 +115,13 @@ def enrich_prompt(p, st):
     p.setdefault("boundary", _boundary(st))
     p.setdefault("stop", STOP_RULES)
     p.setdefault("post", POST_TASK)
+    steps = p.get("steps")
+    if isinstance(steps, list):
+        step0 = ("Verifica la configuración de OpenCode con la que se va a trabajar (reglas de buenas "
+                 "prácticas, estilo de código y comentarios de documentación) y aplícala junto con AGENTS.md; "
+                 "reporta cualquier contradicción antes de escribir código.")
+        if step0 not in steps:
+            p["steps"] = [step0] + list(steps)
     if not p.get("budget"):
         p["budget"] = ("Máximo 12 archivos tocados y 400 líneas netas nuevas. Si el trabajo excede "
                        "cualquiera de los dos limites, divide la tarea y pide confirmacion.")

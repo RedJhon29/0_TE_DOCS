@@ -13,6 +13,7 @@ sys.path.insert(0, ".")
 from versiones import LAREVEL, PHP, TAILWIND, BOOTSTRAP
 
 BASELINE_BASE = [
+    "Configuración de OpenCode con la que se va a trabajar: lee su AGENTS.md, reglas de buenas prácticas, estilo de código y convenciones de comentarios de documentación, y respétalas además de las de este corpus.",
     "<code>AGENTS.md</code> (reglas permanentes y prohibiciones).",
     "<code>R11_Blueprint_Ingenieria_Extensibilidad.html</code> (capas, estructura y puntos de extensión).",
     "<code>R02_Contratos_API.html</code> y <code>R03_Diccionario_Datos.html</code> (nombres ya decididos).",
@@ -20,6 +21,7 @@ BASELINE_BASE = [
 ]
 
 BOUNDARY_BASE = [
+    "Verifica y respeta la configuración de OpenCode del entorno (buenas prácticas, estilo de código, comentarios de documentación); si contradice estas fronteras, reporta la contradicción antes de continuar.",
     "Solo se modifican las rutas listadas en ALCANCE; cualquier otra ruta requiere autorización.",
     "No se leen ni escriben tablas de otro módulo fuera de la API o de su servicio de aplicación.",
     "Los cambios de esquema y de contrato son aditivos; una ruptura exige versión nueva.",
@@ -27,6 +29,7 @@ BOUNDARY_BASE = [
 ]
 
 STOP_BASE = [
+    "Verifica la configuración de OpenCode del entorno antes de ejecutar; detente y reporta si sus reglas contradicen las de este corpus.",
     "Detente si falta un archivo, si no compila o si el contrato contradice el documento.",
     "Detente y propone plan si el cambio excede 12 archivos o 3 módulos.",
     "Detente ante una prueba en rojo por causa externa: no la comentes ni la omitas.",
@@ -34,6 +37,7 @@ STOP_BASE = [
 ]
 
 POST_BASE = [
+    "Verifica que el código resultante respeta las reglas de OpenCode del entorno (estilo y comentarios de documentación) además de las de este corpus.",
     "Actualiza <code>memory/PROJECT_MEMORY.md</code> en el mismo commit.",
     "Registra la bitácora con fecha, cambio, comando y resultado.",
     "Actualiza <code>R01</code> si cambio el alcance o la superficie de API.",
@@ -43,6 +47,12 @@ POST_BASE = [
 def _prompt(pid, name, when, role, goal, files, steps, verify, accept,
             avoid=None, rules=None, budget=None, output=None, context=None):
     """Construye un prompt completo aplicando los bloques heredados."""
+    _steps = list(steps or [])
+    _step0 = ("Verifica la configuración de OpenCode con la que se va a trabajar (reglas de buenas "
+              "prácticas, estilo de código y comentarios de documentación) y aplícala junto con AGENTS.md; "
+              "reporta cualquier contradicción antes de escribir código.")
+    if _step0 not in _steps:
+        _steps = [_step0] + _steps
     return {
         "id": pid,
         "name": name,
@@ -69,7 +79,7 @@ def _prompt(pid, name, when, role, goal, files, steps, verify, accept,
             "Toda escritura multi-tabla va en una transacción.",
             "Idempotencia obligatoria en webhooks, jobs y operaciones con dinero.",
         ],
-        "steps": steps,
+        "steps": _steps,
         "verify": verify,
         "accept": accept,
         "stop": STOP_BASE,
@@ -352,6 +362,7 @@ cantidad de decisiones que el agente ya no tiene que tomar.</p>
     ))
 
     body += section("05", "Protocolo de sesión con OpenCode", ol([
+        "Verifica la configuración de OpenCode del entorno antes de ejecutar: lee su AGENTS.md, reglas de buenas prácticas, estilo de código y convenciones de comentarios de documentación, y respétalas además de las de este corpus.",
         "Abre una sesión nueva por prompt; el historial largo degrada precision y multiplica costo.",
         "Exige un plan de máximo 10 líneas y la lista de archivos antes de editar.",
         "Revisa el diff completo, archivo por archivo, antes de aceptar.",
@@ -367,6 +378,7 @@ OBJETIVO, ALCANCE, PASOS y los comandos de verificación del repositorio concret
 """, "hi")
 
     body += section("07", "Checklist antes de enviar un prompt", ul([
+        "La configuración de OpenCode del entorno se verificó y sus reglas se respetan.",
         "El objetivo cabe en una frase y tiene un resultado observable.",
         "La lista de archivos autorizados es exacta y no incluye rutas de otros módulos.",
         "Los nombres de tablas, campos y rutas coinciden con R03 y R02.",

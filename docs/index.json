@@ -4304,504 +4304,504 @@
       "etapa": "E00",
       "tipo": "construccion",
       "ruta": "prompts/E00/P-00-B.md",
-      "palabras": 715
+      "palabras": 860
     },
     {
       "id": "P-00-H",
       "etapa": "E00",
       "tipo": "endurecimiento",
       "ruta": "prompts/E00/P-00-H.md",
-      "palabras": 711
+      "palabras": 856
     },
     {
       "id": "P-00-A",
       "etapa": "E00",
       "tipo": "auditoria",
       "ruta": "prompts/E00/P-00-A.md",
-      "palabras": 617
+      "palabras": 762
     },
     {
       "id": "P-01-B",
       "etapa": "E01",
       "tipo": "construccion",
       "ruta": "prompts/E01/P-01-B.md",
-      "palabras": 679
+      "palabras": 824
     },
     {
       "id": "P-01-H",
       "etapa": "E01",
       "tipo": "endurecimiento",
       "ruta": "prompts/E01/P-01-H.md",
-      "palabras": 690
+      "palabras": 835
     },
     {
       "id": "P-01-A",
       "etapa": "E01",
       "tipo": "auditoria",
       "ruta": "prompts/E01/P-01-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-02-B",
       "etapa": "E02",
       "tipo": "construccion",
       "ruta": "prompts/E02/P-02-B.md",
-      "palabras": 653
+      "palabras": 798
     },
     {
       "id": "P-02-H",
       "etapa": "E02",
       "tipo": "endurecimiento",
       "ruta": "prompts/E02/P-02-H.md",
-      "palabras": 687
+      "palabras": 832
     },
     {
       "id": "P-02-A",
       "etapa": "E02",
       "tipo": "auditoria",
       "ruta": "prompts/E02/P-02-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-03-B",
       "etapa": "E03",
       "tipo": "construccion",
       "ruta": "prompts/E03/P-03-B.md",
-      "palabras": 629
+      "palabras": 774
     },
     {
       "id": "P-03-H",
       "etapa": "E03",
       "tipo": "endurecimiento",
       "ruta": "prompts/E03/P-03-H.md",
-      "palabras": 684
+      "palabras": 829
     },
     {
       "id": "P-03-A",
       "etapa": "E03",
       "tipo": "auditoria",
       "ruta": "prompts/E03/P-03-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-04-B",
       "etapa": "E04",
       "tipo": "construccion",
       "ruta": "prompts/E04/P-04-B.md",
-      "palabras": 634
+      "palabras": 779
     },
     {
       "id": "P-04-H",
       "etapa": "E04",
       "tipo": "endurecimiento",
       "ruta": "prompts/E04/P-04-H.md",
-      "palabras": 692
+      "palabras": 837
     },
     {
       "id": "P-04-A",
       "etapa": "E04",
       "tipo": "auditoria",
       "ruta": "prompts/E04/P-04-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-05-B",
       "etapa": "E05",
       "tipo": "construccion",
       "ruta": "prompts/E05/P-05-B.md",
-      "palabras": 603
+      "palabras": 748
     },
     {
       "id": "P-05-H",
       "etapa": "E05",
       "tipo": "endurecimiento",
       "ruta": "prompts/E05/P-05-H.md",
-      "palabras": 682
+      "palabras": 827
     },
     {
       "id": "P-05-A",
       "etapa": "E05",
       "tipo": "auditoria",
       "ruta": "prompts/E05/P-05-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-06-B",
       "etapa": "E06",
       "tipo": "construccion",
       "ruta": "prompts/E06/P-06-B.md",
-      "palabras": 623
+      "palabras": 768
     },
     {
       "id": "P-06-H",
       "etapa": "E06",
       "tipo": "endurecimiento",
       "ruta": "prompts/E06/P-06-H.md",
-      "palabras": 680
+      "palabras": 825
     },
     {
       "id": "P-06-A",
       "etapa": "E06",
       "tipo": "auditoria",
       "ruta": "prompts/E06/P-06-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-07-B",
       "etapa": "E07",
       "tipo": "construccion",
       "ruta": "prompts/E07/P-07-B.md",
-      "palabras": 559
+      "palabras": 704
     },
     {
       "id": "P-07-H",
       "etapa": "E07",
       "tipo": "endurecimiento",
       "ruta": "prompts/E07/P-07-H.md",
-      "palabras": 667
+      "palabras": 812
     },
     {
       "id": "P-07-A",
       "etapa": "E07",
       "tipo": "auditoria",
       "ruta": "prompts/E07/P-07-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-08-B",
       "etapa": "E08",
       "tipo": "construccion",
       "ruta": "prompts/E08/P-08-B.md",
-      "palabras": 611
+      "palabras": 756
     },
     {
       "id": "P-08-H",
       "etapa": "E08",
       "tipo": "endurecimiento",
       "ruta": "prompts/E08/P-08-H.md",
-      "palabras": 673
+      "palabras": 818
     },
     {
       "id": "P-08-A",
       "etapa": "E08",
       "tipo": "auditoria",
       "ruta": "prompts/E08/P-08-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-09-B",
       "etapa": "E09",
       "tipo": "construccion",
       "ruta": "prompts/E09/P-09-B.md",
-      "palabras": 593
+      "palabras": 738
     },
     {
       "id": "P-09-H",
       "etapa": "E09",
       "tipo": "endurecimiento",
       "ruta": "prompts/E09/P-09-H.md",
-      "palabras": 664
+      "palabras": 809
     },
     {
       "id": "P-09-A",
       "etapa": "E09",
       "tipo": "auditoria",
       "ruta": "prompts/E09/P-09-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-10-B",
       "etapa": "E10",
       "tipo": "construccion",
       "ruta": "prompts/E10/P-10-B.md",
-      "palabras": 586
+      "palabras": 731
     },
     {
       "id": "P-10-H",
       "etapa": "E10",
       "tipo": "endurecimiento",
       "ruta": "prompts/E10/P-10-H.md",
-      "palabras": 669
+      "palabras": 814
     },
     {
       "id": "P-10-A",
       "etapa": "E10",
       "tipo": "auditoria",
       "ruta": "prompts/E10/P-10-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-11-B",
       "etapa": "E11",
       "tipo": "construccion",
       "ruta": "prompts/E11/P-11-B.md",
-      "palabras": 568
+      "palabras": 713
     },
     {
       "id": "P-11-H",
       "etapa": "E11",
       "tipo": "endurecimiento",
       "ruta": "prompts/E11/P-11-H.md",
-      "palabras": 671
+      "palabras": 816
     },
     {
       "id": "P-11-A",
       "etapa": "E11",
       "tipo": "auditoria",
       "ruta": "prompts/E11/P-11-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-12-B",
       "etapa": "E12",
       "tipo": "construccion",
       "ruta": "prompts/E12/P-12-B.md",
-      "palabras": 589
+      "palabras": 734
     },
     {
       "id": "P-12-H",
       "etapa": "E12",
       "tipo": "endurecimiento",
       "ruta": "prompts/E12/P-12-H.md",
-      "palabras": 667
+      "palabras": 812
     },
     {
       "id": "P-12-A",
       "etapa": "E12",
       "tipo": "auditoria",
       "ruta": "prompts/E12/P-12-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-13-B",
       "etapa": "E13",
       "tipo": "construccion",
       "ruta": "prompts/E13/P-13-B.md",
-      "palabras": 588
+      "palabras": 733
     },
     {
       "id": "P-13-H",
       "etapa": "E13",
       "tipo": "endurecimiento",
       "ruta": "prompts/E13/P-13-H.md",
-      "palabras": 672
+      "palabras": 817
     },
     {
       "id": "P-13-A",
       "etapa": "E13",
       "tipo": "auditoria",
       "ruta": "prompts/E13/P-13-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-14-B",
       "etapa": "E14",
       "tipo": "construccion",
       "ruta": "prompts/E14/P-14-B.md",
-      "palabras": 575
+      "palabras": 720
     },
     {
       "id": "P-14-H",
       "etapa": "E14",
       "tipo": "endurecimiento",
       "ruta": "prompts/E14/P-14-H.md",
-      "palabras": 655
+      "palabras": 800
     },
     {
       "id": "P-14-A",
       "etapa": "E14",
       "tipo": "auditoria",
       "ruta": "prompts/E14/P-14-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-15-B",
       "etapa": "E15",
       "tipo": "construccion",
       "ruta": "prompts/E15/P-15-B.md",
-      "palabras": 607
+      "palabras": 752
     },
     {
       "id": "P-15-H",
       "etapa": "E15",
       "tipo": "endurecimiento",
       "ruta": "prompts/E15/P-15-H.md",
-      "palabras": 673
+      "palabras": 818
     },
     {
       "id": "P-15-A",
       "etapa": "E15",
       "tipo": "auditoria",
       "ruta": "prompts/E15/P-15-A.md",
-      "palabras": 616
+      "palabras": 761
     },
     {
       "id": "P-16-B",
       "etapa": "E16",
       "tipo": "construccion",
       "ruta": "prompts/E16/P-16-B.md",
-      "palabras": 554
+      "palabras": 699
     },
     {
       "id": "P-16-H",
       "etapa": "E16",
       "tipo": "endurecimiento",
       "ruta": "prompts/E16/P-16-H.md",
-      "palabras": 662
+      "palabras": 807
     },
     {
       "id": "P-16-A",
       "etapa": "E16",
       "tipo": "auditoria",
       "ruta": "prompts/E16/P-16-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-17-B",
       "etapa": "E17",
       "tipo": "construccion",
       "ruta": "prompts/E17/P-17-B.md",
-      "palabras": 569
+      "palabras": 714
     },
     {
       "id": "P-17-H",
       "etapa": "E17",
       "tipo": "endurecimiento",
       "ruta": "prompts/E17/P-17-H.md",
-      "palabras": 663
+      "palabras": 808
     },
     {
       "id": "P-17-A",
       "etapa": "E17",
       "tipo": "auditoria",
       "ruta": "prompts/E17/P-17-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-18-B",
       "etapa": "E18",
       "tipo": "construccion",
       "ruta": "prompts/E18/P-18-B.md",
-      "palabras": 562
+      "palabras": 707
     },
     {
       "id": "P-18-H",
       "etapa": "E18",
       "tipo": "endurecimiento",
       "ruta": "prompts/E18/P-18-H.md",
-      "palabras": 655
+      "palabras": 800
     },
     {
       "id": "P-18-A",
       "etapa": "E18",
       "tipo": "auditoria",
       "ruta": "prompts/E18/P-18-A.md",
-      "palabras": 614
+      "palabras": 759
     },
     {
       "id": "P-19-B",
       "etapa": "E19",
       "tipo": "construccion",
       "ruta": "prompts/E19/P-19-B.md",
-      "palabras": 535
+      "palabras": 680
     },
     {
       "id": "P-19-H",
       "etapa": "E19",
       "tipo": "endurecimiento",
       "ruta": "prompts/E19/P-19-H.md",
-      "palabras": 667
+      "palabras": 812
     },
     {
       "id": "P-19-A",
       "etapa": "E19",
       "tipo": "auditoria",
       "ruta": "prompts/E19/P-19-A.md",
-      "palabras": 616
+      "palabras": 761
     },
     {
       "id": "P-20-B",
       "etapa": "E20",
       "tipo": "construccion",
       "ruta": "prompts/E20/P-20-B.md",
-      "palabras": 560
+      "palabras": 705
     },
     {
       "id": "P-20-H",
       "etapa": "E20",
       "tipo": "endurecimiento",
       "ruta": "prompts/E20/P-20-H.md",
-      "palabras": 678
+      "palabras": 823
     },
     {
       "id": "P-20-A",
       "etapa": "E20",
       "tipo": "auditoria",
       "ruta": "prompts/E20/P-20-A.md",
-      "palabras": 616
+      "palabras": 761
     },
     {
       "id": "P-21-B",
       "etapa": "E21",
       "tipo": "construccion",
       "ruta": "prompts/E21/P-21-B.md",
-      "palabras": 537
+      "palabras": 682
     },
     {
       "id": "P-21-H",
       "etapa": "E21",
       "tipo": "endurecimiento",
       "ruta": "prompts/E21/P-21-H.md",
-      "palabras": 668
+      "palabras": 813
     },
     {
       "id": "P-21-A",
       "etapa": "E21",
       "tipo": "auditoria",
       "ruta": "prompts/E21/P-21-A.md",
-      "palabras": 616
+      "palabras": 761
     },
     {
       "id": "P-22-B",
       "etapa": "E22",
       "tipo": "construccion",
       "ruta": "prompts/E22/P-22-B.md",
-      "palabras": 548
+      "palabras": 693
     },
     {
       "id": "P-22-H",
       "etapa": "E22",
       "tipo": "endurecimiento",
       "ruta": "prompts/E22/P-22-H.md",
-      "palabras": 669
+      "palabras": 814
     },
     {
       "id": "P-22-A",
       "etapa": "E22",
       "tipo": "auditoria",
       "ruta": "prompts/E22/P-22-A.md",
-      "palabras": 616
+      "palabras": 761
     },
     {
       "id": "P-23-B",
       "etapa": "E23",
       "tipo": "construccion",
       "ruta": "prompts/E23/P-23-B.md",
-      "palabras": 562
+      "palabras": 707
     },
     {
       "id": "P-23-H",
       "etapa": "E23",
       "tipo": "endurecimiento",
       "ruta": "prompts/E23/P-23-H.md",
-      "palabras": 673
+      "palabras": 818
     },
     {
       "id": "P-23-A",
       "etapa": "E23",
       "tipo": "auditoria",
       "ruta": "prompts/E23/P-23-A.md",
-      "palabras": 616
+      "palabras": 761
     }
   ],
   "endpoints": [
