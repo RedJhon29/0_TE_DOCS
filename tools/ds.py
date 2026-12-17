@@ -8,7 +8,7 @@ Este modulo concentra UNA sola fuente de verdad para la presentacion:
 
 La piel sigue la plantilla financiera de referencia
 (`Plantillas_Referencia/loan-master`): lienzo blanco, titulos azul marino
-(#000a2d), acento azul (#3589f1) y llamada a la accion naranja (#ff3500),
+(#030f27), acento azul (#fdbe33) y llamada a la accion naranja (#fdbe33),
 tipografia Poppins, tarjetas suaves y kicker sobre cada titulo.
 
 Regla de ingenieria: ningun documento de etapa escribe CSS propio. Si un documento
@@ -28,14 +28,14 @@ PROJECT = "Servicio Express Thimpson"
 # ---------------------------------------------------------------------------
 CSS = """
 :root{
-  --navy:#000a2d; --navy-2:#0b1a3d; --blue:#3589f1; --blue-dark:#2171d3;
-  --orange:#ff3500; --orange-2:#ff872d; --orange-dark:#e66e13;
-  --bg:#ffffff; --surface:#f7f9fc; --panel:#ffffff; --panel-2:#f8fbff;
-  --line:#e7ecf5; --line-soft:#eff3f9;
-  --text:#5b6477; --muted:#7a8290; --dim:#98a0ad;
+  --navy:#030f27; --navy-2:#121518; --blue:#fdbe33; --blue-dark:#e6a800;
+  --orange:#fdbe33; --orange-2:#ffe08a; --orange-dark:#e6a800;
+  --bg:#ffffff; --surface:#f3f6ff; --panel:#ffffff; --panel-2:#f3f6ff;
+  --line:#dddddd; --line-soft:#eeeeee;
+  --text:#666666; --muted:#777777; --dim:#999999;
   --ok:#15803d; --ok-bg:#f1fbf5; --warn:#b45309; --warn-bg:#fff9ec;
-  --bad:#c02626; --bad-bg:#fef4f4; --info:#3589f1; --info-bg:#f2f7ff;
-  --radius:8px; --radius-sm:5px;
+  --bad:#c02626; --bad-bg:#fef4f4; --info:#fdbe33; --info-bg:#f2f7ff;
+  --radius:0px; --radius-sm:0px;
   --font:'Poppins','Rubik','Segoe UI',system-ui,-apple-system,sans-serif;
   --mono:'Cascadia Code','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
   --shadow:0 14px 34px rgba(0,10,45,.07);
@@ -49,10 +49,10 @@ a:hover{color:var(--orange)}
 .skip{position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:10px 16px;z-index:99}
 .skip:focus{left:12px;top:12px}
 /* ---------- cabecera ---------- */
-.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:40;background:#fdbe33;border-bottom:none}
 .topbar-in{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;min-height:78px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;letter-spacing:.3px;
-  color:var(--navy);text-transform:uppercase}
+  color:#030f27;text-transform:uppercase}
 .brand .dot{width:34px;height:34px;border-radius:6px;background:var(--navy);color:#fff;
   display:inline-flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.5px}
 .crumbs{color:var(--dim);font-size:.8rem}
@@ -61,7 +61,7 @@ a:hover{color:var(--orange)}
 .topmenu{display:flex;gap:20px;align-items:center;font-size:.87rem;font-weight:500}
 .topmenu a{color:var(--navy);padding:6px 0;border-bottom:2px solid transparent}
 .topmenu a:hover{border-bottom-color:var(--orange);color:var(--navy)}
-.topbar .v{font-size:.72rem;color:var(--dim);font-family:var(--mono);letter-spacing:.02em}
+.topbar .v{font-size:.72rem;color:#030f27;font-family:var(--mono);letter-spacing:.02em}
 /* ---------- portada ---------- */
 header.hero{border-bottom:1px solid var(--line);padding:64px 24px 58px;
   background:
@@ -98,7 +98,7 @@ nav.toc a:hover{color:var(--blue)}
 /* ---------- secciones ---------- */
 section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
   padding:34px 36px;margin:0 0 26px;box-shadow:var(--shadow);scroll-margin-top:100px}
-section.block.hi{border-color:#cfe0fb;background:linear-gradient(180deg,#fbfdff,#f5f9ff)}
+section.block.hi{border-color:#cfe0fb;background:linear-gradient(180deg,#fbfdff,#f3f6ff)}
 section.block.warn{border-left:4px solid var(--warn)}
 section.block.danger{border-left:4px solid var(--bad)}
 section.block.ok{border-left:4px solid var(--ok)}
@@ -117,9 +117,9 @@ li>strong{color:var(--navy)}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:18px 0}
 table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
 th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
-th{background:#f4f7fd;color:var(--navy);font-size:.74rem;text-transform:uppercase;
+th{background:#f3f6ff;color:var(--navy);font-size:.74rem;text-transform:uppercase;
   letter-spacing:.08em;position:sticky;top:0;font-weight:600}
-tbody tr:nth-child(even){background:#fbfcfe}
+tbody tr:nth-child(even){background:#f8f9fa}
 tbody tr:hover{background:var(--info-bg)}
 td code,li code,p code{white-space:nowrap}
 code{font-family:var(--mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);
@@ -136,7 +136,7 @@ pre{font-family:var(--mono);font-size:.83rem;line-height:1.65;background:#0b1416
 .callout{border-radius:var(--radius);padding:16px 20px;margin:18px 0;border-left:4px solid var(--blue);
   background:var(--info-bg);color:#33506f;font-size:.94rem}
 .callout b{color:var(--navy)}
-.callout.rule{border-left-color:var(--blue);background:#f5f9ff;color:#33506f}
+.callout.rule{border-left-color:var(--blue);background:#f3f6ff;color:#33506f}
 .callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#1c6b41}
 .callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#8a5a12}
 .callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#8f2b2b}
@@ -148,7 +148,7 @@ pre{font-family:var(--mono);font-size:.83rem;line-height:1.65;background:#0b1416
 .prompt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0;overflow:hidden;
   box-shadow:var(--shadow)}
 .prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;
-  background:#f7f9fc;border-bottom:1px solid var(--line)}
+  background:#f3f6ff;border-bottom:1px solid var(--line)}
 .prompt .ph .id{font-family:var(--mono);font-size:.74rem;background:var(--navy);color:#fff;
   border-radius:4px;padding:2px 8px}
 .prompt .ph .name{font-weight:600;color:var(--navy);font-size:.95rem}
@@ -187,7 +187,7 @@ footer.doc{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;col
 /* ---------- arbol (mapas mentales) ---------- */
 .tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:var(--surface);
   border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;white-space:pre;
-  color:#1b3a5e}
+  color:#030f27}
 .tree b{color:var(--navy)}
 .tree i{color:var(--blue);font-style:normal}
 /* ---------- enlaces del indice ---------- */
@@ -215,6 +215,9 @@ footer.doc{color:var(--muted)}
   nav.toc{position:static;max-height:none;order:-1}
   .topmenu{display:none}
 }
+/* Accesibilidad y movimiento */
+:focus-visible{outline:2px solid #fdbe33;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
 JS = """
