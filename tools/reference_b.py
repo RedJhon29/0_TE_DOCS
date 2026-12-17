@@ -120,6 +120,10 @@ RUNBOOKS = [
      "Health check falla tras el despliegue.",
      "Revisar logs del contenedor, migraciones y variables de entorno.",
      "Rollback automático; si no ocurre, ejecutar rollback manual en menos de 5 min."),
+    ("RB-11", "Solicitud recibida fuera del horario de los riders de entrega",
+     "Mensajes o pedidos de entrega en motocicleta fuera del horario de los riders: 09:00–22:00 de lunes a sábado o 09:00–17:00 del domingo.",
+     "Verificar el horario de los riders configurado en <code>core.inquilinos.configuracion</code> y la hora en America/Managua; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
+     "Confirmar que el canal mostró el horario de los riders y no creó la solicitud de entrega en motocicleta; si se creó, anularla con motivo y reportar."),
 ]
 
 def build_R08():

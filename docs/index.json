@@ -15,7 +15,7 @@
     "endpoints": 156,
     "endpoints_declarados": 171,
     "archivos_html": 37,
-    "tablas": 108
+    "tablas": 110
   },
   "etapas": [
     {
@@ -1394,7 +1394,7 @@
         "E19"
       ],
       "conteos": {
-        "tablas": 7,
+        "tablas": 8,
         "endpoints": 10,
         "tareas": 10,
         "criterios": 5,
@@ -1992,7 +1992,7 @@
         "E23"
       ],
       "conteos": {
-        "tablas": 6,
+        "tablas": 7,
         "endpoints": 9,
         "tareas": 10,
         "criterios": 5,
@@ -2275,7 +2275,7 @@
       "repositorio": "2-ThimpsonExpressAPI + 4-ThimpsonExpressAppWeb",
       "fase": "Fase 5 · Automatización",
       "sprint": "Sprints 33–35 (semanas 65–70)",
-      "criticidad": "Alta · canal de captación 24/7",
+      "criticidad": "Alta · canal de captación en horario de los riders de entrega",
       "depende_de": [
         "E02",
         "E09",
@@ -2879,7 +2879,7 @@
         "E22"
       ],
       "conteos": {
-        "tablas": 9,
+        "tablas": 11,
         "endpoints": 8,
         "tareas": 10,
         "criterios": 5,
@@ -3907,6 +3907,11 @@
           "s26",
           "26",
           "ADR-026 · Expansión geográfica gradual desde Ocotal hacia el Pacífico y Managua"
+        ],
+        [
+          "s27",
+          "27",
+          "ADR-027 · Pagos en efectivo, reparto de ganancias y liquidación con umbral de 3.000 C$"
         ]
       ]
     },
@@ -4091,6 +4096,11 @@
           "s10",
           "10",
           "RB-10 · Despliegue fallido"
+        ],
+        [
+          "s11",
+          "11",
+          "RB-11 · Solicitud recibida fuera del horario de los riders de entrega"
         ]
       ]
     },
@@ -6679,10 +6689,22 @@
       "etapas": [
         "13"
       ],
-      "columnas": 11,
+      "columnas": 12,
       "retencion": "5 anos",
       "tenant": true,
       "notas": "Monto en centavos; estado de liquidacion"
+    },
+    {
+      "nombre": "fleet.liquidaciones_conductor",
+      "proposito": null,
+      "etapas": [
+        "13",
+        "19"
+      ],
+      "columnas": 15,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Umbral 3000 C$ (o equivalente USD); conciliacion esperado vs entregado; bloqueo de turnos si hay diferencia"
     },
     {
       "nombre": "fleet.penalizaciones_conductor",
@@ -6706,6 +6728,18 @@
       "retencion": "5 anos",
       "tenant": true,
       "notas": "Porcentaje congelado al momento del pedido"
+    },
+    {
+      "nombre": "billing.liquidaciones_negocio",
+      "proposito": null,
+      "etapas": [
+        "09",
+        "19"
+      ],
+      "columnas": 16,
+      "retencion": "5 anos",
+      "tenant": true,
+      "notas": "Periodo de liquidacion; conciliacion esperado vs entregado"
     },
     {
       "nombre": "auction.subastas",

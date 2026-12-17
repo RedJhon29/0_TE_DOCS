@@ -763,11 +763,13 @@ E05 = {
         "Agente de IA administrativo: clasificación, resumen, sugerencias y tareas programadas.",
         "Consola de supervisión de chatbots y escalamiento a humano.",
         "Reportes operativos diarios y semanales (base para E19 y E21).",
+        "Vigencia del horario de los riders de entrega (lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00, America/Managua): el panel bloquea el despacho de entregas en motocicleta fuera de horario; los negocios gestionan su propio horario.",
     ],
     "out_scope": [
         "Algoritmo de asignación automática completo (E17).",
         "Entrenamiento de modelos de IA (E15).",
         "Facturación y cobros (E19).",
+        "Operación de despacho de entregas en motocicleta fuera del horario de los riders; los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "interfaces": [
         ["E17", "Consume", "Candidatos de asignación y reglas de capacidad"],
@@ -836,6 +838,7 @@ E05 = {
         ["OPS-03", "El agente no puede cambiar precios, aprobar pagos ni borrar datos.", "Revisión de herramientas expuestas"],
         ["OPS-04", "Una incidencia abierta bloquea el cierre de la orden.", "Prueba de flujo"],
         ["OPS-05", "Toda conversación escalada conserva el historial completo.", "Prueba de handoff"],
+        ["OPS-06", "Fuera del horario de los riders de entrega no se despachan órdenes nuevas de entrega en motocicleta; el panel lo indica y queda auditado.", "Prueba con reloj fuera de horario"],
     ],
     "edge": [
         "Rider se desconecta con 3 órdenes: se marcan para reasignación prioritaria.",

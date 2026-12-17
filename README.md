@@ -44,6 +44,7 @@
 - **Chatbots web y WhatsApp**: mismas funcionalidades; automatizan la toma de solicitudes, asignan al conductor más adecuado y permiten siempre la intervención humana.
 - **Rutas de repositorios**: `C:\SERVIDOR\Apache24\htdocs\` (no `C:\xampp\...`). Directorios 1 a 8 + `Plantillas_Referencia\`.
 - **Precios base Ocotal**: mandado, delivery y encomienda C$ 40 por parada (+ costo de lo enviado); viaje expreso, transporte, acarreo y mudanza con precio manual del CEO.
+- **Horario de operación**: el de los riders de entrega en motocicleta de Thimpson Express es lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00 (America/Managua); Thimpson Express no opera 24/7 para entregas en motocicleta. Los repartidores y conductores propios de Thimpson Express y los socioconductores se apegan al horario de la plataforma; los servicios que realicen los socioconductores fuera de ese horario no son responsabilidad de Servicio Express Thimpson. Los negocios afiliados gestionan su propio horario de atención (pueden adoptar el de la plataforma) y los riders de Thimpson Express se apegan al horario de la plataforma. Fuera del horario de los riders de entrega, no se despachan entregas en motocicleta.
 - **Glosario físico**: usuarios/colaboradores/conductores/suscriptores → `core.usuarios`; servicios → `catalog.servicios`; solicitudes_servicio → `orders.pedidos`; socioconductores → conductores con tipo socio; sucursal → `core.inquilinos`.
 
 ---
@@ -197,6 +198,7 @@ porque el corpus HTML y `schema/model.yaml` son la fuente vigente.
 | 2026-12-17 | Actualización stack a Laravel 13/PHP 8.5.12 | `eabee28` |
 | 2026-12-17 | Creación corpus_meta.py y actualización verify_links.py | `7b0b716` |
 | 2026-12-17 | Corrección conteos: 107 tablas, 156 endpoints, 24 ADRs | `7b0b716` |
+| 2026-12-17 | Horario de operación refinado: riders de entrega en motocicleta lunes a sábado 09:00–22:00, domingo 09:00–17:00; repartidores y conductores propios y socioconductores se apegan al horario de la plataforma; servicios de socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson; negocios gestionan su propio horario | Sin commit |
 | 2026-12-12 | Stack único confirmado: Laravel 13.45 / PHP 8.5.12. Livewire 4 en todo el corpus | Sin commit |
 | 2026-12-12 | E22 con las leyes correctas, ADRs 018–024 en la fuente, gate legal en R11 §15, regeneración idempotente | Sin commit |
 

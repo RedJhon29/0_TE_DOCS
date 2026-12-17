@@ -450,10 +450,12 @@ E23 = {
         "Comunicación y marketing local inicial.",
         "Transición a operación sostenida con guardias y runbooks.",
         "Plan de expansión geográfica gradual (ADR-026): Ocotal → resto de municipios de Nueva Segovia → Somoto y Madriz → todos los municipios de Madriz → departamentos del centro y el Pacífico → Managua.",
+        "Operación del piloto de entregas en motocicleta en el horario de los riders: lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00 (America/Managua); los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson y los negocios gestionan su propio horario.",
     ],
     "out_scope": [
         "Desarrollo de funcionalidad nueva durante el piloto.",
         "Cambios de arquitectura o de stack.",
+        "Operación del piloto de entregas en motocicleta fuera del horario de los riders; los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
         "Abrir sedes fuera de Ocotal antes de cumplir los KPIs del piloto; la ruta de expansión queda documentada y cada salto se autoriza con evidencia de E23.",
     ],
     "interfaces": [
@@ -511,6 +513,7 @@ E23 = {
         ["LCH-05", "Las métricas base se documentan antes del lanzamiento comercial.", "Acta"],
         ["LCH-06", "El plan de mejora tiene dueños y fechas.", "Backlog"],
         ["LCH-07", "Ninguna sucursal nueva se abre sin cumplir los KPIs del piloto anterior; la expansión sigue la ruta de ADR-026 y usa el modelo de tenant por sucursal de ADR-025.", "Acta de autorización de expansión"],
+        ["LCH-08", "El piloto de entregas en motocicleta opera solo en el horario de los riders; fuera de él no se despachan entregas en motocicleta. Los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson y los negocios gestionan su propio horario.", "Revisión de bitácora y registros"],
     ],
     "edge": [
         "Rider clave se enferma: riders de respaldo capacitados y listos.",

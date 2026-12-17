@@ -361,6 +361,26 @@ ADRS = [
      "se hace cuando el piloto anterior cumpla los KPIs de E23. El modelo multi-tenant por sucursal "
      "(ADR-025) ya soporta la apertura de una sucursal nueva sin cambiar el esquema.",
      "2026-12-17"),
+    ("ADR-027", "Pagos en efectivo, reparto de ganancias y liquidación con umbral de 3.000 C$",
+     "Aceptado",
+     "Al inicio no hay pago en línea: el cliente paga en efectivo al conductor. Thimpson cobra comisión "
+     "por servicio y los socioconductores usan medios propios que se deprecian. Se necesita un método "
+     "justo, ecuánime y auditable para repartir ganancias y recolectarlas sin fugas.",
+     "Se evaluó pago en línea desde el día uno (descartado por fricción y costo de pasarela) y reparto "
+     "manual sin sistema (descartado por fugas y falta de trazabilidad).",
+     "El cliente paga en efectivo al conductor, que registra el cobro en orders.pagos (método efectivo). "
+     "La comisión de Thimpson se calcula por tipo de servicio (catalog.servicios) y se congela en "
+     "billing.comisiones; el neto del conductor se registra en fleet.ganancias_conductor con la "
+     "depreciación del medio (depreciacion_centavos) descontada del neto del conductor, no de la "
+     "comisión de Thimpson, para que Thimpson no absorba el desgaste y el socioconductor vea su costo "
+     "real. La liquidación ocurre por turno o al alcanzar 3.000 C$ (o su equivalente en USD) recolectados: "
+     "la app notifica al conductor y a Thimpson, y el conductor reporta en oficina donde se calcula el "
+     "reparto. Se registran fleet.liquidaciones_conductor y billing.liquidaciones_negocio. Si la "
+     "diferencia entre lo esperado y lo entregado supera el umbral, se alerta y se bloquean nuevos "
+     "turnos hasta conciliar. Todo queda en core.registros_auditoria. La tasa de depreciación se revisa "
+     "trimestralmente para que sea justa para el socioconductor sin que Thimpson salga perdiendo ni "
+     "ajustado.",
+     "2026-12-17"),
 ]
 
 def build_R04():
@@ -419,6 +439,7 @@ GLOSSARY = [
     ("Suscriptor", "Cliente o solicitante de servicios registrado con correo y contraseña; en el modelo es un <code>core.usuarios</code> cliente."),
     ("Servicio", "Cada prestación que ofrece Servicio Express Thimpson (mandado, delivery, encomienda, viaje expreso, transporte, acarreo, mudanza); en el modelo es <code>catalog.servicios</code> y cada solicitud la referencia con <code>servicio_id</code>."),
     ("Solicitud de servicio", "Pedido de mandado, delivery, encomienda, viaje expreso, transporte, acarreo o mudanza; en el modelo es <code>orders.pedidos</code>."),
+    ("Horario de operación", "Horario de operación de los riders de entrega en motocicleta de Thimpson Express: lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00 (America/Managua). Thimpson Express no opera 24/7 para entregas en motocicleta. Los repartidores y conductores propios de Thimpson Express y los socioconductores se apegan al horario de la plataforma; los servicios que realicen los socioconductores fuera de ese horario no son responsabilidad de Servicio Express Thimpson. Los negocios afiliados gestionan su propio horario de atención (pueden adoptar el de la plataforma) y los riders de Thimpson Express se apegan al horario de la plataforma. Fuera del horario de los riders de entrega, no se despachan entregas en motocicleta."),
     ("Negocio afiliado", "Farmacia, almacén, pulpería, restaurante, miscelánea o cualquier rubro del comercio que publica en el marketplace."),
 ]
 

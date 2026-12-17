@@ -74,6 +74,7 @@ enums:
   estado_contenido: [borrador, programada, publicado, archivado]
   estado_documento: [pendiente, aprobado, rechazado, expirada]
   estado_turno: [abierto, cerrado, cerrado_auto]
+  estado_liquidacion_caja: [pendiente, verificado, con_diferencia, bloqueado]
   severidad_incidente: [sev1, sev2, sev3, sev4]
   clasificacion_dato: [publico, interno, confidencial, sensible, restringido]
   tipo_solicitud: [acceso, rectificacion, supresion, oposicion, portabilidad]
@@ -931,7 +932,26 @@ tables:
       - {name: pedido_id, type: bigint, null: false, fk: orders.pedidos}
       - {name: monto_centavos, type: bigint, null: false}
       - {name: propina_centavos, type: bigint, null: false, default: 0}
+      - {name: depreciacion_centavos, type: bigint, null: false, default: 0}
       - {name: estado_liquidacion, type: text, null: false, default: pendiente}
+      - {name: liquidado_at, type: timestamptz, null: true}
+
+  - name: fleet.liquidaciones_conductor
+    stages: ["13", "19"]
+    proposito: Cierre de caja y liquidacion del conductor o socioconductor
+    tenant: true
+    retention: "5 anos"
+    notes: "Umbral 3000 C$ (o equivalente USD); conciliacion esperado vs entregado; bloqueo de turnos si hay diferencia"
+    columns:
+      - {name: conductor_id, type: bigint, null: false, fk: core.usuarios}
+      - {name: monto_esperado_centavos, type: bigint, null: false}
+      - {name: monto_entregado_centavos, type: bigint, null: false, default: 0}
+      - {name: diferencia_centavos, type: bigint, null: false, default: 0}
+      - {name: moneda, type: char(3), null: false, default: NIO}
+      - {name: estado, type: "enum:estado_liquidacion_caja", null: false, default: pendiente}
+      - {name: reportado_at, type: timestamptz, null: true}
+      - {name: verificado_por_id, type: bigint, null: true, fk: core.usuarios}
+      - {name: evidencia_ruta, type: text, null: true}
       - {name: liquidado_at, type: timestamptz, null: true}
 
   - name: fleet.penalizaciones_conductor
@@ -960,6 +980,25 @@ tables:
       - {name: porcentaje, type: numeric(5,2), null: false}
       - {name: monto_centavos, type: bigint, null: false}
       - {name: liquidado_at, type: timestamptz, null: true}
+  - name: billing.liquidaciones_negocio
+    stages: ["09", "19"]
+    proposito: Liquidacion de comisiones del negocio afiliado
+    tenant: true
+    retention: "5 anos"
+    notes: "Periodo de liquidacion; conciliacion esperado vs entregado"
+    columns:
+      - {name: negocio_id, type: bigint, null: false, fk: business.negocios}
+      - {name: periodo_inicio_at, type: timestamptz, null: false}
+      - {name: periodo_fin_at, type: timestamptz, null: false}
+      - {name: monto_esperado_centavos, type: bigint, null: false}
+      - {name: monto_entregado_centavos, type: bigint, null: false, default: 0}
+      - {name: diferencia_centavos, type: bigint, null: false, default: 0}
+      - {name: moneda, type: char(3), null: false, default: NIO}
+      - {name: estado, type: "enum:estado_liquidacion_caja", null: false, default: pendiente}
+      - {name: reportado_at, type: timestamptz, null: true}
+      - {name: verificado_por_id, type: bigint, null: true, fk: core.usuarios}
+      - {name: liquidado_at, type: timestamptz, null: true}
+
   # ---------------------------------------------------------------------------
   # E10 · Subastas
   # ---------------------------------------------------------------------------

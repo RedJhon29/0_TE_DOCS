@@ -53,6 +53,7 @@ E14 = {
         "Funciones exclusivas del panel administrativo.",
         "Promociones avanzadas (solo lectura en v1 móvil).",
         "Facturación del plan (E19).",
+        "Atención de pedidos de entrega en motocicleta fuera del horario de los riders de Thimpson Express; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "interfaces": [
         ["E06/E07", "Reutiliza", "Reglas, catálogo e inventario"],
@@ -209,7 +210,7 @@ E15 = {
     "repo": "2-ThimpsonExpressAPI + 4-ThimpsonExpressAppWeb",
     "phase": "Fase 5 · Automatización",
     "sprint": "Sprints 33–35 (semanas 65–70)",
-    "criticality": "Alta · canal de captación 24/7",
+    "criticality": "Alta · canal de captación en horario de los riders de entrega",
     "owner": "Backend Senior + Especialista IA",
     "depends": ["E02", "E09", "E11", "E17"],
     "related": ["E05", "E16", "E18"],
@@ -219,7 +220,7 @@ E15 = {
             "catálogo y de la API. Si no sabe, pregunta o escala a un humano. Una respuesta inventada "
             "cuesta dinero real y confianza.",
     "exec": "El chatbot web es el primer contacto de muchos clientes. Debe recibir, orientar, cotizar "
-            "y crear la solicitud completa sin fricción, a cualquier hora. La tentación es conectar un "
+            "y crear la solicitud completa sin fricción dentro del horario de los riders de entrega (lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00, America/Managua). Fuera de ese horario informa el horario de los riders y no crea solicitudes de entrega en motocicleta; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson. La tentación es conectar un "
             "LLM al chat y esperar magia; el resultado es un asistente que inventa precios y confunde "
             "servicios. Esta etapa construye un flujo híbrido: máquina de estados determinista para el "
             "proceso de pedido y LLM solo para comprensión de lenguaje y redacción, con recuperación de "
@@ -247,11 +248,13 @@ E15 = {
         "Escalamiento a humano y transferencia de contexto.",
         "Registro de conversaciones con retención y privacidad.",
         "Métricas de embudo conversacional.",
+        "Aviso del horario de los riders de entrega y bloqueo de creación de solicitudes de entrega en motocicleta fuera de ese horario.",
     ],
     "out_scope": [
         "Canal WhatsApp (E16).",
         "Voz o llamadas.",
         "Entrenamiento de modelos propios.",
+        "Atención de solicitudes de entrega en motocicleta fuera del horario de los riders; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "interfaces": [
         ["E02", "Consume", "Catálogo, cotización y creación de orden"],
@@ -299,6 +302,7 @@ E15 = {
         "Un precio mostrado por el bot proviene de una llamada registrada a la API.",
         "Toda conversación tiene un identificador y un canal.",
         "Un handoff conserva el historial completo y el estado del flujo.",
+        "Ninguna solicitud de entrega en motocicleta se crea fuera del horario de los riders de entrega; los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "endpoints": [
         ["POST", "/api/v1/chat/sessions", "Iniciar conversación", "Pública + anti-bot"],
@@ -314,12 +318,14 @@ E15 = {
         ["BOT-03", "Un handoff incluye historial, servicio y datos capturados.", "Prueba de transferencia"],
         ["BOT-04", "El bot no promete tiempos de entrega no calculados.", "Revisión de plantillas"],
         ["BOT-05", "Toda sesión respeta la política de privacidad y retención.", "Auditoría de datos"],
+        ["BOT-06", "Fuera del horario de los riders de entrega el bot informa ese horario y no crea solicitudes de entrega en motocicleta.", "Prueba con reloj fuera de horario"],
     ],
     "edge": [
         "El cliente escribe 'quiero mandar algo a mi mamá': el bot detecta intención de mandado y pide datos faltantes uno por uno.",
         "El LLM devuelve un precio inventado: el validador lo descarta y se usa el de la API.",
         "El cliente insulta o pide algo fuera de alcance: respuesta cortés y escalamiento.",
         "El cliente abandona a mitad: la sesión queda recuperable por 24 horas.",
+        "El cliente escribe fuera del horario de los riders de entrega: el bot informa ese horario y no crea la solicitud de entrega en motocicleta.",
     ],
     "tasks": [
         ("Diseñar la máquina de estados del flujo de solicitud.", "Diagrama + especificación", "1 d", "—"),
@@ -458,11 +464,13 @@ E16 = {
         "Gestión de ventana de 24 horas.",
         "Registro de consentimiento y opt-out.",
         "Métricas de entrega, lectura y respuesta.",
+        "Respuesta automática fuera del horario de los riders de entrega con ese horario, sin crear solicitudes de entrega en motocicleta.",
     ],
     "out_scope": [
         "Lógica conversacional nueva (se comparte con E15).",
         "Campañas masivas de marketing.",
         "Otros canales (Instagram, Messenger).",
+        "Atención de solicitudes de entrega en motocicleta fuera del horario de los riders; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "interfaces": [
         ["E15", "Reutiliza", "Orquestador y prompts"],
@@ -523,12 +531,14 @@ E16 = {
         ["WA-04", "Opt-out se respeta de inmediato y se registra.", "Prueba de opt-out"],
         ["WA-05", "La cola de salida reintenta con backoff y alerta en dead letter.", "Prueba de fallo del proveedor"],
         ["WA-06", "El webhook responde 200 en menos de 100 ms.", "Medición de latencia"],
+        ["WA-07", "Fuera del horario de los riders de entrega se responde con ese horario y no se crea solicitud de entrega en motocicleta.", "Prueba con reloj fuera de horario"],
     ],
     "edge": [
         "Meta reenvía el mismo evento tres veces: se procesa una sola vez.",
         "El usuario escribe después de 25 horas: se envía plantilla aprobada, no texto libre.",
         "El número cambia de dispositivo: la sesión continúa por número, no por dispositivo.",
         "El proveedor devuelve error 429: la cola reintenta con backoff y no pierde el mensaje.",
+        "El usuario escribe fuera del horario de los riders de entrega: se responde con plantilla de horario y no se crea pedido de entrega en motocicleta.",
     ],
     "tasks": [
         ("Configurar app de Meta, número y credenciales.", "Entorno de pruebas operativo", "1 d", "—"),
@@ -662,11 +672,13 @@ E17 = {
         "Asignación manual desde el panel con las mismas reglas (excepto forzado auditado).",
         "Registro de eventos de despacho y métricas.",
         "Simulador para probar escenarios sin tocar producción.",
+        "Validación del horario de los riders de entrega antes de emitir ofertas (lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00, America/Managua); los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "out_scope": [
         "Optimización de rutas con múltiples paradas (fase posterior).",
         "Predicción de tráfico en tiempo real.",
         "Cálculo de tarifas (E02).",
+        "Asignación y despacho de entregas en motocicleta fuera del horario de los riders; los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "interfaces": [
         ["E01", "Consume", "PostGIS y tablas de flota y órdenes"],
@@ -735,6 +747,7 @@ Asignada      siguiente candidato / alerta a operaciones""",
         ["DSP-04", "Toda decisión registra componentes del puntaje.", "Consulta de auditoría"],
         ["DSP-05", "El forzado manual requiere motivo y queda auditado.", "Prueba de validación"],
         ["DSP-06", "Un rider suspendido nunca recibe ofertas.", "Prueba de estado"],
+        ["DSP-07", "No se emiten ofertas de entrega en motocicleta fuera del horario de los riders de entrega.", "Prueba con reloj fuera de horario"],
     ],
     "edge": [
         "Sin candidatos en radio: se amplía a 5 km solo con aprobación de operaciones y queda registrado.",
@@ -742,6 +755,7 @@ Asignada      siguiente candidato / alerta a operaciones""",
         "Rider aceptando la oferta al mismo tiempo que expira: gana la transacción, la otra recibe conflicto.",
         "Rider con ubicación desactualizada (&gt; 5 min): se excluye o se marca para verificación.",
         "Lluvia o zona sin riders: alerta temprana a operaciones con la lista de órdenes sin candidato.",
+        "Orden de entrega en motocicleta creada fuera del horario de los riders (dato legado o forzado): no se emite oferta hasta el siguiente día operativo.",
     ],
     "tasks": [
         ("Modelar reglas, candidatos, ofertas y eventos.", "Migraciones + configuración", "1.5 d", "—"),

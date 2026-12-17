@@ -1093,7 +1093,7 @@ figure.diagram figcaption {
 
 .linklist {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
     gap: 12px;
 }
 
@@ -1101,6 +1101,13 @@ figure.diagram figcaption {
     display: flex;
     align-items: flex-start;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+    box-sizing: border-box;
     padding: 14px 16px;
     background: var(--bz-surface);
     border: 1px solid var(--bz-border);
@@ -1566,8 +1573,10 @@ main .linklist a {
 }
 
 main .linklist a:hover {
-    border-color: var(--bz-navy);
-    border-left-color: var(--bz-amber);
+    background: var(--bz-navy) !important;
+    color: var(--bz-white) !important;
+    border-color: var(--bz-navy) !important;
+    border-left-color: var(--bz-amber) !important;
 }
 
 main .corpus-filter-bar {

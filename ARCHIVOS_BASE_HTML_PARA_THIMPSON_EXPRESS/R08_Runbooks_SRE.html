@@ -194,6 +194,10 @@ Si una alerta no tiene runbook, se elimina o se documenta antes de activarla.</p
 <h3>Síntoma</h3><p>Health check falla tras el despliegue.</p>
 <h3>Diagnóstico</h3><p>Revisar logs del contenedor, migraciones y variables de entorno.</p>
 <h3>Acción</h3><p>Rollback automático; si no ocurre, ejecutar rollback manual en menos de 5 min.</p>
+</section><section class="block" id="s11"><h2><span class="n">11</span>RB-11 · Solicitud recibida fuera del horario de los riders de entrega</h2>
+<h3>Síntoma</h3><p>Mensajes o pedidos de entrega en motocicleta fuera del horario de los riders: 09:00–22:00 de lunes a sábado o 09:00–17:00 del domingo.</p>
+<h3>Diagnóstico</h3><p>Verificar el horario de los riders configurado en <code>core.inquilinos.configuracion</code> y la hora en America/Managua; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.</p>
+<h3>Acción</h3><p>Confirmar que el canal mostró el horario de los riders y no creó la solicitud de entrega en motocicleta; si se creó, anularla con motivo y reportar.</p>
 </section>
     <!-- Continuidad del corpus -->
     <nav class="doc-pager" aria-label="Documentos anterior y siguiente">
@@ -218,7 +222,7 @@ Si una alerta no tiene runbook, se elimina o se documenta antes de activarla.</p
           <div class="sidebar-widget">
             <h2 class="widget-title">En este documento</h2>
             <nav class="toc" aria-label="Índice del documento">
-              <ol><li><a href="#s00">Cómo usar</a></li><li><a href="#s01">RB-01</a></li><li><a href="#s02">RB-02</a></li><li><a href="#s03">RB-03</a></li><li><a href="#s04">RB-04</a></li><li><a href="#s05">RB-05</a></li><li><a href="#s06">RB-06</a></li><li><a href="#s07">RB-07</a></li><li><a href="#s08">RB-08</a></li><li><a href="#s09">RB-09</a></li><li><a href="#s10">RB-10</a></li></ol>
+              <ol><li><a href="#s00">Cómo usar</a></li><li><a href="#s01">RB-01</a></li><li><a href="#s02">RB-02</a></li><li><a href="#s03">RB-03</a></li><li><a href="#s04">RB-04</a></li><li><a href="#s05">RB-05</a></li><li><a href="#s06">RB-06</a></li><li><a href="#s07">RB-07</a></li><li><a href="#s08">RB-08</a></li><li><a href="#s09">RB-09</a></li><li><a href="#s10">RB-10</a></li><li><a href="#s11">RB-11</a></li></ol>
             </nav>
           </div>
 

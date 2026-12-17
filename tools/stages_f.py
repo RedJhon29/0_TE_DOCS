@@ -306,6 +306,8 @@ Conciliación mensual --> reporte""",
         ["<code>billing.pagos</code>", "Cobros", "Proveedor, referencia, estado"],
         ["<code>billing.metodos_pago</code>", "Métodos guardados", "Token del proveedor, no datos crudos"],
         ["<code>billing.comisiones</code>", "Comisiones", "Por pedido y por plan"],
+        ["<code>billing.liquidaciones_negocio</code>", "Liquidación del negocio", "Comisiones por período"],
+        ["<code>fleet.liquidaciones_conductor</code>", "Liquidación del conductor", "Cierre de caja, umbral 3.000 C$"],
         ["<code>billing.tasas_impuesto</code>", "Impuestos", "Por tipo y jurisdicción"],
     ],
     "data_invariants": [

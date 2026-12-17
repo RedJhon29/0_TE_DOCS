@@ -64,6 +64,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 - **Mapeo de vocabulario**: usuarios/colaboradores/conductores/suscriptores → `core.usuarios`; servicios → `catalog.servicios`; solicitudes_servicio → `orders.pedidos` (con `servicio_id` opcional); socioconductores → conductores con tipo socio; sucursal → `core.inquilinos`.
 - **Raíz consolidada**: todos los `.md` operativos se fusionaron en `README.md`; solo `AGENTS.md` queda separado por ser el contrato permanente de los agentes.
 - **Visio**: `Diagrama iniciar de boceto de la base de datos.vsdx` actualizado con el diagrama entidad-relación generado desde `schema/model.yaml`.
+- **Horario de operación**: los riders de entrega en motocicleta de Thimpson Express operan lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00 (America/Managua); Thimpson Express no opera 24/7 para entregas en motocicleta. Los repartidores y conductores propios de Thimpson Express y los socioconductores se apegan al horario de la plataforma; los servicios que realicen los socioconductores fuera de ese horario no son responsabilidad de Servicio Express Thimpson. Los negocios afiliados gestionan su propio horario de atención (pueden adoptar el de la plataforma) y los riders de Thimpson Express se apegan al horario de la plataforma. Se refinaron alcances, reglas y bordes de E00, E01, E05, E08, E09, E10, E12, E13, E14, E15, E16, E17 y E23; glosario R05 y runbook RB-11 de R08. Fuera del horario de los riders de entrega, no se despachan entregas en motocicleta.
 
 ## Siguiente
 - E00: gobierno, arquitectura y decisiones del ecosistema (usar `P-00-B` de R06).
@@ -121,3 +122,12 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 - `tools/corpus_meta.py`: ADRS sube de 17 a 24 y `ENDPOINTS_INDEX_JSON` queda en 156.
 - Prueba de idempotencia: dos corridas de `build_docs.py` más `rebuild-corpus-html.js` dejan
   los 37 HTML idénticos por md5.
+
+## Pagos en efectivo y reparto de ganancias (2026-12-17)
+- No hay pago en línea al inicio: el cliente paga en efectivo al conductor, que registra el cobro en `orders.pagos` (método efectivo).
+- Comisión de Thimpson por tipo de servicio (`catalog.servicios`), congelada en `billing.comisiones`; neto del conductor en `fleet.ganancias_conductor` con `depreciacion_centavos`.
+- La depreciación del medio del socioconductor se descuenta del neto del conductor, no de la comisión de Thimpson; revisión trimestral.
+- Liquidación por turno o al alcanzar 3.000 C$ (o equivalente USD): la app notifica al conductor y a Thimpson; el conductor reporta en oficina y se calcula el reparto.
+- Tablas nuevas: `fleet.liquidaciones_conductor`, `billing.liquidaciones_negocio` (enum `estado_liquidacion_caja`).
+- Si la diferencia esperado vs entregado supera el umbral, se alerta y se bloquean nuevos turnos hasta conciliar. Todo en `core.registros_auditoria`.
+- ADR-027 documenta la decisión.

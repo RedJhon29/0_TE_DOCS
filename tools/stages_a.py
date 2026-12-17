@@ -56,6 +56,7 @@ E00 = {
         "Estrategia Git: trunk-based con ramas cortas, protección de <code>main</code>, releases por tag semver.",
         "Matriz de entornos, política de secretos y rotación de credenciales.",
         "Glosario, convenciones de idioma (es-NI), moneda (NIO) y zona horaria (America/Managua).",
+        "Horario de operación de los riders de entrega en motocicleta de Thimpson Express: lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00 (America/Managua); Thimpson Express no opera 24/7 para entregas en motocicleta. Los repartidores y conductores propios de Thimpson Express y los socioconductores se apegan al horario de la plataforma; los servicios que realicen los socioconductores fuera de ese horario no son responsabilidad de Servicio Express Thimpson. Los negocios afiliados gestionan su propio horario de atención (pueden adoptar el de la plataforma) y los riders de Thimpson Express se apegan al horario de la plataforma. Fuera del horario de los riders de entrega, no se despachan entregas en motocicleta; el canal informa el horario de los riders y la solicitud se retoma el siguiente día operativo.",
         "Ruta de expansión geográfica acordada: Ocotal (piloto) → Nueva Segovia → Somoto y Madriz → Madriz → centro y Pacífico → Managua (ADR-026).",
         "Definición de Terminado global y plantilla de bitácora.",
         "Arranque único para agentes en <code>README.md</code> (guía consolidada): orden de lectura, "
@@ -261,6 +262,7 @@ E01 = {
         "Esquema <code>core</code>: inquilinos, usuarios, roles, permisos, registros_auditoria, eventos_salida, claves_idempotencia, registros_acceso.",
         "Esquema <code>business</code>: negocios, miembros_negocio, documentos_negocio, horarios_negocio, sucursales.",
         "Modelo de sucursal (ADR-025): cada inquilino es una sucursal en la cabecera departamental; los negocios se afilian a la sucursal de su municipio y su catálogo es visible en todo el país.",
+        "Horario de operación en <code>core.inquilinos.configuracion</code>: el de los riders de entrega en motocicleta (lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00, America/Managua), con seeds deterministas; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
         "Mapeo del vocabulario del documento maestro al esquema físico: usuarios → <code>core.usuarios</code>; colaboradores y conductores → <code>core.usuarios</code> con rol; suscriptores/clientes → <code>core.usuarios</code>; servicios → <code>catalog.servicios</code>; solicitudes_servicio → <code>orders.pedidos</code>; socioconductores → conductores con tipo socio; negocios → <code>business.negocios</code>; productos → <code>catalog.productos</code>; subastas → <code>auction.subastas</code>.",
         "Rubros de negocios afiliados (farmacias, almacenes, pulperías, restaurantes, misceláneas y comercio en general) con atributos y límites por negocio sin duplicar tablas.",
         "Esquema <code>catalog</code>: categorias, servicios, productos, variantes_producto, niveles_stock, movimientos_inventario, promociones, canjes_promocion.",
@@ -316,6 +318,7 @@ core.inquilinos (1) ──< core.usuarios (N) ──< orders.pedidos (N) ──<
                           │
                           ├──< fleet.ubicaciones_conductor (N)
                           ├──< fleet.ganancias_conductor (N) ──> orders.pedidos (1)
+                          ├──< fleet.liquidaciones_conductor (N) ──> core.usuarios (1)
                           └──< orders.asignaciones_pedido (N) ──> orders.pedidos (1)
 
 auction.subastas (1) ──< auction.lotes_subasta (N) ──< auction.pujas_subasta (N) ──> core.usuarios (1)
@@ -327,6 +330,7 @@ cms.paginas_cms (1) ──< cms.bloques_cms (N) ──< cms.programaciones_cms (
 billing.planes (1) ──< billing.suscripciones (N) ──> core.inquilinos (1)
    │
    └──< billing.facturas (N) ──< billing.lineas_factura (N) ──> catalog.productos (1)
+   └──< billing.liquidaciones_negocio (N) ──> business.negocios (1)
 
 chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)""",
     "arch": [

@@ -52,11 +52,13 @@ E10 = {
         "Notificaciones de puja superada, cierre inminente, resultado y pago.",
         "Panel del subastador para seguir sus publicaciones.",
         "Historial inmutable de pujas para disputas.",
+        "Validación del horario de los riders de entrega para publicar y pujar (lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00, America/Managua); los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "out_scope": [
         "Pasarela de pago de la subasta (se reutiliza E19).",
         "Envío y logística (E17).",
         "Reglas legales nicaragüenses detalladas (E22 las formaliza).",
+        "Operación de subastas fuera del horario de los riders de entrega: no se publican artículos ni se aceptan pujas (los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson).",
     ],
     "interfaces": [
         ["E01", "Consume", "Tablas de subastas y pujas inmutables"],
@@ -127,6 +129,7 @@ E10 = {
         ["AUC-04", "Republicación 1 = 60% del base; republicación 2 = 50% del base.", "Prueba de cálculo"],
         ["AUC-05", "Ningún artículo se publica sin moderación aprobada.", "Prueba de estado"],
         ["AUC-06", "El historial de pujas es inmutable y consultable para disputas.", "Trigger que bloquea UPDATE/DELETE"],
+        ["AUC-07", "Fuera del horario de los riders de entrega la subasta no se publica ni recibe pujas.", "Prueba con reloj fuera de horario"],
     ],
     "edge": [
         "Dos pujas idénticas en el mismo segundo: gana la primera registrada; la segunda recibe 409 con el monto actual.",
@@ -483,11 +486,13 @@ E12 = {
         "Seguimiento del pedido en vivo con mapa.",
         "Historial, direcciones favoritas y perfil.",
         "Notificaciones push y deep links.",
+        "Aviso del horario de los riders de entrega y bloqueo de creación de pedidos de entrega en motocicleta fuera de horario.",
     ],
     "out_scope": [
         "Funciones exclusivas del panel administrativo.",
         "Gestión de negocio (E14).",
         "Modo conductor (E13).",
+        "Operación fuera del horario de atención.",
     ],
     "interfaces": [
         ["E02", "Consume", "Todos los endpoints del cliente"],
@@ -547,6 +552,7 @@ API E02 (fuente única de reglas)""",
         ["APP-03", "La app funciona sin conexión en modo lectura con datos cacheados.", "Prueba en modo avión"],
         ["APP-04", "Ningún token se guarda en almacenamiento no seguro.", "Auditoría de almacenamiento"],
         ["APP-05", "Todo error de red muestra reintento explícito y no pierde el formulario.", "Prueba de red inestable"],
+        ["APP-06", "La app no permite confirmar pedidos de entrega en motocicleta fuera del horario de los riders de entrega.", "Prueba con reloj fuera de horario"],
     ],
     "edge": [
         "El usuario pierde señal al confirmar: al volver, la clave de idempotencia evita el duplicado.",
@@ -694,11 +700,13 @@ E13 = {
         "Reportes de desempeño y penalizaciones.",
         "Soporte y botón de emergencia.",
         "Modo offline con cola de eventos.",
+        "Turnos de riders de entrega en motocicleta solo dentro del horario de operación (lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00, America/Managua); los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "out_scope": [
         "Asignación automática (E17) — la app recibe la oferta.",
         "Administración de la flota (E05).",
         "Pagos y liquidaciones (E19).",
+        "Turnos de riders de entrega fuera del horario de operación; los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "interfaces": [
         ["E17", "Recibe", "Ofertas de asignación"],
@@ -738,6 +746,7 @@ E13 = {
         ["<code>orders.pruebas_pedido</code>", "Evidencia de entrega", "Tipo, archivo, hash"],
         ["<code>fleet.ganancias_conductor</code>", "Ganancias por orden", "Monto en centavos; estado de liquidación"],
         ["<code>fleet.penalizaciones_conductor</code>", "Penalizaciones", "Motivo, monto, apelación"],
+        ["<code>fleet.liquidaciones_conductor</code>", "Cierre de caja", "Umbral 3.000 C$; conciliación"],
     ],
     "data_invariants": [
         "Un evento offline se aplica exactamente una vez.",
@@ -762,6 +771,7 @@ E13 = {
         ["RID-04", "Todo evento offline se aplica una sola vez.", "Prueba de sincronización duplicada"],
         ["RID-05", "Un estado no puede retroceder sin autorización administrativa.", "Prueba de transición"],
         ["RID-06", "Las ganancias mostradas deben coincidir con la base al cierre del día.", "Conciliación automática"],
+        ["RID-07", "No se inicia ni continúa turno de rider de entrega fuera del horario de operación; la app lo bloquea (los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson).", "Prueba con reloj fuera de horario"],
     ],
     "edge": [
         "Sin señal durante 20 minutos: los estados se encolan y se aplican en orden al reconectar.",

@@ -483,12 +483,14 @@ E08 = {
         "Suscripción: registro, verificación, login, recuperación, perfil básico.",
         "Formularios de captación y de afiliación con anti-spam.",
         "Analítica de producto con consentimiento.",
+        "Horario de operación de los riders de entrega en motocicleta visible en home, contacto, cobertura y pie de página: lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00 (America/Managua); los negocios afiliados muestran su propio horario.",
     ],
     "out_scope": [
         "Marketplace y checkout (E09).",
         "Subastas (E10).",
         "CMS programable (E11).",
         "Chatbot web (E15).",
+        "Atención de solicitudes de entrega en motocicleta fuera del horario de los riders; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "interfaces": [
         ["E02", "Consume", "Servicios, precios, registro"],
@@ -551,6 +553,7 @@ API E02 --> PostgreSQL""",
         ["WEB-03", "El foco de teclado siempre es visible.", "Revisión manual + axe"],
         ["WEB-04", "Ninguna imagen supera 200 KB sin justificación.", "Auditoría de recursos"],
         ["WEB-05", "No se cargan cookies de analítica antes del consentimiento.", "Prueba de red en incógnito"],
+        ["WEB-06", "Todo canal público muestra el horario de operación de los riders de entrega vigente en America/Managua (y el horario propio de cada negocio afiliado).", "Revisión de páginas y prueba de cambio de hora"],
     ],
     "edge": [
         "Red 3G intermitente: la página debe ser usable antes de que cargue todo el JS.",
@@ -701,6 +704,7 @@ E09 = {
         "Pujas y subastas (E10).",
         "Facturación fiscal completa (E19).",
         "Logística de asignación (E17) — se consume su contrato.",
+        "Aceptar pedidos de entrega en motocicleta fuera del horario de los riders: el checkout se bloquea y muestra el horario; los negocios gestionan su propio horario y los repartidores y conductores propios y los socioconductores se apegan al horario de la plataforma; los servicios de los socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson.",
     ],
     "interfaces": [
         ["E06/E07", "Consume", "Catálogo, stock y promociones"],
@@ -743,6 +747,7 @@ E09 = {
         ["<code>orders.pedidos_entrega</code>", "Vínculo con la orden logística", "Único por pedido"],
         ["<code>orders.resenas</code>", "Reseñas verificadas", "Solo tras entrega; una por pedido"],
         ["<code>billing.comisiones</code>", "Comisión por pedido", "Porcentaje según plan"],
+        ["<code>billing.liquidaciones_negocio</code>", "Liquidación del negocio", "Comisiones acumuladas por período"],
     ],
     "data_invariants": [
         "La suma de líneas más envío equivale al total pagado, siempre.",
@@ -769,6 +774,7 @@ E09 = {
         ["MKT-04", "El envío se calcula por parada según reglas del servicio.", "Prueba de cálculo"],
         ["MKT-05", "Un pedido pagado no se cancela sin reembolso o autorización administrativa.", "Prueba de flujo"],
         ["MKT-06", "La comisión se registra al confirmar y se revierte con la devolución.", "Conciliación"],
+        ["MKT-07", "El checkout rechaza pedidos de entrega en motocicleta fuera del horario de los riders con mensaje de horario.", "Prueba con reloj fuera de horario"],
     ],
     "edge": [
         "El negocio cambia el precio mientras el cliente está en el carrito: se avisa y se actualiza antes de pagar.",
