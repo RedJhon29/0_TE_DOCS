@@ -26,10 +26,14 @@ E06 = {
     "exec": "El negocio afiliado es un cliente del ecosistema con obligaciones y derechos: publica su "
             "catálogo, recibe pedidos que se entregan obligatoriamente con la flota de Thimpson, "
             "gestiona su stock y su equipo, y paga un plan si quiere funciones avanzadas. El panel es "
-            "su centro de trabajo. Esta etapa construye el esqueleto completo sobre AdminLTE: alta y "
-            "onboarding del negocio, gestión de usuarios y roles internos, catálogo base, pedidos "
-            "recibidos y perfil público. La afiliación sigue un flujo con aprobación administrativa, "
-            "documentos y aceptación de términos, y cada paso queda registrado para auditoría.",
+            "su centro de trabajo. Se construye desde cero con Laravel + PostgreSQL y la plantilla "
+            "AdminLTE de <code>Plantillas_Referencia\\AdminLTE\\</code>, en "
+            "<code>8-ThimpsonExpressPanelNegocios\\</code> (el repo 8; el documento maestro lo menciona "
+            "como 7-ThimpsonExpressAppNegocios, que es la app móvil de negocios). Esta etapa construye "
+            "el esqueleto completo: alta y onboarding del negocio, gestión de usuarios y roles internos, "
+            "catálogo base, pedidos recibidos y perfil público. La afiliación sigue un flujo con "
+            "aprobación administrativa, documentos y aceptación de términos, y cada paso queda "
+            "registrado para auditoría.",
     "objective": "Construir el panel de negocios multi-tenant con onboarding aprobado, usuarios "
                  "internos, catálogo, pedidos y perfil público, garantizando aislamiento total entre "
                  "negocios y continuidad visual con AdminLTE.",
@@ -447,13 +451,18 @@ E08 = {
     "rule": "La web pública es la cara comercial del ecosistema y debe funcionar en el peor dispositivo "
             "y la peor red del cliente real: un teléfono de gama media en Ocotal con datos móviles "
             "inestables. Si no carga rápido ahí, no existe.",
-    "exec": "La web pública recibe al cliente, explica los servicios, muestra precios base y lo lleva a "
-            "pedir. También es la puerta de entrada de negocios que quieren afiliarse y de personas que "
-            "quieren subastar. Esta etapa construye la base técnica correcta: Laravel con Blade y "
-            "render en servidor para SEO real, diseño mobile-first, accesibilidad WCAG 2.2 AA, "
-            "formularios con validación en ambos lados, y un sistema de suscripción que permite al "
-            "visitante crear su cuenta y acceder a las funciones que lo requieren. Se incluye el "
-            "andamiaje de contenidos que E11 convertirá en CMS programable.",
+    "exec": "La web pública se construye desde cero en <code>4-ThimpsonExpressAppWeb\\</code>, con la "
+            "plantilla de referencia en "
+            "<code>Plantillas_Referencia\\AppWeb_Publica_Servicio_Express_Thimpson_Plantilla_Base_Referencia\\</code>. "
+            "Recibe al cliente, explica los servicios, muestra precios base y lo lleva a pedir. También "
+            "es la puerta de entrada de negocios que quieren afiliarse y de personas que quieren subastar. "
+            "La tecnología se elige de forma quirúrgica para que la web hable con el panel administrativo, "
+            "el panel de negocios y la app cliente, sincronice la misma información y mantenga el flujo de "
+            "datos eficiente. La base es Laravel con Blade y render en servidor para SEO real, diseño "
+            "mobile-first, accesibilidad WCAG 2.2 AA, formularios con validación en ambos lados, y un "
+            "sistema de suscripción que permite al visitante crear su cuenta. Se incluye el andamiaje de "
+            "contenidos que E11 convertirá en CMS programable. Números de contacto públicos: Claro "
+            "+505 8415 9112 y Tigo +505 8593 2295.",
     "objective": "Construir la base de la App Web Pública con rendimiento, SEO, accesibilidad, "
                  "formularios de captación y flujo de suscripción, lista para recibir marketplace, "
                  "subastas y CMS.",
@@ -467,7 +476,7 @@ E08 = {
     ],
     "in_scope": [
         "Arquitectura Blade + Livewire con componentes reutilizables.",
-        "Home, servicios, precios base, cómo funciona, cobertura, contacto, FAQ.",
+        "Home, servicios, precios base, cómo funciona, cobertura, contacto (Claro +505 8415 9112, Tigo +505 8593 2295), FAQ.",
         "Diseño mobile-first y sistema de espaciado tipográfico.",
         "SEO técnico: sitemap, robots, canonical, metadatos por ruta, JSON-LD.",
         "Accesibilidad: estructura semántica, contraste, foco, formularios etiquetados.",

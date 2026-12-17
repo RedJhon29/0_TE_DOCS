@@ -1,23 +1,49 @@
 # Arquitectura del Ecosistema Thimpson Express
 
+> Documento de gobierno · v2.5.0 · 2026-12-17
+> Fuente única del modelo de datos: `schema/model.yaml`.
+
 ## Propósito
 Documentar la arquitectura general del ecosistema Servicio Express Thimpson, definiendo las capas, módulos y convenciones que rigen todo el sistema.
 
+## Naturaleza del ecosistema
+- **SaaS multi-tenant** con módulo de marketplace y subastas; no es IaaS ni BaaS.
+- **Operación inicial**: Ocotal, Nueva Segovia, Nicaragua.
+- **Expansión gradual (ADR-026)**: Ocotal → resto de municipios de Nueva Segovia → Somoto y Madriz → todos los municipios de Madriz → departamentos del centro y el Pacífico → Managua.
+- **Tenant = sucursal departamental (ADR-025)**: cada sucursal es un inquilino con su equipo, inventario y operación. Un negocio afiliado pertenece a la sucursal de su municipio, pero su catálogo se ve en todo el país.
+
 ## Pila Tecnológica
-- **Backend**: Laravel 13.45 + PHP 8.5.12
-- **Base de Datos**: PostgreSQL 16 + PostGIS
+- **Backend**: Laravel 13.45 + PHP 8.5.12 (parcheado contra php2shell y con parches de seguridad vigentes)
+- **Base de Datos**: PostgreSQL 16 + PostGIS (base `thimpsonexpress`)
 - **Caché y Colas**: Redis 7 + Horizon
 - **Tiempo Real**: Laravel Reverb (WebSocket)
-- **Web Pública**: Blade + Livewire 4 + Alpine.js + Tailwind CSS 4
+- **Web Pública**: Blade + Livewire 4 + Alpine.js + Tailwind CSS 4 (SSR, SEO real)
 - **Móvil**: React Native + Expo
 - **Canales**: WhatsApp Cloud API de Meta
 - **Moneda**: NIO en centavos (bigint)
-- **Zona Horaria**: Almacenamiento UTC, presentación America/Managua
+- **Zona Horaria**: almacenamiento UTC, presentación America/Managua
+- **Plantillas de referencia**: `C:\SERVIDOR\Apache24\htdocs\Plantillas_Referencia\`
+  - Panel administrativo y panel de negocios: `Plantillas_Referencia\AdminLTE\`
+  - Web pública: `Plantillas_Referencia\AppWeb_Publica_Servicio_Express_Thimpson_Plantilla_Base_Referencia\`
+
+## Directorios de construcción
+| Proyecto | Directorio |
+|---|---|
+| Corpus documental | `C:\SERVIDOR\Apache24\htdocs\0_TE_DOCS\` |
+| Base de datos | `C:\SERVIDOR\Apache24\htdocs\1-ThimpsonExpressDB\` |
+| API REST | `C:\SERVIDOR\Apache24\htdocs\2-ThimpsonExpressAPI\` |
+| Panel administrativo | `C:\SERVIDOR\Apache24\htdocs\3-ThimpsonExpressPanelAdministrativo\` |
+| App Web pública | `C:\SERVIDOR\Apache24\htdocs\4-ThimpsonExpressAppWeb\` |
+| App Cliente | `C:\SERVIDOR\Apache24\htdocs\5-ThimpsonExpressAppCliente\` |
+| App Conductor | `C:\SERVIDOR\Apache24\htdocs\6-ThimpsonExpressAppConductor\` |
+| App Negocios | `C:\SERVIDOR\Apache24\htdocs\7-ThimpsonExpressAppNegocios\` |
+| Panel de Negocios | `C:\SERVIDOR\Apache24\htdocs\8-ThimpsonExpressPanelNegocios\` |
 
 ## Convenciones Generales
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua, con notación camelCase (PascalCase para clases).
 - Interfaz y documentación también en español de Nicaragua.
-- Excepción: nombres ya publicados en `schema/model.yaml` y en el corpus v2.3.1 permanecen en inglés hasta migración aditiva (expand/contract).
+- Solo quedan en inglés las columnas base del framework (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos sin traducción útil.
+- Tablas en plural y `snake_case`; dinero con sufijo `_centavos`; tiempo con sufijo `_at`.
 - Conventional Commits. Ramas cortas desde `main`.
 - PSR-12 + Laravel Pint + PHPStan nivel 8/9.
 - Monolito modular. Multi-tenancy con `tenant_id` + RLS.
@@ -64,3 +90,15 @@ Identity, Business, Catalog, Orders, Dispatch, Fleet, Auction, CMS, Chat, Billin
 ## Mapas y Tiempo Real
 - Un solo mapa operativo por vista; solo posición de riders, órdenes activas, ofertas y alertas en tiempo real.
 - Posición del rider solo se comparte con el cliente mientras la orden está activa.
+
+## Servicios y precios base (Ocotal)
+| Servicio | Precio base |
+|---|---|
+| Mandado | C$ 40 por parada (+ costo de lo enviado) |
+| Delivery | C$ 40 por parada (+ costo de lo enviado) |
+| Encomienda | C$ 40 por parada (+ costo de lo enviado) |
+| Viaje expreso, transporte, acarreo y mudanza | Precio definido manualmente por el CEO en el panel administrativo |
+
+## Contacto público
+- Número Claro: +505 8415 9112
+- Número Tigo: +505 8593 2295

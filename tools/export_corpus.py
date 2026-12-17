@@ -353,7 +353,43 @@ def export_all(stages, html_names, ref_files, tables=None):
         json.dump(index, f, ensure_ascii=False, indent=2)
     written.append("docs/index.json")
 
+    written_adrs = export_adrs()
+    written.extend(written_adrs)
+
     return count, written
+
+
+def adr_markdown(adr):
+    """Markdown de un ADR desde la misma fuente que R04 (nunca diverge)."""
+    adr_id, title, status, context, alternatives, consequences = adr[:6]
+    fecha = adr[6] if len(adr) > 6 else "2026-12-05"
+    return (f"# {adr_id} · {title}\n\n"
+            f"**Estado**: {status} · **Fecha**: {fecha}\n\n"
+            f"## Contexto\n\n{context}\n\n"
+            f"## Alternativas consideradas\n\n{alternatives}\n\n"
+            f"## Decisión\n\n{title}\n\n"
+            f"## Consecuencias\n\n{consequences}\n\n"
+            f"---\n\n"
+            f"*Fuente única: <code>tools/reference_a.py</code> (R04). Generado por "
+            f"<code>tools/build_docs.py</code>; no editar a mano.*\n")
+
+
+def export_adrs():
+    """Escribe adr/*.md desde la misma lista que genera R04."""
+    from reference_a import ADRS
+    adr_dir = os.path.join(ROOT, "adr")
+    os.makedirs(adr_dir, exist_ok=True)
+    valid = {f"{a[0]}.md" for a in ADRS}
+    for f in os.listdir(adr_dir):
+        if f.endswith(".md") and f not in valid:
+            os.remove(os.path.join(adr_dir, f))
+    written = []
+    for adr in ADRS:
+        rel = f"adr/{adr[0]}.md"
+        with open(os.path.join(ROOT, rel), "w", encoding="utf-8", newline="\n") as f:
+            f.write(adr_markdown(adr))
+        written.append(rel)
+    return written
 
 
 if __name__ == "__main__":

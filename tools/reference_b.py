@@ -154,12 +154,14 @@ PHASES = [
     ("Fase 5", "Automatización e IA", "E15–E18", "Semanas 65–78", "Chatbots y despacho"),
     ("Fase 6", "Monetización y calidad", "E19–E22", "Semanas 79–96", "Cobros y cumplimiento"),
     ("Fase 7", "Lanzamiento", "E23", "Semanas 97–104", "Piloto y lanzamiento"),
+    ("Fase 8", "Expansión geográfica", "Post-v1", "Año 2 en adelante", "Somoto, Madriz, centro, Pacífico y Managua"),
 ]
 
 def build_R09():
     body = section("00", "Resumen del plan", f"""
 <p>Plan maestro de 104 semanas (24 meses) para construir y lanzar el ecosistema Thimpson Express en
-Ocotal. Es un plan vivo: se actualiza al cerrar cada fase con las métricas reales.</p>
+Ocotal. Es un plan vivo: se actualiza al cerrar cada fase con las métricas reales. Después del piloto
+arranca la expansión geográfica gradual descrita en la sección 07.</p>
 {kpis([("24", "meses"), ("24", "etapas"), ("8", "repositorios"), ("104", "semanas")])}
 """)
     body += section("01", "Fases y etapas", table(
@@ -244,8 +246,30 @@ puede responder "¿qué etapa desbloquea la siguiente?" sin interpretar una imag
 {callout("Regla de secuencia: una fase no empieza hasta que la anterior tenga su hito de salida "
          "verificado y registrado en la bitácora.", "info")}
 """)
+    expansion = """flowchart LR
+  O[Ocotal<br/>piloto] --> NS[Resto de<br/>Nueva Segovia]
+  NS --> SO[Somoto y<br/>Madriz]
+  SO --> MZ[Todos los municipios<br/>de Madriz]
+  MZ --> CP[Departamentos del<br/>centro y el Pacífico]
+  CP --> MN[Managua]"""
+    body += section("07", "Expansión geográfica gradual (post-v1)", f"""
+<p>El objetivo del ecosistema es crecer por etapas, no abrir todo el país de golpe. La expansión usa el
+mismo esquema multi-tenant por sucursal (ADR-025): abrir una sucursal nueva es crear un inquilino y
+su equipo, no cambiar el modelo de datos.</p>
+{mermaid(expansion, "Cada municipio o departamento se abre solo cuando el anterior cumpla los KPIs de E23.")}
+{table(["Orden", "Zona", "Condición para abrir"], [
+        ["1", "Ocotal, Nueva Segovia (piloto)", "Checklist de lanzamiento E23 al 100%."],
+        ["2", "Resto de municipios de Nueva Segovia", "Piloto estable 8 semanas y riders capacitados."],
+        ["3", "Somoto, Madriz", "Sucursal con local, flota y negocios ancla aprobados."],
+        ["4", "Todos los municipios de Madriz", "Operación de Somoto estable y rentable."],
+        ["5", "Departamentos del centro y el Pacífico", "Runbooks probados y soporte escalable."],
+        ["6", "Managua", "Capacidad operativa y financiera para el mercado más grande."],
+    ])}
+{callout("Un negocio afiliado de una sucursal puede vender a cualquier persona del país; la sucursal "
+         "solo acota la operación local (pedidos, riders e inventario).", "rule", "Visibilidad nacional")}
+""")
     toc = [("s00", "Resumen"), ("s01", "Fases"), ("s05", "Roadmap Gantt"), ("s06", "Puertas de salida"),
-           ("s02", "Roles"), ("s03", "Criterios de salida"), ("s04", "Riesgos del plan")]
+           ("s07", "Expansión"), ("s02", "Roles"), ("s03", "Criterios de salida"), ("s04", "Riesgos del plan")]
     return page("R09 · Plan maestro y roadmap", "Plan de 104 semanas para construir y lanzar el "
                 "ecosistema Thimpson Express en Ocotal.", body, toc,
                 [("", "Referencia"), ("info", "Roadmap")],

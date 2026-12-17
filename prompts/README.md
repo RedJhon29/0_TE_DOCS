@@ -1,7 +1,7 @@
 # Prompts ejecutables · Servicio Express Thimpson
 
 Paquete de **72 prompts** (24 etapas × 3 packs) listos para pegar en OpenCode.
-Generado desde el corpus documental v2.4.0 (2026-12-13). No editar a mano:
+Generado desde el corpus documental v2.5.0 (2026-12-17). No editar a mano:
 se regenera con `python tools/build_docs.py`.
 
 ## Como se usa
@@ -34,7 +34,7 @@ se regenera con `python tools/build_docs.py`.
 | `E01` | Base de datos PostgreSQL, multi-tenancy y modelo relacional | `1-ThimpsonExpressDB` | [P-01-B](E01/P-01-B.md), [P-01-H](E01/P-01-H.md), [P-01-A](E01/P-01-A.md) |
 | `E02` | API REST core: dominio, capas y contratos | `2-ThimpsonExpressAPI` | [P-02-B](E02/P-02-B.md), [P-02-H](E02/P-02-H.md), [P-02-A](E02/P-02-A.md) |
 | `E03` | API Gateway, autenticación y seguridad perimetral | `2-ThimpsonExpressAPI` | [P-03-B](E03/P-03-B.md), [P-03-H](E03/P-03-H.md), [P-03-A](E03/P-03-A.md) |
-| `E04` | Panel administrativo Laravel: migración y núcleo operativo | `3-ThimpsonExpressPanelAdministrativo` | [P-04-B](E04/P-04-B.md), [P-04-H](E04/P-04-H.md), [P-04-A](E04/P-04-A.md) |
+| `E04` | Panel administrativo Laravel: construcción desde cero y núcleo operativo | `3-ThimpsonExpressPanelAdministrativo` | [P-04-B](E04/P-04-B.md), [P-04-H](E04/P-04-H.md), [P-04-A](E04/P-04-A.md) |
 | `E05` | Panel administrativo: módulos operativos, despacho y agente de IA | `3-ThimpsonExpressPanelAdministrativo` | [P-05-B](E05/P-05-B.md), [P-05-H](E05/P-05-H.md), [P-05-A](E05/P-05-A.md) |
 | `E06` | Panel de negocios Laravel: núcleo multi-tenant | `8-ThimpsonExpressPanelNegocios` | [P-06-B](E06/P-06-B.md), [P-06-H](E06/P-06-H.md), [P-06-A](E06/P-06-A.md) |
 | `E07` | Panel de negocios: inventario avanzado, promociones y reportes | `8-ThimpsonExpressPanelNegocios` | [P-07-B](E07/P-07-B.md), [P-07-H](E07/P-07-H.md), [P-07-A](E07/P-07-A.md) |

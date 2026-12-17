@@ -35,6 +35,25 @@ class TestVerifyLinks(unittest.TestCase):
         self.assertEqual(len(stages), 24)
         self.assertEqual(len(refs), 12)
 
+    def test_adr_markdown_in_sync(self):
+        """adr/*.md debe tener un archivo por cada ADR de R04, con su titulo."""
+        from reference_a import ADRS
+        adr_dir = os.path.join(ROOT, "adr")
+        files = sorted(f for f in os.listdir(adr_dir) if f.endswith(".md"))
+        self.assertEqual(len(files), len(ADRS))
+        for adr in ADRS:
+            path = os.path.join(adr_dir, f"{adr[0]}.md")
+            self.assertTrue(os.path.exists(path), f"falta {adr[0]}.md")
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn(adr[1], text)
+            self.assertIn("## Decisión", text)
+
+    def test_root_markdown_consolidated(self):
+        """La raiz conserva solo AGENTS.md y README.md como documentos .md."""
+        root_md = sorted(f for f in os.listdir(ROOT) if f.endswith(".md"))
+        self.assertEqual(root_md, ["AGENTS.md", "README.md"])
+
 
 class TestVerifyLinksNegative(unittest.TestCase):
     """Demuestra que el verificador detecta inconsistencias (sale con hallazgos)."""

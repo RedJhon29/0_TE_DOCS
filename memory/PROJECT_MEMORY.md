@@ -1,7 +1,7 @@
 # Memoria del proyecto — Thimpson Express
 
-Última actualización: 2026-12-09
-Estado general: Corpus documental v2.3.2 (auditoría crítica + verificador blindado + guía de inicio OpenCode) completado. Código de aplicación no iniciado.
+Última actualización: 2026-12-17
+Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro actualizado (`THIMPSON_EXPRESS_DOCUMENTACION.docx`). Código de aplicación no iniciado.
 
 ## Convención de idioma actualizada (v2.3.2)
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua, con notación camelCase (PascalCase para clases).
@@ -53,6 +53,17 @@ Estado general: Corpus documental v2.3.2 (auditoría crítica + verificador blin
 ## Ajuste 2026-12-13
 - Rutas de repositorios actualizadas a `C:\SERVIDOR\Apache24\htdocs\`; plantilla AdminLTE en `Plantillas_Referencia\AdminLTE\`.
 - Las 107 tablas de `schema/model.yaml` renombradas a español plural (tablas y referencias FK); corpus, prompts, OpenAPI y generadores regenerados. Columnas de dominio siguen en inglés por ahora (próxima fase).
+
+## Ajuste 2026-12-17 (v2.5.0 — cambios del documento maestro)
+- Corpus HTML, prompts, OpenAPI, índice, ADRs y documentos regenerados con `tools/build_docs.py` y `tools/rebuild-corpus-html.js`.
+- **Tenant = sucursal departamental** (ADR-025): cada sucursal de cabecera departamental es un inquilino; el negocio afiliado pertenece a su sucursal y su catálogo es visible en todo el país. Base `thimpsonexpress`.
+- **Ruta de expansión gradual** (ADR-026): Ocotal → resto de Nueva Segovia → Somoto y Madriz → todos los municipios de Madriz → departamentos del centro y el Pacífico → Managua.
+- **Panel administrativo**: construir desde cero con Laravel 13.45 + PostgreSQL + PHP 8.5 parcheado y AdminLTE de `Plantillas_Referencia\AdminLTE\` en `3-ThimpsonExpressPanelAdministrativo\`; incluye geolocalización y tiempo real.
+- **Web pública**: construir desde cero en `4-ThimpsonExpressAppWeb\` con la plantilla de `Plantillas_Referencia\AppWeb_Publica_Servicio_Express_Thimpson_Plantilla_Base_Referencia\`; contacto público Claro +505 8415 9112 y Tigo +505 8593 2295.
+- **App Web / Chatbots**: el propósito de bots y agentes es automatizar la toma de solicitudes, asignar al conductor más adecuado y permitir siempre la intervención humana.
+- **Mapeo de vocabulario**: colaboradores/conductores/suscriptores → `core.usuarios`; solicitudes_servicio → `orders.pedidos`; socioconductores → conductores con tipo socio; sucursal → `core.inquilinos`.
+- **Raíz consolidada**: todos los `.md` operativos se fusionaron en `README.md`; solo `AGENTS.md` queda separado por ser el contrato permanente de los agentes.
+- **Visio**: `Diagrama iniciar de boceto de la base de datos.vsdx` actualizado con el diagrama entidad-relación generado desde `schema/model.yaml`.
 
 ## Siguiente
 - E00: gobierno, arquitectura y decisiones del ecosistema (usar `P-00-B` de R06).

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Actualización del corpus — Thimpson Express v2.5.0</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#fafafa;color:#16202e;margin:0;padding:24px;font-size:18px;line-height:1.7;}
+h1{font-size:2rem;color:#1d4ed8;}h2{color:#1e40af;margin-top:24px;}
+.card{background:#fff;border:1px solid #d7dfea;border-radius:0;padding:16px;margin:12px 0;}
+table{width:100%;border-collapse:collapse;}th,td{border:1px solid #d7dfea;padding:8px;text-align:left;}
+th{background:#eef2f8;} .ok{color:#15803d;font-weight:700;} .kpi{font-size:2rem;font-weight:700;color:#1d4ed8;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+code{background:#f1f5f9;padding:1px 4px;}
+</style>
+</head>
+<body>
+<p style="margin:0 0 18px"><a href="../ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/index.html">&#8592; Volver al índice</a></p>
+
+<h1>Actualización del corpus — Thimpson Express v2.5.0</h1>
+<p>Fecha <strong>2026-12-17</strong> · Origen: <code>THIMPSON_EXPRESS_DOCUMENTACION.docx</code> actualizado · Generado con <code>tools/build_docs.py</code> + <code>tools/rebuild-corpus-html.js</code>.</p>
+
+<h2>Resumen</h2>
+<div class="grid">
+  <div class="card"><div class="kpi">37</div>Archivos HTML</div>
+  <div class="card"><div class="kpi">24</div>Etapas E00–E23</div>
+  <div class="card"><div class="kpi">12</div>Referencias R00–R11</div>
+  <div class="card"><div class="kpi">72</div>Prompts (24×3)</div>
+  <div class="card"><div class="kpi">26</div>ADRs (ADR-001 a ADR-026)</div>
+  <div class="card"><div class="kpi">107</div>Tablas del modelo</div>
+  <div class="card"><div class="kpi">156</div>Endpoints verificados</div>
+  <div class="card"><div class="kpi">0</div>Hallazgos del verificador</div>
+</div>
+
+<h2>Cambios del documento maestro aplicados</h2>
+<table>
+<tr><th>Cambio</th><th>Dónde se aplicó</th></tr>
+<tr><td><strong>Expansión gradual (ADR-026)</strong>: Ocotal → resto de Nueva Segovia → Somoto y Madriz → todos los municipios de Madriz → centro y Pacífico → Managua.</td><td>E00, E23, R04, R09, R11, README.md, docs/00-gobierno, PRESENTACION, memory/.</td></tr>
+<tr><td><strong>Tenant = sucursal departamental (ADR-025)</strong>; negocio afiliado a su sucursal con catálogo visible en todo el país; base <code>thimpsonexpress</code>.</td><td>E01, R03, R05, R11, schema/model.yaml, README.md.</td></tr>
+<tr><td><strong>Panel administrativo desde cero</strong> con Laravel 13.45 + PostgreSQL + PHP 8.5 parcheado + AdminLTE de <code>Plantillas_Referencia\AdminLTE\</code>, con geolocalización y tiempo real, en <code>3-ThimpsonExpressPanelAdministrativo\</code>.</td><td>E04, R00, README.md.</td></tr>
+<tr><td><strong>Web pública desde cero</strong> en <code>4-ThimpsonExpressAppWeb\</code> con plantilla de <code>Plantillas_Referencia\AppWeb_Publica_Servicio_Express_Thimpson_Plantilla_Base_Referencia\</code>; contacto Claro +505 8415 9112 y Tigo +505 8593 2295.</td><td>E08, R05, README.md.</td></tr>
+<tr><td><strong>Panel de negocios</strong> Laravel + PostgreSQL + AdminLTE en <code>8-ThimpsonExpressPanelNegocios\</code> (nota de discrepancia con el 7-... del docx en OPEN_QUESTIONS).</td><td>E06, memory/OPEN_QUESTIONS.md.</td></tr>
+<tr><td><strong>Chatbots y agentes de IA</strong>: automatizan la toma de solicitudes, asignan al conductor más adecuado y permiten siempre la intervención humana.</td><td>E15, E16, E17, R11.</td></tr>
+<tr><td><strong>Directorios</strong>: <code>C:\SERVIDOR\Apache24\htdocs\</code> (reemplaza C:\xampp) y lista de repos 0 a 8 + <code>Plantillas_Referencia\</code>.</td><td>README.md, E02, E04, E06, E08, E12, E13, E14, memoria.</td></tr>
+<tr><td><strong>Vocabulario</strong>: colaboradores, conductores, suscriptores, socioconductores, solicitudes_servicio, sucursal mapeados al esquema físico.</td><td>E01, R03, R05, README.md.</td></tr>
+</table>
+
+<h2>Estructura de la raíz</h2>
+<div class="card">
+<p>Los 13 documentos <code>.md</code> operativos se fusionaron en <code>README.md</code> (guía maestra consolidada, 12 secciones). Solo queda separado <code>AGENTS.md</code>, porque es el contrato permanente que leen los agentes de código.</p>
+</div>
+
+<h2>Visio</h2>
+<div class="card">
+<p><code>Diagrama iniciar de boceto de la base de datos.vsdx</code> contiene el diagrama entidad-relación generado desde <code>schema/model.yaml</code> (una página por esquema, con entidades, columnas clave y relaciones).</p>
+</div>
+
+<h2>Verificación</h2>
+<div class="card">
+<p class="ok">python tools/verify_links.py → 0 hallazgos</p>
+<p class="ok">python -m pytest tests/test_verify_links.py → 7 passed</p>
+</div>
+
+</body>
+</html>

@@ -38,9 +38,9 @@ BOOTSTRAP = {
 
 # Versión de sistema
 SISTEMA = {
-    "nombre": "Thimpson Express v2.3.2",
-    "documentacion": "0_THIMPSON_EXPRESS_DOCUMENTACION",
-    "fecha_registro": "2026-12-09",
+    "nombre": "Thimpson Express v2.5.0",
+    "documentacion": "0_TE_DOCS",
+    "fecha_registro": "2026-12-17",
 }
 
 # Derivas para verificar: ningún archivo debe contener literales 'Laravel 11' o 'PHP 8.3'

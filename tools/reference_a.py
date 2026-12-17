@@ -342,6 +342,25 @@ ADRS = [
      "Código, tablas, columnas y clases en español de Nicaragua con camelCase. Costo: los nombres ya "
      "publicados en schema/model.yaml siguen en inglés hasta la migración aditiva de E01 (expand/contract).",
      "2026-12-08"),
+    ("ADR-025", "Tenant = sucursal departamental; negocio afiliado con visibilidad nacional", "Aceptado",
+     "La operación crece por sucursales en la cabecera de cada departamento y cada negocio local se "
+     "afilia a la sucursal de su municipio. Aun así, un negocio debe poder vender a todo el país.",
+     "Se evaluó un tenant por negocio y otro tenant nacional único. Se descarta porque impide operar "
+     "sucursales con inventario y equipo propios, o impide que un negocio de Ocotal venda en Managua.",
+     "El tenant representa la sucursal (cabecera departamental) y el negocio vive dentro de su sucursal "
+     "con un identificador propio. El catálogo publicado es visible en todo el país; solo la operación "
+     "(pedidos, riders, inventario) queda aislada por sucursal. Costo: RLS por sucursal + filtro de "
+     "visibilidad nacional en el marketplace.",
+     "2026-12-17"),
+    ("ADR-026", "Expansión geográfica gradual desde Ocotal hacia el Pacífico y Managua", "Aceptado",
+     "El objetivo del CEO es crecer por fases, no lanzar en todo el país de golpe.",
+     "Se evaluó lanzar varias ciudades en paralelo. Se descarta porque multiplica la operación de riders, "
+     "soporte y negocios sin haber probado el modelo en Ocotal.",
+     "Ruta de expansión: Ocotal (piloto) → resto de municipios de Nueva Segovia → Somoto y Madriz → "
+     "todos los municipios de Madriz → departamentos del centro y el Pacífico → Managua. Cada salto "
+     "se hace cuando el piloto anterior cumpla los KPIs de E23. El modelo multi-tenant por sucursal "
+     "(ADR-025) ya soporta la apertura de una sucursal nueva sin cambiar el esquema.",
+     "2026-12-17"),
 ]
 
 def build_R04():
@@ -392,6 +411,13 @@ GLOSSARY = [
     ("ADR", "Architecture Decisión Record."),
     ("NIO", "Córdoba nicaragüense, moneda del ecosistema."),
     ("Ocotal", "Ciudad de operación inicial: Ocotal, Nueva Segovia, Nicaragua."),
+    ("Sucursal", "Tenant operativo en la cabecera departamental; así llama el documento maestro al inquilino."),
+    ("Colaborador", "Empleado de Servicio Express Thimpson; en el modelo es un <code>core.usuarios</code> con rol de staff."),
+    ("Conductor", "Motorizado propio o socio conductor; en el modelo es un <code>core.usuarios</code> con perfil de conductor."),
+    ("Socioconductor", "Conductor externo afiliado a la plataforma que no es empleado; usa la misma app con rol distinto."),
+    ("Suscriptor", "Cliente o solicitante de servicios registrado con correo y contraseña; en el modelo es un <code>core.usuarios</code> cliente."),
+    ("Solicitud de servicio", "Pedido de mandado, delivery, encomienda, viaje expreso, transporte, acarreo o mudanza; en el modelo es <code>orders.pedidos</code>."),
+    ("Negocio afiliado", "Farmacia, almacén, pulpería, restaurante, miscelánea o cualquier rubro del comercio que publica en el marketplace."),
 ]
 
 CONVENTIONS = [
@@ -543,6 +569,9 @@ def build_R03(stages):
 <p>Este diccionario se genera desde <code>schema/model.yaml</code>, la fuente única del modelo de
 datos. Cada tabla, columna, tipo, nulabilidad, default, FK y política de retención proviene de ese
 archivo. Si un documento y el modelo discrepan, gana el modelo y el documento se regenera.</p>
+{callout("El documento maestro usa nombres de negocio (solicitudes_servicio, suscriptores, socioconductores, "
+         "colaboradores, sucursal). En el esquema físico esos conceptos viven como orders.pedidos, "
+         "core.usuarios, fleet.*, core.inquilinos y business.negocios; el mapeo está en R05.", "info", "Vocabulario")}
 {callout("Si una tabla aparece en código y no en este diccionario, la etapa que la creó no cerró "
          "correctamente.", "warn", "Regla")}
 """)

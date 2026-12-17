@@ -1,7 +1,7 @@
 {
   "proyecto": "Servicio Express Thimpson",
-  "version": "2.4.0",
-  "fecha": "2026-12-13",
+  "version": "2.5.0",
+  "fecha": "2026-12-17",
   "generado_por": "tools/export_corpus.py",
   "rutas": {
     "html": "ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS",
@@ -629,7 +629,7 @@
     },
     {
       "id": "E04",
-      "titulo": "Panel administrativo Laravel: migración y núcleo operativo",
+      "titulo": "Panel administrativo Laravel: construcción desde cero y núcleo operativo",
       "archivo": "E04_Panel_Administrativo_Laravel.html",
       "plataforma": "Plataforma 3 · Panel Administrativo",
       "repositorio": "3-ThimpsonExpressPanelAdministrativo",
@@ -3897,6 +3897,16 @@
           "s24",
           "24",
           "ADR-024 · Convención de idioma: español de Nicaragua en código y base de datos"
+        ],
+        [
+          "s25",
+          "25",
+          "ADR-025 · Tenant = sucursal departamental; negocio afiliado con visibilidad nacional"
+        ],
+        [
+          "s26",
+          "26",
+          "ADR-026 · Expansión geográfica gradual desde Ocotal hacia el Pacífico y Managua"
         ]
       ]
     },
@@ -4122,6 +4132,11 @@
           "s06",
           "06",
           "Secuencia de fases y puertas de salida (Mermaid)"
+        ],
+        [
+          "s07",
+          "07",
+          "Expansión geográfica gradual (post-v1)"
         ]
       ]
     },
@@ -4363,7 +4378,7 @@
       "etapa": "E04",
       "tipo": "construccion",
       "ruta": "prompts/E04/P-04-B.md",
-      "palabras": 619
+      "palabras": 634
     },
     {
       "id": "P-04-H",
@@ -4531,7 +4546,7 @@
       "etapa": "E12",
       "tipo": "construccion",
       "ruta": "prompts/E12/P-12-B.md",
-      "palabras": 584
+      "palabras": 589
     },
     {
       "id": "P-12-H",
@@ -4552,7 +4567,7 @@
       "etapa": "E13",
       "tipo": "construccion",
       "ruta": "prompts/E13/P-13-B.md",
-      "palabras": 583
+      "palabras": 588
     },
     {
       "id": "P-13-H",
@@ -4573,7 +4588,7 @@
       "etapa": "E14",
       "tipo": "construccion",
       "ruta": "prompts/E14/P-14-B.md",
-      "palabras": 570
+      "palabras": 575
     },
     {
       "id": "P-14-H",

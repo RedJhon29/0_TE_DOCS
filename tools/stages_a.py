@@ -56,8 +56,9 @@ E00 = {
         "Estrategia Git: trunk-based con ramas cortas, protección de <code>main</code>, releases por tag semver.",
         "Matriz de entornos, política de secretos y rotación de credenciales.",
         "Glosario, convenciones de idioma (es-NI), moneda (NIO) y zona horaria (America/Managua).",
+        "Ruta de expansión geográfica acordada: Ocotal (piloto) → Nueva Segovia → Somoto y Madriz → Madriz → centro y Pacífico → Managua (ADR-026).",
         "Definición de Terminado global y plantilla de bitácora.",
-        "Arranque único para OpenCode en <code>PROMPT_ARRANQUE.md</code>: orden de lectura, "
+        "Arranque único para agentes en <code>README.md</code> (guía consolidada): orden de lectura, "
         "protocolo de cambio y tabla de propagación hacia este corpus.",
     ],
     "out_scope": [
@@ -214,7 +215,7 @@ E00 = {
         "Glosario y plantillas instalados.",
         "Matriz de trazabilidad inicializada en <code>R01</code>.",
     ],
-    "artifacts": ["docs/00-gobierno/ completo", "AGENTS.md", "PROMPT_ARRANQUE.md", "12 ADRs", "Glosario", "Plantilla de bitácora", "Matriz de entornos"],
+    "artifacts": ["docs/00-gobierno/ completo", "AGENTS.md", "README.md", "ADRs en adr/", "Glosario", "Plantilla de bitácora", "Matriz de entornos"],
     "nav": [["E01 · Modelo de datos", "E01_Base_Datos_PostgreSQL.html"], ["R04 · ADRs", "R04_ADR_Decisiones.html"], ["R05 · Glosario", "R05_Glosario_Convenciones.html"]],
 }
 S.append(E00)
@@ -259,6 +260,9 @@ E01 = {
     "in_scope": [
         "Esquema <code>core</code>: inquilinos, usuarios, roles, permisos, registros_auditoria, eventos_salida, claves_idempotencia, registros_acceso.",
         "Esquema <code>business</code>: negocios, miembros_negocio, documentos_negocio, horarios_negocio, sucursales.",
+        "Modelo de sucursal (ADR-025): cada inquilino es una sucursal en la cabecera departamental; los negocios se afilian a la sucursal de su municipio y su catálogo es visible en todo el país.",
+        "Mapeo del vocabulario del documento maestro al esquema físico: colaboradores y conductores → <code>core.usuarios</code> con rol; suscriptores/clientes → <code>core.usuarios</code>; solicitudes_servicio → <code>orders.pedidos</code>; socioconductores → conductores con tipo socio; negocios → <code>business.negocios</code>; productos → <code>catalog.productos</code>; subastas → <code>auction.subastas</code>.",
+        "Rubros de negocios afiliados (farmacias, almacenes, pulperías, restaurantes, misceláneas y comercio en general) con atributos y límites por negocio sin duplicar tablas.",
         "Esquema <code>catalog</code>: categorias, productos, variantes_producto, niveles_stock, movimientos_inventario, promociones, canjes_promocion.",
         "Esquema <code>orders</code>: pedidos, paradas_pedido, items_pedido, historial_estado_pedido, pruebas_pedido, asignaciones_pedido, pagos, direcciones, carritos, items_carrito, pedidos_entrega, resenas.",
         "Esquema <code>fleet</code>: turnos_conductor, ubicaciones_conductor, ganancias_conductor, penalizaciones_conductor.",
@@ -360,6 +364,8 @@ chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)"
     ],
     "data_invariants": [
         "Toda tabla multi-tenant tiene <code>tenant_id NOT NULL</code> y política RLS <code>USING (tenant_id = current_setting('app.tenant_id')::uuid)</code>.",
+        "El tenant es la sucursal departamental (ADR-025); el negocio afiliado pertenece a una sucursal y su visibilidad de catálogo es nacional (lectura pública sin cruzar datos operativos).",
+        "La base de datos se llama <code>thimpsonexpress</code> y el script.sql y el modelo ER se versionan en el repo de base de datos con acceso restringido.",
         "Los totales de una orden son la suma de sus líneas y paradas; se recalculan en la API y se validan con trigger.",
         "Una puja nunca se actualiza ni se borra: se inserta y, si aplica, se marca como retirada en tabla aparte.",
         "El stock nunca baja de cero: CHECK a nivel de columna y transacción con bloqueo de fila.",

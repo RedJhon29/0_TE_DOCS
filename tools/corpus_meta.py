@@ -2,13 +2,13 @@
 Deriva C1-C4: todos los verificadores y documentos deben usar estas constantes.
 """
 
-# Conteos oficiales del corpus v2.3.2 (línea base)
+# Conteos oficiales del corpus v2.5.0 (línea base)
 N_STAGES = 24          # Etapas E00-E23
 N_REFS = 12            # Referencias R00-R11
 N_PROMPTS = 72         # Prompts P-00-P-23 (3 por etapa × 24)
 TABLES = 107           # Tablas en schema/model.yaml
 SCHEMAS = 15           # Esquemas en model.yaml
-ADRS = 24              # ADRs en R04_HTML (ADR-001..024)
+ADRS = 26              # ADRs en R04_HTML (ADR-001..026)
 
 # Derivados para consistencia
 ENDPOINTS_VERIFICADOS = 156  # Lo que verify_links.py efectivamente cuenta

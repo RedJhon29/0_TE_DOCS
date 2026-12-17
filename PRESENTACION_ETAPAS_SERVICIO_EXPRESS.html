@@ -41,7 +41,8 @@
 <section class="slide active">
   <h1>Servicio Express Thimpson</h1>
   <p>Plan de ejecucion por etapas, con contingencias y rollback.</p>
-  <p class="muted">24 etapas · 8 repositorios · operacion inicial en Ocotal, Nicaragua.</p>
+  <p class="muted">v2.5.0 · 24 etapas · 8 repositorios · operacion inicial en Ocotal, Nueva Segovia, Nicaragua.</p>
+  <p class="muted">Ruta de expansion (ADR-026): Ocotal → Nueva Segovia → Somoto y Madriz → todos los municipios de Madriz → centro y Pacifico → Managua.</p>
   <div class="card ok"><strong>Regla base:</strong> cambios aditivos, feature flags para lo incompleto, un solo mapa operativo por vista.</div>
 </section>
 
@@ -225,6 +226,13 @@
   <p><span class="badge">Todos</span> Go-live, runbooks, soporte.</p>
   <div class="card ok"><strong>Entregable:</strong> runbooks, seeds, monitoreo.</div>
   <div class="card contingency"><strong>Contingencia:</strong> ventana de lanzamiento; plan de rollback y comunicacion.</div>
+</section>
+
+<section class="slide">
+  <h2>E24 (post-v1) — Expansion geografica gradual</h2>
+  <p><span class="badge">Sucursales</span> Tenant = sucursal departamental (ADR-025); negocio afiliado con catalogo visible en todo el pais.</p>
+  <div class="card ok"><strong>Entregable:</strong> ruta Ocotal → Nueva Segovia → Somoto y Madriz → Madriz → centro y Pacifico → Managua, abriendo cada zona solo con los KPIs de E23 cumplidos.</div>
+  <div class="card contingency"><strong>Contingencia:</strong> no abrir una sucursal nueva sin equipo, flota y runbooks listos.</div>
 </section>
 
 <section class="slide">

@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
   title: Servicio Express Thimpson · API v1
-  version: 2.4.0
+  version: 2.5.0
   description: Contrato unico del ecosistema. Generado desde schema/model.yaml y los endpoints de las 24 etapas. No editar
     a mano.
-  x-generated: '2026-12-13'
+  x-generated: '2026-12-17'
 servers:
 - url: https://api.thimpson.example/api/v1
   description: Produccion (Ocotal)
@@ -22,7 +22,7 @@ tags:
 - name: E03
   description: API Gateway, autenticación y seguridad perimetral
 - name: E04
-  description: 'Panel administrativo Laravel: migración y núcleo operativo'
+  description: 'Panel administrativo Laravel: construcción desde cero y núcleo operativo'
 - name: E05
   description: 'Panel administrativo: módulos operativos, despacho y agente de IA'
 - name: E06

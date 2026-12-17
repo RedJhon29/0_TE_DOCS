@@ -3,7 +3,7 @@
 ## Repositorios
 1. `1-ThimpsonExpressDB` — base de datos y migraciones.
 2. `2-ThimpsonExpressAPI` — API REST core.
-3. `3-ThimpsonExpressPanelAdmin` — panel administrativo.
+3. `3-ThimpsonExpressPanelAdministrativo` — panel administrativo.
 4. `4-ThimpsonExpressAppWeb` — web pública.
 5. `5-ThimpsonExpressAppCliente` — app cliente (RN).
 6. `6-ThimpsonExpressAppConductor` — app conductor (RN).

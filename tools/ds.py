@@ -19,8 +19,8 @@ Eso elimina la deriva visual y reduce el costo de mantenimiento.
 from html import escape
 import re
 
-DOC_VERSION = "2.4.0"
-DOC_DATE = "2026-12-13"
+DOC_VERSION = "2.5.0"
+DOC_DATE = "2026-12-17"
 PROJECT = "Servicio Express Thimpson"
 
 # ---------------------------------------------------------------------------

@@ -131,6 +131,7 @@ API E02 (mismas reglas que el panel web)""",
         "role": "Mobile Lead con experiencia en apps B2B de retail.",
         "context": [
             "Mismas credenciales del panel web; no crear cuentas nuevas.",
+            "Directorio de construcción: C:\\SERVIDOR\\Apache24\\htdocs\\7-ThimpsonExpressAppNegocios\\.",
             "Planes Free, Pro, Premium, Gold con límites definidos en E19.",
             "Pedidos se entregan siempre con la flota de Thimpson.",
         ],
@@ -223,7 +224,9 @@ E15 = {
             "servicios. Esta etapa construye un flujo híbrido: máquina de estados determinista para el "
             "proceso de pedido y LLM solo para comprensión de lenguaje y redacción, con recuperación de "
             "datos reales (RAG) sobre el catálogo. Cada solicitud creada se registra con su "
-            "transcripción y se envía a la bandeja de operaciones.",
+            "transcripción y se envía a la bandeja de operaciones. El propósito de los bots, agentes de IA y "
+            "asistentes virtuales es automatizar la toma de solicitudes y asignarlas automáticamente al "
+            "conductor más adecuado, pero siempre permitiendo la intervención humana cuando sea necesaria.",
     "objective": "Construir el chatbot web con flujo determinista de solicitud, comprensión de lenguaje "
                  "natural asistida por LLM, datos reales de catálogo y escalamiento a humano.",
     "krs": [
@@ -433,7 +436,9 @@ E16 = {
             "el adaptador de canal sobre el mismo orquestador de E15, con garantías de entrega, "
             "idempotencia de webhooks, cola de salida y plantillas para los mensajes que deben iniciar "
             "conversación fuera de la ventana. Incluye el registro de consentimiento y la política de "
-            "opt-out, que es obligatoria y no opcional.",
+            "opt-out, que es obligatoria y no opcional. Las funcionalidades son exactamente las mismas "
+            "que el chatbot web: automatizar la toma de solicitudes, asignarlas al conductor más adecuado "
+            "y permitir siempre la intervención humana.",
     "objective": "Integrar WhatsApp Cloud API con el orquestador existente, garantizando entrega, "
                  "idempotencia, plantillas aprobadas y cumplimiento de las políticas de Meta.",
     "krs": [

@@ -449,11 +449,12 @@ E23 = {
         "Plan de mejora continua con hallazgos y dueños.",
         "Comunicación y marketing local inicial.",
         "Transición a operación sostenida con guardias y runbooks.",
+        "Plan de expansión geográfica gradual (ADR-026): Ocotal → resto de municipios de Nueva Segovia → Somoto y Madriz → todos los municipios de Madriz → departamentos del centro y el Pacífico → Managua.",
     ],
     "out_scope": [
-        "Desarrollo de funcionalidad nueva.",
+        "Desarrollo de funcionalidad nueva durante el piloto.",
         "Cambios de arquitectura o de stack.",
-        "Expansión a otras ciudades (fase posterior).",
+        "Abrir sedes fuera de Ocotal antes de cumplir los KPIs del piloto; la ruta de expansión queda documentada y cada salto se autoriza con evidencia de E23.",
     ],
     "interfaces": [
         ["E05", "Usa", "Consola operativa"],
@@ -509,6 +510,7 @@ E23 = {
         ["LCH-04", "El checklist de lanzamiento debe estar al 100%.", "Revisión final"],
         ["LCH-05", "Las métricas base se documentan antes del lanzamiento comercial.", "Acta"],
         ["LCH-06", "El plan de mejora tiene dueños y fechas.", "Backlog"],
+        ["LCH-07", "Ninguna sucursal nueva se abre sin cumplir los KPIs del piloto anterior; la expansión sigue la ruta de ADR-026 y usa el modelo de tenant por sucursal de ADR-025.", "Acta de autorización de expansión"],
     ],
     "edge": [
         "Rider clave se enferma: riders de respaldo capacitados y listos.",

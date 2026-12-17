@@ -18,8 +18,9 @@ E02 = {
     "owner": "Backend Senior + Arquitecto",
     "depends": ["E01"],
     "related": ["E03", "E04", "E08", "E12", "E17"],
-    "kpi_primary": ("p95 < 250 ms", "respuesta de endpoints de lectura"),
+    "kpi_primary": ("p95 < 250 ms",             "respuesta de endpoints de lectura"),
     "kpi_secondary": ("≥ 99.9%", "disponibilidad mensual objetivo"),
+    "build_path": "C:\\SERVIDOR\\Apache24\\htdocs\\2-ThimpsonExpressAPI\\",
     "rule": "La API es la única puerta a la base de datos. Ninguna plataforma —ni la web, ni los "
             "paneles, ni las apps— consulta PostgreSQL directamente. Toda regla de negocio que deba "
             "cumplirse siempre se implementa aquí, no en el cliente.",
@@ -30,7 +31,9 @@ E02 = {
             "ocho APIs de facto. Esta etapa define una arquitectura por capas (ruta → middleware → "
             "FormRequest → controlador delgado → acción de dominio → repositorio), un envelope de "
             "respuesta uniforme, códigos de error estables, idempotencia y versionado. También "
-            "establece el catálogo de endpoints que los demás equipos consumirán como contrato.",
+            "establece el catálogo de endpoints que los demás equipos consumirán como contrato. La API se "
+            "construye en <code>C:\\SERVIDOR\\Apache24\\htdocs\\2-ThimpsonExpressAPI\\</code> con PHP "
+            "moderno y seguro, con todos sus parches de seguridad (php2shell incluido).",
     "objective": "Construir la API REST v1 completa del ecosistema con arquitectura por capas, "
                  "contratos estables, validación estricta, idempotencia y rendimiento medido, de modo "
                  "que todos los clientes consuman una sola verdad.",
@@ -488,7 +491,7 @@ S.append(E03)
 # ---------------------------------------------------------------------------
 E04 = {
     "num": "04",
-    "title": "Panel administrativo Laravel: migración y núcleo operativo",
+    "title": "Panel administrativo Laravel: construcción desde cero y núcleo operativo",
     "platform": "Plataforma 3 · Panel Administrativo",
     "pill": "P3",
     "repo": "3-ThimpsonExpressPanelAdministrativo",
@@ -498,22 +501,24 @@ E04 = {
     "owner": "Tech Lead + Fullstack Laravel",
     "depends": ["E02", "E03"],
     "related": ["E05", "E17", "E18"],
-    "kpi_primary": ("100%", "paridad funcional con el panel PHP actual"),
+    "kpi_primary": ("100%", "de los módulos operativos sobre Laravel y AdminLTE"),
     "kpi_secondary": ("< 2 s", "carga de dashboard con datos reales"),
     "rule": "El panel administrativo es el centro de control del ecosistema, pero no es dueño de los "
             "datos: consume la misma API que todos los demás. Su valor es la vista operativa y la "
             "capacidad de actuar, no una segunda base de datos paralela.",
-    "exec": "El panel actual está construido en PHP con MVC artesanal, HTML5, CSS3, JavaScript, "
-            "SweetAlert y PostgreSQL. Funciona, pero no escala en mantenibilidad. Migrarlo a Laravel "
-            "no significa reescribir la interfaz: significa conservar la experiencia visual que el "
-            "equipo ya conoce y ganar en seguridad, pruebas y estructura. Esta etapa inventaría cada "
-            "pantalla existente, define la matriz de paridad y ejecuta la migración por módulos, con "
-            "el panel viejo y el nuevo conviviendo hasta que la paridad sea demostrable. El resultado "
-            "es un panel con roles reales, auditoría de cada acción y un dashboard que responde con "
-            "datos de la API en menos de dos segundos.",
-    "objective": "Migrar el panel administrativo existente a Laravel conservando su aspecto y "
-                 "funcionalidad, con paridad demostrable módulo por módulo, roles, auditoría y "
-                 "dashboard operativo alimentado por la API.",
+    "exec": "El panel administrativo se construye desde cero con Laravel 13.45, PostgreSQL y PHP 8.5 "
+            "parcheado contra php2shell, usando la plantilla AdminLTE de "
+            "<code>Plantillas_Referencia\\AdminLTE\\</code> y creando el proyecto en "
+            "<code>3-ThimpsonExpressPanelAdministrativo\\</code>. No es un CRUD: es el centro de control "
+            "que gestiona la aplicación web pública (contenido, comportamiento y cambios programados), "
+            "los negocios, los conductores, las solicitudes y el agente de IA administrativo. Debe "
+            "incluir las tecnologías necesarias para geolocalización, notificaciones en tiempo real y "
+            "cambios de estado en vivo de las entidades. El resultado es un panel con roles reales, "
+            "auditoría de cada acción y un dashboard que responde con datos de la API en menos de dos "
+            "segundos.",
+    "objective": "Construir desde cero el panel administrativo con Laravel 13.45 + AdminLTE en "
+                 "<code>3-ThimpsonExpressPanelAdministrativo\\</code>, con roles, auditoría, "
+                 "geolocalización, tiempo real y control total de la web pública y de la operación.",
     "krs": [
         "Inventario de 100% de pantallas y acciones del panel PHP actual con estado de migración.",
         "Cero regresiones funcionales: matriz de paridad con evidencia por pantalla.",
@@ -523,8 +528,9 @@ E04 = {
         "Código con PHPStan nivel 8 y cobertura ≥ 85% en módulos migrados.",
     ],
     "in_scope": [
-        "Auditoría e inventario del panel PHP actual (pantallas, formularios, reportes).",
-        "Arquitectura Laravel del panel: rutas, controladores, vistas Blade, componentes, AdminLTE.",
+        "Arquitectura Laravel del panel: rutas, controladores, vistas Blade, componentes, AdminLTE de <code>Plantillas_Referencia\\AdminLTE\\</code>.",
+        "Geolocalización (mapa operativo único) y notificaciones/estados en tiempo real con Reverb.",
+        "Control total de la aplicación web pública: contenidos, comportamiento y programación.",
         "Autenticación de staff, RBAC y menú dinámico por permisos.",
         "Dashboard operativo: órdenes del día, riders activos, ingresos, incidencias.",
         "Módulos de usuarios, clientes, negocios y riders (CRUD con auditoría).",
@@ -638,7 +644,7 @@ Laravel 13.45 + AdminLTE (continuidad visual)
             "Consume la API existente; no dupliques lógica de negocio.",
             "Roles iniciales: super_admin, operaciones, despacho, soporte, finanzas, auditor.",
         ],
-        "goal": "Entregar el núcleo del panel (auth, RBAC, dashboard, usuarios, negocios, riders, servicios, auditoría) con paridad funcional.",
+        "goal": "Construir desde cero el núcleo del panel con Laravel 13.45 + AdminLTE (auth, RBAC, dashboard, usuarios, negocios, riders, servicios, auditoría, geolocalización y tiempo real) en 3-ThimpsonExpressPanelAdministrativo.",
         "files": ["app/Http/Controllers/Admin/*", "resources/views/admin/*", "routes/web.php", "app/Livewire/*", "tests/Feature/Admin/*"],
         "avoid": ["Rediseñar la interfaz sin aprobación", "Acceder a la base de datos desde el panel",
                   "Implementar módulos de E05 o E19", "Dejar rutas sin permiso"],
@@ -649,7 +655,7 @@ Laravel 13.45 + AdminLTE (continuidad visual)
             "Tablas con paginación del servidor y filtros validados.",
         ],
         "steps": [
-            "Crea el layout con AdminLTE replicando la paleta y navegación actuales.",
+            "Crea el proyecto Laravel en 3-ThimpsonExpressPanelAdministrativo con el layout AdminLTE de Plantillas_Referencia\\AdminLTE\\ y la paleta aprobada.",
             "Implementa auth de staff y RBAC con políticas y menú dinámico.",
             "Implementa el dashboard con snapshots y series diarias.",
             "Migra usuarios, clientes, negocios y riders con CRUD auditado.",

@@ -573,6 +573,7 @@ API E02 (fuente única de reglas)""",
         "role": "Mobile Lead senior en React Native con foco en rendimiento y redes inestables.",
         "context": [
             "API v1 ya existe; no dupliques reglas de negocio.",
+            "Directorio de construcción: C:\\SERVIDOR\\Apache24\\htdocs\\5-ThimpsonExpressAppCliente\\.",
             "Dispositivos objetivo: Android gama media, 3G/4G inestable.",
             "Precios: C$40 por parada en mandado, delivery y encomienda.",
         ],
@@ -788,6 +789,7 @@ E13 = {
         "role": "Mobile Lead con experiencia en apps de campo y sincronización offline.",
         "context": [
             "Riders en moto, una mano disponible, sol directo, red intermitente.",
+            "Directorio de construcción: C:\\SERVIDOR\\Apache24\\htdocs\\6-ThimpsonExpressAppConductor\\.",
             "Reglas: máximo 3 órdenes activas, radio 3.5 km, oferta expira en 60 s.",
             "La app no asigna: recibe ofertas de E17.",
         ],
