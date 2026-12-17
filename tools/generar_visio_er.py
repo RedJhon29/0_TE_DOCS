@@ -7,7 +7,7 @@ Uso:
 
 Salida:
     Diagrama iniciar de boceto de la base de datos.vsdx (se reescribe la página 1
-    con las 107 tablas y las 111 relaciones FK del modelo).
+    con las 108 tablas y las 112 relaciones FK del modelo).
 """
 import math
 import os

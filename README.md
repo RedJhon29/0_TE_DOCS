@@ -44,7 +44,7 @@
 - **Chatbots web y WhatsApp**: mismas funcionalidades; automatizan la toma de solicitudes, asignan al conductor más adecuado y permiten siempre la intervención humana.
 - **Rutas de repositorios**: `C:\SERVIDOR\Apache24\htdocs\` (no `C:\xampp\...`). Directorios 1 a 8 + `Plantillas_Referencia\`.
 - **Precios base Ocotal**: mandado, delivery y encomienda C$ 40 por parada (+ costo de lo enviado); viaje expreso, transporte, acarreo y mudanza con precio manual del CEO.
-- **Glosario físico**: colaboradores/conductores/suscriptores → `core.usuarios`; solicitudes_servicio → `orders.pedidos`; socioconductores → conductores con tipo socio; sucursal → `core.inquilinos`.
+- **Glosario físico**: usuarios/colaboradores/conductores/suscriptores → `core.usuarios`; servicios → `catalog.servicios`; solicitudes_servicio → `orders.pedidos`; socioconductores → conductores con tipo socio; sucursal → `core.inquilinos`.
 
 ---
 
@@ -71,7 +71,7 @@ Todavía no hay código de aplicación: el desarrollo arranca con la etapa E00.
 | `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/` | Corpus completo en HTML: 24 etapas (E00–E23), 12 documentos de referencia (R00–R11) e índice. |
 | `prompts/` | 72 prompts listos para OpenCode (24 etapas × 3 packs: construcción, endurecimiento, auditoría). |
 | `adr/` | Registro de decisiones de arquitectura (ADR-001 a ADR-031). |
-| `schema/model.yaml` | Fuente única del modelo de datos (107 tablas). |
+| `schema/model.yaml` | Fuente única del modelo de datos (108 tablas). |
 | `docs/` | `openapi.yaml`, `index.json` y documentos de gobierno. |
 | `memory/` | Memoria durable del proyecto: estado, decisiones, lecciones y preguntas abiertas. |
 | `tools/` | Generador del corpus, sistema de diseño y verificador. |
@@ -172,7 +172,7 @@ porque el corpus HTML y `schema/model.yaml` son la fuente vigente.
 | Etapas (E00-E23) | 24 | `tools/corpus_meta.py` |
 | Referencias (R00-R11) | 12 | `tools/corpus_meta.py` |
 | Prompts (P-00-P-23) | 72 | `tools/corpus_meta.py` |
-| Tablas (schema/model.yaml) | 107 | `schema/model.yaml` |
+| Tablas (schema/model.yaml) | 108 | `schema/model.yaml` |
 | Esquemas (model.yaml) | 15 | `schema/model.yaml` |
 | ADRs (R04_HTML) | 24 | `R04_ADR_Decisiones.html` |
 | Endpoints verificados | 156 | `tools/verify_links.py` |
@@ -186,7 +186,7 @@ porque el corpus HTML y `schema/model.yaml` son la fuente vigente.
 | 2 | `test_verify_links.py` 7/7 | ✓ | `python -m pytest tests/test_verify_links.py` |
 | 3 | `phpstan --level=8` sin errores | Pendiente | — |
 | 4 | `composer audit` sin vulnerabilidades | Pendiente | — |
-| 5 | Conteo tablas: 107 (model.yaml vs PROJECT_MEMORY.md) | ✓ | `schema/model.yaml` |
+| 5 | Conteo tablas: 108 (model.yaml vs PROJECT_MEMORY.md) | ✓ | `schema/model.yaml` |
 | 6 | Conteo endpoints: 156 (index.json vs verify_links) | ✓ | `docs/index.json` |
 
 ### Historial de cambios
@@ -225,7 +225,7 @@ Repositorio de **documentación y herramientas de generación** del ecosistema S
 - `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/` — corpus completo en HTML: 24 etapas (E00–E23), 12 referencias (R00–R11), índice.
 - `prompts/` — 72 prompts (24 etapas × 3 packs: B construcción, H endurecimiento, A auditoría).
 - `adr/` — ADR-001 a ADR-031.
-- `schema/model.yaml` — fuente única del modelo de datos (107 tablas, 15 esquemas). No editar a mano derivados.
+- `schema/model.yaml` — fuente única del modelo de datos (108 tablas, 15 esquemas). No editar a mano derivados.
 - `docs/` — `openapi.yaml`, `index.json`, `00-gobierno/` (arquitectura).
 - `memory/` — `PROJECT_MEMORY.md`, `DECISIONS_LOG.md`, `OPEN_QUESTIONS.md`, `LESSONS_LEARNED.md`, `CONTEXT_MAP.md`, `SESSION_PROTOCOL.md`.
 - `tools/` — generador y verificador: `build_docs.py`, `verify_links.py`, `rebuild-corpus-html.js`, `corpus_meta.py`, `versiones.py`, etc.
@@ -655,7 +655,7 @@ Cada etapa define en su prompt los archivos autorizados (máximo 12 archivos nue
 
 ### 1. Resumen ejecutivo
 
-El corpus documental (24 etapas, 12 referencias, 107 tablas, 156 endpoints, 72 prompts) está **consistente internamente** y pasa el verificador (`tools/verify_links.py` → 0 hallazgos). Sin embargo, **no hay código ejecutable**: no existe repositorio Laravel, migración, CI ni entorno. Por lo tanto, el primer paso real **no** es "implementar 23 etapas", sino:
+El corpus documental (24 etapas, 12 referencias, 108 tablas, 156 endpoints, 72 prompts) está **consistente internamente** y pasa el verificador (`tools/verify_links.py` → 0 hallazgos). Sin embargo, **no hay código ejecutable**: no existe repositorio Laravel, migración, CI ni entorno. Por lo tanto, el primer paso real **no** es "implementar 23 etapas", sino:
 
 1. Ejecutar **E00** (gobierno, ADRs, entornos, linters).
 2. Levantar el **repositorio API (Laravel 13.45)** con PostgreSQL 16 + PostGIS y Redis.

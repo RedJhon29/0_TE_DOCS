@@ -864,6 +864,7 @@ components:
       - cliente_id
       - negocio_id
       - tipo_servicio
+      - servicio_id
       - estado
       - direccion_origen_id
       - direccion_destino_id
@@ -914,6 +915,9 @@ components:
           - transporte
           - acarreo
           - mudanza
+        servicio_id:
+          type: integer
+          format: int64
         estado:
           type: string
           enum:

@@ -6,7 +6,7 @@ Deriva C1-C4: todos los verificadores y documentos deben usar estas constantes.
 N_STAGES = 24          # Etapas E00-E23
 N_REFS = 12            # Referencias R00-R11
 N_PROMPTS = 72         # Prompts P-00-P-23 (3 por etapa × 24)
-TABLES = 107           # Tablas en schema/model.yaml
+TABLES = 108           # Tablas en schema/model.yaml
 SCHEMAS = 15           # Esquemas en model.yaml
 ADRS = 26              # ADRs en R04_HTML (ADR-001..026)
 

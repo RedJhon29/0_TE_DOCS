@@ -412,10 +412,12 @@ GLOSSARY = [
     ("NIO", "Córdoba nicaragüense, moneda del ecosistema."),
     ("Ocotal", "Ciudad de operación inicial: Ocotal, Nueva Segovia, Nicaragua."),
     ("Sucursal", "Tenant operativo en la cabecera departamental; así llama el documento maestro al inquilino."),
+    ("Usuario", "Cuenta base del ecosistema (cliente, colaborador, conductor, negocio o staff); en el modelo es la tabla <code>core.usuarios</code>."),
     ("Colaborador", "Empleado de Servicio Express Thimpson; en el modelo es un <code>core.usuarios</code> con rol de staff."),
     ("Conductor", "Motorizado propio o socio conductor; en el modelo es un <code>core.usuarios</code> con perfil de conductor."),
     ("Socioconductor", "Conductor externo afiliado a la plataforma que no es empleado; usa la misma app con rol distinto."),
     ("Suscriptor", "Cliente o solicitante de servicios registrado con correo y contraseña; en el modelo es un <code>core.usuarios</code> cliente."),
+    ("Servicio", "Cada prestación que ofrece Servicio Express Thimpson (mandado, delivery, encomienda, viaje expreso, transporte, acarreo, mudanza); en el modelo es <code>catalog.servicios</code> y cada solicitud la referencia con <code>servicio_id</code>."),
     ("Solicitud de servicio", "Pedido de mandado, delivery, encomienda, viaje expreso, transporte, acarreo o mudanza; en el modelo es <code>orders.pedidos</code>."),
     ("Negocio afiliado", "Farmacia, almacén, pulpería, restaurante, miscelánea o cualquier rubro del comercio que publica en el marketplace."),
 ]
@@ -569,8 +571,8 @@ def build_R03(stages):
 <p>Este diccionario se genera desde <code>schema/model.yaml</code>, la fuente única del modelo de
 datos. Cada tabla, columna, tipo, nulabilidad, default, FK y política de retención proviene de ese
 archivo. Si un documento y el modelo discrepan, gana el modelo y el documento se regenera.</p>
-{callout("El documento maestro usa nombres de negocio (solicitudes_servicio, suscriptores, socioconductores, "
-         "colaboradores, sucursal). En el esquema físico esos conceptos viven como orders.pedidos, "
+{callout("El documento maestro usa nombres de negocio (servicios, solicitudes_servicio, suscriptores, socioconductores, "
+         "colaboradores, sucursal). En el esquema físico esos conceptos viven como catalog.servicios, orders.pedidos, "
          "core.usuarios, fleet.*, core.inquilinos y business.negocios; el mapeo está en R05.", "info", "Vocabulario")}
 {callout("Si una tabla aparece en código y no en este diccionario, la etapa que la creó no cerró "
          "correctamente.", "warn", "Regla")}

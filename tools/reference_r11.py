@@ -41,7 +41,7 @@ DEPENDENCY_DSL = """flowchart LR
 SCHEMA_DSL = """flowchart LR
   core[core<br/>inquilinos, usuarios, roles]
   business[business<br/>negocios, miembros]
-  catalog[catalog<br/>categorias, productos]
+  catalog[catalog<br/>categorias, servicios, productos]
   orders[orders<br/>pedidos, paradas, items]
   fleet[fleet<br/>conductores, ubicaciones, turnos]
   dispatch[dispatch<br/>ofertas, asignaciones]

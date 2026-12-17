@@ -6,7 +6,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 ## Convención de idioma actualizada (v2.3.2)
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua, con notación camelCase (PascalCase para clases).
 - La interfaz y la documentación también en español de Nicaragua.
-- Base de datos en español: 107 tablas en plural y 291 columnas de dominio traducidas. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`; enums y valores en español. La tabla `users` publicada se migra de forma aditiva con `usuario_heredado_id`.
+- Base de datos en español: 108 tablas en plural y 291 columnas de dominio traducidas. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`; enums y valores en español. La tabla `users` publicada se migra de forma aditiva con `usuario_heredado_id`.
 - Directorios y repositorios existentes NO se recrean; se validan y complementan.
 
 ## Hecho
@@ -15,7 +15,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 - Sistema de diseño único y generador reproducible (`tools/build_docs.py`).
 - Memoria y convenciones instaladas.
 - v2.2.0 — escaneo estructural profundo (ver detalle en R10).
-- v2.3.0 — modelo de datos unificado (107 tablas).
+- v2.3.0 — modelo de datos unificado (108 tablas).
 - v2.3.1 — auditoría crítica:
   - Se agregaron `catalog.categories` y `orders.order_status_history`; se eliminó el esquema vacío `geo`.
   - Se recortó E01 para que no prometa tablas inexistentes; se eliminó el ER estático duplicado.
@@ -45,14 +45,14 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 
 ## Resuelto el 2026-12-12
 - Stack único decidido por el dueño: `Laravel 13.45 + PHP 8.5.12` para API, panel administrativo y panel de negocios. Se alinearon `AGENTS.md`, `INICIO_OPENCODE.md`, `PROMPT_OPENCODE.md`, `memory/DECISIONS_LOG.md` y 14 HTML.
-- Web pública: se mantiene Blade + Livewire 4 + Alpine + Tailwind, render en servidor, un solo despliegue. La decisión es reversible porque todos los canales usan `/api/v1`.
+- Web pública: se mantiene Blade + Livewire 4 + Alpine + Tailwind, render en servidor, un solo despliegue. La decisión es reversible porque todos los canales usan `/api/v1`.
 
 ## En curso
 - Ninguna etapa de código iniciada.
 
 ## Ajuste 2026-12-13
 - Rutas de repositorios actualizadas a `C:\SERVIDOR\Apache24\htdocs\`; plantilla AdminLTE en `Plantillas_Referencia\AdminLTE\`.
-- Las 107 tablas de `schema/model.yaml` renombradas a español plural (tablas y referencias FK); corpus, prompts, OpenAPI y generadores regenerados. Columnas de dominio siguen en inglés por ahora (próxima fase).
+- Las 108 tablas de `schema/model.yaml` renombradas a español plural (tablas y referencias FK); corpus, prompts, OpenAPI y generadores regenerados. Columnas de dominio siguen en inglés por ahora (próxima fase).
 
 ## Ajuste 2026-12-17 (v2.5.0 — cambios del documento maestro)
 - Corpus HTML, prompts, OpenAPI, índice, ADRs y documentos regenerados con `tools/build_docs.py` y `tools/rebuild-corpus-html.js`.
@@ -61,7 +61,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 - **Panel administrativo**: construir desde cero con Laravel 13.45 + PostgreSQL + PHP 8.5 parcheado y AdminLTE de `Plantillas_Referencia\AdminLTE\` en `3-ThimpsonExpressPanelAdministrativo\`; incluye geolocalización y tiempo real.
 - **Web pública**: construir desde cero en `4-ThimpsonExpressAppWeb\` con la plantilla de `Plantillas_Referencia\AppWeb_Publica_Servicio_Express_Thimpson_Plantilla_Base_Referencia\`; contacto público Claro +505 8415 9112 y Tigo +505 8593 2295.
 - **App Web / Chatbots**: el propósito de bots y agentes es automatizar la toma de solicitudes, asignar al conductor más adecuado y permitir siempre la intervención humana.
-- **Mapeo de vocabulario**: colaboradores/conductores/suscriptores → `core.usuarios`; solicitudes_servicio → `orders.pedidos`; socioconductores → conductores con tipo socio; sucursal → `core.inquilinos`.
+- **Mapeo de vocabulario**: usuarios/colaboradores/conductores/suscriptores → `core.usuarios`; servicios → `catalog.servicios`; solicitudes_servicio → `orders.pedidos` (con `servicio_id` opcional); socioconductores → conductores con tipo socio; sucursal → `core.inquilinos`.
 - **Raíz consolidada**: todos los `.md` operativos se fusionaron en `README.md`; solo `AGENTS.md` queda separado por ser el contrato permanente de los agentes.
 - **Visio**: `Diagrama iniciar de boceto de la base de datos.vsdx` actualizado con el diagrama entidad-relación generado desde `schema/model.yaml`.
 

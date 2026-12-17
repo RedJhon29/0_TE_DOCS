@@ -23,7 +23,7 @@
 # =============================================================================
 # Regla de negocio v2.5.0 (ADR-025): el tenant es la sucursal departamental; el negocio
 # afiliado pertenece a una sucursal y su catálogo es visible en todo el país.
-version: "1.2.0"
+version: "1.3.0"
 project: Servicio Express Thimpson
 updated: "2026-12-17"
 
@@ -477,6 +477,23 @@ tables:
       - {name: orden, type: smallint, null: false, default: 0}
       - {name: estado, type: text, null: false, default: activo}
 
+  - name: catalog.servicios
+    stages: ["01"]
+    proposito: Catalogo de servicios que ofrece Servicio Express Thimpson (mandado, delivery, encomienda, viaje expreso, transporte, acarreo, mudanza)
+    tenant: false
+    retention: permanente
+    notes: "Catalogo global de la plataforma; precio base y por parada en centavos; activo controla disponibilidad"
+    columns:
+      - {name: codigo, type: text, null: false, unique: true}
+      - {name: nombre, type: text, null: false}
+      - {name: tipo_servicio, type: "enum:tipo_servicio", null: false}
+      - {name: descripcion, type: text, null: true}
+      - {name: precio_base_centavos, type: bigint, null: false, default: 0}
+      - {name: precio_parada_centavos, type: bigint, null: false, default: 0}
+      - {name: moneda, type: char(3), null: false, default: NIO}
+      - {name: activo, type: boolean, null: false, default: true}
+      - {name: orden, type: smallint, null: false, default: 0}
+
   - name: catalog.productos
     stages: ["01", "06", "14"]
     proposito: Producto del marketplace
@@ -703,6 +720,7 @@ tables:
       - {name: cliente_id, type: bigint, null: false, fk: core.usuarios}
       - {name: negocio_id, type: bigint, null: true, fk: business.negocios}
       - {name: tipo_servicio, type: "enum:tipo_servicio", null: false}
+      - {name: servicio_id, type: bigint, null: true, fk: catalog.servicios}
       - {name: estado, type: "enum:estado_pedido", null: false, default: pendiente}
       - {name: direccion_origen_id, type: bigint, null: true, fk: orders.direcciones}
       - {name: direccion_destino_id, type: bigint, null: true, fk: orders.direcciones}

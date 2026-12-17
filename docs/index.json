@@ -15,7 +15,7 @@
     "endpoints": 156,
     "endpoints_declarados": 171,
     "archivos_html": 37,
-    "tablas": 107
+    "tablas": 108
   },
   "etapas": [
     {
@@ -186,7 +186,7 @@
         "E19"
       ],
       "conteos": {
-        "tablas": 16,
+        "tablas": 17,
         "endpoints": 1,
         "tareas": 15,
         "criterios": 6,
@@ -6318,6 +6318,17 @@
       "notas": "padre_id self-FK; slug unico por tenant"
     },
     {
+      "nombre": "catalog.servicios",
+      "proposito": null,
+      "etapas": [
+        "01"
+      ],
+      "columnas": 13,
+      "retencion": "permanente",
+      "tenant": false,
+      "notas": "Catalogo global de la plataforma; precio base y por parada en centavos; activo controla disponibilidad"
+    },
+    {
       "nombre": "catalog.productos",
       "proposito": null,
       "etapas": [
@@ -6511,7 +6522,7 @@
         "12",
         "14"
       ],
-      "columnas": 24,
+      "columnas": 25,
       "retencion": "5 anos",
       "tenant": true,
       "notas": "Particionada por created_at; estado enum; totales en centavos"
