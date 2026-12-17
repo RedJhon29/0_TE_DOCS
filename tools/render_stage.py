@@ -13,7 +13,7 @@ from ds import (e, ul, ol, table, callout, cards, kpis, section, prompt_card, pa
                 mermaid, DOC_VERSION, DOC_DATE)
 from stage_common import (PROMPT_PROTOCOL, TOKEN_RULES, TEST_STRATEGY, EVIDENCE_RULES,
                           NOT_DONE, OBS_RULES, MAPS_REALTIME_POLICY, IA_ASSIGNMENT_POLICY,
-                          PHP_MODERN_STANDARDS, USER_TABLE_COMPATIBILITY, PUBLIC_SERVICE_REQUESTS,
+                          PHP_MODERN_STANDARDS, PUBLIC_SERVICE_REQUESTS,
                           DB_TABLE_NAMING, EXTENSIBILITY_RULES)
 
 
@@ -234,7 +234,7 @@ def render(st):
     maps_block = MAPS_REALTIME_POLICY if num in {"04", "05", "08", "12", "13", "14", "17", "18"} else ""
     ia_block = IA_ASSIGNMENT_POLICY if num in {"17", "18"} else ""
     public_block = PUBLIC_SERVICE_REQUESTS if num in {"08", "09", "10", "11", "12"} else ""
-    db_block = (DB_TABLE_NAMING + USER_TABLE_COMPATIBILITY) if num == "01" else ""
+    db_block = DB_TABLE_NAMING if num == "01" else ""
 
     # --- 0. ficha -----------------------------------------------------------
     ficha = table(

@@ -4,222 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Especificación de nivel empresarial de la etapa 20: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizad">
-<meta name="generator" content="Thimpson Docs Engine v2.5.0">
+<meta name="generator" content="Thimpson Docs Engine v2.3.2">
 <title>Etapa 20 · QA, testing y pruebas de estrés · Servicio Express Thimpson</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#030f27; --navy-2:#121518; --blue:#fdbe33; --blue-dark:#e6a800;
-  --orange:#fdbe33; --orange-2:#ffe08a; --orange-dark:#e6a800;
-  --bg:#ffffff; --surface:#f3f6ff; --panel:#ffffff; --panel-2:#f3f6ff;
-  --line:#dddddd; --line-soft:#eeeeee;
-  --text:#666666; --muted:#777777; --dim:#999999;
-  --ok:#15803d; --ok-bg:#f1fbf5; --warn:#b45309; --warn-bg:#fff9ec;
-  --bad:#c02626; --bad-bg:#fef4f4; --info:#fdbe33; --info-bg:#f2f7ff;
-  --radius:0px; --radius-sm:0px;
-  --font:'Poppins','Rubik','Segoe UI',system-ui,-apple-system,sans-serif;
-  --mono:'Cascadia Code','JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
-  --shadow:0 14px 34px rgba(0,10,45,.07);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
-  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
-a{color:var(--blue);text-decoration:none;transition:color .25s ease}
-a:hover{color:var(--orange)}
-.skip{position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:10px 16px;z-index:99}
-.skip:focus{left:12px;top:12px}
-/* ---------- cabecera ---------- */
-.topbar{position:sticky;top:0;z-index:40;background:#fdbe33;border-bottom:none}
-.topbar-in{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;min-height:78px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;letter-spacing:.3px;
-  color:#030f27;text-transform:uppercase}
-.brand .dot{width:34px;height:34px;border-radius:6px;background:var(--navy);color:#fff;
-  display:inline-flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.5px}
-.crumbs{color:var(--dim);font-size:.8rem}
-.crumbs a{color:var(--muted)}
-.topbar .spacer{flex:1}
-.topmenu{display:flex;gap:20px;align-items:center;font-size:.87rem;font-weight:500}
-.topmenu a{color:var(--navy);padding:6px 0;border-bottom:2px solid transparent}
-.topmenu a:hover{border-bottom-color:var(--orange);color:var(--navy)}
-.topbar .v{font-size:.72rem;color:#030f27;font-family:var(--mono);letter-spacing:.02em}
-/* ---------- portada ---------- */
-header.hero{border-bottom:1px solid var(--line);padding:64px 24px 58px;
-  background:
-    radial-gradient(900px 320px at 88% -30%,rgba(53,137,241,.12),transparent 70%),
-    radial-gradient(700px 280px at 4% 120%,rgba(255,135,45,.10),transparent 70%),
-    var(--surface)}
-.hero-in{max-width:1300px;margin:0 auto}
-.kicker{display:inline-block;font-size:.82rem;letter-spacing:.06em;color:var(--blue);
-  font-weight:600;margin-bottom:16px}
-h1{margin:0 0 16px;font-size:clamp(1.85rem,3.4vw,2.9rem);line-height:1.24;
-  letter-spacing:-.4px;color:var(--navy);font-weight:700}
-.lead{color:var(--muted);max-width:88ch;font-size:1.02rem;margin:0 0 24px}
-.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
-.badge{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:4px;
-  padding:5px 13px;font-size:.78rem;font-weight:500;white-space:nowrap}
-.badge.ok{background:var(--ok-bg);border-color:#cdebd8;color:var(--ok)}
-.badge.warn{background:var(--warn-bg);border-color:#f3e2bf;color:var(--warn)}
-.badge.bad{background:var(--bad-bg);border-color:#f3d3d3;color:var(--bad)}
-.badge.info{background:var(--info-bg);border-color:#d6e6fd;color:var(--blue-dark)}
-/* ---------- estructura ---------- */
-.layout{max-width:1300px;margin:0 auto;padding:48px 24px 96px;display:grid;
-  grid-template-columns:minmax(0,1fr) 292px;gap:40px;align-items:start}
-.layout.solo{grid-template-columns:minmax(0,1fr)}
-main{min-width:0}
-nav.toc{position:sticky;top:96px;background:#fff;border:1px solid var(--line);
-  border-radius:var(--radius);padding:24px 20px;font-size:.86rem;max-height:calc(100vh - 120px);overflow:auto;
-  box-shadow:var(--shadow)}
-nav.toc h2{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
-  margin:0 0 14px;border:0;padding:0;font-weight:700}
-nav.toc ol{margin:0;padding-left:18px;color:var(--muted)}
-nav.toc li{margin:7px 0}
-nav.toc a{color:var(--navy);display:inline-block;padding:1px 0}
-nav.toc a:hover{color:var(--blue)}
-/* ---------- secciones ---------- */
-section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:34px 36px;margin:0 0 26px;box-shadow:var(--shadow);scroll-margin-top:100px}
-section.block.hi{border-color:#cfe0fb;background:linear-gradient(180deg,#fbfdff,#f3f6ff)}
-section.block.warn{border-left:4px solid var(--warn)}
-section.block.danger{border-left:4px solid var(--bad)}
-section.block.ok{border-left:4px solid var(--ok)}
-section.block h2{margin:0 0 18px;font-size:1.45rem;color:var(--navy);letter-spacing:-.2px;
-  display:flex;gap:12px;align-items:baseline;font-weight:700}
-section.block h2 .n{font-family:var(--mono);font-size:.78rem;color:var(--blue);
-  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:2px 8px;flex:none}
-h3{margin:26px 0 8px;font-size:1.12rem;color:var(--navy);font-weight:600}
-h4{margin:18px 0 6px;font-size:.82rem;color:var(--blue-dark);text-transform:uppercase;
-  letter-spacing:.1em;font-weight:600}
-p{margin:11px 0;color:var(--text)}
-small,.small{font-size:.84rem;color:var(--muted)}
-ul,ol{padding-left:22px;margin:10px 0}
-li{margin:7px 0;color:var(--text)}
-li>strong{color:var(--navy)}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:18px 0}
-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
-th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
-th{background:#f3f6ff;color:var(--navy);font-size:.74rem;text-transform:uppercase;
-  letter-spacing:.08em;position:sticky;top:0;font-weight:600}
-tbody tr:nth-child(even){background:#f8f9fa}
-tbody tr:hover{background:var(--info-bg)}
-td code,li code,p code{white-space:nowrap}
-code{font-family:var(--mono);font-size:.86em;background:var(--surface);border:1px solid var(--line);
-  border-radius:4px;padding:1px 6px;color:#16406e}
-pre{font-family:var(--mono);font-size:.83rem;line-height:1.65;background:#0b1416;
-  border:1px solid #12232b;border-radius:var(--radius);padding:18px 20px;overflow:auto;
-  white-space:pre-wrap;word-break:break-word;color:#d7e6f5;margin:14px 0}
-/* ---------- tarjetas ---------- */
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
-  transition:transform .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,10,45,.09)}
-.card h4{margin-top:0}
-.callout{border-radius:var(--radius);padding:16px 20px;margin:18px 0;border-left:4px solid var(--blue);
-  background:var(--info-bg);color:#33506f;font-size:.94rem}
-.callout b{color:var(--navy)}
-.callout.rule{border-left-color:var(--blue);background:#f3f6ff;color:#33506f}
-.callout.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#1c6b41}
-.callout.warn{border-left-color:var(--warn);background:var(--warn-bg);color:#8a5a12}
-.callout.bad{border-left-color:var(--bad);background:var(--bad-bg);color:#8f2b2b}
-.kpi{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:18px 0}
-.kpi .box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
-.kpi .v{font-family:var(--font);font-size:1.7rem;color:var(--navy);font-weight:700;line-height:1.2}
-.kpi .l{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-top:4px}
-/* ---------- prompts ---------- */
-.prompt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0;overflow:hidden;
-  box-shadow:var(--shadow)}
-.prompt .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;
-  background:#f3f6ff;border-bottom:1px solid var(--line)}
-.prompt .ph .id{font-family:var(--mono);font-size:.74rem;background:var(--navy);color:#fff;
-  border-radius:4px;padding:2px 8px}
-.prompt .ph .name{font-weight:600;color:var(--navy);font-size:.95rem}
-.prompt .ph .when{color:var(--muted);font-size:.78rem}
-.prompt .ph .spacer{flex:1}
-.prompt .ph button{cursor:pointer;background:#fff;color:var(--navy);border:1px solid var(--line);
-  border-radius:4px;padding:5px 12px;font-size:.75rem;font-family:var(--font);font-weight:500;
-  transition:background .2s ease,color .2s ease,border-color .2s ease}
-.prompt .ph button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
-.prompt pre{margin:0;border:0;border-radius:0;background:#0b1416;color:#d9e8f6}
-/* ---------- varios ---------- */
-.pill{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.03em;border-radius:4px;
-  padding:2px 9px;border:1px solid var(--line);color:var(--navy);background:var(--surface)}
-.pill.p0{background:#eef1f6;color:#33415a}.pill.p1{background:#eaf2fe;color:#1b4f96}
-.pill.p2{background:#eafaf0;color:#17693c}.pill.p3{background:#fff4e6;color:#96500c}
-.pill.p4{background:#f1ecfd;color:#4c2a9b}.pill.p5{background:#fdeef2;color:#9c2444}
-.pill.p6{background:#e9f8fd;color:#12657d}.pill.p7{background:#fdf7e3;color:#8a6100}
-.pill.p8{background:#eff1f5;color:#3c4655}.pill.tr{background:#eaf7fd;color:#12657d}
-.tag-ok{color:var(--ok)}.tag-warn{color:var(--warn)}.tag-bad{color:var(--bad)}
-hr{border:0;border-top:1px solid var(--line-soft);margin:30px 0}
-footer.doc{border-top:1px solid var(--line);margin-top:46px;padding-top:22px;color:var(--dim);font-size:.82rem}
-.toTop{position:fixed;right:22px;bottom:22px;background:var(--navy);border:1px solid var(--navy);
-  color:#fff;border-radius:6px;padding:11px 16px;font-size:.8rem;box-shadow:var(--shadow);z-index:50;
-  transition:background .25s ease}
-.toTop:hover{background:var(--orange);border-color:var(--orange);color:#fff}
-/* ---------- diagramas legibles por maquina (Mermaid) ---------- */
-.diagram{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
-  margin:18px 0;overflow:auto;text-align:center}
-.diagram svg{max-width:100%;height:auto}
-.diagram pre.mermaid{margin:0;background:transparent;border:0;padding:0;text-align:left;
-  white-space:pre;color:var(--navy);font-family:var(--mono);font-size:.82rem;line-height:1.7}
-.diagram figcaption{font-size:.78rem;color:var(--dim);margin-top:12px;text-align:left}
-.diagram-source{margin:12px 0 0}
-.diagram-source summary{cursor:pointer;font-size:.76rem;color:var(--muted);letter-spacing:.04em}
-.diagram-source pre{margin:8px 0 0;font-size:.78rem}
-/* ---------- arbol (mapas mentales) ---------- */
-.tree{font-family:var(--mono);font-size:.84rem;line-height:1.85;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:auto;white-space:pre;
-  color:#030f27}
-.tree b{color:var(--navy)}
-.tree i{color:var(--blue);font-style:normal}
-/* ---------- enlaces del indice ---------- */
-.linklist{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.linklist a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px 18px;color:var(--navy);font-size:.92rem;transition:border-color .25s ease,box-shadow .25s ease}
-.linklist a:hover{border-color:var(--blue);box-shadow:var(--shadow);color:var(--navy)}
-.linklist .num{font-family:var(--mono);font-size:.76rem;color:var(--blue);margin-right:9px;
-  background:var(--info-bg);border:1px solid #d6e6fd;border-radius:4px;padding:1px 6px}
-/* ---------- pie ---------- */
-footer.doc{color:var(--muted)}
-/* ---------- impresion ---------- */
-@media print{
-  body{background:#fff;color:#111}
-  .topbar,nav.toc,.toTop,.prompt .ph button{display:none}
-  section.block{break-inside:avoid;border:1px solid #ccc;background:#fff;box-shadow:none}
-  header.hero{background:#fff;border-bottom:2px solid #111}
-  h1,h2,h3,h4,p,li,td,th{color:#111}
-  a{color:#0645ad}
-  code,pre{background:#f4f4f4;color:#111;border-color:#ccc}
-  .prompt,.prompt pre{background:#f7fff9;color:#111}
-}
-@media (max-width:1080px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  nav.toc{position:static;max-height:none;order:-1}
-  .topmenu{display:none}
-}
-/* Accesibilidad y movimiento */
-:focus-visible{outline:2px solid #fdbe33;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+<!-- Design System -->
+<link href="css/style.css" rel="stylesheet">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="topbar"><div class="topbar-in">
-  <a class="brand" href="index.html"><span class="dot">TE</span>Thimpson Express</a>
-  <span class="crumbs"><a href="index.html">Índice</a> / <a href="index.html#etapas">Etapas</a> / E20</span>
-  <span class="spacer"></span>
-  <nav class="topmenu"><a href="index.html">Inicio</a><a href="E01_Base_Datos_PostgreSQL.html">Datos</a><a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a><a href="R02_Contratos_API.html">Contratos</a><a href="R06_Playbook_Prompts.html">Prompts</a></nav>
-  <span class="v">v2.5.0 · 2026-12-17</span>
-</div></div>
-<header class="hero"><div class="hero-in">
-  <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
-  <h1>Etapa 20 · QA, testing y pruebas de estrés</h1>
-  <p class="lead">Especificación de nivel empresarial de la etapa 20: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizados para OpenCode. Plataforma: Transversal.</p>
-  <div class="badges"><span class="badge">Etapa 20</span><span class="badge info">Transversal</span><span class="badge">Todos los repos</span><span class="badge warn">Crítica · puerta de salida a producción</span><span class="badge ok">Documento vivo</span></div>
-</div></header>
-<div class="layout ">
-<main id="contenido">
+<div class="wrapper">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="col-lg-5 col-md-6">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-mark">TE</span>
+              <span class="logo-copy">
+                <span class="logo-title">Thimpson Express</span>
+                <span class="logo-sub">Documentación de ingeniería · v2.3.2</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-7 col-md-6 d-none d-md-block">
+          <div class="row justify-content-end g-0">
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-layer-group"></i></div>
+                <div class="top-bar-text">
+                  <h3>24 etapas · 12 referencias</h3>
+                  <p>Corpus documental completo</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-auto">
+              <div class="top-bar-item">
+                <div class="top-bar-icon"><i class="fa fa-code-branch"></i></div>
+                <div class="top-bar-text">
+                  <h3>v2.3.2 · 2026-12-08</h3>
+                  <p>Última revisión publicada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Nav Bar -->
+  <div class="nav-bar">
+    <div class="container-fluid">
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="index.html">Menú</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCorpus" aria-controls="navbarCorpus" aria-expanded="false" aria-label="Mostrar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCorpus">
+          <div class="navbar-nav">
+            <a class="nav-link" href="index.html">Inicio</a>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Etapas</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="E00_Gobierno_Arquitectura_Ecosistema.html"><span class="code-tag">E00</span>Gobierno, arquitectura y decisiones del ecosistema</a>
+              <a class="dropdown-item" href="E01_Base_Datos_PostgreSQL.html"><span class="code-tag">E01</span>Base de datos PostgreSQL, multi-tenancy y modelo relacional</a>
+              <a class="dropdown-item" href="E02_API_REST_Core.html"><span class="code-tag">E02</span>API REST core: dominio, capas y contratos</a>
+              <a class="dropdown-item" href="E03_API_Gateway_Seguridad.html"><span class="code-tag">E03</span>API Gateway, autenticación y seguridad perimetral</a>
+              <a class="dropdown-item" href="E04_Panel_Administrativo_Laravel.html"><span class="code-tag">E04</span>Panel administrativo Laravel: construcción desde cero y núcleo operativo</a>
+              <a class="dropdown-item" href="E05_Panel_Administrativo_Modulos_Operativos.html"><span class="code-tag">E05</span>Panel administrativo: módulos operativos, despacho y agente de IA</a>
+              <a class="dropdown-item" href="E06_Panel_Negocios_Laravel.html"><span class="code-tag">E06</span>Panel de negocios Laravel: núcleo multi-tenant</a>
+              <a class="dropdown-item" href="E07_Panel_Negocios_Modulos_Avanzados.html"><span class="code-tag">E07</span>Panel de negocios: inventario avanzado, promociones y reportes</a>
+              <a class="dropdown-item" href="E08_App_Web_Publica_Base.html"><span class="code-tag">E08</span>App Web Pública: base, SEO, accesibilidad y suscripción</a>
+              <a class="dropdown-item" href="E09_App_Web_Publica_Marketplace.html"><span class="code-tag">E09</span>App Web Pública: marketplace y checkout con delivery obligatorio</a>
+              <a class="dropdown-item" href="E10_App_Web_Publica_Subastas.html"><span class="code-tag">E10</span>App Web Pública: subastas, pujas y republicación</a>
+              <a class="dropdown-item" href="E11_App_Web_Publica_CMS_Formularios.html"><span class="code-tag">E11</span>App Web Pública: CMS programable y formularios inteligentes</a>
+              <a class="dropdown-item" href="E12_App_Cliente_React_Native.html"><span class="code-tag">E12</span>App Cliente React Native: paridad móvil y experiencia de pedido</a>
+              <a class="dropdown-item" href="E13_App_Conductor_React_Native.html"><span class="code-tag">E13</span>App Conductor React Native: carga de trabajo y ganancias</a>
+              <a class="dropdown-item" href="E14_App_Negocios_React_Native.html"><span class="code-tag">E14</span>App Negocios React Native: gestión móvil del negocio</a>
+              <a class="dropdown-item" href="E15_Chatbot_Web_IA.html"><span class="code-tag">E15</span>Chatbot web con IA: captación y creación de solicitudes</a>
+              <a class="dropdown-item" href="E16_Chatbot_WhatsApp_Cloud_API.html"><span class="code-tag">E16</span>Chatbot WhatsApp Cloud API: mismo cerebro, otro canal</a>
+              <a class="dropdown-item" href="E17_Motor_Asignacion_Logistica.html"><span class="code-tag">E17</span>Motor de asignación logística: geografía, capacidad y equidad</a>
+              <a class="dropdown-item" href="E18_Tiempo_Real_Colas_Notificaciones.html"><span class="code-tag">E18</span>Tiempo real, colas y notificaciones</a>
+              <a class="dropdown-item" href="E19_Planes_Suscripciones_Facturacion.html"><span class="code-tag">E19</span>Planes, suscripciones y facturación</a>
+              <a class="dropdown-item active" href="E20_QA_Testing_Estrés.html"><span class="code-tag">E20</span>QA, testing y pruebas de estrés</a>
+              <a class="dropdown-item" href="E21_CI_CD_DevOps_Observabilidad.html"><span class="code-tag">E21</span>CI/CD, DevOps y observabilidad</a>
+              <a class="dropdown-item" href="E22_Seguridad_Privacidad_Cumplimiento.html"><span class="code-tag">E22</span>Seguridad, privacidad y cumplimiento</a>
+              <a class="dropdown-item" href="E23_Operacion_Lanzamiento_Ocotal.html"><span class="code-tag">E23</span>Operación, piloto y lanzamiento en Ocotal</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Referencias</a>
+          <div class="dropdown-menu dropdown-stages">
+            <div class="dropdown-stages-grid">
+              <a class="dropdown-item" href="R00_Mapa_Mental_Ecosistema.html"><span class="code-tag">R00</span>Mapa mental del ecosistema</a>
+              <a class="dropdown-item" href="R01_Matriz_Trazabilidad.html"><span class="code-tag">R01</span>Matriz de trazabilidad</a>
+              <a class="dropdown-item" href="R02_Contratos_API.html"><span class="code-tag">R02</span>Contratos de API</a>
+              <a class="dropdown-item" href="R03_Diccionario_Datos.html"><span class="code-tag">R03</span>Diccionario de datos</a>
+              <a class="dropdown-item" href="R04_ADR_Decisiones.html"><span class="code-tag">R04</span>ADRs</a>
+              <a class="dropdown-item" href="R05_Glosario_Convenciones.html"><span class="code-tag">R05</span>Glosario y convenciones</a>
+              <a class="dropdown-item" href="R06_Playbook_Prompts.html"><span class="code-tag">R06</span>Playbook de prompts</a>
+              <a class="dropdown-item" href="R07_Memoria_Contexto.html"><span class="code-tag">R07</span>Memoria y contexto</a>
+              <a class="dropdown-item" href="R08_Runbooks_SRE.html"><span class="code-tag">R08</span>Runbooks</a>
+              <a class="dropdown-item" href="R09_Plan_Maestro_Roadmap.html"><span class="code-tag">R09</span>Plan maestro y roadmap</a>
+              <a class="dropdown-item" href="R10_Reporte_Intervencion.html"><span class="code-tag">R10</span>Reporte de intervención</a>
+              <a class="dropdown-item" href="R11_Blueprint_Ingenieria_Extensibilidad.html"><span class="code-tag">R11</span>Blueprint de ingeniería y extensibilidad</a>
+            </div>
+          </div>
+        </div>
+          </div>
+          <div class="navbar-nav">
+            <a class="btn-nav" href="R01_Matriz_Trazabilidad.html"><i class="fa fa-sitemap"></i>Matriz de trazabilidad</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <!-- Page Header -->
+  <div class="page-header page-header-hero">
+    <div class="container-fluid">
+      <div class="kicker">Ecosistema logístico · Marketplace · Subastas · SaaS multi-tenant</div>
+      <h1>Etapa 20 · QA, testing y pruebas de estrés</h1>
+      <p class="lead">Especificación de nivel empresarial de la etapa 20: alcance, arquitectura, modelo de datos, contratos, reglas verificables, plan de ejecución, pruebas de estrés y prompts optimizados para OpenCode. Plataforma: Transversal.</p>
+      <div class="badges"><span class="badge">Etapa 20</span><span class="badge info">Transversal</span><span class="badge">Todos los repos</span><span class="badge warn">Crítica · puerta de salida a producción</span><span class="badge ok">Documento vivo</span></div>
+      <div class="crumbs"><a href="index.html">Índice</a> / <a href="index.html#s01">Etapas</a> / E20</div>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="single">
+    <div class="container-fluid">
+      <div class="row g-4">
+        <!-- Main -->
+        <div class="col-lg-9">
+          <main id="contenido">
 <section class="block" id="s00"><h2><span class="n">00</span>Ficha de control</h2><div class="table-wrap"><table><thead><tr><th>Atributo</th><th>Valor</th></tr></thead><tbody><tr><td>Identificador</td><td><code>E20</code> · prompt pack <code>P-20-B</code>, <code>P-20-H</code>, <code>P-20-A</code></td></tr><tr><td>Plataforma</td><td><span class="pill tr">Transversal</span></td></tr><tr><td>Repositorio</td><td><code>Todos los repos</code></td></tr><tr><td>Fase / Sprint</td><td>Fase 6 · Calidad · Sprints 42–44 (semanas 83–88)</td></tr><tr><td>Criticidad</td><td>Crítica · puerta de salida a producción</td></tr><tr><td>Responsable</td><td>QA Lead + Tech Lead</td></tr><tr><td>Depende de</td><td>E02, E04, E09, E10, E17</td></tr><tr><td>Habilita a</td><td>E21, E23</td></tr><tr><td>Entorno de referencia</td><td>Local → Staging → Producción (Ocotal)</td></tr><tr><td>Estado</td><td>Abierto · documentación viva</td></tr></tbody></table></div><div class="kpi"><div class="box"><div class="v">≥ 85%</div><div class="l">cobertura global</div></div><div class="box"><div class="v">≥ 90%</div><div class="l">cobertura en lógica financiera y datos</div></div><div class="box"><div class="v">9</div><div class="l">tareas atómicas</div></div><div class="box"><div class="v">5</div><div class="l">criterios de aceptación</div></div></div><div class="callout rule"><b>Regla.</b> Esta ficha es el contrato operativo de la etapa. Si cambia el repositorio, el responsable o la criticidad, se actualiza aquí y en la matriz de trazabilidad (<code>R01</code>) en el mismo commit.</div></section><section class="block hi" id="s01"><h2><span class="n">01</span>Frontera de responsabilidad</h2>
 <div class="callout rule"><b>Regla de oro de la etapa.</b> La calidad no se agrega al final: se construye en paralelo con el código. Pero sin una puerta de salida explícita, el código que se acumula no se puede desplegar con confianza. Esta etapa define la puerta y la deja automatizada.</div>
 <h3>Qué entra en esta etapa</h3><ul><li>Pirámide de pruebas y política por tipo de código.</li><li>PHPUnit para backend, Jest para RN y web, Playwright para E2E.</li><li>PHPStan nivel 8, ESLint estricto, TypeScript strict.</li><li>Gate de cobertura en CI.</li><li>Pruebas de concurrencia para pujas, asignación, pagos y stock.</li><li>Pruebas de estrés con k6 o Artillery y umbrales.</li><li>Auditoría de dependencias (npm audit, composer audit, Snyk).</li><li>Reporte de calidad por release.</li></ul>
@@ -681,37 +611,127 @@ documentación va después, no va.</p>
 <h3>Bitácora de avance</h3>
 <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cambio</th><th>Responsable</th><th>Evidencia (commit / artefacto)</th><th>Estado</th></tr></thead><tbody><tr><td>2026-12-05</td><td>Reescritura de élite del documento E20 (v2.0.0).</td><td>Equipo Thimpson Express</td><td>Commit documental</td><td>Vigente</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
 </section><section class="block" id="s16"><h2><span class="n">16</span>Navegación y continuidad</h2><div class="table-wrap"><table><thead><tr><th>Siguiente paso</th><th>Documento</th></tr></thead><tbody><tr><td>E21 · CI/CD</td><td>E21_CI_CD_DevOps_Observabilidad.html</td></tr><tr><td>E22 · Seguridad</td><td>E22_Seguridad_Privacidad_Cumplimiento.html</td></tr><tr><td>E23 · Lanzamiento</td><td>E23_Operacion_Lanzamiento_Ocotal.html</td></tr></tbody></table></div><div class="callout ok">Al cerrar esta etapa, actualiza <code>R07_Memoria_Contexto.html</code> y <code>R01_Matriz_Trazabilidad.html</code>. Ese es el mecanismo que permite que otra persona —o tú en tres meses— retome el proyecto sin reconstruir el contexto desde cero.</div></section>
-<footer class="doc">Servicio Express Thimpson · Corpus documental v2.5.0 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-17.</footer>
-</main>
-<nav class="toc" aria-label="Índice del documento"><h2>En este documento</h2><ol><li><a href="#s00">Ficha de control</a></li><li><a href="#s01">Frontera de responsabilidad</a></li><li><a href="#s02">Resumen ejecutivo</a></li><li><a href="#s03">Objetivos y KR</a></li><li><a href="#s04">Arquitectura</a></li><li><a href="#s05">Modelo de datos</a></li><li><a href="#s06">Contratos de API</a></li><li><a href="#s07">Reglas y casos límite</a></li><li><a href="#s08">Plan de ejecución</a></li><li><a href="#s09">Prompts OpenCode</a></li><li><a href="#s10">Pruebas y aceptación</a></li><li><a href="#s11">Seguridad</a></li><li><a href="#s12">Observabilidad</a></li><li><a href="#s13">Riesgos</a></li><li><a href="#s14">Definición de Terminado</a></li><li><a href="#s15">Artefactos y bitácora</a></li><li><a href="#s16">Navegación</a></li></ol></nav>
-</div>
-<a class="toTop" href="#contenido">↑ Inicio</a>
-<script>
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('[data-copy]');
-  if (!btn) return;
-  var box = document.getElementById(btn.getAttribute('data-copy'));
-  if (!box) return;
-  var text = box.innerText;
-  var done = function () {
-    var old = btn.textContent;
-    btn.textContent = 'Copiado';
-    setTimeout(function () { btn.textContent = old; }, 1600);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
-  } else { fallback(text, done); }
-});
-function fallback(text, done) {
-  var ta = document.createElement('textarea');
-  ta.value = text; document.body.appendChild(ta); ta.select();
-  try { document.execCommand('copy'); } catch (err) {}
-  document.body.removeChild(ta); done();
-}
-</script>
+    <!-- Continuidad del corpus -->
+    <nav class="doc-pager" aria-label="Documentos anterior y siguiente">
+      <a class="pager-btn pager-prev" href="E19_Planes_Suscripciones_Facturacion.html">
+        <span class="pager-label">Anterior · E19</span>
+        <span class="pager-title">Planes, suscripciones y facturación</span>
+      </a>
+      <a class="pager-btn pager-center" href="index.html"><span class="pager-label">Corpus</span><span class="pager-title">Índice general</span></a>
+      <a class="pager-btn pager-next" href="E21_CI_CD_DevOps_Observabilidad.html">
+        <span class="pager-label">Siguiente · E21</span>
+        <span class="pager-title">CI/CD, DevOps y observabilidad</span>
+      </a>
+    </nav>
 
+<footer class="doc">Servicio Express Thimpson · Corpus documental v2.5.0 · Documento vivo: se actualiza, no se elimina. Última revisión: 2026-12-17.</footer>
+          </main>
+        </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="sidebar sidebar-sticky">
+          <div class="sidebar-widget">
+            <h2 class="widget-title">En este documento</h2>
+            <nav class="toc" aria-label="Índice del documento">
+              <ol><li><a href="#s00">Ficha de control</a></li><li><a href="#s01">Frontera de responsabilidad</a></li><li><a href="#s02">Resumen ejecutivo</a></li><li><a href="#s03">Objetivos y KR</a></li><li><a href="#s04">Arquitectura</a></li><li><a href="#s05">Modelo de datos</a></li><li><a href="#s06">Contratos de API</a></li><li><a href="#s07">Reglas y casos límite</a></li><li><a href="#s08">Plan de ejecución</a></li><li><a href="#s09">Prompts OpenCode</a></li><li><a href="#s10">Pruebas y aceptación</a></li><li><a href="#s11">Seguridad</a></li><li><a href="#s12">Observabilidad</a></li><li><a href="#s13">Riesgos</a></li><li><a href="#s14">Definición de Terminado</a></li><li><a href="#s15">Artefactos y bitácora</a></li><li><a href="#s16">Navegación</a></li></ol>
+            </nav>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Accesos directos</h2>
+            <ul class="sidebar-quick-links">
+              <li><a href="index.html"><i class="fa fa-angle-right"></i>Índice del corpus</a></li>
+              <li><a href="E00_Gobierno_Arquitectura_Ecosistema.html"><i class="fa fa-angle-right"></i>E00 · Gobierno y arquitectura</a></li>
+              <li><a href="R01_Matriz_Trazabilidad.html"><i class="fa fa-angle-right"></i>R01 · Matriz de trazabilidad</a></li>
+              <li><a href="R06_Playbook_Prompts.html"><i class="fa fa-angle-right"></i>R06 · Playbook de prompts</a></li>
+              <li><a href="R11_Blueprint_Ingenieria_Extensibilidad.html"><i class="fa fa-angle-right"></i>R11 · Blueprint de extensibilidad</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-widget">
+            <h2 class="widget-title">Estado del corpus</h2>
+            <ul class="meta-list">
+              <li><span>Versión</span><strong>v2.3.2</strong></li>
+              <li><span>Revisión</span><strong>2026-12-08</strong></li>
+              <li><span>Etapas</span><strong>24</strong></li>
+              <li><span>Referencias</span><strong>12</strong></li>
+              <li><span>Estado</span><strong class="ok">Documento vivo</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-contact">
+            <h2>Thimpson Express</h2>
+            <p>Corpus documental de ingeniería del ecosistema logístico, marketplace, subastas y SaaS multi-tenant con operación inicial en Ocotal.</p>
+            <p><i class="fa fa-code-branch"></i> v2.3.2 · revisión 2026-12-08</p>
+            <p><i class="fa fa-file-alt"></i> 24 etapas · 12 referencias · 36 documentos</p>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-link">
+            <h2>Etapas</h2>
+            <a href="E00_Gobierno_Arquitectura_Ecosistema.html">E00 · Gobierno y arquitectura</a>
+            <a href="E01_Base_Datos_PostgreSQL.html">E01 · Base de datos</a>
+            <a href="E02_API_REST_Core.html">E02 · API REST core</a>
+            <a href="E04_Panel_Administrativo_Laravel.html">E04 · Panel administrativo</a>
+            <a href="E08_App_Web_Publica_Base.html">E08 · App Web pública</a>
+            <a href="E12_App_Cliente_React_Native.html">E12 · App Cliente</a>
+            <a href="E20_QA_Testing_Estrés.html">E20 · QA y pruebas</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-link">
+            <h2>Referencias</h2>
+            <a href="R00_Mapa_Mental_Ecosistema.html">R00 · Mapa mental</a>
+            <a href="R01_Matriz_Trazabilidad.html">R01 · Matriz de trazabilidad</a>
+            <a href="R02_Contratos_API.html">R02 · Contratos de API</a>
+            <a href="R06_Playbook_Prompts.html">R06 · Playbook de prompts</a>
+            <a href="R09_Plan_Maestro_Roadmap.html">R09 · Plan maestro</a>
+            <a href="R11_Blueprint_Ingenieria_Extensibilidad.html">R11 · Blueprint de ingeniería</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-contact">
+            <h2>Regla de oro</h2>
+            <p>Si una etapa no aparece en la matriz de trazabilidad (R01), no existe para el resto del equipo.</p>
+            <p><i class="fa fa-shield-alt"></i> Documento vivo: se actualiza, no se elimina.</p>
+            <p><i class="fa fa-users"></i> Equipo Thimpson Express</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-menu">
+      <div class="f-menu">
+        <a href="index.html">Inicio</a>
+        <a href="E00_Gobierno_Arquitectura_Ecosistema.html">Gobierno</a>
+        <a href="R01_Matriz_Trazabilidad.html">Trazabilidad</a>
+        <a href="R02_Contratos_API.html">Contratos</a>
+        <a href="R06_Playbook_Prompts.html">Prompts</a>
+        <a href="R09_Plan_Maestro_Roadmap.html">Roadmap</a>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>&copy; 2026 Servicio Express Thimpson · Corpus documental v2.3.2. Documento vivo: se actualiza, no se elimina.</p>
+    </div>
+  </div>
+</div><!-- /wrapper -->
+
+<a class="back-to-top" href="#" aria-label="Volver arriba"><i class="fa fa-angle-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
 <script src="js/mermaid.min.js"></script>
 <script src="js/mermaid-init.js"></script>
-
 </body>
 </html>

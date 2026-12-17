@@ -117,7 +117,6 @@ ER_DSL = """erDiagram
     string telefono
     string hash_contrasena
     string estado
-    bigint usuario_heredado_id
   }
   orders_pedidos {
     bigint id PK
@@ -424,7 +423,7 @@ para razonar sobre relaciones sin interpretar una imagen.</p>
     "<strong>Propietario:</strong> cada tabla pertenece a un solo módulo (sección 04).",
     "<strong>Inmutables:</strong> pujas, movimientos_inventario, historial_estado_pedido, registros_auditoria, eventos_salida.",
         "<strong>Particionadas:</strong> ubicaciones_conductor (mensual), eventos_salida (mensual), registros_auditoria (mensual).",
-    "<strong>Compatibilidad:</strong> la tabla <code>users</code> existente se migra de forma aditiva con <code>usuario_heredado_id</code>.",
+    "<strong>Base creada desde cero (ADR-028):</strong> no se migra ni se conserva la tabla <code>users</code> ni <code>usuario_heredado_id</code>.",
 ])}
 """)
 

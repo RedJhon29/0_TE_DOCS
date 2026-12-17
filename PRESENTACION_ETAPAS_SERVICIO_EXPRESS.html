@@ -69,7 +69,7 @@
 
 <section class="slide">
   <h2>E01 — Base de datos PostgreSQL</h2>
-  <p><span class="badge">Repo 1</span> 107 tablas en espanol, RLS, particiones.</p>
+  <p><span class="badge">Repo 1</span> 112 tablas en espanol, RLS, particiones.</p>
   <div class="card ok"><strong>Entregable:</strong> schema/model.yaml, migraciones, seeds.</div>
   <div class="card contingency"><strong>Contingencia:</strong> migraciones expand/contract; nunca renombrar en caliente; backup antes de cada deploy.</div>
 </section>
@@ -245,6 +245,16 @@
     <li>Un solo mapa operativo por vista.</li>
     <li>Moneda en centavos (bigint), tiempo en UTC.</li>
   </ul>
+</section>
+
+<section class="slide">
+  <h2>Rentabilidad del ecosistema (referencia)</h2>
+  <p><span class="badge">Finanzas</span> Modelo de referencia para el piloto en Ocotal.</p>
+  <div class="card ok"><strong>Ingresos:</strong> comisiones por tipo de servicio (C$40 por parada en mandado, delivery y encomienda; precio manual en viaje expreso, transporte, acarreo y mudanza), comision de negocios afiliados, comision de subastas y planes (Free, Pro, Premium, Gold).</div>
+  <div class="card ok"><strong>Costos:</strong> infraestructura, personal, marketing, depreciacion de medios de socioconductores y pasarela de pago local.</div>
+  <div class="card contingency"><strong>Reparto:</strong> el conductor recibe el neto despues de comision y depreciacion; Thimpson no sale perdiendo ni ajustado; tasa de depreciacion se revisa cada trimestre.</div>
+  <div class="card contingency"><strong>Liquidacion:</strong> al alcanzar C$3.000 (o equivalente USD segun billing.tasas_cambio) se notifica al conductor y a Thimpson; si la diferencia supera el umbral se bloquean nuevos turnos.</div>
+  <div class="card ok"><strong>Equilibrio:</strong> suma de comisiones mayor que costos fijos mensuales divididos entre el margen promedio por orden.</div>
 </section>
 
 <section class="slide">

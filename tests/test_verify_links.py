@@ -49,6 +49,27 @@ class TestVerifyLinks(unittest.TestCase):
             self.assertIn(adr[1], text)
             self.assertIn("## Decisión", text)
 
+    def test_corpus_meta_counts_in_sync(self):
+        """Los conteos de corpus_meta deben coincidir con el corpus real."""
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import corpus_meta  # noqa: E402
+        import schema_model  # noqa: E402
+        import reference_a  # noqa: E402
+
+        model = schema_model.load()
+        self.assertEqual(corpus_meta.TABLES, len(list(schema_model.tables(model))))
+        self.assertEqual(corpus_meta.ADRS, len(reference_a.ADRS))
+        self.assertEqual(corpus_meta.N_STAGES, 24)
+        self.assertEqual(corpus_meta.N_REFS, 12)
+        # 72 prompts = 3 por etapa x 24
+        prompt_files = []
+        for dirpath, _, files in os.walk(os.path.join(ROOT, "prompts")):
+            for f in files:
+                if f.endswith(".md") and f != "README.md":
+                    prompt_files.append(f)
+        self.assertEqual(corpus_meta.N_PROMPTS, len(prompt_files))
+
     def test_root_markdown_consolidated(self):
         """La raiz conserva solo AGENTS.md y README.md como documentos .md."""
         root_md = sorted(f for f in os.listdir(ROOT) if f.endswith(".md"))

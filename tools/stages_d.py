@@ -25,20 +25,21 @@ E10 = {
             "antes de recibir la primera puja y no se cambian durante la subasta. La concurrencia se "
             "resuelve en la base de datos, no en la aplicación.",
     "exec": "El módulo de subastas permite a cualquier persona publicar un bien legal con precio base y "
-            "recibir pujas durante 20 días. Si no se vende, puede republicar al 40% menos del precio "
-            "inicial; si tampoco se vende, a la mitad del precio inicial. Es un módulo con riesgo "
+            "recibir pujas durante 20 días. Si no se vende, puede republicar con descuentos escalonados: "
+            "segunda publicación -20% del precio de la primera, tercera -20% del precio de la segunda, "
+            "cuarta -50% del precio de la tercera; no se permite una quinta publicación. Es un módulo "
             "financiero y legal: dos personas pujando en el mismo segundo, un cierre que no ocurre, un "
             "precio que se modifica después de publicado o un artículo prohibido publicado sin control. "
             "Esta etapa define el ciclo de vida completo, el motor de pujas con bloqueo, el cierre "
             "automático, las notificaciones y las reglas de publicación y moderación.",
     "objective": "Implementar el módulo de subastas con publicación moderada, pujas concurrentes "
-                 "seguras, cierre automático a 20 días, republicación al 40% y 50%, y notificaciones "
+                 "seguras, cierre automático a 20 días, republicación con descuentos escalonados, y notificaciones "
                  "confiables a todos los actores.",
     "krs": [
         "Ciclo de vida completo: borrador → en revisión → publicada → cerrada → adjudicada o desierta.",
         "Motor de pujas con bloqueo que garantiza un único ganador por subasta.",
         "Cierre automático exacto incluso si el proceso se reinicia (idempotente y recuperable).",
-        "Republicación con precio calculado por regla: 60% y 50% del precio base original.",
+        "Republicación con precio calculado por regla: 2da -20%, 3ra -20%, 4ta -50%, sin 5ta.",
         "Moderación previa: ningún artículo se publica sin aprobación.",
         "Notificaciones de puja superada, cierre y adjudicación con confirmación de entrega.",
     ],
@@ -47,7 +48,7 @@ E10 = {
         "Moderación y catálogo de artículos prohibidos.",
         "Motor de pujas con monto mínimo, incremento y bloqueo transaccional.",
         "Cronómetro de 20 días y cierre automático programado.",
-        "Republicación con reglas de 40% y 50% y control de intentos.",
+        "Republicación con descuentos escalonados (-20%, -20%, -50%) y control de intentos (máximo 4).",
         "Adjudicación, contacto entre partes y coordinación de entrega con la flota.",
         "Notificaciones de puja superada, cierre inminente, resultado y pago.",
         "Panel del subastador para seguir sus publicaciones.",
@@ -81,9 +82,13 @@ E10 = {
               |                             |
          Adjudicada                    Desierta
               |                             |
-      coordinación de entrega      Republicación 1: -40%
+      coordinación de entrega      Republicación 2: -20% de la 1
                                           |
-                                   Republicación 2: 50% del base original""",
+                                   Republicación 3: -20% de la 2
+                                          |
+                                   Republicación 4: -50% de la 3
+                                          |
+                                   No se permite 5ta publicación""",
     "arch": [
         ["Moderación", "Revisión previa a publicación", "Cola + panel E05", "Nada se publica sin aprobación"],
         ["Motor de pujas", "Validar y registrar puja", "Transacción + advisory lock", "Serializa por subasta"],
@@ -126,7 +131,7 @@ E10 = {
         ["AUC-01", "Puja mínima = puja actual + incremento configurado.", "Validación en servidor"],
         ["AUC-02", "Una subasta cerrada rechaza pujas con 409, no con error genérico.", "Prueba de borde"],
         ["AUC-03", "Cierre automático exactamente una vez, incluso con reinicio.", "Prueba de job idempotente"],
-        ["AUC-04", "Republicación 1 = 60% del base; republicación 2 = 50% del base.", "Prueba de cálculo"],
+        ["AUC-04", "Republicación 2 = -20% de la 1; 3 = -20% de la 2; 4 = -50% de la 3; sin 5.", "Prueba de cálculo"],
         ["AUC-05", "Ningún artículo se publica sin moderación aprobada.", "Prueba de estado"],
         ["AUC-06", "El historial de pujas es inmutable y consultable para disputas.", "Trigger que bloquea UPDATE/DELETE"],
         ["AUC-07", "Fuera del horario de los riders de entrega la subasta no se publica ni recibe pujas.", "Prueba con reloj fuera de horario"],
@@ -146,7 +151,7 @@ E10 = {
         ("Implementar historial inmutable y consulta.", "Vista de pujas", "1 d", "T-10.04"),
         ("Implementar cierre automático idempotente.", "Job + recuperación", "1.5 d", "T-10.04"),
         ("Implementar adjudicación y coordinación de entrega.", "Flujo de adjudicación", "1.5 d", "T-10.06"),
-        ("Implementar republicación con reglas de 40% y 50%.", "Servicio + validaciones", "1 d", "T-10.06"),
+        ("Implementar republicación con descuentos escalonados.", "Servicio + validaciones", "1 d", "T-10.06"),
         ("Implementar notificaciones de puja y cierre.", "Plantillas + colas", "1.5 d", "T-10.06"),
         ("Pruebas de concurrencia, cierre y reinicio.", "Suite + reporte", "2 d", "T-10.06"),
     ],
@@ -156,7 +161,7 @@ E10 = {
         "when": "etapa 10",
         "role": "Backend Senior especializado en sistemas transaccionales y subastas.",
         "context": [
-            "Plazo: 20 días. Republicación 1: 40% menos que el base (60% del original). Republicación 2: 50% del base original.",
+            "Plazo: 20 días. Republicación 2: -20% de la 1; 3: -20% de la 2; 4: -50% de la 3; sin 5.",
             "Toda publicación requiere moderación previa.",
             "El cierre debe ser idempotente y recuperable.",
         ],
@@ -197,7 +202,7 @@ E10 = {
             ("Ciclo de vida completo.", "Prueba de extremo a extremo"),
             ("Concurrencia sin pérdida.", "Reporte de prueba"),
             ("Cierre automático exacto.", "Evidencia de job y reinicio"),
-            ("Republicación correcta.", "Prueba de cálculo 60%/50%"),
+            ("Republicación correcta.", "Prueba de cálculo escalonado"),
             ("Moderación previa obligatoria.", "Prueba de publicación bloqueada"),
         ],
     },
@@ -737,6 +742,7 @@ E13 = {
         "<strong>Estados con UUID generado en el dispositivo</strong> para deduplicar la sincronización.",
         "<strong>Deep link al mapa nativo</strong> en lugar de navegación propia: mejor precisión y menos batería.",
         "<strong>Evidencia obligatoria según servicio</strong>, configurable por el administrador.",
+        "<strong>Sincronización offline:</strong> SQLite local (WatermelonDB) + cola de eventos con UUID v7 e idempotency keys; resolución last-write-wins por UUID y timestamp del servidor; backend Laravel con outbox e idempotencia.",
         "<strong>La app nunca decide la asignación:</strong> solo la acepta o la rechaza.",
     ],
     "tables": [
@@ -747,6 +753,7 @@ E13 = {
         ["<code>fleet.ganancias_conductor</code>", "Ganancias por orden", "Monto en centavos; estado de liquidación"],
         ["<code>fleet.penalizaciones_conductor</code>", "Penalizaciones", "Motivo, monto, apelación"],
         ["<code>fleet.liquidaciones_conductor</code>", "Cierre de caja", "Umbral 3.000 C$; conciliación"],
+        ["<code>fleet.tasas_depreciacion_medio</code>", "Tasas de depreciación", "Por tipo de medio; revisión trimestral"],
     ],
     "data_invariants": [
         "Un evento offline se aplica exactamente una vez.",
@@ -802,6 +809,7 @@ E13 = {
             "Directorio de construcción: C:\\SERVIDOR\\Apache24\\htdocs\\6-ThimpsonExpressAppConductor\\.",
             "Reglas: máximo 3 órdenes activas, radio 3.5 km, oferta expira en 60 s.",
             "La app no asigna: recibe ofertas de E17.",
+            "Sincronización offline: SQLite local (WatermelonDB), cola de eventos con UUID v7 e idempotency keys, resolución last-write-wins por UUID y timestamp del servidor.",
         ],
         "goal": "Entregar la app del conductor con turno, ofertas, estados offline, evidencia y ganancias.",
         "files": ["app/", "src/features/*", "src/sync/*", "tests/*"],

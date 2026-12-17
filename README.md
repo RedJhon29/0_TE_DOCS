@@ -2,7 +2,7 @@
 
 > **Documento único de la raíz.** Reemplaza a: `README (2).md`, `VERSIONES.md`,
 > `knowledge.md`, `mapa-plataformas.md`, `entornos.md`, `git.md`, `glosario.md`,
-> `marco-legal-verificado.md`, `INICIO_OPENCODE.md`, `PROMPT_ARRANQUE.md`,
+> `marco-legal-verificado.md`, `INICIO_OPENCODE.md`, `prompts/README.md`,
 > `PROMPT_OPENCODE.md` y `PROMPT_MAESTRO_THIMPSON_EXPRESS.md`.
 > `AGENTS.md` se mantiene separado porque es el contrato permanente de los agentes.
 >
@@ -71,19 +71,19 @@ Todavía no hay código de aplicación: el desarrollo arranca con la etapa E00.
 |---|---|
 | `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/` | Corpus completo en HTML: 24 etapas (E00–E23), 12 documentos de referencia (R00–R11) e índice. |
 | `prompts/` | 72 prompts listos para OpenCode (24 etapas × 3 packs: construcción, endurecimiento, auditoría). |
-| `adr/` | Registro de decisiones de arquitectura (ADR-001 a ADR-031). |
-| `schema/model.yaml` | Fuente única del modelo de datos (108 tablas). |
+| `adr/` | Registro de decisiones de arquitectura (ADR-001 a ADR-028). |
+| `schema/model.yaml` | Fuente única del modelo de datos (112 tablas). |
 | `docs/` | `openapi.yaml`, `index.json` y documentos de gobierno. |
 | `memory/` | Memoria durable del proyecto: estado, decisiones, lecciones y preguntas abiertas. |
 | `tools/` | Generador del corpus, sistema de diseño y verificador. |
 | `tests/` | Pruebas del verificador. |
 | `reportes/` | Reportes de auditoría del corpus. |
 | `AGENTS.md` | Reglas permanentes para agentes de código. |
-| `PROMPT_ARRANQUE.md` | Prompt de arranque: orden de lectura, protocolo de cambio y bitácora. |
+| `prompts/README.md` | Prompt de arranque: orden de lectura, protocolo de cambio y bitácora. |
 
 ### Cómo usar el corpus
 
-1. Lee `PROMPT_ARRANQUE.md`: es la puerta de entrada y fija el orden de lectura.
+1. Lee `prompts/README.md`: es la puerta de entrada y fija el orden de lectura.
 2. Lee `AGENTS.md` para las reglas permanentes.
 3. Abre `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/index.html` en el navegador.
 4. Lee `R00_Mapa_Mental_Ecosistema.html` para la vista de conjunto.
@@ -197,7 +197,7 @@ porque el corpus HTML y `schema/model.yaml` son la fuente vigente.
 | 2026-12-17 | Creación inicial v2.5.0 como línea base | `db7d654` |
 | 2026-12-17 | Actualización stack a Laravel 13/PHP 8.5.12 | `eabee28` |
 | 2026-12-17 | Creación corpus_meta.py y actualización verify_links.py | `7b0b716` |
-| 2026-12-17 | Corrección conteos: 107 tablas, 156 endpoints, 24 ADRs | `7b0b716` |
+| 2026-12-17 | Corrección conteos: 112 tablas, 156 endpoints, 29 ADRs | `7b0b716` |
 | 2026-12-17 | Horario de operación refinado: riders de entrega en motocicleta lunes a sábado 09:00–22:00, domingo 09:00–17:00; repartidores y conductores propios y socioconductores se apegan al horario de la plataforma; servicios de socioconductores fuera de horario no son responsabilidad de Servicio Express Thimpson; negocios gestionan su propio horario | Sin commit |
 | 2026-12-12 | Stack único confirmado: Laravel 13.45 / PHP 8.5.12. Livewire 4 en todo el corpus | Sin commit |
 | 2026-12-12 | E22 con las leyes correctas, ADRs 018–024 en la fuente, gate legal en R11 §15, regeneración idempotente | Sin commit |
@@ -221,13 +221,13 @@ Repositorio de **documentación y herramientas de generación** del ecosistema S
 ### Dónde vive lo importante
 - `AGENTS.md` — reglas permanentes (stack, convenciones, prohibiciones, DoR/DoD).
 - `README (2).md` — corpus documental oficial; `README.md` solo dice "0_TE_DOCS".
-- `PROMPT_ARRANQUE.md` — puerta de entrada: orden de lectura, protocolo de cambio, bitácora.
+- `prompts/README.md` — puerta de entrada: orden de lectura, protocolo de cambio, bitácora.
 - `INICIO_OPENCODE.md` — procedimiento paso a paso para OpenCode (E00 + slice vertical).
 - `PROMPT_OPENCODE.md`, `PROMPT_MAESTRO_THIMPSON_EXPRESS.md` — prompts maestros.
 - `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/` — corpus completo en HTML: 24 etapas (E00–E23), 12 referencias (R00–R11), índice.
 - `prompts/` — 72 prompts (24 etapas × 3 packs: B construcción, H endurecimiento, A auditoría).
-- `adr/` — ADR-001 a ADR-031.
-- `schema/model.yaml` — fuente única del modelo de datos (108 tablas, 15 esquemas). No editar a mano derivados.
+- `adr/` — ADR-001 a ADR-028.
+- `schema/model.yaml` — fuente única del modelo de datos (112 tablas, 15 esquemas). No editar a mano derivados.
 - `docs/` — `openapi.yaml`, `index.json`, `00-gobierno/` (arquitectura).
 - `memory/` — `PROJECT_MEMORY.md`, `DECISIONS_LOG.md`, `OPEN_QUESTIONS.md`, `LESSONS_LEARNED.md`, `CONTEXT_MAP.md`, `SESSION_PROTOCOL.md`.
 - `tools/` — generador y verificador: `build_docs.py`, `verify_links.py`, `rebuild-corpus-html.js`, `corpus_meta.py`, `versiones.py`, etc.
@@ -257,7 +257,7 @@ Dos corridas seguidas de `build_docs.py` + `rebuild-corpus-html.js` dan el mismo
 
 ### Convenciones clave
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en **español de Nicaragua**, camelCase (PascalCase para clases). Interfaz y documentación también en español.
-- Idioma de la base: tablas, columnas de dominio, enums y valores en español. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`. La tabla `users` publicada se migra de forma aditiva con `usuario_heredado_id`.
+- Idioma de la base: tablas, columnas de dominio, enums y valores en español. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`. La base de datos se crea desde cero; no se migra ni se conserva la tabla `users` ni `usuario_heredado_id` (ADR-028).
 - Conventional Commits; ramas cortas desde `main`. Tipos: feat, fix, docs, style, refactor, test, chore.
 - PSR-12 + Laravel Pint + PHPStan nivel 8/9; PHP 8.5.12 con strict_types, readonly, enums.
 - ESLint estricto + Prettier para JS/TS; TypeScript strict.
@@ -272,7 +272,7 @@ Dos corridas seguidas de `build_docs.py` + `rebuild-corpus-html.js` dan el mismo
 - Este repo es **solo documentación/herramientas**: no hay `composer.json`, `package.json` ni código de app. No inventar comandos de build de aplicación.
 - Repositorios clonados ahora viven en `C:\SERVIDOR\Apache24\htdocs\` (0_TE_DOCS, 1-...8-... y `Plantillas_Referencia\`). La plantilla AdminLTE está en `Plantillas_Referencia\AdminLTE\`.
 - `schema/model.yaml` es fuente única: `R03`, el ER de E01 y `docs/openapi.yaml` se generan con `tools/build_docs.py`, nunca se editan a mano.
-- No renombrar/eliminar la tabla `users` existente; migración aditiva con `usuario_heredado_id`.
+- No se renombra ni se elimina nada: la base se crea desde cero con `core.usuarios` (ADR-028).
 - No recrear repositorios/directorios existentes (panel admin, app web, panel de negocios, AdminLTE 3.2.0); validar y complementar.
 - No SQL crudo sin bindings; no secretos en repo ni logs; no datos personales en logs.
 - `build_docs.py` todavía escribe el tema oscuro anterior; el tema claro lo aplica `rebuild-corpus-html.js` sobre los HTML ya generados. No regenerar sin ese paso.
@@ -470,7 +470,7 @@ Cada etapa define en su prompt los archivos autorizados (máximo 12 archivos nue
   `tokenable_id`, `tokenable_type`, `socket_id`, `runbook_id`, `wa_id`,
   `wa_message_id`, `p95_ms`, `stock`, `suite`, `ruc`.
 - Dinero: sufijo `_centavos` (bigint). Tiempo: sufijo `_at`.
-- La tabla `users` publicada no se renombra: se migra de forma aditiva con `usuario_heredado_id`.
+- La base de datos se crea desde cero; no se migra ni se conserva la tabla `users` (ADR-028).
 
 ### Términos del Ecosistema
 
@@ -657,7 +657,7 @@ Cada etapa define en su prompt los archivos autorizados (máximo 12 archivos nue
 
 ### 1. Resumen ejecutivo
 
-El corpus documental (24 etapas, 12 referencias, 108 tablas, 156 endpoints, 72 prompts) está **consistente internamente** y pasa el verificador (`tools/verify_links.py` → 0 hallazgos). Sin embargo, **no hay código ejecutable**: no existe repositorio Laravel, migración, CI ni entorno. Por lo tanto, el primer paso real **no** es "implementar 23 etapas", sino:
+El corpus documental (24 etapas, 12 referencias, 112 tablas, 156 endpoints, 72 prompts) está **consistente internamente** y pasa el verificador (`tools/verify_links.py` → 0 hallazgos). Sin embargo, **no hay código ejecutable**: no existe repositorio Laravel, migración, CI ni entorno. Por lo tanto, el primer paso real **no** es "implementar 23 etapas", sino:
 
 1. Ejecutar **E00** (gobierno, ADRs, entornos, linters).
 2. Levantar el **repositorio API (Laravel 13.45)** con PostgreSQL 16 + PostGIS y Redis.
@@ -698,7 +698,7 @@ El corpus documental (24 etapas, 12 referencias, 108 tablas, 156 endpoints, 72 p
 #### 2.4 Multi-tenancy y datos
 - Monolito modular. Multi-tenancy con `tenant_id` + RLS.
 - Una sola API (`/api/v1`) para todas las plataformas.
-- No renombrar/eliminar la tabla `users` existente; migración aditiva con `usuario_heredado_id`.
+- No se renombra ni se elimina nada: la base se crea desde cero con `core.usuarios` (ADR-028).
 - Seguir la convención de nombres de tablas/campos (R05/R03).
 
 #### 2.5 Mapas y tiempo real
@@ -714,7 +714,7 @@ El corpus documental (24 etapas, 12 referencias, 108 tablas, 156 endpoints, 72 p
 - Acciones requeridas:
   1. Conectarse y listar tablas/esquemas existentes (`\dt`, `information_schema`).
   2. Verificar columnas, tipos y constraints de `usuarios`.
-  3. Crear migración Laravel aditiva que registre la tabla existente (`usuario_heredado_id`) y agregue columnas faltantes sin romper datos.
+  3. Crear las migraciones Laravel desde cero para las tablas de `schema/model.yaml` (ADR-028).
   4. No ejecutar `DROP` ni `TRUNCATE` sobre tablas existentes.
 
 ---
@@ -878,7 +878,7 @@ Lee los archivos en este orden. No pases al siguiente hasta entender el anterior
 |---|---|---|---|
 | 1 | `README.md` | Qué es este repositorio y cómo se usa el corpus | Siempre |
 | 2 | `AGENTS.md` | Reglas permanentes, stack y prohibiciones | Siempre |
-| 3 | `PROMPT_ARRANQUE.md` | Este archivo: orden y protocolo | Siempre |
+| 3 | `prompts/README.md` | Este archivo: orden y protocolo | Siempre |
 | 4 | `INICIO_OPENCODE.md` | Procedimiento paso a paso de la primera sesión | Primera sesión |
 | 5 | `PROMPT_OPENCODE.md` | Constitución de trabajo, modos, agentes y respaldos | Siempre |
 | 6 | `VERSIONES.md` | Versiones y conteos del corpus | Antes de tocar versiones |
@@ -972,7 +972,7 @@ No entra:
 
 #### Protocolo de cambio de este archivo
 
-1. Edita `PROMPT_ARRANQUE.md`.
+1. Edita `prompts/README.md`.
 2. Suma una fila a la bitácora del final: fecha, versión, qué cambió y dónde se reflejó.
 3. Busca el HTML dueño en la tabla de propagación y edita su fuente en `tools/`.
 4. Regenera:
@@ -1112,7 +1112,7 @@ Estás en el directorio `G:\Mi unidad\0_TE_DOCS\`. Este es el corpus documental 
 1. `AGENTS.md` — reglas permanentes, stack y convenciones.
 2. `INICIO_OPENCODE.md` — guía de arranque (E00 + slice vertical), restricciones de BD y directorios existentes.
 3. `memory/PROJECT_MEMORY.md` — estado actual.
-4. `memory/DECISIONS_LOG.md` — decisiones vigentes (ADR-001 a ADR-024).
+4. `memory/DECISIONS_LOG.md` — decisiones vigentes (ADR-001 a ADR-028).
 5. `memory/OPEN_QUESTIONS.md` — preguntas abiertas.
 6. `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/R11_Blueprint_Ingenieria_Extensibilidad.html` — estructura, capas, fronteras, puntos de extensión, NFR y DoR/DoD.
 7. `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/R06_Playbook_Prompts.html` — playbook de prompts (PB-01 a PB-06).
@@ -1133,7 +1133,7 @@ Estás en el directorio `G:\Mi unidad\0_TE_DOCS\`. Este es el corpus documental 
 - Código, BD, tablas, columnas, variables, funciones, métodos y clases en **español de Nicaragua**, camelCase (PascalCase para clases). Interfaz y docs también en español de Nicaragua.
 - Tablas en snake_case plural. Identificadores: bigint interno, UUID v7 público.
 - Idioma: tablas, columnas de dominio, enums y valores en español. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`.
-- `users` existente no se renombra ni elimina; migración aditiva con `usuario_heredado_id`. Seguir la convención de nombres de R05/R03.
+- `users` no se conserva; la base se crea desde cero con `core.usuarios` (ADR-028).
 
 #### C. Multi-tenancy y datos
 - Monolito modular. Multi-tenancy con `tenant_id` + RLS activo. Una sola API `/api/v1` para todas las plataformas.

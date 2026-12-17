@@ -1542,7 +1542,6 @@ components:
       - estado
       - idioma_local
       - zona_horaria
-      - usuario_heredado_id
       - correo_verificado_at
       - telefono_verificado_at
       - ultimo_acceso_at
@@ -1587,9 +1586,6 @@ components:
         zona_horaria:
           type: string
           default: America/Managua
-        usuario_heredado_id:
-          type: integer
-          format: int64
         correo_verificado_at:
           type: string
           format: date-time

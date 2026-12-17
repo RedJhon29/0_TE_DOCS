@@ -15,7 +15,7 @@
     "endpoints": 156,
     "endpoints_declarados": 171,
     "archivos_html": 37,
-    "tablas": 110
+    "tablas": 112
   },
   "etapas": [
     {
@@ -1565,7 +1565,7 @@
         "Implementar historial inmutable y consulta.",
         "Implementar cierre automático idempotente.",
         "Implementar adjudicación y coordinación de entrega.",
-        "Implementar republicación con reglas de 40% y 50%.",
+        "Implementar republicación con descuentos escalonados.",
         "Implementar notificaciones de puja y cierre.",
         "Pruebas de concurrencia, cierre y reinicio."
       ],
@@ -1992,7 +1992,7 @@
         "E23"
       ],
       "conteos": {
-        "tablas": 7,
+        "tablas": 8,
         "endpoints": 9,
         "tareas": 10,
         "criterios": 5,
@@ -2879,7 +2879,7 @@
         "E22"
       ],
       "conteos": {
-        "tablas": 11,
+        "tablas": 13,
         "endpoints": 8,
         "tareas": 10,
         "criterios": 5,
@@ -3755,7 +3755,7 @@
         [
           "s05",
           "05",
-          "Compatibilidad con base de datos existente"
+          "Base de datos creada desde cero (ADR-028)"
         ],
         [
           "s06",
@@ -3912,6 +3912,16 @@
           "s27",
           "27",
           "ADR-027 · Pagos en efectivo, reparto de ganancias y liquidación con umbral de 3.000 C$"
+        ],
+        [
+          "s28",
+          "28",
+          "ADR-028 · Base de datos creada desde cero; se deroga ADR-016"
+        ],
+        [
+          "s29",
+          "29",
+          "ADR-029 · Superadministrador global con RBAC y RLS, sin tenant fijo"
         ]
       ]
     },
@@ -4147,6 +4157,11 @@
           "s07",
           "07",
           "Expansión geográfica gradual (post-v1)"
+        ],
+        [
+          "s08",
+          "08",
+          "Modelo de rentabilidad (referencia)"
         ]
       ]
     },
@@ -4325,7 +4340,7 @@
       "etapa": "E01",
       "tipo": "construccion",
       "ruta": "prompts/E01/P-01-B.md",
-      "palabras": 824
+      "palabras": 842
     },
     {
       "id": "P-01-H",
@@ -4472,7 +4487,7 @@
       "etapa": "E08",
       "tipo": "construccion",
       "ruta": "prompts/E08/P-08-B.md",
-      "palabras": 756
+      "palabras": 794
     },
     {
       "id": "P-08-H",
@@ -4514,7 +4529,7 @@
       "etapa": "E10",
       "tipo": "construccion",
       "ruta": "prompts/E10/P-10-B.md",
-      "palabras": 731
+      "palabras": 733
     },
     {
       "id": "P-10-H",
@@ -4577,7 +4592,7 @@
       "etapa": "E13",
       "tipo": "construccion",
       "ruta": "prompts/E13/P-13-B.md",
-      "palabras": 733
+      "palabras": 756
     },
     {
       "id": "P-13-H",
@@ -4661,7 +4676,7 @@
       "etapa": "E17",
       "tipo": "construccion",
       "ruta": "prompts/E17/P-17-B.md",
-      "palabras": 714
+      "palabras": 742
     },
     {
       "id": "P-17-H",
@@ -4703,7 +4718,7 @@
       "etapa": "E19",
       "tipo": "construccion",
       "ruta": "prompts/E19/P-19-B.md",
-      "palabras": 680
+      "palabras": 704
     },
     {
       "id": "P-19-H",
@@ -6024,10 +6039,10 @@
         "08",
         "12"
       ],
-      "columnas": 16,
+      "columnas": 15,
       "retencion": "5 anos tras cierre de cuenta",
       "tenant": true,
-      "notas": "Compatibilidad con tabla users existente; migracion aditiva"
+      "notas": "Tabla de identidad unica del ecosistema; BD creada desde cero (ADR-028)"
     },
     {
       "nombre": "core.roles",
@@ -6701,10 +6716,22 @@
         "13",
         "19"
       ],
-      "columnas": 15,
+      "columnas": 16,
       "retencion": "5 anos",
       "tenant": true,
       "notas": "Umbral 3000 C$ (o equivalente USD); conciliacion esperado vs entregado; bloqueo de turnos si hay diferencia"
+    },
+    {
+      "nombre": "fleet.tasas_depreciacion_medio",
+      "proposito": null,
+      "etapas": [
+        "13",
+        "19"
+      ],
+      "columnas": 11,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Tipo de medio, tasa por km o por turno; revision trimestral (ADR-027)"
     },
     {
       "nombre": "fleet.penalizaciones_conductor",
@@ -6736,10 +6763,21 @@
         "09",
         "19"
       ],
-      "columnas": 16,
+      "columnas": 17,
       "retencion": "5 anos",
       "tenant": true,
       "notas": "Periodo de liquidacion; conciliacion esperado vs entregado"
+    },
+    {
+      "nombre": "billing.tasas_cambio",
+      "proposito": null,
+      "etapas": [
+        "19"
+      ],
+      "columnas": 10,
+      "retencion": "permanente",
+      "tenant": true,
+      "notas": "Modo dinamico (consulta diaria a las 00:00) o fijo por superadmin; histórico"
     },
     {
       "nombre": "auction.subastas",

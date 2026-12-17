@@ -347,10 +347,12 @@ chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)"
         "<strong>Estados como enums nativos de PostgreSQL.</strong> Validación en el motor, no solo en PHP.",
         "<strong>Borrado lógico solo donde hay valor legal o contable.</strong> El resto se borra de verdad para no arrastrar basura.",
         "<strong>Historial inmutable</strong> en <code>orders.historial_estado_pedido</code> y <code>auction.pujas_subasta</code>: solo INSERT, nunca UPDATE.",
+        "<strong>RLS por tenant con lectura pública del catálogo:</strong> <code>catalog.productos</code> y <code>business.negocios</code> exponen solo campos públicos a lectura anónima; la operación (pedidos, riders, inventario) queda aislada por sucursal (ADR-025).",
+        "<strong>Superadministrador:</strong> rol global sin tenant fijo que bypassa RLS de lectura y puede operar todo, con auditoría; el admin de negocio queda limitado a su tenant y a <code>business.miembros_negocio</code> (ADR-029).",
     ],
     "tables": [
         ["<code>core.inquilinos</code>", "Inquilino raíz del ecosistema", "PK uuid; <code>slug</code> único; estado; plan vigente"],
-        ["<code>core.usuarios</code>", "Identidad única para clientes, riders, negocios y staff", "Columnas: id, uuid, tenant_id, correo, telefono, hash_contrasena, estado, idioma_local, zona_horaria, usuario_heredado_id, ultimo_acceso_at, created_at, updated_at, deleted_at. Índice único en <code>lower(email)</code>; teléfono E.164"],
+        ["<code>core.usuarios</code>", "Identidad única para clientes, riders, negocios y staff", "Columnas: id, uuid, tenant_id, correo, telefono, hash_contrasena, estado, idioma_local, zona_horaria, ultimo_acceso_at, created_at, updated_at, deleted_at. Índice único en <code>lower(email)</code>; teléfono E.164"],
         ["<code>core.roles</code> / <code>core.permisos</code>", "Autorización RBAC", "Spatie Permission; roles por tenant con scope"],
         ["<code>core.registros_auditoria</code>", "Trazabilidad de acciones", "Particionada por mes; índice (tenant_id, created_at)"],
         ["<code>core.eventos_salida</code>", "Eventos pendientes de publicar", "Particionada; índice parcial <code>WHERE published_at IS NULL</code>"],
@@ -419,7 +421,8 @@ chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)"
         "role": "Arquitecto de Datos Senior especializado en PostgreSQL para plataformas logísticas multi-tenant.",
         "context": [
             "Dominios: identidad, geografía, negocios, catálogo, órdenes, flota, subastas, CMS, chat, facturación, auditoría.",
-            "Reglas del negocio: mandado/delivery/encomienda C$40 por parada; viaje expreso, transporte, acarreo y mudanza con precio manual; subastas de 20 días con republicación al 40% y luego al 50% del precio base original; rider a máximo 3.5 km con máximo 3 órdenes asignadas.",
+            "Reglas del negocio: mandado/delivery/encomienda C$40 por parada; viaje expreso, transporte, acarreo y mudanza con precio manual; subastas de 20 días con republicación escalonada (2da -20%, 3ra -20%, 4ta -50%, sin 5ta); rider a máximo 3.5 km con máximo 3 órdenes asignadas.",
+            "RLS por tenant con lectura pública del catálogo (catalog.productos, business.negocios) y bypass de lectura para el superadministrador (ADR-029).",
             "Stack: PostgreSQL 16 + PostGIS, Laravel 13.45 migrate, PgBouncer.",
         ],
         "goal": "Entregar el esquema completo por dominios con constraints, índices, particiones, RLS y seeds, sin lógica de aplicación.",

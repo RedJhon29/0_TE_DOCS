@@ -6,7 +6,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 ## Convención de idioma actualizada (v2.3.2)
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua, con notación camelCase (PascalCase para clases).
 - La interfaz y la documentación también en español de Nicaragua.
-- Base de datos en español: 108 tablas en plural y 291 columnas de dominio traducidas. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`; enums y valores en español. La tabla `users` publicada se migra de forma aditiva con `usuario_heredado_id`.
+- Base de datos en español: 112 tablas en plural y 291 columnas de dominio traducidas. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`; enums y valores en español. La base de datos se crea desde cero en PostgreSQL 16 + PostGIS; no se migra ni se conserva la tabla `users` ni `usuario_heredado_id` (ADR-028 deroga ADR-016).
 - Directorios y repositorios existentes NO se recrean; se validan y complementan.
 
 ## Hecho
@@ -15,7 +15,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 - Sistema de diseño único y generador reproducible (`tools/build_docs.py`).
 - Memoria y convenciones instaladas.
 - v2.2.0 — escaneo estructural profundo (ver detalle en R10).
-- v2.3.0 — modelo de datos unificado (108 tablas).
+- v2.3.0 — modelo de datos unificado (112 tablas).
 - v2.3.1 — auditoría crítica:
   - Se agregaron `catalog.categories` y `orders.order_status_history`; se eliminó el esquema vacío `geo`.
   - Se recortó E01 para que no prometa tablas inexistentes; se eliminó el ER estático duplicado.
@@ -52,7 +52,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 
 ## Ajuste 2026-12-13
 - Rutas de repositorios actualizadas a `C:\SERVIDOR\Apache24\htdocs\`; plantilla AdminLTE en `Plantillas_Referencia\AdminLTE\`.
-- Las 108 tablas de `schema/model.yaml` renombradas a español plural (tablas y referencias FK); corpus, prompts, OpenAPI y generadores regenerados. Columnas de dominio siguen en inglés por ahora (próxima fase).
+- Las 112 tablas de `schema/model.yaml` renombradas a español plural (tablas y referencias FK); corpus, prompts, OpenAPI y generadores regenerados. Columnas de dominio siguen en inglés por ahora (próxima fase).
 
 ## Ajuste 2026-12-17 (v2.5.0 — cambios del documento maestro)
 - Corpus HTML, prompts, OpenAPI, índice, ADRs y documentos regenerados con `tools/build_docs.py` y `tools/rebuild-corpus-html.js`.

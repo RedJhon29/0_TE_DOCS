@@ -106,7 +106,7 @@ tables:
     tenant: true
     soft_delete: true
     retention: "5 anos tras cierre de cuenta"
-    notes: "Compatibilidad con tabla users existente; migracion aditiva"
+    notes: "Tabla de identidad unica del ecosistema; BD creada desde cero (ADR-028)"
     columns:
       - {name: correo, type: citext, null: true, unique: true, note: "unico por tenant en lower(correo)"}
       - {name: telefono, type: text, null: true, index: true}
@@ -114,7 +114,6 @@ tables:
       - {name: estado, type: "enum:estado_usuario", null: false, default: pendiente}
       - {name: idioma_local, type: text, null: false, default: es-NI}
       - {name: zona_horaria, type: text, null: false, default: "America/Managua"}
-      - {name: usuario_heredado_id, type: bigint, null: true, unique: true}
       - {name: correo_verificado_at, type: timestamptz, null: true}
       - {name: telefono_verificado_at, type: timestamptz, null: true}
       - {name: ultimo_acceso_at, type: timestamptz, null: true}
@@ -948,11 +947,26 @@ tables:
       - {name: monto_entregado_centavos, type: bigint, null: false, default: 0}
       - {name: diferencia_centavos, type: bigint, null: false, default: 0}
       - {name: moneda, type: char(3), null: false, default: NIO}
+      - {name: tasa_cambio_usd_nio, type: numeric(12,4), null: true}
       - {name: estado, type: "enum:estado_liquidacion_caja", null: false, default: pendiente}
       - {name: reportado_at, type: timestamptz, null: true}
       - {name: verificado_por_id, type: bigint, null: true, fk: core.usuarios}
       - {name: evidencia_ruta, type: text, null: true}
       - {name: liquidado_at, type: timestamptz, null: true}
+
+  - name: fleet.tasas_depreciacion_medio
+    stages: ["13", "19"]
+    proposito: Tasa de depreciacion aplicada a medios de socioconductores
+    tenant: true
+    retention: permanente
+    notes: "Tipo de medio, tasa por km o por turno; revision trimestral (ADR-027)"
+    columns:
+      - {name: tipo_medio, type: text, null: false}
+      - {name: tasa_por_km_centavos, type: bigint, null: false, default: 0}
+      - {name: tasa_por_turno_centavos, type: bigint, null: false, default: 0}
+      - {name: vigente_desde_at, type: timestamptz, null: false, default: now()}
+      - {name: vigente_hasta_at, type: timestamptz, null: true}
+      - {name: aprobado_por_id, type: bigint, null: true, fk: core.usuarios}
 
   - name: fleet.penalizaciones_conductor
     stages: ["13"]
@@ -994,10 +1008,24 @@ tables:
       - {name: monto_entregado_centavos, type: bigint, null: false, default: 0}
       - {name: diferencia_centavos, type: bigint, null: false, default: 0}
       - {name: moneda, type: char(3), null: false, default: NIO}
+      - {name: tasa_cambio_usd_nio, type: numeric(12,4), null: true}
       - {name: estado, type: "enum:estado_liquidacion_caja", null: false, default: pendiente}
       - {name: reportado_at, type: timestamptz, null: true}
       - {name: verificado_por_id, type: bigint, null: true, fk: core.usuarios}
       - {name: liquidado_at, type: timestamptz, null: true}
+
+  - name: billing.tasas_cambio
+    stages: ["19"]
+    proposito: Tasa de cambio USD/NIO usada en liquidaciones
+    tenant: true
+    retention: permanente
+    notes: "Modo dinamico (consulta diaria a las 00:00) o fijo por superadmin; histórico"
+    columns:
+      - {name: valor, type: numeric(12,4), null: false}
+      - {name: fuente, type: text, null: false, default: dinamico}
+      - {name: modo, type: text, null: false, default: dinamico}
+      - {name: vigente_desde_at, type: timestamptz, null: false, default: now()}
+      - {name: fijado_por_id, type: bigint, null: true, fk: core.usuarios}
 
   # ---------------------------------------------------------------------------
   # E10 · Subastas

@@ -197,27 +197,6 @@ PHP_MODERN_STANDARDS = """
 </ul>
 """
 
-USER_TABLE_COMPATIBILITY = """
-<h3>Compatibilidad con la tabla <code>users</code> existente</h3>
-<ul>
-<li><strong>Regla:</strong> no se renombra ni se elimina la tabla <code>users</code> existente; se migra por
- adición de columnas (additive migration) y se conserva el ID original como <code>usuario_heredado_id</code>
- cuando difiera del nuevo UUID.</li>
-<li><strong>Columnas a agregar (si no existen):</strong> <code>uuid</code> (UUID v7, único),
- <code>tenant_id</code> (FK), <code>telefono</code>, <code>idioma_local</code>, <code>zona_horaria</code>,
- <code>estado</code> (enum), <code>ultimo_acceso_at</code>, <code>deleted_at</code>, <code>created_at</code>,
- <code>updated_at</code>.</li>
-<li><strong>Mapeo de roles:</strong> los roles existentes se migran a Spatie Permission; se mantiene una tabla
- de mapeo <code>user_role_mappings</code> para auditoría de la migración.</li>
-<li><strong>Contraseñas:</strong> se conservan los hashes si usan bcrypt/argon2; si usan MD5/SHA1 se fuerza
- reset de contraseña con notificación.</li>
-<li><strong>Verificación:</strong> prueba de migración en staging con copia anonimizada de producción antes
- de aplicar en producción; rollback documentado.</li>
-<li><strong>Si hay que cambiar la tabla:</strong> se hace en una migración dedicada con ventana de mantenimiento,
- respaldo previo y script de reversión; nunca se edita una migración ya aplicada.</li>
-</ul>
-"""
-
 PUBLIC_SERVICE_REQUESTS = """
 <h3>Solicitudes de servicio del público (funcionalidades clave)</h3>
 <ul>

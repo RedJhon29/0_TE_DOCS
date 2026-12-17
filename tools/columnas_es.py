@@ -158,7 +158,7 @@ COLUMNAS = {
     "last_used_at": "usado_por_ultima_vez_at",
     "lat": "latitud",
     "latency_ms": "latencia_ms",
-    "legacy_user_id": "usuario_heredado_id",
+    
     "legal_name": "razon_social",
     "lessons": "lecciones",
     "level": "nivel",

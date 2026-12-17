@@ -14,7 +14,7 @@ Ecosistema Servicio Express Thimpson. 8 repositorios, 24 etapas, operación inic
 ## Convenciones
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua, con notación camelCase (PascalCase para clases). La interfaz y la documentación también en español de Nicaragua.
 - Base en inglés solo para columnas de framework: `id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`. Todo lo demás (tablas, columnas de dominio, enums y sus valores) va en español, en plural para tablas y `snake_case` para columnas. Dinero con sufijo `_centavos`; tiempo con sufijo `_at`.
-- Excepción de compatibilidad: la tabla `users` publicada no se renombra; se migra de forma aditiva con `usuario_heredado_id`.
+- Base de datos creada desde cero (ADR-028): no se migra ni se conserva la tabla `users` ni `usuario_heredado_id`; la identidad vive en `core.usuarios`.
 - Conventional Commits. Ramas cortas desde `main`.
 - PSR-12 + Laravel Pint + PHPStan nivel 8/9; PHP 8.5.12 con strict_types, readonly, enums.
 - REGLA NO NEGOCIABLE: la versión de PHP debe estar parcheada contra php2shell; Laravel y el resto del stack deben ser compatibles y estar actualizados; OpenCode debe orquestar los agentes, skills y plugins ya instalados en el entorno de la otra PC de forma inteligente y eficiente, sin reinstalar ni duplicar.
@@ -69,5 +69,5 @@ Ecosistema Servicio Express Thimpson. 8 repositorios, 24 etapas, operación inic
 - Posición del rider solo se comparte con el cliente mientras la orden está activa.
 
 ## Base de datos existente
-- No renombrar/eliminar la tabla `users` existente; migración aditiva con `usuario_heredado_id`.
+- No se renombra ni se elimina nada: la base se crea desde cero con `core.usuarios` como tabla de identidad (ADR-028).
 - Seguir la convención de nombres de tablas/campos (R05/R03).

@@ -272,8 +272,36 @@ su equipo, no cambiar el modelo de datos.</p>
 {callout("Un negocio afiliado de una sucursal puede vender a cualquier persona del país; la sucursal "
          "solo acota la operación local (pedidos, riders e inventario).", "rule", "Visibilidad nacional")}
 """)
+    body += section("08", "Modelo de rentabilidad (referencia)", f"""
+<p>Modelo financiero de referencia para el ecosistema. Los montos son supuestos de trabajo para el piloto
+en Ocotal; se deben reemplazar con datos reales al cerrar cada fase. La moneda de presentación es NIO;
+los centavos se manejan como enteros en la base de datos.</p>
+{table(["Fuente de ingreso", "Regla", "Base"], [
+    ["Comisión por servicio (mandado, delivery, encomienda)", "C$40 por parada", "Por orden"],
+    ["Comisión por servicio (viaje expreso, transporte, acarreo, mudanza)", "Precio manual del CEO", "Por orden"],
+    ["Comisión de negocio afiliado", "Porcentaje sobre venta", "Por transacción"],
+    ["Comisión de subasta", "Porcentaje sobre el precio final", "Por subasta cerrada"],
+    ["Planes y suscripciones (Free, Pro, Premium, Gold)", "Tarifa mensual", "Por negocio"],
+])}
+{table(["Costo", "Tipo", "Notas"], [
+    ["Infraestructura (servidores, base de datos, mapas)", "Fijo", "Escalar con sucursales"],
+    ["Personal operativo y soporte", "Fijo", "CEO, operaciones, soporte"],
+    ["Marketing y onboarding de negocios", "Variable", "Por negocio afiliado"],
+    ["Depreciación de medios de socioconductores", "Variable", "Descontada del neto del conductor"],
+    ["Pasarela de pago local", "Variable", "Por transacción"],
+])}
+{callout("Reparto: el conductor recibe el neto después de descontar la comisión por tipo de servicio y "
+         "la depreciación del medio. Thimpson no sale perdiendo ni ajustado; la tasa de depreciación se "
+         "revisa cada trimestre.", "rule")}
+{callout("Liquidación: cuando el saldo del conductor alcanza C$3.000 (o equivalente en USD según "
+         "billing.tasas_cambio) se notifica al conductor y a Thimpson. Si la diferencia supera el umbral, "
+         "se bloquean nuevos turnos hasta regularizar.", "info")}
+<p>Fórmula de ganancia neta de Thimpson por orden: comisión por tipo de servicio menos los costos
+variables atribuibles. El punto de equilibrio se alcanza cuando la suma de comisiones supera los costos
+fijos mensuales divididos entre el margen promedio por orden.</p>
+""")
     toc = [("s00", "Resumen"), ("s01", "Fases"), ("s05", "Roadmap Gantt"), ("s06", "Puertas de salida"),
-           ("s07", "Expansión"), ("s02", "Roles"), ("s03", "Criterios de salida"), ("s04", "Riesgos del plan")]
+           ("s07", "Expansión"), ("s08", "Rentabilidad"), ("s02", "Roles"), ("s03", "Criterios de salida"), ("s04", "Riesgos del plan")]
     return page("R09 · Plan maestro y roadmap", "Plan de 104 semanas para construir y lanzar el "
                 "ecosistema Thimpson Express en Ocotal.", body, toc,
                 [("", "Referencia"), ("info", "Roadmap")],

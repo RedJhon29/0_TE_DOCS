@@ -7,7 +7,7 @@ from ds import (page, section, table, ul, ol, cards, callout, kpis, e, escape, m
 import sys
 sys.path.insert(0, ".")
 from versiones import LAREVEL, PHP, TAILWIND, BOOTSTRAP
-from stage_common import (PLATFORM_MAP, GLOBAL_STACK, USER_TABLE_COMPATIBILITY, DB_TABLE_NAMING,
+from stage_common import (PLATFORM_MAP, GLOBAL_STACK, DB_TABLE_NAMING,
                           PHP_MODERN_STANDARDS, MAPS_REALTIME_POLICY, IA_ASSIGNMENT_POLICY)
 
 # ---------------------------------------------------------------------------
@@ -381,6 +381,29 @@ ADRS = [
      "trimestralmente para que sea justa para el socioconductor sin que Thimpson salga perdiendo ni "
      "ajustado.",
      "2026-12-17"),
+    ("ADR-028", "Base de datos creada desde cero; se deroga ADR-016", "Aceptado",
+     "La aclaración de negocio vigente es que la base de datos del ecosistema se crea desde cero en "
+     "PostgreSQL 16 + PostGIS, sin migrar una tabla users existente ni conservar usuario_heredado_id. "
+     "ADR-016 asumía una base ya en producción con usuarios; esa premisa ya no aplica.",
+     "Se evaluó mantener ADR-016 y migrar la tabla users por adición de columnas. Se descarta porque no "
+     "existe una tabla users publicada que conservar: el esquema se construye completo desde las "
+     "migraciones de E01, con core.usuarios como única tabla de identidad.",
+     "Se crea la base desde cero con core.usuarios como tabla de identidad única. No se usa "
+     "usuario_heredado_id ni migración aditiva de users. ADR-016 queda derogado. Costo: ninguna "
+     "migración de compatibilidad; si en el futuro aparece una base legacy, se escribe un ADR nuevo.",
+     "2026-12-17"),
+    ("ADR-029", "Superadministrador global con RBAC y RLS, sin tenant fijo", "Aceptado",
+     "El dueño del ecosistema necesita ver y operar todo (todas las sucursales, negocios y datos), "
+     "mientras que el admin de un negocio solo gestiona su negocio y nunca ve datos ajenos.",
+     "Se evaluó un tenant especial para el superadmin o saltarse RLS por código. Se descarta el tenant "
+     "especial por complejidad y el salto por código por riesgo de fuga; se usa un rol superadmin con "
+     "política RLS que permite ver todas las filas solo a ese rol, validado en cada consulta.",
+     "El superadministrador tiene un rol global (sin tenant fijo) que bypassa RLS de lectura; el admin "
+     "de negocio queda limitado a su tenant y a business.miembros_negocio. La sucursal de Thimpson es "
+     "un tenant operativo, no un negocio afiliado; un negocio afiliado es un cliente del marketplace "
+     "que publica productos y gestiona su propio horario. Costo: una política RLS adicional y pruebas "
+     "de aislamiento por rol.",
+     "2026-12-17"),
 ]
 
 def build_R04():
@@ -441,6 +464,9 @@ GLOSSARY = [
     ("Solicitud de servicio", "Pedido de mandado, delivery, encomienda, viaje expreso, transporte, acarreo o mudanza; en el modelo es <code>orders.pedidos</code>."),
     ("Horario de operación", "Horario de operación de los riders de entrega en motocicleta de Thimpson Express: lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00 (America/Managua). Thimpson Express no opera 24/7 para entregas en motocicleta. Los repartidores y conductores propios de Thimpson Express y los socioconductores se apegan al horario de la plataforma; los servicios que realicen los socioconductores fuera de ese horario no son responsabilidad de Servicio Express Thimpson. Los negocios afiliados gestionan su propio horario de atención (pueden adoptar el de la plataforma) y los riders de Thimpson Express se apegan al horario de la plataforma. Fuera del horario de los riders de entrega, no se despachan entregas en motocicleta."),
     ("Negocio afiliado", "Farmacia, almacén, pulpería, restaurante, miscelánea o cualquier rubro del comercio que publica en el marketplace."),
+    ("Superadministrador", "Dueño del ecosistema con rol global sin tenant fijo; ve y opera todas las sucursales, negocios y datos (ADR-029)."),
+    ("Sucursal de Thimpson", "Tenant operativo en la cabecera departamental; es una oficina de Servicio Express Thimpson, no un negocio afiliado (ADR-025, ADR-029)."),
+    ("Administrador de negocio", "Usuario con rol owner/admin dentro de business.miembros_negocio; gestiona solo su negocio y nunca ve datos de otros negocios (ADR-029)."),
 ]
 
 CONVENTIONS = [
@@ -663,8 +689,14 @@ archivo. Si un documento y el modelo discrepan, gana el modelo y el documento se
         ["Tabla", "Columnas (nombre: tipo · restricciones)", "Notas"], col_rows))
 
     # ---- s05 compatibilidad ----
-    from stage_common import USER_TABLE_COMPATIBILITY, DB_TABLE_NAMING
-    body += section("05", "Compatibilidad con base de datos existente", USER_TABLE_COMPATIBILITY)
+    from stage_common import DB_TABLE_NAMING
+    body += section("05", "Base de datos creada desde cero (ADR-028)", f"""
+<p>La base de datos del ecosistema se crea desde cero en PostgreSQL 16 + PostGIS. No se migra ni se "
+"conserva una tabla <code>users</code> existente, ni se usa <code>usuario_heredado_id</code>. "
+"La tabla de identidad es <code>core.usuarios</code>. Cualquier necesidad futura de compatibilidad "
+"con una base legacy exige un ADR nuevo.</p>
+{callout("ADR-028 deroga ADR-016.", "rule")}
+""")
     body += section("06", "Convención de nombres de tablas y campos", DB_TABLE_NAMING)
 
     # ---- s07 Relaciones (FK) ----
