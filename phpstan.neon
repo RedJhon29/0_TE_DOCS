@@ -1,0 +1,20 @@
+parameters:
+    level: 8
+    paths:
+        - app
+        - config
+        - database
+        - routes
+        - tests
+    excludePaths:
+        - vendor/*
+        - storage/*
+        - bootstrap/cache/*
+    tmpDir: storage/framework/cache/phpstan
+    checkMissingIterableValueType: true
+    checkGenericClassInNonGenericObjectType: true
+    reportUnmatchedIgnoredErrors: true
+
+    # Laravel: habilitar cuando exista el proyecto (Larastan)
+    # includes:
+    #   - vendor/larastan/larastan/extension.neon
