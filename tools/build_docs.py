@@ -123,7 +123,7 @@ def main():
     for s in STAGES:
         html = render_stage.render(s)
         fname = STAGE_FILE[s["num"]]
-        with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
+        with open(os.path.join(OUT, fname), "w", encoding="utf-8", newline="\n") as f:
             f.write(html)
         generated.append(fname)
 
@@ -145,7 +145,7 @@ def main():
     for num, builder in ref_builders.items():
         html = builder()
         fname = REF_FILE[num]
-        with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
+        with open(os.path.join(OUT, fname), "w", encoding="utf-8", newline="\n") as f:
             f.write(html)
         generated.append(fname)
 
@@ -153,7 +153,7 @@ def main():
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     openapi_doc = schema_model.build_openapi(STAGES, DOC_VERSION, DOC_DATE)
     import yaml
-    with open(os.path.join(ROOT, "docs", "openapi.yaml"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "docs", "openapi.yaml"), "w", encoding="utf-8", newline="\n") as f:
         yaml.safe_dump(openapi_doc, f, sort_keys=False, allow_unicode=True, width=120)
 
     # index

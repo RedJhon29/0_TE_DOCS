@@ -48,7 +48,16 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 - Web pública: se mantiene Blade + Livewire 4 + Alpine + Tailwind, render en servidor, un solo despliegue. La decisión es reversible porque todos los canales usan `/api/v1`.
 
 ## En curso
-- Ninguna etapa de código iniciada.
+- E00 (gobierno) y E01 (base de datos) ejecutados y evidenciados (2026-12-18). E02 no iniciado.
+
+## E01 completado (2026-12-18)
+- Repo `1-ThimpsonExpressDB`: esqueleto Laravel 13 creado por instrucción del prompt; 22 migraciones y seeder mínimo idempotente.
+- PostgreSQL 18.3 + PostGIS 3.7.0 instalado; 4 columnas `geography(Point,4326)` completas con índice GIST.
+- `migrate:fresh --seed --force` con `EXIT_CODE=0`: 114 tablas, 583 índices, 214 FKs (0 sin índice), 96 tablas con RLS, 96 políticas.
+- Aislamiento RLS A/B demostrado (`CROSS_TENANT_INSERT=BLOQUEADO_OK`) y diez `EXPLAIN ANALYZE` por debajo de 80 ms.
+- Artefactos: `1-ThimpsonExpressDB/docs/01-datos/` (diccionario desde `schema/model.yaml`, verificación, decisiones, bitácora y 10 planes).
+- Deuda documentada: `down()` ausente en las 20 migraciones iniciales, dataset de 1 M de órdenes y prueba de concurrencia de pujas pendientes para prueba de carga.
+- Factories de dominio diferidas a E02: este repo no tiene modelos y `app/Models` no está en el alcance de P-01-B.
 
 ## Ajuste 2026-12-13
 - Rutas de repositorios actualizadas a `C:\SERVIDOR\Apache24\htdocs\`; plantilla AdminLTE en `Plantillas_Referencia\AdminLTE\`.
@@ -66,8 +75,14 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 - **Visio**: `Diagrama iniciar de boceto de la base de datos.vsdx` actualizado con el diagrama entidad-relación generado desde `schema/model.yaml`.
 - **Horario de operación**: los riders de entrega en motocicleta de Thimpson Express operan lunes a sábado de 09:00 a 22:00 y domingo de 09:00 a 17:00 (America/Managua); Thimpson Express no opera 24/7 para entregas en motocicleta. Los repartidores y conductores propios de Thimpson Express y los socioconductores se apegan al horario de la plataforma; los servicios que realicen los socioconductores fuera de ese horario no son responsabilidad de Servicio Express Thimpson. Los negocios afiliados gestionan su propio horario de atención (pueden adoptar el de la plataforma) y los riders de Thimpson Express se apegan al horario de la plataforma. Se refinaron alcances, reglas y bordes de E00, E01, E05, E08, E09, E10, E12, E13, E14, E15, E16, E17 y E23; glosario R05 y runbook RB-11 de R08. Fuera del horario de los riders de entrega, no se despachan entregas en motocicleta.
 
+## Decisión E02 (2026-12-18)
+- El dueño autorizó corregir `P-02-B` para usar la arquitectura obligatoria `app/Modules/<Dominio>/{Domain,Application,Infrastructure,Presentation}` (ADR-018) en vez de `app/Domain/*` + `app/Http/*`.
+- Se actualizaron en la misma tarea `tools/stages_b.py` (fuente), `prompts/E02/P-02-B.md` y `E02_API_REST_Core.html`. Regenerar con `build_docs.py` introduce ruido de saltos de línea en todo el corpus: se revirtió ese ruido y se mantuvieron solo los 4 archivos cambiados.
+- El dueño autorizó crear el esqueleto Laravel 13 en `2-ThimpsonExpressAPI` con `composer create-project`, preservando `.git` y `.env` (igual que en E01).
+- Riesgo sistémico registrado: ~20 prompts de otras etapas siguen declarando `app/Domain/*`; se corrigen por etapa, no en bloque (regla de parada por >12 archivos).
+
 ## Siguiente
-- E00: gobierno, arquitectura y decisiones del ecosistema (usar `P-00-B` de R06).
+- E02: ejecutar `P-02-B` en SESION NUEVA en `2-ThimpsonExpressAPI`. No ejecutar en la sesión que cerró E01.
 
 ## Decisiones vigentes
 - Monolito modular (ADR-001).
