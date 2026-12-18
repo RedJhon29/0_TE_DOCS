@@ -68,7 +68,7 @@ INFRA_DSL = """flowchart TB
   LB --> APP1[app-1 PHP-FPM]
   LB --> APP2[app-2 PHP-FPM]
   LB --> REV[Reverb WebSocket]
-  APP1 --> PG[(PostgreSQL 16 primary)]
+  APP1 --> PG[(PostgreSQL 18.3 primary)]
   APP2 --> PG
   PG --> REP[(Replica de lectura)]
   APP1 --> RD[(Redis 7)]

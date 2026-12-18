@@ -340,7 +340,7 @@ E22 = {
             "Retención contable: 5 años.",
         ],
         "goal": "Consolidar seguridad y cumplimiento con clasificación, cifrado, auditoría, retención, derechos del titular y pruebas.",
-        "files": ["docs/compliance/*", "app/Domain/Privacy/*", "tests/Security/*", ".github/workflows/security.yml"],
+        "files": ["docs/compliance/*", "app/Modules/Ops/Domain/Privacy/*", "tests/Security/*", ".github/workflows/security.yml"],
         "avoid": ["Inventar obligaciones legales no verificadas", "Guardar datos sin clasificación",
                   "Omitir derechos del titular", "Ignorar hallazgos de penetración"],
         "rules": [

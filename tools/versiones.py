@@ -14,6 +14,14 @@ LAREVEL = {
     "nota": "Livewire 4.4.11 soporta Laravel 13",
 }
 
+# PostgreSQL
+POSTGRESQL = {
+    "version": "18.3",
+    "postgis": "3.7.0",
+    "fuente": "postgresql.org / download.osgeo.org/postgis/windows/pg18",
+    "nota": "Versión ejecutada y verificada en E01; ADR-030 deroga la versión 16 de ADR-005.",
+}
+
 # PHP
 PHP = {
     "version": "8.5.12",

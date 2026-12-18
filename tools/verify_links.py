@@ -351,10 +351,19 @@ def check_prompts(stages, acs):
             doc = meta.get("documento")
             if doc and not os.path.exists(os.path.join(ROOT, doc)):
                 add("E", f"{fn}: documento de referencia inexistente '{doc}'")
-            if "## ROL" not in body or "## CIERRE" not in body:
-                add("E", f"{fn}: cuerpo incompleto (falta ROL o CIERRE)")
-            if "## ARCHIVOS" not in body and "## ALCANCE" not in body:
-                add("E", f"{fn}: cuerpo sin alcance de archivos")
+            bloques_requeridos = [
+                "## ROL", "## BASE DE LECTURA", "## CONTEXTO", "## OBJETIVO",
+                "## ALCANCE", "## PROHIBIDO", "## REGLAS", "## PASOS",
+                "## VERIFICACI", "## CRITERIOS DE ACEPTACI", "## FORMATO DE ENTREGA",
+                "## CONDICIONES DE PARADA", "## POST-TAREA", "## PRESUPUESTO", "## CIERRE",
+            ]
+            for bloque in bloques_requeridos:
+                if bloque not in body:
+                    add("E", f"{fn}: falta el bloque obligatorio {bloque}")
+            if not meta.get("archivos_autorizados"):
+                add("E", f"{fn}: frontmatter sin archivos_autorizados")
+            if not meta.get("depende_de") and meta.get("etapa") != "E00":
+                add("E", f"{fn}: frontmatter sin dependencias")
     if total != N_PROMPTS:
         add("E", f"packs generados {total}, se esperaban {N_PROMPTS}")
 

@@ -62,7 +62,7 @@ def _prompt(pid, name, when, role, goal, files, steps, verify, accept,
         "context": context or [
             "Ecosistema Servicio Express Thimpson (Ocotal, Nicaragua).",
             "8 repositorios, monolito modular, multi-tenant con tenant_id + RLS.",
-            "Laravel 13.45 / PHP 8.5.12 (parcheado contra php2shell), PostgreSQL 16 + PostGIS, Redis 7, Reverb, React Native + Expo.",
+            "Laravel 13.45 / PHP 8.5.12 (parcheado contra php2shell), PostgreSQL 18.3 + PostGIS 3.7.0, Redis 7, Reverb, React Native + Expo.",
             "Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua con notación camelCase; interfaz y documentación también en español de Nicaragua.",
         ],
         "goal": goal,

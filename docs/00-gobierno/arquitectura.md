@@ -14,7 +14,7 @@ Documentar la arquitectura general del ecosistema Servicio Express Thimpson, def
 
 ## Pila Tecnológica
 - **Backend**: Laravel 13.45 + PHP 8.5.12 (parcheado contra php2shell y con parches de seguridad vigentes)
-- **Base de Datos**: PostgreSQL 16 + PostGIS (base `thimpsonexpress`)
+- **Base de Datos**: PostgreSQL 18.3 + PostGIS 3.7.0 (ADR-030) (base `thimpsonexpress`)
 - **Caché y Colas**: Redis 7 + Horizon
 - **Tiempo Real**: Laravel Reverb (WebSocket)
 - **Web Pública**: Blade + Livewire 4 + Alpine.js + Tailwind CSS 4 (SSR, SEO real)

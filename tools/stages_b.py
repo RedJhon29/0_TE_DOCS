@@ -184,7 +184,7 @@ Resource (JSON) + request_id""",
         "when": "etapa 02, después de E01 cerrada",
         "role": "Backend Senior Laravel con experiencia en APIs consumidas por múltiples clientes.",
         "context": [
-            "Esquema ya existe en PostgreSQL 16; no lo modifiques salvo migración justificada.",
+            "Esquema ya existe en PostgreSQL 18.3 desde E01; no lo modifiques salvo migración aditiva justificada.",
             "Clientes: web pública (sesión), apps móviles (token), paneles (token), chatbot (token de servicio).",
             "Precios: mandado, delivery y encomienda C$40 por parada, más costo del contenido enviado; viaje expreso, transporte, acarreo y mudanza con precio definido por el CEO.",
         ],
@@ -414,7 +414,7 @@ E03 = {
             "Operación en Nicaragua; muchos usuarios comparten IP por redes móviles y cibercafés.",
         ],
         "goal": "Añadir identificación de actor y tenant, límites justos, OTP, sesiones y auditoría de acceso sin degradar la API.",
-        "files": ["app/Http/Middleware/*", "app/Domain/Auth/*", "config/auth.php", "routes/api.php", "tests/Feature/Security/*"],
+        "files": ["app/Modules/Identity/Presentation/Middleware/*", "app/Modules/Identity/Domain/*", "config/auth.php", "routes/api.php", "tests/Feature/Security/*"],
         "avoid": ["Bloquear por IP únicamente", "Guardar OTP o tokens en claro", "Romper contratos existentes",
                   "Deshabilitar throttling en pruebas para que pasen"],
         "rules": [
@@ -646,7 +646,7 @@ Laravel 13.45 + AdminLTE (continuidad visual)
             "Roles iniciales: super_admin, operaciones, despacho, soporte, finanzas, auditor.",
         ],
         "goal": "Construir desde cero el núcleo del panel con Laravel 13.45 + AdminLTE (auth, RBAC, dashboard, usuarios, negocios, riders, servicios, auditoría, geolocalización y tiempo real) en 3-ThimpsonExpressPanelAdministrativo.",
-        "files": ["app/Http/Controllers/Admin/*", "resources/views/admin/*", "routes/web.php", "app/Livewire/*", "tests/Feature/Admin/*"],
+        "files": ["app/Modules/Ops/Presentation/Controllers/Admin/*", "resources/views/admin/*", "routes/web.php", "app/Modules/Ops/Presentation/Livewire/*", "tests/Feature/Admin/*"],
         "avoid": ["Rediseñar la interfaz sin aprobación", "Acceder a la base de datos desde el panel",
                   "Implementar módulos de E05 o E19", "Dejar rutas sin permiso"],
         "rules": [
@@ -869,7 +869,7 @@ E05 = {
             "El agente de IA nunca mueve dinero ni cambia precios.",
         ],
         "goal": "Entregar tablero en vivo, mapa, despacho manual, incidencias, bandeja unificada y agente administrativo con auditoría.",
-        "files": ["app/Livewire/Ops/*", "app/Domain/Dispatch/*", "resources/views/admin/ops/*", "tests/Feature/Ops/*"],
+        "files": ["app/Modules/Ops/Presentation/Livewire/*", "app/Modules/Dispatch/Domain/*", "resources/views/admin/ops/*", "tests/Feature/Ops/*"],
         "avoid": ["Implementar el motor automático de E17", "Dar al agente permisos de escritura sobre precios o pagos",
                   "Consultar la base directamente desde el frontend"],
         "rules": [

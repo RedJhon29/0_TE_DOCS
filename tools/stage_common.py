@@ -19,7 +19,7 @@ PROMPT_PROTOCOL = """
 <li><strong>Una etapa por sesión.</strong> Abre una sesión nueva por prompt. El historial largo es
 el principal enemigo de la precisión y el principal consumidor de tokens.</li>
 <li><strong>Contexto por referencia, no por pegado.</strong> Indica archivos concretos
-(<code>@app/Services/...</code>) en lugar de pegar código. El agente lee lo que necesita; pegar
+(<code>@app/Modules/&lt;Dominio&gt;/...</code>) en lugar de pegar código. El agente lee lo que necesita; pegar
 código duplica el contexto y lo desactualiza.</li>
 <li><strong>Primero reconocimiento, después escritura.</strong> Exige un breve plan (máximo 10
 líneas) y la lista de archivos que se tocarán antes de cualquier edición.</li>
@@ -113,7 +113,7 @@ GLOBAL_STACK = table(
     ["Capa", "Decisión", "Justificación"],
     [
         ["Backend", f"Laravel {LAREVEL['version']} + PHP {PHP['version']}", f"Ecosistema maduro, ORM robusto, colas y scheduler incluidos. Soporte hasta {LAREVEL['soporte_hasta']} / {PHP['soporte_hasta']}"],
-        ["Base de datos", "PostgreSQL 16 + PostGIS", "Integridad transaccional, geoespacial, particiones, RLS"],
+        ["Base de datos", "PostgreSQL 18.3 + PostGIS 3.7.0", "Integridad transaccional, geoespacial, particiones, RLS"],
         ["Caché y colas", "Redis 7 + Horizon", "Colas confiables, locks distribuidos, caché de lectura"],
         ["Tiempo real", "Laravel Reverb (WebSocket)", "Autoalojado, sin costo por conexión, control total"],
         ["Web pública", "Blade + Livewire 4 + Alpine.js + Tailwind", "SEO real, render en servidor, islas de interactividad; Livewire 4 reduce JS, Alpine cubre micro-interacciones, Tailwind acelera UI. Se elige sobre SPA React/Vue porque el público objetivo (Nicaragua, gama media/baja) necesita carga rápida y indexación real en Google; la interactividad rica se resuelve con Livewire sin duplicar estado en el cliente."],

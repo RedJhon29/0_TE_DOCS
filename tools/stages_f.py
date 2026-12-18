@@ -143,7 +143,7 @@ Publicador (worker) --> Redis --> Reverb --> clientes suscritos
             "Las colas deben sobrevivir ráfagas y caídas parciales.",
         ],
         "goal": "Implementar outbox, Reverb, Horizon y notificaciones multicanal con degradación elegante.",
-        "files": ["app/Domain/Events/*", "app/Domain/Notifications/*", "config/broadcasting.php", "tests/Feature/Realtime/*"],
+        "files": ["app/Modules/Notifications/Domain/Eventos/*", "app/Modules/Notifications/Infrastructure/Broadcasting/*", "config/broadcasting.php", "tests/Feature/Realtime/*"],
         "avoid": ["Publicar eventos dentro de la transacción", "Depender del WebSocket para decisiones",
                   "Bloquear el request con envío de notificación", "Ignorar preferencias del usuario"],
         "rules": [
@@ -366,7 +366,7 @@ Conciliación mensual --> reporte""",
             "Tasa de cambio USD/NIO: modo dinámico (consulta diaria a las 00:00) o fijo por superadmin; se guarda en billing.tasas_cambio y en cada liquidación.",
         ],
         "goal": "Implementar planes, suscripciones, facturación, cobro y conciliación con idempotencia.",
-        "files": ["app/Domain/Billing/*", "app/Domain/Payments/*", "tests/Feature/Billing/*"],
+        "files": ["app/Modules/Billing/Domain/*", "app/Modules/Billing/Infrastructure/Pagos/*", "tests/Feature/Billing/*"],
         "avoid": ["Manejar dinero en punto flotante", "Cobrar sin factura", "Duplicar cobros",
                   "Acoplar el negocio a un proveedor de pago"],
         "rules": [

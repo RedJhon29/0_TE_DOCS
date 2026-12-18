@@ -4,7 +4,7 @@
 Ecosistema Servicio Express Thimpson. 8 repositorios, 24 etapas, operación inicial en Ocotal.
 
 ## Stack decidido (no negociable sin ADR)
-- Backend: Laravel 13.45, PHP 8.5.12 (parcheado contra php2shell y con actualizaciones de seguridad vigentes), PostgreSQL 16 + PostGIS, Redis 7, Laravel Reverb, Horizon.
+- Backend: Laravel 13.45, PHP 8.5.12 (parcheado contra php2shell y con actualizaciones de seguridad vigentes), PostgreSQL 18.3 + PostGIS 3.7.0 (ADR-030), Redis 7, Laravel Reverb, Horizon.
 - Web pública: Blade + Livewire 4 + Alpine + Tailwind (SSR, SEO real).
 - Móvil: React Native + Expo.
 - Canales: WhatsApp Cloud API de Meta.

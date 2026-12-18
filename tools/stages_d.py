@@ -166,7 +166,7 @@ E10 = {
             "El cierre debe ser idempotente y recuperable.",
         ],
         "goal": "Implementar subastas, pujas concurrentes, cierre automático, adjudicación y republicación.",
-        "files": ["app/Domain/Auction/*", "app/Jobs/CloseAuction.php", "routes/web.php", "tests/Feature/Auction/*"],
+        "files": ["app/Modules/Auction/Domain/*", "app/Modules/Auction/Infrastructure/Jobs/CloseAuction.php", "routes/web.php", "tests/Feature/Auction/*"],
         "avoid": ["Validar pujas solo en el cliente", "Usar locks en caché sin transacción",
                   "Extender plazos automáticamente", "Permitir editar el precio base publicado"],
         "rules": [
@@ -378,7 +378,7 @@ Formulario dinámico --> validación --> envío --> bandeja E05 + notificación
             "Los envíos alimentan la bandeja única de E05.",
         ],
         "goal": "Entregar CMS de bloques con programación por fechas, versionado, caché dirigida y formularios configurables.",
-        "files": ["app/Domain/Cms/*", "app/Domain/Forms/*", "resources/views/public/blocks/*", "tests/Feature/Cms/*"],
+        "files": ["app/Modules/CMS/Domain/*", "app/Modules/CMS/Domain/Formularios/*", "resources/views/public/blocks/*", "tests/Feature/Cms/*"],
         "avoid": ["Guardar contenido en archivos del repositorio", "Purgar toda la caché en cada guardado",
                   "Permitir HTML arbitrario sin sanitizar", "Indexar la vista previa"],
         "rules": [

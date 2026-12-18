@@ -6,7 +6,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 ## Convención de idioma actualizada (v2.3.2)
 - Código, base de datos, tablas, columnas, variables, funciones, métodos y clases en español de Nicaragua, con notación camelCase (PascalCase para clases).
 - La interfaz y la documentación también en español de Nicaragua.
-- Base de datos en español: 112 tablas en plural y 291 columnas de dominio traducidas. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`; enums y valores en español. La base de datos se crea desde cero en PostgreSQL 16 + PostGIS; no se migra ni se conserva la tabla `users` ni `usuario_heredado_id` (ADR-028 deroga ADR-016).
+- Base de datos en español: 112 tablas en plural y 291 columnas de dominio traducidas. En inglés solo las columnas base (`id`, `uuid`, `tenant_id`, `created_at`, `updated_at`, `deleted_at`) y los identificadores técnicos (`slug`, `sku`, `geom`, `token`, `wa_id`). Dinero con sufijo `_centavos`; tiempo con sufijo `_at`; enums y valores en español. La base de datos se crea desde cero en PostgreSQL 18.3 + PostGIS 3.7.0 (ADR-030); no se migra ni se conserva la tabla `users` ni `usuario_heredado_id` (ADR-028 deroga ADR-016).
 - Directorios y repositorios existentes NO se recrean; se validan y complementan.
 
 ## Hecho
@@ -49,6 +49,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 
 ## En curso
 - E00 (gobierno) y E01 (base de datos) ejecutados y evidenciados (2026-12-18). E02 no iniciado.
+- Base ejecutable: `composer.json` → PHP `>=8.5.12`, `phpunit.xml` y `.env.example` apuntan a `thimpsonexpress_test`, suite Feature con 6 pruebas en verde, `composer lint` y `composer analyse` sin errores.
 
 ## E01 completado (2026-12-18)
 - Repo `1-ThimpsonExpressDB`: esqueleto Laravel 13 creado por instrucción del prompt; 22 migraciones y seeder mínimo idempotente.
@@ -56,7 +57,7 @@ Estado general: Corpus documental v2.5.0 reconstruido desde el documento maestro
 - `migrate:fresh --seed --force` con `EXIT_CODE=0`: 114 tablas, 583 índices, 214 FKs (0 sin índice), 96 tablas con RLS, 96 políticas.
 - Aislamiento RLS A/B demostrado (`CROSS_TENANT_INSERT=BLOQUEADO_OK`) y diez `EXPLAIN ANALYZE` por debajo de 80 ms.
 - Artefactos: `1-ThimpsonExpressDB/docs/01-datos/` (diccionario desde `schema/model.yaml`, verificación, decisiones, bitácora y 10 planes).
-- Deuda documentada: `down()` ausente en las 20 migraciones iniciales, dataset de 1 M de órdenes y prueba de concurrencia de pujas pendientes para prueba de carga.
+- Deuda documentada: naturaleza destructiva de los `down()` en 20 migraciones iniciales (19 con `DROP`/`ALTER`, 1 vacío); dataset de 1 M de órdenes y prueba de concurrencia de pujas pendientes para prueba de carga; factories diferidas a E02.
 - Factories de dominio diferidas a E02: este repo no tiene modelos y `app/Models` no está en el alcance de P-01-B.
 
 ## Ajuste 2026-12-13

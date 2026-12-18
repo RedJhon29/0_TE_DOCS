@@ -159,7 +159,7 @@ E06 = {
             "Todo pedido del negocio se entrega con la flota de Thimpson: no hay entrega propia.",
         ],
         "goal": "Entregar onboarding aprobado, RBAC interno, catálogo, pedidos y perfil público con aislamiento total.",
-        "files": ["app/Http/Controllers/Business/*", "app/Domain/Business/*", "resources/views/business/*", "tests/Feature/Business/*"],
+        "files": ["app/Modules/Business/Presentation/Controllers/*", "app/Modules/Business/Domain/*", "resources/views/business/*", "tests/Feature/Business/*"],
         "avoid": ["Permitir registro sin aprobación", "Validar límites de plan solo en la interfaz",
                   "Compartir consultas sin filtro de negocio", "Implementar cobros (E19)"],
         "rules": [
@@ -368,7 +368,7 @@ E07 = {
             "Planes: Free, Pro, Premium, Gold. Sucursales múltiples solo en Gold.",
         ],
         "goal": "Entregar kardex, alertas, promociones, sucursales, reportes y conciliación con consistencia demostrada.",
-        "files": ["app/Domain/Inventory/*", "app/Domain/Promotions/*", "app/Domain/Reports/*", "tests/Feature/Inventory/*"],
+        "files": ["app/Modules/Catalog/Domain/Inventario/*", "app/Modules/Catalog/Domain/Promociones/*", "app/Modules/Ops/Domain/Reportes/*", "tests/Feature/Inventory/*"],
         "avoid": ["Permitir edición directa de stock", "Calcular promociones en el cliente",
                   "Generar reportes bloqueando el request", "Ignorar la sucursal en los movimientos"],
         "rules": [
@@ -587,7 +587,7 @@ API E02 --> PostgreSQL""",
             "Horario de riders: lunes a sábado 09:00-22:00 y domingo 09:00-17:00 (America/Managua). Fuera de horario se muestra mensaje con horarios y no se permite enviar la solicitud; a partir de las 20:45 se valida la carga de riders.",
         ],
         "goal": "Entregar la base de la web pública: páginas, SEO, accesibilidad y flujo de cuenta, con rendimiento medido en móvil.",
-        "files": ["resources/views/public/*", "resources/css/*", "routes/web.php", "app/Http/Controllers/Public/*", "tests/Feature/Public/*"],
+        "files": ["resources/views/public/*", "resources/css/*", "routes/web.php", "app/Modules/CMS/Presentation/Controllers/Publico/*", "tests/Feature/Public/*"],
         "avoid": ["SPA o framework pesado", "Fuentes externas bloqueantes", "Texto de relleno sin aprobar",
                   "Ocultar precios base en imágenes"],
         "rules": [
@@ -810,7 +810,7 @@ E09 = {
             "Planes de negocio definen comisión; E19 la factura.",
         ],
         "goal": "Implementar descubrimiento, carrito, checkout, pago y entrega automática con integridad total.",
-        "files": ["app/Domain/Marketplace/*", "app/Domain/Checkout/*", "resources/views/marketplace/*", "tests/Feature/Marketplace/*"],
+        "files": ["app/Modules/Orders/Domain/Marketplace/*", "app/Modules/Orders/Domain/Checkout/*", "resources/views/marketplace/*", "tests/Feature/Marketplace/*"],
         "avoid": ["Confirmar pedido sin orden de entrega", "Recalcular precio después del pago",
                   "Sobreventa por falta de bloqueo", "Confiar en el monto enviado por el cliente"],
         "rules": [

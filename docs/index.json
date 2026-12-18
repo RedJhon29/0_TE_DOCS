@@ -3922,6 +3922,11 @@
           "s29",
           "29",
           "ADR-029 · Superadministrador global con RBAC y RLS, sin tenant fijo"
+        ],
+        [
+          "s30",
+          "30",
+          "ADR-030 · Stack ejecutado: PostgreSQL 18.3 + PostGIS 3.7.0"
         ]
       ]
     },
@@ -4319,7 +4324,7 @@
       "etapa": "E00",
       "tipo": "construccion",
       "ruta": "prompts/E00/P-00-B.md",
-      "palabras": 860
+      "palabras": 861
     },
     {
       "id": "P-00-H",
@@ -4340,7 +4345,7 @@
       "etapa": "E01",
       "tipo": "construccion",
       "ruta": "prompts/E01/P-01-B.md",
-      "palabras": 842
+      "palabras": 843
     },
     {
       "id": "P-01-H",
@@ -4361,7 +4366,7 @@
       "etapa": "E02",
       "tipo": "construccion",
       "ruta": "prompts/E02/P-02-B.md",
-      "palabras": 798
+      "palabras": 801
     },
     {
       "id": "P-02-H",

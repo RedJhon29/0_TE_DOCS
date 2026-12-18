@@ -117,7 +117,7 @@ cualquier editor de texto y se versiona en git como el resto del corpus.</p>
                                       +--> comisión --> facturación (E19)''')}</pre>
 {mermaid('''flowchart TD
   C[Cliente: web, app o chat] -->|solicitud| A[API /api/v1]
-  A -->|transaccion| DB[(PostgreSQL 16)]
+  A -->|transaccion| DB[(PostgreSQL 18.3)]
   A -->|outbox| RD[(Redis 7)]
   RD --> RV[Reverb WebSocket]
   RV -->|seguimiento en vivo| C
@@ -149,7 +149,7 @@ cualquier editor de texto y se versiona en git como el resto del corpus.</p>
     ))
     platform_dsl = """flowchart LR
   subgraph Datos["P1 - Capa de datos"]
-    P1[(P1 PostgreSQL 16 + PostGIS)]
+    P1[(P1 PostgreSQL 18.3 + PostGIS 3.7.0)]
   end
   subgraph NucleoApi["P2 - API REST + Gateway"]
     GW[Gateway: auth, rate limit, CORS]
@@ -403,7 +403,19 @@ ADRS = [
      "un tenant operativo, no un negocio afiliado; un negocio afiliado es un cliente del marketplace "
      "que publica productos y gestiona su propio horario. Costo: una política RLS adicional y pruebas "
      "de aislamiento por rol.",
-     "2026-12-17"),
+      "2026-12-17"),
+     ("ADR-030", "Stack ejecutado: PostgreSQL 18.3 + PostGIS 3.7.0", "Aceptado",
+      "E01 se ejecutó sobre PostgreSQL 18.3 con PostGIS 3.7.0 porque esa es la instalación "
+      "disponible y parcheada en el servidor local. El corpus declaraba PostgreSQL 16, lo que "
+      "creaba dos fuentes de verdad incompatibles.",
+      "Se evaluó rebajar el entorno a PostgreSQL 16 y reinstalar PostGIS compatible. Se descarta "
+      "por riesgo sobre una base ya migrada y verificada, y porque retrasa E02 sin beneficio "
+      "funcional. Se evalúa mantener el corpus en 16; se descarta por contradecir la evidencia.",
+      "ADR-005 queda derogado solo en la versión de PostgreSQL; su decisión de usar PostgreSQL y "
+      "PostGIS se mantiene. La versión mínima verificada es PostgreSQL 18.3 con PostGIS 3.7.0. "
+      "Laravel 13.45 pasa a ser piso y la versión instalada y verificada es 13.48.0. Costo: "
+      "actualizar las declaraciones de stack del corpus y de los repositorios; ningún cambio de esquema.",
+      "2026-12-18"),
 ]
 
 def build_R04():
@@ -691,7 +703,7 @@ archivo. Si un documento y el modelo discrepan, gana el modelo y el documento se
     # ---- s05 compatibilidad ----
     from stage_common import DB_TABLE_NAMING
     body += section("05", "Base de datos creada desde cero (ADR-028)", f"""
-<p>La base de datos del ecosistema se crea desde cero en PostgreSQL 16 + PostGIS. No se migra ni se "
+<p>La base de datos del ecosistema se crea desde cero en PostgreSQL 18.3 + PostGIS 3.7.0. No se migra ni se "
 "conserva una tabla <code>users</code> existente, ni se usa <code>usuario_heredado_id</code>. "
 "La tabla de identidad es <code>core.usuarios</code>. Cualquier necesidad futura de compatibilidad "
 "con una base legacy exige un ADR nuevo.</p>

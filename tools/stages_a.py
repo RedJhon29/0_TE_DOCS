@@ -94,7 +94,7 @@ E00 = {
         ["Aplicaciones móviles", "Paridad funcional con la web en iOS y Android", "React Native + Expo", "Comparten API; nunca acceden a la base de datos"],
         ["Paneles", "Operación interna y autogestión de negocios", "Laravel + AdminLTE 3.2", "Autorización por rol y por tenant"],
         ["API", "Única puerta de entrada a los datos", "Laravel 13.45, REST /api/v1", "Contratos versionados, idempotencia, rate limiting"],
-        ["Base de datos", "Fuente única de verdad", "PostgreSQL 16 + PostGIS", "RLS por tenant, particiones por fecha, outbox transaccional"],
+        ["Base de datos", "Fuente única de verdad", "PostgreSQL 18.3 + PostGIS 3.7.0", "RLS por tenant, particiones por fecha, outbox transaccional"],
         ["Asíncrono", "Trabajo pesado fuera del request", "Redis + Horizon + Scheduler", "Colas por dominio con prioridad y reintentos"],
         ["Tiempo real", "Estado vivo de órdenes y flota", "Laravel Reverb", "Canales privados por tenant y por orden"],
     ],
@@ -149,7 +149,7 @@ E00 = {
         "context": [
             "Proyecto: Servicio Express Thimpson, Ocotal, Nicaragua. Delivery, mandados, encomiendas, viajes expresos, transporte, acarreo y mudanzas; más marketplace y subastas.",
             "8 repositorios: DB, API, Panel Administrativo, App Web, App Cliente, App Conductor, App Negocios, Panel de Negocios.",
-            "Stack decidido: Laravel 13.45 / PHP 8.5.12 (parcheado contra php2shell), PostgreSQL 16 + PostGIS, Redis + Horizon, Reverb, React Native + Expo, AdminLTE 3.2, WhatsApp Cloud API.",
+            "Stack decidido: Laravel 13.45 / PHP 8.5.12 (parcheado contra php2shell), PostgreSQL 18.3 + PostGIS 3.7.0, Redis + Horizon, Reverb, React Native + Expo, AdminLTE 3.2, WhatsApp Cloud API.",
             "No inventes requisitos: si falta información, anótala en preguntas abiertas y continúa con el supuesto más conservador.",
         ],
         "goal": "Producir el paquete de gobierno técnico que regirá las 23 etapas siguientes, sin escribir código de negocio.",
@@ -334,7 +334,7 @@ billing.planes (1) ──< billing.suscripciones (N) ──> core.inquilinos (1)
 
 chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)""",
     "arch": [
-        ["PostgreSQL 16", "Motor relacional único", "—", "Extensiones: postgis, pg_trgm, pgcrypto, unaccent"],
+        ["PostgreSQL 18.3", "Motor relacional único", "—", "Extensiones: postgis, pg_trgm, pgcrypto, unaccent"],
         ["PgBouncer", "Pool de conexiones en modo transaction", "—", "Evita agotar conexiones con 8 servicios"],
         ["Migraciones Laravel", "Versionado del esquema", "Artisan", "Una migración por cambio lógico; nunca editar una migración ya aplicada en staging"],
         ["RLS", "Aislamiento por tenant a nivel de motor", "Políticas SQL", "Segunda línea de defensa tras la política de aplicación"],
@@ -423,7 +423,7 @@ chat.sesiones_chat (1) ──< chat.mensajes_chat (N) ──> core.usuarios (1)"
             "Dominios: identidad, geografía, negocios, catálogo, órdenes, flota, subastas, CMS, chat, facturación, auditoría.",
             "Reglas del negocio: mandado/delivery/encomienda C$40 por parada; viaje expreso, transporte, acarreo y mudanza con precio manual; subastas de 20 días con republicación escalonada (2da -20%, 3ra -20%, 4ta -50%, sin 5ta); rider a máximo 3.5 km con máximo 3 órdenes asignadas.",
             "RLS por tenant con lectura pública del catálogo (catalog.productos, business.negocios) y bypass de lectura para el superadministrador (ADR-029).",
-            "Stack: PostgreSQL 16 + PostGIS, Laravel 13.45 migrate, PgBouncer.",
+            "Stack: PostgreSQL 18.3 + PostGIS 3.7.0, Laravel 13.45 migrate, PgBouncer.",
         ],
         "goal": "Entregar el esquema completo por dominios con constraints, índices, particiones, RLS y seeds, sin lógica de aplicación.",
         "files": ["database/migrations/", "database/seeders/", "database/factories/", "docs/01-datos/"],

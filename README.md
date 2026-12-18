@@ -71,7 +71,7 @@ Todavía no hay código de aplicación: el desarrollo arranca con la etapa E00.
 |---|---|
 | `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/` | Corpus completo en HTML: 24 etapas (E00–E23), 12 documentos de referencia (R00–R11) e índice. |
 | `prompts/` | 72 prompts listos para OpenCode (24 etapas × 3 packs: construcción, endurecimiento, auditoría). |
-| `adr/` | Registro de decisiones de arquitectura (ADR-001 a ADR-028). |
+| `adr/` | Registro de decisiones de arquitectura (ADR-001 a ADR-030). |
 | `schema/model.yaml` | Fuente única del modelo de datos (112 tablas). |
 | `docs/` | `openapi.yaml`, `index.json` y documentos de gobierno. |
 | `memory/` | Memoria durable del proyecto: estado, decisiones, lecciones y preguntas abiertas. |
@@ -152,7 +152,7 @@ porque el corpus HTML y `schema/model.yaml` son la fuente vigente.
 | **Versión** | 2.3.2 | `docs/index.json` |
 | **Fecha** | 2026-12-17 | Fecha de auditoría |
 | **Stack tecnológico** | Laravel 13.45 + PHP 8.5.12 + Tailwind 4 + Bootstrap 5.3.3 | `tools/versiones.py` |
-| **Base de datos** | PostgreSQL 16 + PostGIS (versión 3.3.10 soportada) | `tools/corpus_meta.py` |
+| **Base de datos** | PostgreSQL 18.3 + PostGIS 3.7.0 (verificado en E01) | `tools/versiones.py` |
 | **Extensiones** | postgis, pg_trgm, pgcrypto, uuid-ossp | Verificado en Neon |
 | **PostgreSQL local** | Corre como `postgres` superusuario con `rolbypassrls=t` | Auditoria interna |
 
@@ -215,7 +215,7 @@ porque el corpus HTML y `schema/model.yaml` son la fuente vigente.
 Repositorio de **documentación y herramientas de generación** del ecosistema Servicio Express Thimpson (plataforma logística multi-tenant: marketplace, subastas, delivery, mandados, encomiendas, viajes exprés, transporte, acarreo y mudanza). Operación inicial en Ocotal, Nicaragua. **No hay código de aplicación todavía**; el desarrollo arranca con la etapa E00.
 
 - Versión del corpus: **v2.5.0** (2026-12-17).
-- Stack decidido: Laravel 13.45 + PHP 8.5.12, PostgreSQL 16 + PostGIS, Redis 7, Reverb, Horizon; web Blade + Livewire 4 + Alpine + Tailwind; móvil React Native + Expo; canales WhatsApp Cloud API.
+- Stack decidido: Laravel 13.45 + PHP 8.5.12, PostgreSQL 18.3 + PostGIS 3.7.0, Redis 7, Reverb, Horizon; web Blade + Livewire 4 + Alpine + Tailwind; móvil React Native + Expo; canales WhatsApp Cloud API.
 - Moneda: NIO en centavos (bigint). Zona horaria: almacenamiento UTC, presentación America/Managua.
 
 ### Dónde vive lo importante
@@ -226,7 +226,7 @@ Repositorio de **documentación y herramientas de generación** del ecosistema S
 - `PROMPT_OPENCODE.md`, `PROMPT_MAESTRO_THIMPSON_EXPRESS.md` — prompts maestros.
 - `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/` — corpus completo en HTML: 24 etapas (E00–E23), 12 referencias (R00–R11), índice.
 - `prompts/` — 72 prompts (24 etapas × 3 packs: B construcción, H endurecimiento, A auditoría).
-- `adr/` — ADR-001 a ADR-028.
+- `adr/` — ADR-001 a ADR-030.
 - `schema/model.yaml` — fuente única del modelo de datos (112 tablas, 15 esquemas). No editar a mano derivados.
 - `docs/` — `openapi.yaml`, `index.json`, `00-gobierno/` (arquitectura).
 - `memory/` — `PROJECT_MEMORY.md`, `DECISIONS_LOG.md`, `OPEN_QUESTIONS.md`, `LESSONS_LEARNED.md`, `CONTEXT_MAP.md`, `SESSION_PROTOCOL.md`.
@@ -558,7 +558,7 @@ Cada etapa define en su prompt los archivos autorizados (máximo 12 archivos nue
 ### Notas Importantes
 
 1. **Spanish First**: Cuando haya duda, usar español de Nicaragua antes que inglés.
-2. **Compatibilidad**: el modelo ya está en español; solo la tabla `users` publicada se conserva y se migra de forma aditiva.
+2. **Identidad**: no existe tabla `users` publicada; la identidad vive en `core.usuarios` y la base se crea desde cero (ADR-028).
 3. **Consistencia**: Nombres idénticos en API, web, móvil y base de datos.
 4. **Sin Silencio**: Cambios arquitectónicos deben documentarse en ADR nuevos, nunca editando en silencio.
 
@@ -657,10 +657,11 @@ Cada etapa define en su prompt los archivos autorizados (máximo 12 archivos nue
 
 ### 1. Resumen ejecutivo
 
-El corpus documental (24 etapas, 12 referencias, 112 tablas, 156 endpoints, 72 prompts) está **consistente internamente** y pasa el verificador (`tools/verify_links.py` → 0 hallazgos). Sin embargo, **no hay código ejecutable**: no existe repositorio Laravel, migración, CI ni entorno. Por lo tanto, el primer paso real **no** es "implementar 23 etapas", sino:
+El corpus documental (24 etapas, 12 referencias, 112 tablas, 156 endpoints, 72 prompts) está **consistente internamente** y pasa el verificador (`tools/verify_links.py` → 0 hallazgos). **E00 y E01 ya están ejecutados y evidenciados**; el siguiente paso es E02, no reiniciar el proyecto:
 
-1. Ejecutar **E00** (gobierno, ADRs, entornos, linters).
-2. Levantar el **repositorio API (Laravel 13.45)** con PostgreSQL 16 + PostGIS y Redis.
+1. **E00** (gobierno, ADRs, entornos, linters): completado.
+2. **E01** (base de datos): completado en PostgreSQL 18.3 + PostGIS 3.7.0, con 22 migraciones y RLS verificado.
+3. Levantar el **repositorio API (Laravel 13)** en `2-ThimpsonExpressAPI` con Redis 7.
 3. Construir un **slice vertical mínimo** end-to-end: auth Sanctum + `usuarios` + un endpoint de órdenes (mock) + prueba PHPUnit + prueba E2E + CI.
 4. Validar multi-tenancy (RLS) con una prueba de aislamiento.
 5. Revisar visualmente el corpus y corregir lo que falle.
@@ -671,7 +672,7 @@ El corpus documental (24 etapas, 12 referencias, 112 tablas, 156 endpoints, 72 p
 ### 2. Reglas permanentes (ACTUALIZADAS — v2.5.0)
 
 #### 2.1 Stack decidido (no negociable sin ADR)
-- Backend: Laravel 13.45, PHP 8.5.12 (parcheado contra php2shell y con actualizaciones de seguridad vigentes), PostgreSQL 16 + PostGIS, Redis 7, Laravel Reverb, Horizon.
+- Backend: Laravel 13.45, PHP 8.5.12 (parcheado contra php2shell y con actualizaciones de seguridad vigentes), PostgreSQL 18.3 + PostGIS 3.7.0, Redis 7, Laravel Reverb, Horizon.
 - PHP debe estar parcheado contra php2shell; Laravel debe ser compatible con esa versión de PHP; el resto del stack debe estar actualizado y compatible. OpenCode debe orquestar los agentes, skills y plugins ya instalados en la otra PC de forma inteligente y eficiente.
 - Web pública: Blade + Livewire 4 + Alpine + Tailwind (SSR, SEO real).
 - Móvil: React Native + Expo.
@@ -707,15 +708,13 @@ El corpus documental (24 etapas, 12 referencias, 112 tablas, 156 endpoints, 72 p
 
 ---
 
-### 3. Base de datos existente (NO reemplazar)
+### 3. Base de datos (creada desde cero en E01)
 
 - **URL:** `postgresql://postgres@127.0.0.1:5432/thimpsonexpress?sslmode=disable`
-- Contiene al menos la tabla `usuarios` (y posiblemente otras). **Validar y complementar**, no reemplazar.
-- Acciones requeridas:
-  1. Conectarse y listar tablas/esquemas existentes (`\dt`, `information_schema`).
-  2. Verificar columnas, tipos y constraints de `usuarios`.
-  3. Crear las migraciones Laravel desde cero para las tablas de `schema/model.yaml` (ADR-028).
-  4. No ejecutar `DROP` ni `TRUNCATE` sobre tablas existentes.
+- PostgreSQL 18.3 + PostGIS 3.7.0; 112 tablas de dominio en 15 esquemas.
+- No hay tabla `users` ni `usuario_heredado_id`: la identidad vive en `core.usuarios` (ADR-028).
+- Verificación reproducible: `php artisan migrate:fresh --seed --force` en `1-ThimpsonExpressDB`.
+- Todo cambio de esquema se hace con migraciones aditivas nuevas, nunca editando las aplicadas.
 
 ---
 
@@ -771,7 +770,7 @@ Verificación obligatoria:
 #### Fase 2 — Repositorio API (Laravel 13.45)
 1. Crear el repo API (si no existe) con `composer create-project laravel/laravel` en la ruta autorizada.
 2. Configurar `.env` con la BD existente (`DB_HOST=127.0.0.1`, `DB_DATABASE=thimpsonexpress`, etc.).
-3. Levantar PostgreSQL 16 + PostGIS y Redis 7 (Docker o local).
+3. Levantar PostgreSQL 18.3 + PostGIS 3.7.0 y Redis 7 (Docker o local).
 4. Crear migración aditiva para `usuarios` (legacy) y las tablas core mínimas en **español**.
 5. Configurar PHPStan nivel 8, Laravel Pint, y un workflow de CI.
 
@@ -939,7 +938,7 @@ No entra:
 - Declarar una tarea terminada sin salida de verificación.
 - Editar a mano el HTML de `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/` o los prompts de
   `prompts/`: son salida del generador.
-- Renombrar o borrar la tabla `users`.
+- Crear tablas de compatibilidad para una tabla `users` legendaria (ADR-028).
 - Guardar secretos, contraseñas o datos personales en el repositorio o en los logs.
 - Cambiar la versión del stack sin decisión escrita.
 - Encadenar los tres packs en una sola conversación.
@@ -1112,7 +1111,7 @@ Estás en el directorio `G:\Mi unidad\0_TE_DOCS\`. Este es el corpus documental 
 1. `AGENTS.md` — reglas permanentes, stack y convenciones.
 2. `INICIO_OPENCODE.md` — guía de arranque (E00 + slice vertical), restricciones de BD y directorios existentes.
 3. `memory/PROJECT_MEMORY.md` — estado actual.
-4. `memory/DECISIONS_LOG.md` — decisiones vigentes (ADR-001 a ADR-028).
+4. `memory/DECISIONS_LOG.md` — decisiones vigentes (ADR-001 a ADR-030).
 5. `memory/OPEN_QUESTIONS.md` — preguntas abiertas.
 6. `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/R11_Blueprint_Ingenieria_Extensibilidad.html` — estructura, capas, fronteras, puntos de extensión, NFR y DoR/DoD.
 7. `ARCHIVOS_BASE_HTML_PARA_THIMPSON_EXPRESS/R06_Playbook_Prompts.html` — playbook de prompts (PB-01 a PB-06).
@@ -1122,7 +1121,7 @@ Estás en el directorio `G:\Mi unidad\0_TE_DOCS\`. Este es el corpus documental 
 **REGLAS QUE NO SE NEGOCIAN** (constitución del proyecto; si una tarea las contradice, la tarea está mal definida o requiere un ADR nuevo que derogue la regla anterior — nunca se ignora en silencio)
 
 #### A. Stack y versiones
-- Stack base: Laravel 13.45 + PHP 8.5.12 (parcheado contra php2shell y con todas las actualizaciones de seguridad vigentes), PostgreSQL 16 + PostGIS, Redis 7, Laravel Reverb, Horizon, React Native + Expo.
+- Stack base: Laravel 13.45 + PHP 8.5.12 (parcheado contra php2shell y con todas las actualizaciones de seguridad vigentes), PostgreSQL 18.3 + PostGIS 3.7.0, Redis 7, Laravel Reverb, Horizon, React Native + Expo.
 - REGLA NO NEGOCIABLE — VERSIONES SEGURAS Y COMPATIBLES: la versión de PHP a usar debe estar parcheada contra php2shell y contar con las actualizaciones de seguridad correspondientes; la versión de Laravel debe ser compatible con esa versión de PHP; las demás tecnologías (PostgreSQL, PostGIS, Redis, Reverb, Horizon, React Native, Expo y dependencias críticas) deben estar actualizadas y compatibles entre sí. Antes de fijar cualquier versión, verificar en internet la última versión estable y segura de cada tecnología, y documentar la elegida con fecha y fuente en `docs/00-gobierno/VERSIONES.md`. Si una versión más reciente es estable y segura, usarla; si no, mantener la del stack base y justificar. Nunca usar versiones con CVEs conocidos sin justificación y plan de mitigación.
 - OpenCode debe orquestar correctamente los agentes, skills y plugins ya instalados en la otra PC: detectarlos, listarlos, elegir los más adecuados para cada tarea, coordinarlos entre sí y evitar duplicar trabajo o reinstalar lo existente. La orquestación debe ser inteligente, eficiente y verificable (evidencia de qué agente/skill/plugin se usó y por qué).
 - Web pública: Blade + Livewire 4 + Alpine + Tailwind (SSR, SEO real). Móvil: React Native + Expo. Canales: WhatsApp Cloud API de Meta.
@@ -1236,9 +1235,10 @@ Estás en el directorio `G:\Mi unidad\0_TE_DOCS\`. Este es el corpus documental 
 - Orquestación inteligente: asignar a cada agente/skill/plugin la tarea que mejor resuelve, coordinar resultados y evitar duplicación. Documentar qué se usó y por qué en la bitácora.
 - Si un agente/skill/plugin no está disponible o falla, detenerse y reportar; no improvisar alternativas sin evidencia.
 
-**BASE DE DATOS EXISTENTE (NO REEMPLAZAR)**
+**BASE DE DATOS (CREADA DESDE CERO EN E01)**
 - URL: `postgresql://postgres@127.0.0.1:5432/thimpsonexpress?sslmode=disable`
-- Contiene tabla `usuarios` (y posiblemente otras). Validar y complementar, no reemplazar. No ejecutar DROP/TRUNCATE.
+- PostgreSQL 18.3 + PostGIS 3.7.0; identidad en `core.usuarios` (ADR-028), sin tabla `users` ni `usuario_heredado_id`.
+- Cambios de esquema solo por migraciones aditivas nuevas; no editar las ya aplicadas.
 
 **DIRECTORIOS EXISTENTES (NO RECREAR — VALIDAR Y COMPLEMENTAR)**
 - `C:\SERVIDOR\Apache24\htdocs\3-ThimpsonExpressPanelAdministrativo\` — panel admin (validar, mantener colores y UI existente).
@@ -1248,7 +1248,7 @@ Estás en el directorio `G:\Mi unidad\0_TE_DOCS\`. Este es el corpus documental 
 - UI: esquinas cuadradas (no redondeadas), aspecto profesional, excelente UI/UX, mantener paleta existente.
 
 **MIGRACIÓN Y ACTUALIZACIÓN DE STACK (OBLIGATORIO)**
-- Al validar los directorios existentes, además de complementarlos, **migrarlos** al stack objetivo: Laravel 13.45 + PHP 8.5.12 (parcheado contra php2shell), PostgreSQL 16 + PostGIS, Redis 7, Reverb, Horizon, React Native + Expo.
+- Al validar los directorios existentes, además de complementarlos, **migrarlos** al stack objetivo: Laravel 13.45 + PHP 8.5.12 (parcheado contra php2shell), PostgreSQL 18.3 + PostGIS 3.7.0, Redis 7, Reverb, Horizon, React Native + Expo.
 - REGLA NO NEGOCIABLE — PHP parcheado: la versión de PHP debe estar parcheada contra php2shell y con las actualizaciones de seguridad correspondientes. Laravel debe ser compatible con esa versión de PHP. Las demás tecnologías deben estar actualizadas y compatibles entre sí.
 - Antes de fijar versiones, **verificar en internet** si hay versiones más recientes y estables (o las últimas versiones estables) de cada tecnología (PHP, Laravel, PostgreSQL, PostGIS, Redis, Reverb, Horizon, React Native, Expo, y dependencias críticas), priorizando las parcheadas y seguras.
 - Dejar definida y documentada en `docs/00-gobierno/VERSIONES.md` (o equivalente) la **mejor, más estable y segura versión** de cada tecnología a usar, con fecha de verificación y fuente. Si una versión más reciente es estable y segura, usarla; si no, mantener la del stack base y justificar.
@@ -1307,7 +1307,7 @@ Cada paso se considera terminado solo si cumple TODO:
 
 **TAREA INICIAL (en este orden)**
 1. Ejecutar E00 (gobierno): crear `docs/00-gobierno/`, ADR-001 y ADR-002, `.editorconfig`, `phpstan.neon`, plantilla de PR. Verificar con `phpstan analyse --level=8`.
-2. Levantar repositorio API (Laravel 13.45) con PostgreSQL 16 + PostGIS y Redis 7. Migración aditiva para `usuarios` (legacy_user_id) y tablas core mínimas en español.
+2. Levantar repositorio API (Laravel 13) con PostgreSQL 18.3 + PostGIS 3.7.0 y Redis 7. El esquema core ya existe en `1-ThimpsonExpressDB`; no crear tablas de compatibilidad.
 3. Slice vertical mínimo: auth Sanctum + endpoint `/api/v1/pedidos` (mock, con Idempotency-Key) + prueba PHPUnit + prueba E2E + CI.
 4. Validar RLS con prueba de aislamiento entre tenants.
 5. Actualizar `memory/PROJECT_MEMORY.md` y bitácora de etapa en el mismo commit.
@@ -1845,7 +1845,7 @@ respetando la paleta, la tipografía y la configuración de OpenCode descritas a
 
 #### Secuencia obligatoria de reconstrucción
 
-1. **`1-ThimpsonExpressDB`** — esquema PostgreSQL 16 (`thimpsonexpress`, UTF8): tablas, PK/FK,
+1. **`1-ThimpsonExpressDB`** — esquema PostgreSQL 18.3 (`thimpsonexpress`, UTF8): tablas, PK/FK,
    índices, `CHECK`, `updated_at` por trigger, semilla mínima. Nada de mayúsculas ni acentos en
    nombres técnicos.
 2. **`2-ThimpsonExpressAPI`** — API REST core + gateway: contratos versionados (`/api/v1`),

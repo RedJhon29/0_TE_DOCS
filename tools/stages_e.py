@@ -348,7 +348,7 @@ E15 = {
             "Existe bandeja de operaciones (E05) y motor de asignación (E17).",
         ],
         "goal": "Implementar el chatbot web que completa solicitudes reales sin inventar datos y escala a humano con contexto.",
-        "files": ["app/Domain/Chat/*", "app/Domain/Ai/*", "resources/js/chat/*", "prompts/", "tests/Feature/Chat/*"],
+        "files": ["app/Modules/Chat/Domain/*", "app/Modules/Chat/Infrastructure/Ia/*", "resources/js/chat/*", "prompts/", "tests/Feature/Chat/*"],
         "avoid": ["Dejar que el LLM calcule precios", "Ejecutar acciones sin validar esquema",
                   "Guardar conversaciones sin política de retención", "Prometer tiempos no calculados"],
         "rules": [
@@ -561,7 +561,7 @@ E16 = {
             "Ventana de 24 h y plantillas aprobadas son restricciones de la plataforma.",
         ],
         "goal": "Integrar WhatsApp con el orquestador existente con entrega confiable y cumplimiento de Meta.",
-        "files": ["app/Domain/Whatsapp/*", "app/Http/Controllers/Webhooks/WhatsappController.php", "tests/Feature/Whatsapp/*"],
+        "files": ["app/Modules/Chat/Infrastructure/Canales/Whatsapp/*", "app/Modules/Chat/Presentation/Controllers/Webhooks/WhatsappController.php", "tests/Feature/Whatsapp/*"],
         "avoid": ["Procesar el webhook de forma síncrona y lenta", "Duplicar flujo de negocio",
                   "Enviar texto libre fuera de ventana", "Ignorar opt-out"],
         "rules": [
@@ -781,7 +781,7 @@ Asignada      siguiente candidato / alerta a operaciones""",
             "Contingencia si el modelo ML falla: notificar a cliente, rider y operaciones; reintentar asignación; encolar y procesar cuando haya candidato; mecanismo casi imperceptible para el usuario final.",
         ],
         "goal": "Implementar el motor con candidatos, puntuación explicable, ofertas y reasignación.",
-        "files": ["app/Domain/Dispatch/*", "app/Console/Commands/DispatchSimulate.php", "tests/Feature/Dispatch/*"],
+        "files": ["app/Modules/Dispatch/Domain/*", "app/Modules/Dispatch/Presentation/Commands/DispatchSimulate.php", "tests/Feature/Dispatch/*"],
         "avoid": ["Ocultar el criterio de selección", "Asignar fuera de las reglas sin auditoría",
                   "Usar distancia sin índice geoespacial", "Bloquear riders con locks de larga duración"],
         "rules": [

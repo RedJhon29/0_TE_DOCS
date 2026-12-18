@@ -8,7 +8,7 @@ N_REFS = 12            # Referencias R00-R11
 N_PROMPTS = 72         # Prompts P-00-P-23 (3 por etapa × 24)
 TABLES = 112           # Tablas en schema/model.yaml
 SCHEMAS = 15           # Esquemas en model.yaml
-ADRS = 29              # ADRs en R04_HTML (ADR-001..029)
+ADRS = 30              # ADRs en R04_HTML (ADR-001..030)
 
 # Derivados para consistencia
 ENDPOINTS_VERIFICADOS = 156  # Lo que verify_links.py efectivamente cuenta

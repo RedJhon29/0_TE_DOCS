@@ -6,7 +6,8 @@
 | 2026-12-05 | Multi-tenancy con tenant_id + RLS | Arquitecto | ADR-002 | Aislamiento real con una sola base |
 | 2026-12-05 | Una sola API para todas las plataformas | Arquitecto | ADR-003 | Un contrato, un lugar para las reglas |
 | 2026-12-05 | Laravel 13.45 + PHP 8.5.12 | Arquitecto | ADR-004 | Experiencia del equipo y madurez |
-| 2026-12-05 | PostgreSQL 16 + PostGIS | Arquitecto | ADR-005 | Integridad y geoespacial |
+| 2026-12-05 | PostgreSQL 16 + PostGIS | Arquitecto | ADR-005 | Integridad y geoespacial (versión derogada por ADR-030) |
+| 2026-12-18 | PostgreSQL 18.3 + PostGIS 3.7.0 | Dueño | ADR-030 | Alinear el corpus con el stack ejecutado en E01 |
 | 2026-12-05 | React Native + Expo | Arquitecto | ADR-006 | Un código, builds con EAS |
 | 2026-12-05 | WhatsApp Cloud API de Meta | Arquitecto | ADR-007 | Canal oficial, sin intermediario |
 | 2026-12-05 | Laravel Reverb | Arquitecto | ADR-008 | Control total, costo fijo |
