@@ -37,3 +37,7 @@ _archivo/
 *.sqlite
 *.sqlite3
 *.db
+
+# --- Archivos de entorno con nombres variables (p. ej. .env_example_token) ---
+.env_*
+*.env_*
